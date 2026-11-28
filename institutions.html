@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Institution Directory — Education.bd</title>
+  <title>প্রতিষ্ঠান ডিরেক্টরি — Education.bd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,26 +19,31 @@
       <header class="top">
         <div class="topInner">
           <div class="navLeftGroup">
-            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন">☰</button>
             <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
               <i>✦</i>Education<span>.bd</span>
             </a>
-            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+            <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
           </div>
 
           <div class="navRightGroup">
             <div class="searchbar">
               <span class="searchIcon">⌕</span>
               <input id="globalSearch" oninput="searchFeatures(this.value)"
-                placeholder="Search institutions, courses, modules...">
+                placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
               <kbd class="searchKbd">/</kbd>
               <div class="searchResult hidden" id="searchResults"></div>
             </div>
+            <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
+              <span class="navLangGlobe" aria-hidden="true">🌐</span>
+              <span class="navLangPill active" data-lang-pill="bn">বাং</span>
+              <span class="navLangPill" data-lang-pill="en">EN</span>
+            </button>
             <span class="navActionDivider"></span>
             <div class="topright" id="topRightActions">
-              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
-                Institution</button>
-              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
             </div>
           </div>
         </div>
@@ -46,9 +51,8 @@
 
       <div class="mobPublicNav hidden" id="mobPublicNav">
         <div class="mobPublicActions" id="mobPublicActions">
-          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
-          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
-            Institution</button>
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
         </div>
       </div>
 
@@ -57,53 +61,54 @@
         <div class="container">
           <div class="subPageHeader">
             <div>
-              <div class="admin-crumb"><a href="index.html" onclick="event.preventDefault();showPage('home')">Home</a> /
-                Institution Directory</div>
-              <h1>Explore Verified Institutions</h1>
-              <p>Search and filter schools, colleges, madrasahs, polytechnics, universities and training centers across Bangladesh.</p>
+              <div class="admin-crumb"><a href="index.html" onclick="event.preventDefault();showPage('home')">হোম</a> /
+                প্রতিষ্ঠান ডিরেক্টরি</div>
+              <h1>যাচাইকৃত শিক্ষা প্রতিষ্ঠান খুঁজুন</h1>
+              <p>বাংলাদেশজুড়ে স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, কিন্ডারগার্টেন ও প্রশিক্ষণ কেন্দ্র খুঁজুন ও ফিল্টার করুন।</p>
             </div>
             <div class="btnrow">
-              <button class="button ghost sm" onclick="showPage('courses')">Browse Courses →</button>
-              <button class="button sm" onclick="openCreateInstitutionFlow()">+ Register Your Institution</button>
+              <button class="button ghost sm" onclick="showPage('courses')">কোর্সসমূহ দেখুন →</button>
+              <button class="button sm" onclick="openCreateInstitutionFlow()">+ আপনার প্রতিষ্ঠান নিবন্ধন করুন</button>
             </div>
           </div>
 
           <div class="directoryFilterBar">
             <div class="dirSearchInput">
-              ⌕ <input id="dirSearch" type="text" placeholder="Search by institution name, EIIN, program, or keyword..."
+              ⌕ <input id="dirSearch" type="text" placeholder="প্রতিষ্ঠানের নাম, EIIN, প্রোগ্রাম বা কীওয়ার্ড লিখুন..."
                 oninput="updateDirectoryFilters()">
             </div>
-            <select id="dirTypeFilter" onchange="updateDirectoryFilters()" aria-label="Institution Type">
-              <option value="All">All Institution Types</option>
-              <option value="School">School</option>
-              <option value="High School">High School</option>
-              <option value="College">College</option>
-              <option value="Madrasah">Madrasah</option>
-              <option value="Polytechnic">Polytechnic</option>
-              <option value="University">University</option>
-              <option value="Training Center">Training Center</option>
+            <select id="dirTypeFilter" onchange="updateDirectoryFilters()" aria-label="প্রতিষ্ঠানের ধরন">
+              <option value="All">সব ধরনের প্রতিষ্ঠান</option>
+              <option value="School">স্কুল</option>
+              <option value="High School">উচ্চ বিদ্যালয়</option>
+              <option value="College">কলেজ</option>
+              <option value="Madrasah">মাদ্রাসা</option>
+              <option value="Polytechnic">পলিটেকনিক</option>
+              <option value="University">বিশ্ববিদ্যালয়</option>
+              <option value="Kindergarten">কিন্ডারগার্টেন</option>
+              <option value="Training Center">প্রশিক্ষণ কেন্দ্র</option>
             </select>
-            <select id="dirLocationFilter" onchange="updateDirectoryFilters()" aria-label="Location">
-              <option value="All">All Locations</option>
-              <option value="Dhaka">Dhaka</option>
-              <option value="Chattogram">Chattogram</option>
-              <option value="Rajshahi">Rajshahi</option>
-              <option value="Sylhet">Sylhet</option>
-              <option value="Khulna">Khulna</option>
-              <option value="Barishal">Barishal</option>
-              <option value="Rangpur">Rangpur</option>
+            <select id="dirLocationFilter" onchange="updateDirectoryFilters()" aria-label="অবস্থান">
+              <option value="All">সকল বিভাগ/শহর</option>
+              <option value="Dhaka">ঢাকা</option>
+              <option value="Chattogram">চট্টগ্রাম</option>
+              <option value="Rajshahi">রাজশাহী</option>
+              <option value="Sylhet">সিলেট</option>
+              <option value="Khulna">খুলনা</option>
+              <option value="Barishal">বরিশাল</option>
+              <option value="Rangpur">রংপুর</option>
             </select>
-            <select id="dirAdmissionFilter" onchange="updateDirectoryFilters()" aria-label="Admission Status">
-              <option value="All">All Admission Status</option>
-              <option value="Admissions Open">Admissions Open</option>
-              <option value="Year-round Enrollment">Year-round Enrollment</option>
+            <select id="dirAdmissionFilter" onchange="updateDirectoryFilters()" aria-label="ভর্তি অবস্থা">
+              <option value="All">সব ভর্তি অবস্থা</option>
+              <option value="Admissions Open">ভর্তি চলছে</option>
+              <option value="Year-round Enrollment">বছরব্যাপী ভর্তি</option>
             </select>
-            <select id="dirSortFilter" onchange="updateDirectoryFilters()" aria-label="Sort By">
-              <option value="rating">Sort: Highest Rated</option>
-              <option value="students">Sort: Most Students</option>
-              <option value="name">Sort: Name (A–Z)</option>
+            <select id="dirSortFilter" onchange="updateDirectoryFilters()" aria-label="সাজানোর ধরন">
+              <option value="rating">সাজান: সর্বোচ্চ রেটিং</option>
+              <option value="students">সাজান: সর্বাধিক শিক্ষার্থী</option>
+              <option value="name">সাজান: নাম অনুসারে</option>
             </select>
-            <button class="button ghost sm" onclick="resetDirectoryFilters()">Reset</button>
+            <button class="button ghost sm" onclick="resetDirectoryFilters()">রিসেট</button>
           </div>
 
           <div class="chips" id="dirTypeChips"></div>
@@ -117,29 +122,28 @@
           <div class="footinner">
             <div>
               <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
-              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
-                students, teachers and parents across Bangladesh.</p>
+              <p>বাংলাদেশের স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, প্রশিক্ষণ কেন্দ্র, শিক্ষার্থী, শিক্ষক ও অভিভাবকদের সমন্বিত শিক্ষা প্ল্যাটফর্ম।</p>
             </div>
             <div>
-              <h4>Discover</h4>
-              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
-              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
+              <h4>অন্বেষণ করুন</h4>
+              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">প্রতিষ্ঠান ডিরেক্টরি</a>
+              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">কোর্সসমূহ</a>
             </div>
             <div>
-              <h4>For Individuals</h4>
-              <a href="register.html" onclick="event.preventDefault();openAuth('register')">Create Personal Account</a>
-              <a href="login.html" onclick="event.preventDefault();openAuth('login')">Sign In</a>
-              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
-              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
+              <h4>ব্যক্তিগত ব্যবহারকারীদের জন্য</h4>
+              <a href="register.html" onclick="event.preventDefault();openAuth('register')">ব্যক্তিগত অ্যাকাউন্ট তৈরি</a>
+              <a href="login.html" onclick="event.preventDefault();openAuth('login')">লগইন করুন</a>
+              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">শিক্ষার্থী ড্যাশবোর্ড</a>
+              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">শিক্ষক ড্যাশবোর্ড</a>
             </div>
             <div>
-              <h4>For Institutions</h4>
-              <a href="register.html" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
-              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
+              <h4>প্রতিষ্ঠানের জন্য</h4>
+              <a href="institution-setup.html" onclick="event.preventDefault();openCreateInstitutionFlow()">প্রতিষ্ঠান নিবন্ধন</a>
+              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">ইন্টারেক্টিভ ইআরপি ডেমো</a>
             </div>
           </div>
         </div>
-        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend Prototype</div>
+        <div class="copyright">© ২০২৬ Education.bd · বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম · ইন্টারেক্টিভ প্রোটোটাইপ</div>
       </footer>
     </div>
   </div>

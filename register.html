@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Create Account &amp; Institution — Education.bd</title>
+  <title>নতুন অ্যাকাউন্ট ও প্রতিষ্ঠান তৈরি — Education.bd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,26 +19,31 @@
       <header class="top">
         <div class="topInner">
           <div class="navLeftGroup">
-            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন">☰</button>
             <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
               <i>✦</i>Education<span>.bd</span>
             </a>
-            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+            <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
           </div>
 
           <div class="navRightGroup">
             <div class="searchbar">
               <span class="searchIcon">⌕</span>
               <input id="globalSearch" oninput="searchFeatures(this.value)"
-                placeholder="Search institutions, courses, modules...">
+                placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
               <kbd class="searchKbd">/</kbd>
               <div class="searchResult hidden" id="searchResults"></div>
             </div>
+            <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
+              <span class="navLangGlobe" aria-hidden="true">🌐</span>
+              <span class="navLangPill active" data-lang-pill="bn">বাং</span>
+              <span class="navLangPill" data-lang-pill="en">EN</span>
+            </button>
             <span class="navActionDivider"></span>
             <div class="topright" id="topRightActions">
-              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
-                Institution</button>
-              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
             </div>
           </div>
         </div>
@@ -46,9 +51,8 @@
 
       <div class="mobPublicNav hidden" id="mobPublicNav">
         <div class="mobPublicActions" id="mobPublicActions">
-          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
-          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
-            Institution</button>
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
         </div>
       </div>
 

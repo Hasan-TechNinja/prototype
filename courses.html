@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Course Discovery — Education.bd</title>
+  <title>কোর্সসমূহ ও একাডেমিক প্রোগ্রাম — Education.bd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,26 +19,31 @@
       <header class="top">
         <div class="topInner">
           <div class="navLeftGroup">
-            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন">☰</button>
             <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
               <i>✦</i>Education<span>.bd</span>
             </a>
-            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+            <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
           </div>
 
           <div class="navRightGroup">
             <div class="searchbar">
               <span class="searchIcon">⌕</span>
               <input id="globalSearch" oninput="searchFeatures(this.value)"
-                placeholder="Search institutions, courses, modules...">
+                placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
               <kbd class="searchKbd">/</kbd>
               <div class="searchResult hidden" id="searchResults"></div>
             </div>
+            <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
+              <span class="navLangGlobe" aria-hidden="true">🌐</span>
+              <span class="navLangPill active" data-lang-pill="bn">বাং</span>
+              <span class="navLangPill" data-lang-pill="en">EN</span>
+            </button>
             <span class="navActionDivider"></span>
             <div class="topright" id="topRightActions">
-              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
-                Institution</button>
-              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
             </div>
           </div>
         </div>
@@ -46,9 +51,8 @@
 
       <div class="mobPublicNav hidden" id="mobPublicNav">
         <div class="mobPublicActions" id="mobPublicActions">
-          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
-          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
-            Institution</button>
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
         </div>
       </div>
 
@@ -57,47 +61,47 @@
         <div class="container">
           <div class="subPageHeader">
             <div>
-              <div class="admin-crumb"><a href="index.html" onclick="event.preventDefault();showPage('home')">Home</a> / Course
-                Discovery</div>
-              <h1>Discover Courses &amp; Academic Programs</h1>
-              <p>Compare Online, Offline and Hybrid courses offered by verified institutions across Bangladesh.</p>
+              <div class="admin-crumb"><a href="index.html" onclick="event.preventDefault();showPage('home')">হোম</a> / কোর্সসমূহ</div>
+              <h1>কোর্স ও একাডেমিক প্রোগ্রাম খুঁজুন</h1>
+              <p>বাংলাদেশের যাচাইকৃত প্রতিষ্ঠানসমূহের অনলাইন, অফলাইন এবং হাইব্রিড কোর্স তুলনা করে সরাসরি ভর্তি হোন।</p>
             </div>
             <div class="btnrow">
-              <button class="button ghost sm" onclick="showPage('directory')">← Browse Institutions</button>
+              <button class="button ghost sm" onclick="showPage('directory')">← প্রতিষ্ঠানসমূহ দেখুন</button>
             </div>
           </div>
 
           <div class="directoryFilterBar">
             <div class="dirSearchInput">
               ⌕ <input id="courseSearchInput" type="text"
-                placeholder="Search course title, skill, instructor or institution..." oninput="renderCourseCatalog()">
+                placeholder="কোর্সের নাম, দক্ষতা, প্রশিক্ষক বা প্রতিষ্ঠান খুঁজুন..." oninput="renderCourseCatalog()">
             </div>
-            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="Delivery Mode">
-              <option value="All">All Modes (Online / Offline / Hybrid)</option>
-              <option value="Online">Online</option>
-              <option value="Offline">Offline</option>
-              <option value="Hybrid">Hybrid</option>
+            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="ক্লাসের ধরন">
+              <option value="All">সব মাধ্যম (অনলাইন / অফলাইন / হাইব্রিড)</option>
+              <option value="Online">অনলাইন</option>
+              <option value="Offline">অফলাইন</option>
+              <option value="Hybrid">হাইব্রিড</option>
             </select>
-            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="Institution Category">
-              <option value="All">All Institution Types</option>
-              <option value="School">School</option>
-              <option value="High School">High School</option>
-              <option value="College">College</option>
-              <option value="Madrasah">Madrasah</option>
-              <option value="Polytechnic">Polytechnic</option>
-              <option value="University">University</option>
-              <option value="Training Center">Training Center</option>
+            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="প্রতিষ্ঠানের ধরন">
+              <option value="All">সব ধরনের প্রতিষ্ঠান</option>
+              <option value="School">স্কুল</option>
+              <option value="High School">উচ্চ বিদ্যালয়</option>
+              <option value="College">কলেজ</option>
+              <option value="Madrasah">মাদ্রাসা</option>
+              <option value="Polytechnic">পলিটেকনিক</option>
+              <option value="University">বিশ্ববিদ্যালয়</option>
+              <option value="Kindergarten">কিন্ডারগার্টেন</option>
+              <option value="Training Center">প্রশিক্ষণ কেন্দ্র</option>
             </select>
-            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="Subject Area">
-              <option value="All">All Subject Areas</option>
-              <option value="Technology & IT">Technology &amp; IT</option>
-              <option value="Science & Engineering">Science &amp; Engineering</option>
-              <option value="Business & Finance">Business &amp; Finance</option>
-              <option value="Islamic & Arabic Studies">Islamic &amp; Arabic Studies</option>
-              <option value="Language & Communication">Language &amp; Communication</option>
-              <option value="Board Exam Prep">Board Exam Prep</option>
+            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="বিষয়ভিত্তিক বিভাগ">
+              <option value="All">সকল বিষয়</option>
+              <option value="Technology & IT">প্রযুক্তি ও আইটি</option>
+              <option value="Science & Engineering">বিজ্ঞান ও প্রকৌশল</option>
+              <option value="Business & Finance">ব্যবসায় ও ফিন্যান্স</option>
+              <option value="Islamic & Arabic Studies">ইসলামিক ও আরবি শিক্ষা</option>
+              <option value="Language & Communication">ভাষা ও যোগাযোগ দক্ষতা</option>
+              <option value="Board Exam Prep">বোর্ড পরীক্ষার প্রস্তুতি</option>
             </select>
-            <button class="button ghost sm" onclick="resetCourseFilters()">Reset</button>
+            <button class="button ghost sm" onclick="resetCourseFilters()">রিসেট</button>
           </div>
 
           <div class="chips" id="courseCatalogModeChips"></div>
@@ -111,29 +115,28 @@
           <div class="footinner">
             <div>
               <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
-              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
-                students, teachers and parents across Bangladesh.</p>
+              <p>বাংলাদেশের স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, প্রশিক্ষণ কেন্দ্র, শিক্ষার্থী, শিক্ষক ও অভিভাবকদের সমন্বিত শিক্ষা প্ল্যাটফর্ম।</p>
             </div>
             <div>
-              <h4>Discover</h4>
-              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
-              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
+              <h4>অন্বেষণ করুন</h4>
+              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">প্রতিষ্ঠান ডিরেক্টরি</a>
+              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">কোর্সসমূহ</a>
             </div>
             <div>
-              <h4>For Individuals</h4>
-              <a href="register.html" onclick="event.preventDefault();openAuth('register')">Create Personal Account</a>
-              <a href="login.html" onclick="event.preventDefault();openAuth('login')">Sign In</a>
-              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
-              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
+              <h4>ব্যক্তিগত ব্যবহারকারীদের জন্য</h4>
+              <a href="register.html" onclick="event.preventDefault();openAuth('register')">ব্যক্তিগত অ্যাকাউন্ট তৈরি</a>
+              <a href="login.html" onclick="event.preventDefault();openAuth('login')">লগইন করুন</a>
+              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">শিক্ষার্থী ড্যাশবোর্ড</a>
+              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">শিক্ষক ড্যাশবোর্ড</a>
             </div>
             <div>
-              <h4>For Institutions</h4>
-              <a href="register.html" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
-              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
+              <h4>প্রতিষ্ঠানের জন্য</h4>
+              <a href="institution-setup.html" onclick="event.preventDefault();openCreateInstitutionFlow()">প্রতিষ্ঠান নিবন্ধন</a>
+              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">ইন্টারেক্টিভ ইআরপি ডেমো</a>
             </div>
           </div>
         </div>
-        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend Prototype</div>
+        <div class="copyright">© ২০২৬ Education.bd · বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম · ইন্টারেক্টিভ প্রোটোটাইপ</div>
       </footer>
     </div>
   </div>

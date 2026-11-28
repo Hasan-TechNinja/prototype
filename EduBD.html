@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Education.bd — Unified Education Platform for Bangladesh</title>
+  <title>Education.bd — বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,46 +18,51 @@
     <aside class="sidebar" id="sidebar">
       <div class="sbrand">
         <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
-        <div style="font-size:10px;color:#94a69c;margin-top:5px">One platform. Every institution.</div>
+        <div style="font-size:10px;color:#94a69c;margin-top:5px">এক প্ল্যাটফর্ম। প্রতিটি শিক্ষা প্রতিষ্ঠান।</div>
       </div>
-      <div class="instituteBadge" onclick="openInstituteSetup()" title="Configure institution during account creation">
+      <div class="instituteBadge" onclick="openInstituteSetup()" title="প্রতিষ্ঠান কনফিগার করুন">
         <span id="instituteIcon">🏫</span>
-        <div><b id="instituteName">Demo Institution</b><span id="instituteType">School · Main Campus</span></div>
+        <div><b id="instituteName">ডেমো প্রতিষ্ঠান</b><span id="instituteType">স্কুল · মূল ক্যাম্পাস</span></div>
         <span>⚙</span>
-      </div><small>MANAGEMENT</small>
-      <div id="sidebarLinks"></div><small>PUBLIC &amp; ACCOUNT</small>
-      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>My Personal Account</div>
-      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>Student Dashboard</div>
-      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>Teacher Dashboard</div>
-      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>Institution Directory</div>
-      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>Course Discovery</div>
-      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>Institute setup</div>
+      </div><small>ব্যবস্থাপনা</small>
+      <div id="sidebarLinks"></div><small>পাবলিক ও অ্যাকাউন্ট</small>
+      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>আমার ব্যক্তিগত অ্যাকাউন্ট</div>
+      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>শিক্ষার্থী ড্যাশবোর্ড</div>
+      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>শিক্ষক ড্যাশবোর্ড</div>
+      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>প্রতিষ্ঠান ডিরেক্টরি</div>
+      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>কোর্সসমূহ</div>
+      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>প্রতিষ্ঠান সেটিংস</div>
     </aside>
 
     <div class="main">
       <header class="top">
         <div class="topInner">
           <div class="navLeftGroup">
-            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন">☰</button>
             <div class="brand" onclick="showPage('home')" style="cursor:pointer">
               <i>✦</i>Education<span>.bd</span>
             </div>
-            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+            <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
           </div>
 
           <div class="navRightGroup">
             <div class="searchbar">
               <span class="searchIcon">⌕</span>
               <input id="globalSearch" oninput="searchFeatures(this.value)"
-                placeholder="Search institutions, courses, modules...">
+                placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
               <kbd class="searchKbd">/</kbd>
               <div class="searchResult hidden" id="searchResults"></div>
             </div>
+            <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
+              <span class="navLangGlobe" aria-hidden="true">🌐</span>
+              <span class="navLangPill active" data-lang-pill="bn">বাং</span>
+              <span class="navLangPill" data-lang-pill="en">EN</span>
+            </button>
             <span class="navActionDivider"></span>
             <div class="topright" id="topRightActions">
-              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
-                Institution</button>
-              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
             </div>
           </div>
         </div>
@@ -66,9 +71,8 @@
       <!-- Mobile public navigation drawer -->
       <div class="mobPublicNav hidden" id="mobPublicNav">
         <div class="mobPublicActions" id="mobPublicActions">
-          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
-          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
-            Institution</button>
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
         </div>
       </div>
 
@@ -78,58 +82,59 @@
           <!-- Hero Section -->
           <section class="hero">
             <div style="position:relative;z-index:2">
-              <span class="eyebrow">✦ UNIFIED EDUCATION PLATFORM FOR BANGLADESH</span>
-              <h1>One platform.<br><em>Every institution &amp; learner.</em></h1>
-              <p>Discover verified schools, colleges, madrasahs, universities and training centers — or manage
-                admissions, academics, courses and operations under one unified account.</p>
+              <span class="eyebrow">✦ বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম</span>
+              <h1>একই প্ল্যাটফর্মে,<br><em>প্রতিটি প্রতিষ্ঠান ও শিক্ষার্থী।</em></h1>
+              <p>যাচাইকৃত স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয় ও প্রশিক্ষণ কেন্দ্র খুঁজুন — অথবা একটি সমন্বিত অ্যাকাউন্ট থেকেই ভর্তি, শিক্ষা কার্যক্রম, কোর্স ও পরিচালনা সামলান।</p>
 
               <!-- Quick Hero Discovery Search Box -->
               <div class="heroSearchBox">
-                <input id="heroSearchInput" type="text" placeholder="Search institution name, city, or course..."
+                <input id="heroSearchInput" type="text" placeholder="প্রতিষ্ঠানের নাম, শহর বা কোর্স খুঁজুন..."
                   onkeydown="if(event.key==='Enter')runHeroSearch()">
-                <select id="heroSearchType" aria-label="Filter by institution type">
-                  <option value="All">All Categories</option>
-                  <option value="School">Schools</option>
-                  <option value="College">Colleges</option>
-                  <option value="Madrasah">Madrasahs</option>
-                  <option value="University">Universities</option>
-                  <option value="Training Center">Training Centers</option>
+                <select id="heroSearchType" aria-label="প্রতিষ্ঠানের ধরন অনুযায়ী ফিল্টার">
+                  <option value="All">সব ক্যাটাগরি</option>
+                  <option value="School">স্কুল</option>
+                  <option value="College">কলেজ</option>
+                  <option value="Madrasah">মাদ্রাসা</option>
+                  <option value="Polytechnic">পলিটেকনিক</option>
+                  <option value="University">বিশ্ববিদ্যালয়</option>
+                  <option value="Kindergarten">কিন্ডারগার্টেন</option>
+                  <option value="Training Center">প্রশিক্ষণ কেন্দ্র</option>
                 </select>
-                <select id="heroSearchLocation" aria-label="Filter by location">
-                  <option value="All">All Locations</option>
-                  <option value="Dhaka">Dhaka</option>
-                  <option value="Chattogram">Chattogram</option>
-                  <option value="Rajshahi">Rajshahi</option>
-                  <option value="Sylhet">Sylhet</option>
-                  <option value="Khulna">Khulna</option>
+                <select id="heroSearchLocation" aria-label="অবস্থান অনুযায়ী ফিল্টার">
+                  <option value="All">সকল অবস্থান</option>
+                  <option value="Dhaka">ঢাকা</option>
+                  <option value="Chattogram">চট্টগ্রাম</option>
+                  <option value="Rajshahi">রাজশাহী</option>
+                  <option value="Sylhet">সিলেট</option>
+                  <option value="Khulna">খুলনা</option>
                 </select>
-                <button class="button" onclick="runHeroSearch()">Search ↗</button>
+                <button class="button" onclick="runHeroSearch()">খুঁজুন ↗</button>
               </div>
 
               <div class="herocta">
-                <button class="button" onclick="showPage('directory')">Explore Institutions ↗</button>
-                <button class="button ghost" onclick="openAuth('register')">Create Personal Account</button>
-                <button class="button light" onclick="openCreateInstitutionFlow()">+ Create Institution</button>
-                <button class="button ghost" onclick="showPage('demo')">▶ Interactive ERP Demo</button>
+                <button class="button" onclick="showPage('directory')">প্রতিষ্ঠানসমূহ দেখুন ↗</button>
+                <button class="button ghost" onclick="openAuth('register')">ব্যক্তিগত অ্যাকাউন্ট তৈরি</button>
+                <button class="button light" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান নিবন্ধন</button>
+                <button class="button ghost" onclick="showPage('demo')">▶ ইন্টারেক্টিভ ইআরপি ডেমো</button>
               </div>
               <div class="herostat">
-                <div><strong id="heroStatInst">8+</strong><span>Verified institutions</span></div>
-                <div><strong>5</strong><span>Institution categories</span></div>
-                <div><strong id="heroStatCourses">12+</strong><span>Featured courses</span></div>
-                <div><strong>1</strong><span>Unified personal account</span></div>
+                <div><strong id="heroStatInst">৮+</strong><span>যাচাইকৃত প্রতিষ্ঠান</span></div>
+                <div><strong>৮</strong><span>প্রতিষ্ঠানের ধরন</span></div>
+                <div><strong id="heroStatCourses">১২+</strong><span>জনপ্রিয় কোর্স</span></div>
+                <div><strong>১</strong><span>সমন্বিত ব্যক্তিগত অ্যাকাউন্ট</span></div>
               </div>
             </div>
             <div class="heroArt">
-              <img class="big-photo" alt="Bangladesh classroom"
+              <img class="big-photo" alt="বাংলাদেশের শ্রেণিকক্ষ"
                 src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=85"
                 onerror="this.style.background='#b4e9cf';this.style.objectFit='contain';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23bfe9d8%22/%3E%3Ctext x=%22300%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2290%22%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E'" />
               <div class="floatcard first" onclick="showPage('directory')" style="cursor:pointer">
                 <div class="mini-icon">🏛️</div>
-                <div><b>Verified Institutions</b><small>Schools to Universities &amp; Training</small></div>
+                <div><b>যাচাইকৃত প্রতিষ্ঠান</b><small>স্কুল থেকে বিশ্ববিদ্যালয় ও প্রশিক্ষণ</small></div>
               </div>
               <div class="floatcard second" onclick="showPage('courses')" style="cursor:pointer">
                 <div class="mini-icon">💻</div>
-                <div><b>Online, Offline &amp; Hybrid</b><small>Discover courses &amp; apply online</small></div>
+                <div><b>অনলাইন, অফলাইন ও হাইব্রিড</b><small>কোর্স খুঁজুন ও অনলাইনে আবেদন করুন</small></div>
               </div>
             </div>
           </section>
@@ -138,12 +143,11 @@
           <section class="section" id="institutions">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">INSTITUTION CATEGORIES</span>
-                <h2>Built for every kind of educational institution</h2>
-                <p>Select a category to browse verified institutions or register your own campus on Education.bd.</p>
+                <span class="eyebrow">প্রতিষ্ঠানের ক্যাটাগরি</span>
+                <h2>সব ধরনের শিক্ষা প্রতিষ্ঠানের জন্য নির্মিত</h2>
+                <p>যাচাইকৃত প্রতিষ্ঠান খুঁজতে বা Education.bd-এ আপনার নিজের ক্যাম্পাস নিবন্ধন করতে একটি ধরন বেছে নিন।</p>
               </div>
-              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">Browse full directory
-                ↗</span>
+              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">সম্পূর্ণ ডিরেক্টরি দেখুন ↗</span>
             </div>
             <div class="typegrid five-col" id="institutionCards"></div>
           </section>
@@ -152,13 +156,13 @@
           <section class="section" id="featuredInstitutions">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">DISCOVER CAMPUSES</span>
-                <h2>Featured institutions across Bangladesh</h2>
-                <p>Explore public profiles, academic programs, faculty, reviews and open admissions.</p>
+                <span class="eyebrow">ক্যাম্পাস অন্বেষণ</span>
+                <h2>বাংলাদেশের শীর্ষস্থানীয় শিক্ষা প্রতিষ্ঠানসমূহ</h2>
+                <p>পাবলিক প্রোফাইল, একাডেমিক প্রোগ্রাম, শিক্ষকমণ্ডলী, রিভিউ এবং চলমান ভর্তি তথ্য দেখুন।</p>
               </div>
               <div class="btnrow">
-                <button class="button ghost sm" onclick="showPage('directory')">View all institutions ↗</button>
-                <button class="button sm" onclick="openCreateInstitutionFlow()">+ Register Institution</button>
+                <button class="button ghost sm" onclick="showPage('directory')">সব প্রতিষ্ঠান দেখুন ↗</button>
+                <button class="button sm" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান নিবন্ধন করুন</button>
               </div>
             </div>
             <div class="chips" id="homeInstFilterChips"></div>
@@ -169,11 +173,11 @@
           <section class="section" id="featuredCoursesSection">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">SKILL &amp; ACADEMIC PROGRAMS</span>
-                <h2>Featured courses &amp; programs</h2>
-                <p>Filter by Online, Offline, or Hybrid delivery mode and enroll directly with partner institutions.</p>
+                <span class="eyebrow">দক্ষতা ও একাডেমিক প্রোগ্রাম</span>
+                <h2>জনপ্রিয় কোর্স ও প্রোগ্রামসমূহ</h2>
+                <p>অনলাইন, অফলাইন বা হাইব্রিড মাধ্যম অনুযায়ী বাছাই করুন এবং সরাসরি ভর্তি হোন।</p>
               </div>
-              <span class="textlink" onclick="showPage('courses')" style="cursor:pointer">Explore all courses ↗</span>
+              <span class="textlink" onclick="showPage('courses')" style="cursor:pointer">সব কোর্স দেখুন ↗</span>
             </div>
             <div class="chips" id="homeCourseModeChips"></div>
             <div class="courseGrid" id="featuredCourseGrid" style="margin-top:18px"></div>
@@ -183,12 +187,11 @@
           <section class="section" id="opportunities">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">SCHOLARSHIPS, ADMISSIONS &amp; EVENTS</span>
-                <h2>Education opportunities</h2>
-                <p>Open admission windows, merit scholarships, skill fellowships and national academic events.</p>
+                <span class="eyebrow">বৃত্তি, ভর্তি ও ইভেন্ট</span>
+                <h2>শিক্ষা ও বৃত্তির সুযোগসমূহ</h2>
+                <p>চলমান ভর্তি বিজ্ঞপ্তি, মেধাবৃত্তি, স্কিল ফেলোশিপ ও জাতীয় শিক্ষা ইভেন্ট।</p>
               </div>
-              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">Find offering institutions
-                ↗</span>
+              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">সংশ্লিষ্ট প্রতিষ্ঠান খুঁজুন ↗</span>
             </div>
             <div class="oppGrid" id="opportunityGrid"></div>
           </section>
@@ -196,13 +199,12 @@
           <!-- Promo Banner -->
           <section class="promo">
             <div>
-              <span class="eyebrow">MANAGE YOUR INSTITUTE WITH CONFIDENCE</span>
-              <h2>Less paperwork. More time for teaching and learning.</h2>
-              <p>Run daily operations through one clear, organized dashboard that adapts to schools, colleges,
-                madrasahs, universities and training centers.</p>
+              <span class="eyebrow">আস্থার সাথে প্রতিষ্ঠান পরিচালনা করুন</span>
+              <h2>কাগজপত্রের ঝামেলা কমান, শিক্ষাদানে মনোযোগ বাড়ান।</h2>
+              <p>স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয় ও প্রশিক্ষণ কেন্দ্রের উপযোগী একটি সুশৃঙ্খল ড্যাশবোর্ডে দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p>
               <div class="btnrow" style="margin-top:14px">
-                <button class="button" onclick="showPage('demo')">Preview management dashboard ↗</button>
-                <button class="button ghost" onclick="openCreateInstitutionFlow()">Create Institution Account</button>
+                <button class="button" onclick="showPage('demo')">ম্যানেজমেন্ট ড্যাশবোর্ড দেখুন ↗</button>
+                <button class="button ghost" onclick="openCreateInstitutionFlow()">প্রতিষ্ঠান অ্যাকাউন্ট তৈরি করুন</button>
               </div>
             </div>
             <div class="illustration">
@@ -211,7 +213,7 @@
                 <div class="kpi"><span></span><span></span><span></span></div>
                 <div class="graph"></div>
               </div>
-              <div class="tinyfloat">✅ Attendance completed</div>
+              <div class="tinyfloat">✅ আজকের উপস্থিতি সম্পন্ন</div>
             </div>
           </section>
 
@@ -219,12 +221,11 @@
           <section class="section" id="features">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">UNIFIED ECOSYSTEM MODULES</span>
-                <h2>Everything you need to run your institution</h2>
-                <p>Discover academic, financial and administrative tools connected across all user roles.</p>
+                <span class="eyebrow">সমন্বিত ইকোসিস্টেম মডিউল</span>
+                <h2>প্রতিষ্ঠান পরিচালনার প্রয়োজনীয় সব টুল একসাথে</h2>
+                <p>সকল ব্যবহারকারীর জন্য সংযুক্ত একাডেমিক, আর্থিক ও প্রশাসনিক ব্যবস্থাপনা দেখুন।</p>
               </div>
-              <a class="textlink" onclick="expandFeatures()" style="cursor:pointer" id="featureSeeAll">See all features
-                ↗</a>
+              <a class="textlink" onclick="expandFeatures()" style="cursor:pointer" id="featureSeeAll">সব ফিচার দেখুন ↗</a>
             </div>
             <div class="chips" id="featureChips"></div>
             <div class="features" id="featureGrid" style="margin-top:19px"></div>
@@ -235,23 +236,19 @@
             <div class="mintpanel">
               <div class="dashPreview">
                 <div>
-                  <span class="eyebrow">ONE DASHBOARD, COMPLETE VISIBILITY</span>
-                  <h2 style="font-size:29px;letter-spacing:-1px;line-height:1.3;margin:12px 0">Know what's happening at
-                    your institution — instantly.</h2>
-                  <p style="font-size:12px;color:#687e72;line-height:1.8">Monitor admissions, attendance, outstanding
-                    fees, staff activity and academic performance. Switch between campuses, roles and departments
-                    without switching accounts.</p>
-                  <button class="button" onclick="showPage('demo')">Open interactive dashboard ↗</button>
+                  <span class="eyebrow">এক ড্যাশবোর্ডে সম্পূর্ণ দৃশ্যমানতা</span>
+                  <h2 style="font-size:29px;font-weight:700;letter-spacing:0;line-height:1.3;margin:12px 0">প্রতিষ্ঠানের সর্বশেষ অবস্থা জানুন — তাৎক্ষণিকভাবে।</h2>
+                  <p style="font-size:12px;color:#687e72;line-height:1.8">ভর্তি, উপস্থিতি, বকেয়া ফি, শিক্ষক-কর্মচারীদের কার্যক্রম ও পরীক্ষার ফলাফল নজরদারি করুন। অ্যাকাউন্ট পরিবর্তন না করেই ক্যাম্পাস ও ভূমিকা বদলান।</p>
+                  <button class="button" onclick="showPage('demo')">ইন্টারেক্টিভ ড্যাশবোর্ড খুলুন ↗</button>
                 </div>
                 <div class="dashMock">
-                  <div class="dashMockTop">✦ &nbsp; Institute overview &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ◉ Main Campus
-                  </div>
+                  <div class="dashMockTop">✦ &nbsp; প্রতিষ্ঠানের সারসংক্ষেপ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ◉ মূল ক্যাম্পাস</div>
                   <div class="dashkpis">
-                    <div>Students<b>1,248</b>↑ 8.2%</div>
-                    <div>Attendance<b>94%</b>Today</div>
-                    <div>Collections<b>৳ 8.5L</b>This month</div>
+                    <div>শিক্ষার্থী<b>১,২৪৮</b>↑ ৮.২%</div>
+                    <div>উপস্থিতি<b>৯৪%</b>আজ</div>
+                    <div>আদায়<b>৳ ৮.৫ লাখ</b>চলতি মাস</div>
                   </div>
-                  <div style="font-size:11px;font-weight:800;margin:14px 8px 0">Attendance trend</div>
+                  <div style="font-size:11px;font-weight:800;margin:14px 8px 0">উপস্থিতির ধারা</div>
                   <div class="dashbars">
                     <span style="height:38%"></span><span style="height:64%"></span><span
                       style="height:48%"></span><span style="height:82%"></span><span style="height:63%"></span><span
@@ -267,9 +264,9 @@
           <section class="section">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">EIGHT CONNECTED USER TYPES</span>
-                <h2>Choose how you work on Education.bd</h2>
-                <p>One personal account lets you hold roles across multiple institutions simultaneously.</p>
+                <span class="eyebrow">আটটি সংযুক্ত ব্যবহারকারী ভূমিকা</span>
+                <h2>Education.bd-এ আপনার কাজের ধরন বেছে নিন</h2>
+                <p>একটি ব্যক্তিগত অ্যাকাউন্ট দিয়েই একাধিক প্রতিষ্ঠানে বিভিন্ন ভূমিকায় কাজ করতে পারবেন।</p>
               </div>
             </div>
             <div class="typegrid" id="portalCards"></div>
@@ -279,51 +276,50 @@
           <section class="section" id="howItWorks">
             <div class="sectionhead">
               <div>
-                <span class="eyebrow">HOW IT WORKS</span>
-                <h2>One personal account. Multiple institutions &amp; roles.</h2>
-                <p>Whether you are a student, parent, teacher, or institution owner, getting started takes minutes.</p>
+                <span class="eyebrow">কীভাবে কাজ করে</span>
+                <h2>একটি ব্যক্তিগত অ্যাকাউন্ট। একাধিক প্রতিষ্ঠান ও ভূমিকা।</h2>
+                <p>আপনি শিক্ষার্থী, অভিভাবক, শিক্ষক বা প্রতিষ্ঠানের মালিক হোন না কেন — শুরু করতে লাগবে মাত্র কয়েক মিনিট।</p>
               </div>
             </div>
             <div class="steps">
               <div class="step">
-                <div class="num">01</div>
-                <h4>Create Personal Account</h4>
-                <p>Register once with your personal profile — no institution required upfront.</p>
+                <div class="num">০১</div>
+                <h4>ব্যক্তিগত অ্যাকাউন্ট তৈরি</h4>
+                <p>আপনার ব্যক্তিগত প্রোফাইল দিয়ে একবার নিবন্ধন করুন — শুরুতে কোনো প্রতিষ্ঠান বাধ্যতামূলক নয়।</p>
               </div>
               <div class="step">
-                <div class="num">02</div>
-                <h4>Discover or Create</h4>
-                <p>Browse the public directory to apply, enroll in courses, or register a new institution.</p>
+                <div class="num">০২</div>
+                <h4>খুঁজুন অথবা তৈরি করুন</h4>
+                <p>পাবলিক ডিরেক্টরি থেকে ভর্তি ও কোর্সে আবেদন করুন, অথবা নতুন প্রতিষ্ঠান নিবন্ধন করুন।</p>
               </div>
               <div class="step">
-                <div class="num">03</div>
-                <h4>Join &amp; Switch Roles</h4>
-                <p>Hold Student, Teacher, Parent, Staff or Admin roles across multiple institutions.</p>
+                <div class="num">০৩</div>
+                <h4>যুক্ত হোন ও ভূমিকা বদলান</h4>
+                <p>একাধিক প্রতিষ্ঠানে শিক্ষার্থী, শিক্ষক, অভিভাবক, কর্মকর্তা বা অ্যাডমিন হিসেবে কাজ করুন।</p>
               </div>
               <div class="step">
-                <div class="num">04</div>
-                <h4>Collaborate &amp; Grow</h4>
-                <p>Manage classes, attendance, exams, fees and certificates in real time.</p>
+                <div class="num">০৪</div>
+                <h4>সমন্বয় ও অগ্রগতি</h4>
+                <p>রিয়েল-টাইমে ক্লাস, উপস্থিতি, পরীক্ষা, ফি এবং সনদপত্র পরিচালনা করুন।</p>
               </div>
             </div>
             <div class="entryActionCards">
               <div class="entryCard">
-                <span class="eyebrow">FOR LEARNERS, TEACHERS &amp; PARENTS</span>
-                <h3>Start with your personal Education.bd account</h3>
-                <p>Apply for admission, enroll in online/offline courses, or connect with your institution.</p>
+                <span class="eyebrow">শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য</span>
+                <h3>আপনার ব্যক্তিগত Education.bd অ্যাকাউন্ট দিয়ে শুরু করুন</h3>
+                <p>ভর্তির আবেদন করুন, অনলাইন/অফলাইন কোর্সে যুক্ত হোন অথবা আপনার প্রতিষ্ঠানের সাথে সংযুক্ত থাকুন।</p>
                 <div class="btnrow">
-                  <button class="button sm" onclick="openAuth('register')">Create Account →</button>
-                  <button class="button ghost sm" onclick="openAuth('login')">Sign In</button>
+                  <button class="button sm" onclick="openAuth('register')">অ্যাকাউন্ট তৈরি করুন →</button>
+                  <button class="button ghost sm" onclick="openAuth('login')">লগইন</button>
                 </div>
               </div>
               <div class="entryCard">
-                <span class="eyebrow">FOR INSTITUTION OWNERS &amp; PRINCIPALS</span>
-                <h3>Bring your campus onto Education.bd</h3>
-                <p>Set up your school, college, madrasah, university or training center and publish your public profile.
-                </p>
+                <span class="eyebrow">প্রতিষ্ঠান মালিক ও অধ্যক্ষদের জন্য</span>
+                <h3>আপনার ক্যাম্পাসকে Education.bd-এ যুক্ত করুন</h3>
+                <p>স্কুল, কলেজ, বিশ্ববিদ্যালয়, পলিটেকনিক বা কিন্ডারগার্টেন নিবন্ধন করুন এবং যাচাইয়ের পর অ্যাডমিন ড্যাশবোর্ড ব্যবহার করুন।</p>
                 <div class="btnrow">
-                  <button class="button sm" onclick="openCreateInstitutionFlow()">+ Create Institution →</button>
-                  <button class="button ghost sm" onclick="showPage('demo')">Explore Admin Demo</button>
+                  <button class="button sm" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন →</button>
+                  <button class="button ghost sm" onclick="showPage('demo')">অ্যাডমিন ডেমো দেখুন</button>
                 </div>
               </div>
             </div>
@@ -336,53 +332,54 @@
         <div class="container">
           <div class="subPageHeader">
             <div>
-              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">Home</a> /
-                Institution Directory</div>
-              <h1>Explore Verified Institutions</h1>
-              <p>Search and filter schools, colleges, madrasahs, universities and training centers across Bangladesh.
-              </p>
+              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">হোম</a> /
+                প্রতিষ্ঠান ডিরেক্টরি</div>
+              <h1>যাচাইকৃত শিক্ষা প্রতিষ্ঠান খুঁজুন</h1>
+              <p>বাংলাদেশজুড়ে স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, কিন্ডারগার্টেন ও প্রশিক্ষণ কেন্দ্র খুঁজুন ও ফিল্টার করুন।</p>
             </div>
             <div class="btnrow">
-              <button class="button ghost sm" onclick="showPage('courses')">Browse Courses →</button>
-              <button class="button sm" onclick="openCreateInstitutionFlow()">+ Register Your Institution</button>
+              <button class="button ghost sm" onclick="showPage('courses')">কোর্সসমূহ দেখুন →</button>
+              <button class="button sm" onclick="openCreateInstitutionFlow()">+ আপনার প্রতিষ্ঠান নিবন্ধন করুন</button>
             </div>
           </div>
 
           <!-- Directory Filter Bar -->
           <div class="directoryFilterBar">
             <div class="dirSearchInput">
-              ⌕ <input id="dirSearch" type="text" placeholder="Search by institution name, EIIN, program, or keyword..."
+              ⌕ <input id="dirSearch" type="text" placeholder="প্রতিষ্ঠানের নাম, EIIN, প্রোগ্রাম বা কীওয়ার্ড লিখুন..."
                 oninput="updateDirectoryFilters()">
             </div>
-            <select id="dirTypeFilter" onchange="updateDirectoryFilters()" aria-label="Institution Type">
-              <option value="All">All Institution Types</option>
-              <option value="School">School</option>
-              <option value="College">College</option>
-              <option value="Madrasah">Madrasah</option>
-              <option value="University">University</option>
-              <option value="Training Center">Training Center</option>
+            <select id="dirTypeFilter" onchange="updateDirectoryFilters()" aria-label="প্রতিষ্ঠানের ধরন">
+              <option value="All">সব ধরনের প্রতিষ্ঠান</option>
+              <option value="School">স্কুল</option>
+              <option value="College">কলেজ</option>
+              <option value="Madrasah">মাদ্রাসা</option>
+              <option value="Polytechnic">পলিটেকনিক</option>
+              <option value="University">বিশ্ববিদ্যালয়</option>
+              <option value="Kindergarten">কিন্ডারগার্টেন</option>
+              <option value="Training Center">প্রশিক্ষণ কেন্দ্র</option>
             </select>
-            <select id="dirLocationFilter" onchange="updateDirectoryFilters()" aria-label="Location">
-              <option value="All">All Locations</option>
-              <option value="Dhaka">Dhaka</option>
-              <option value="Chattogram">Chattogram</option>
-              <option value="Rajshahi">Rajshahi</option>
-              <option value="Sylhet">Sylhet</option>
-              <option value="Khulna">Khulna</option>
-              <option value="Barishal">Barishal</option>
-              <option value="Rangpur">Rangpur</option>
+            <select id="dirLocationFilter" onchange="updateDirectoryFilters()" aria-label="অবস্থান">
+              <option value="All">সকল বিভাগ/শহর</option>
+              <option value="Dhaka">ঢাকা</option>
+              <option value="Chattogram">চট্টগ্রাম</option>
+              <option value="Rajshahi">রাজশাহী</option>
+              <option value="Sylhet">সিলেট</option>
+              <option value="Khulna">খুলনা</option>
+              <option value="Barishal">বরিশাল</option>
+              <option value="Rangpur">রংপুর</option>
             </select>
-            <select id="dirAdmissionFilter" onchange="updateDirectoryFilters()" aria-label="Admission Status">
-              <option value="All">All Admission Status</option>
-              <option value="Admissions Open">Admissions Open</option>
-              <option value="Year-round Enrollment">Year-round Enrollment</option>
+            <select id="dirAdmissionFilter" onchange="updateDirectoryFilters()" aria-label="ভর্তি অবস্থা">
+              <option value="All">সব ভর্তি অবস্থা</option>
+              <option value="Admissions Open">ভর্তি চলছে</option>
+              <option value="Year-round Enrollment">বছরব্যাপী ভর্তি</option>
             </select>
-            <select id="dirSortFilter" onchange="updateDirectoryFilters()" aria-label="Sort By">
-              <option value="rating">Sort: Highest Rated</option>
-              <option value="students">Sort: Most Students</option>
-              <option value="name">Sort: Name (A–Z)</option>
+            <select id="dirSortFilter" onchange="updateDirectoryFilters()" aria-label="সাজানোর ধরন">
+              <option value="rating">সাজান: সর্বোচ্চ রেটিং</option>
+              <option value="students">সাজান: সর্বাধিক শিক্ষার্থী</option>
+              <option value="name">সাজান: নাম অনুসারে</option>
             </select>
-            <button class="button ghost sm" onclick="resetDirectoryFilters()">Reset</button>
+            <button class="button ghost sm" onclick="resetDirectoryFilters()">রিসেট</button>
           </div>
 
           <div class="chips" id="dirTypeChips"></div>
@@ -396,45 +393,46 @@
         <div class="container">
           <div class="subPageHeader">
             <div>
-              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">Home</a> / Course
-                Discovery</div>
-              <h1>Discover Courses &amp; Academic Programs</h1>
-              <p>Compare Online, Offline and Hybrid courses offered by verified institutions across Bangladesh.</p>
+              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">হোম</a> / কোর্সসমূহ</div>
+              <h1>কোর্স ও একাডেমিক প্রোগ্রাম খুঁজুন</h1>
+              <p>বাংলাদেশের যাচাইকৃত প্রতিষ্ঠানসমূহের অনলাইন, অফলাইন এবং হাইব্রিড কোর্স তুলনা করে সরাসরি ভর্তি হোন।</p>
             </div>
             <div class="btnrow">
-              <button class="button ghost sm" onclick="showPage('directory')">← Browse Institutions</button>
+              <button class="button ghost sm" onclick="showPage('directory')">← প্রতিষ্ঠানসমূহ দেখুন</button>
             </div>
           </div>
 
           <div class="directoryFilterBar">
             <div class="dirSearchInput">
               ⌕ <input id="courseSearchInput" type="text"
-                placeholder="Search course title, skill, instructor or institution..." oninput="renderCourseCatalog()">
+                placeholder="কোর্সের নাম, দক্ষতা, প্রশিক্ষক বা প্রতিষ্ঠান খুঁজুন..." oninput="renderCourseCatalog()">
             </div>
-            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="Delivery Mode">
-              <option value="All">All Modes (Online / Offline / Hybrid)</option>
-              <option value="Online">Online</option>
-              <option value="Offline">Offline</option>
-              <option value="Hybrid">Hybrid</option>
+            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="ক্লাসের ধরন">
+              <option value="All">সব মাধ্যম (অনলাইন / অফলাইন / হাইব্রিড)</option>
+              <option value="Online">অনলাইন</option>
+              <option value="Offline">অফলাইন</option>
+              <option value="Hybrid">হাইব্রিড</option>
             </select>
-            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="Institution Category">
-              <option value="All">All Institution Types</option>
-              <option value="School">School</option>
-              <option value="College">College</option>
-              <option value="Madrasah">Madrasah</option>
-              <option value="University">University</option>
-              <option value="Training Center">Training Center</option>
+            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="প্রতিষ্ঠানের ধরন">
+              <option value="All">সব ধরনের প্রতিষ্ঠান</option>
+              <option value="School">স্কুল</option>
+              <option value="College">কলেজ</option>
+              <option value="Madrasah">মাদ্রাসা</option>
+              <option value="Polytechnic">পলিটেকনিক</option>
+              <option value="University">বিশ্ববিদ্যালয়</option>
+              <option value="Kindergarten">কিন্ডারগার্টেন</option>
+              <option value="Training Center">প্রশিক্ষণ কেন্দ্র</option>
             </select>
-            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="Subject Area">
-              <option value="All">All Subject Areas</option>
-              <option value="Technology & IT">Technology &amp; IT</option>
-              <option value="Science & Engineering">Science &amp; Engineering</option>
-              <option value="Business & Finance">Business &amp; Finance</option>
-              <option value="Islamic & Arabic Studies">Islamic &amp; Arabic Studies</option>
-              <option value="Language & Communication">Language &amp; Communication</option>
-              <option value="Board Exam Prep">Board Exam Prep</option>
+            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="বিষয়ভিত্তিক বিভাগ">
+              <option value="All">সকল বিষয়</option>
+              <option value="Technology & IT">প্রযুক্তি ও আইটি</option>
+              <option value="Science & Engineering">বিজ্ঞান ও প্রকৌশল</option>
+              <option value="Business & Finance">ব্যবসায় ও ফিন্যান্স</option>
+              <option value="Islamic & Arabic Studies">ইসলামিক ও আরবি শিক্ষা</option>
+              <option value="Language & Communication">ভাষা ও যোগাযোগ দক্ষতা</option>
+              <option value="Board Exam Prep">বোর্ড পরীক্ষার প্রস্তুতি</option>
             </select>
-            <button class="button ghost sm" onclick="resetCourseFilters()">Reset</button>
+            <button class="button ghost sm" onclick="resetCourseFilters()">রিসেট</button>
           </div>
 
           <div class="chips" id="courseCatalogModeChips"></div>
@@ -473,56 +471,47 @@
         <div class="container">
           <div class="footinner">
             <div>
-              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span>
-              </div>
-              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
-                students, teachers and parents across Bangladesh.</p>
+              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+              <p>বাংলাদেশের স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, প্রশিক্ষণ কেন্দ্র, শিক্ষার্থী, শিক্ষক ও অভিভাবকদের সমন্বিত শিক্ষা প্ল্যাটফর্ম।</p>
             </div>
             <div>
-              <h4>Discover</h4>
-              <a href="#directory" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
-              <a href="#courses" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
-              <a href="#opportunities" onclick="event.preventDefault();scrollToId('opportunities')">Scholarships &amp;
-                Admissions</a>
-              <a href="#institutions" onclick="event.preventDefault();scrollToId('institutions')">Institution
-                Categories</a>
+              <h4>অন্বেষণ করুন</h4>
+              <a href="#directory" onclick="event.preventDefault();showPage('directory')">প্রতিষ্ঠান ডিরেক্টরি</a>
+              <a href="#courses" onclick="event.preventDefault();showPage('courses')">কোর্সসমূহ</a>
+              <a href="#opportunities" onclick="event.preventDefault();scrollToId('opportunities')">বৃত্তি ও ভর্তি</a>
+              <a href="#institutions" onclick="event.preventDefault();scrollToId('institutions')">প্রতিষ্ঠানের ক্যাটাগরি</a>
             </div>
             <div>
-              <h4>For Individuals</h4>
-              <a href="#" onclick="event.preventDefault();openAuth('register')">Create Personal Account</a>
-              <a href="#" onclick="event.preventDefault();openAuth('login')">Sign In</a>
-              <a href="#" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
-              <a href="#" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
-              <a href="#" onclick="event.preventDefault();showPage('courses')">Enroll in a Course</a>
-              <a href="#" onclick="event.preventDefault();showPage('directory')">Apply for Admission</a>
+              <h4>ব্যক্তিগত ব্যবহারকারীদের জন্য</h4>
+              <a href="#" onclick="event.preventDefault();openAuth('register')">ব্যক্তিগত অ্যাকাউন্ট তৈরি</a>
+              <a href="#" onclick="event.preventDefault();openAuth('login')">লগইন করুন</a>
+              <a href="#" onclick="event.preventDefault();openStudentDashboard('Overview')">শিক্ষার্থী ড্যাশবোর্ড</a>
+              <a href="#" onclick="event.preventDefault();openTeacherDashboard('Overview')">শিক্ষক ড্যাশবোর্ড</a>
+              <a href="#" onclick="event.preventDefault();showPage('courses')">কোর্সে ভর্তি হোন</a>
+              <a href="#" onclick="event.preventDefault();showPage('directory')">ভর্তির আবেদন করুন</a>
             </div>
             <div>
-              <h4>For Institutions</h4>
-              <a href="#" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
-              <a href="#" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
-              <a href="#features" onclick="event.preventDefault();scrollToId('features')">Platform Features</a>
-              <a href="#howItWorks" onclick="event.preventDefault();scrollToId('howItWorks')">How It Works</a>
+              <h4>প্রতিষ্ঠানের জন্য</h4>
+              <a href="#" onclick="event.preventDefault();openCreateInstitutionFlow()">প্রতিষ্ঠান নিবন্ধন</a>
+              <a href="#" onclick="event.preventDefault();showPage('demo')">ইন্টারেক্টিভ ইআরপি ডেমো</a>
+              <a href="#features" onclick="event.preventDefault();scrollToId('features')">প্ল্যাটফর্মের বৈশিষ্ট্য</a>
+              <a href="#howItWorks" onclick="event.preventDefault();scrollToId('howItWorks')">কীভাবে কাজ করে</a>
             </div>
           </div>
         </div>
-        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend
-          Prototype</div>
+        <div class="copyright">© ২০২৬ Education.bd · বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম · ইন্টারেক্টিভ প্রোটোটাইপ</div>
       </footer>
 
       <!-- ==================== INSTITUTION ADMIN DEMO PAGE (PRESERVED) ==================== -->
       <div id="demoPage" class="demoPage hidden">
-        <div class="demoBack"><button class="button ghost sm" onclick="showPage('home')">← Back to homepage</button>
+        <div class="demoBack"><button class="button ghost sm" onclick="showPage('home')">← হোমপেজে ফিরুন</button>
         </div>
         <div class="demoShell">
           <div class="demoContent">
             <div class="dashMockTop"
               style="height:43px;background:#146583;justify-content:space-between;font-size:12px;padding:0 15px"><span>⌕
-                &nbsp; Search students, staff or pages...</span><span id="dashInstitutionTitle">🏫 Demo Institution ·
-                Main Campus &nbsp; • &nbsp; Online ◉</span></div>
-            <div class="demoBanner"><span>ⓘ &nbsp; <b>Interactive product preview</b> — Explore example modules and add
-                sample records locally.</span><button class="button sm" onclick="openCreateInstitutionFlow()">+ Create
-                Institution
-                ↗</button></div>
+                &nbsp; শিক্ষার্থী, শিক্ষক বা পেজ খুঁজুন...</span><span id="dashInstitutionTitle">🏫 ডেমো প্রতিষ্ঠান · মূল ক্যাম্পাস &nbsp; • &nbsp; অনলাইন ◉</span></div>
+            <div class="demoBanner"><span>ⓘ &nbsp; <b>ইন্টারেক্টিভ প্রোডাক্ট প্রিভিউ</b> — মডিউলগুলো ঘুরে দেখুন এবং স্থানীয়ভাবে নমুনা তথ্য যোগ করুন।</span><button class="button sm" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন ↗</button></div>
             <div id="demoView"></div>
           </div>
         </div>

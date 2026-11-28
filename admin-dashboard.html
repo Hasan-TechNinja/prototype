@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Institution Admin Dashboard — Education.bd</title>
+  <title>প্রতিষ্ঠান অ্যাডমিন ড্যাশবোর্ড — Education.bd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,40 +18,40 @@
     <aside class="sidebar" id="sidebar">
       <div class="sbrand">
         <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
-        <div style="font-size:10px;color:#94a69c;margin-top:5px">One platform. Every institution.</div>
+        <div style="font-size:10px;color:#94a69c;margin-top:5px">এক প্ল্যাটফর্ম। প্রতিটি শিক্ষা প্রতিষ্ঠান।</div>
       </div>
-      <div class="instituteBadge" onclick="openInstituteSetup()" title="Configure institution">
+      <div class="instituteBadge" onclick="openInstituteSetup()" title="প্রতিষ্ঠান কনফিগার করুন">
         <span id="instituteIcon">🏫</span>
-        <div><b id="instituteName">Demo Institution</b><span id="instituteType">School · Main Campus</span></div>
+        <div><b id="instituteName">ডেমো প্রতিষ্ঠান</b><span id="instituteType">স্কুল · মূল ক্যাম্পাস</span></div>
         <span>⚙</span>
       </div>
-      <small>MANAGEMENT</small>
+      <small>ব্যবস্থাপনা</small>
       <div id="sidebarLinks"></div>
-      <small>PUBLIC &amp; ACCOUNT</small>
-      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>My Personal Account</div>
-      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>Student Dashboard</div>
-      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>Teacher Dashboard</div>
-      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>Institution Directory</div>
-      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>Course Discovery</div>
-      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>Institute setup</div>
+      <small>পাবলিক ও অ্যাকাউন্ট</small>
+      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>আমার ব্যক্তিগত অ্যাকাউন্ট</div>
+      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>শিক্ষার্থী ড্যাশবোর্ড</div>
+      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>শিক্ষক ড্যাশবোর্ড</div>
+      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>প্রতিষ্ঠান ডিরেক্টরি</div>
+      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>কোর্সসমূহ</div>
+      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>প্রতিষ্ঠান সেটিংস</div>
     </aside>
 
     <div class="main">
       <!-- ==================== INSTITUTION ADMIN DEMO PAGE ==================== -->
       <div id="demoPage" class="demoPage">
         <div class="demoBack">
-          <button class="button ghost sm" onclick="showPage('home')">← Back to homepage</button>
+          <button class="button ghost sm" onclick="showPage('home')">← হোমপেজে ফিরুন</button>
         </div>
         <div class="demoShell">
           <div class="demoContent">
             <div class="dashMockTop"
               style="height:43px;background:#146583;justify-content:space-between;font-size:12px;padding:0 15px">
-              <span>⌕ &nbsp; Search students, staff or pages...</span>
-              <span id="dashInstitutionTitle">🏫 Demo Institution · Main Campus &nbsp; • &nbsp; Online ◉</span>
+              <span>⌕ &nbsp; শিক্ষার্থী, শিক্ষক বা পেজ খুঁজুন...</span>
+              <span id="dashInstitutionTitle">🏫 ডেমো প্রতিষ্ঠান · মূল ক্যাম্পাস &nbsp; • &nbsp; অনলাইন ◉</span>
             </div>
             <div class="demoBanner">
-              <span>ⓘ &nbsp; <b>Interactive product preview</b> — Explore example modules and add sample records locally.</span>
-              <button class="button sm" onclick="openCreateInstitutionFlow()">+ Create Institution ↗</button>
+              <span>ⓘ &nbsp; <b>ইন্টারেক্টিভ প্রোডাক্ট প্রিভিউ</b> — মডিউলগুলো ঘুরে দেখুন এবং স্থানীয়ভাবে নমুনা তথ্য যোগ করুন।</span>
+              <button class="button sm" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন ↗</button>
             </div>
             <div id="demoView"></div>
           </div>
