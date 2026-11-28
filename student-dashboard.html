@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Dashboard — Education.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="student">
+  <div class="shell">
+    <div class="main">
+      <header class="top">
+        <div class="topInner">
+          <div class="navLeftGroup">
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
+              <i>✦</i>Education<span>.bd</span>
+            </a>
+            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+          </div>
+
+          <div class="navRightGroup">
+            <div class="searchbar">
+              <span class="searchIcon">⌕</span>
+              <input id="globalSearch" oninput="searchFeatures(this.value)"
+                placeholder="Search institutions, courses, modules...">
+              <kbd class="searchKbd">/</kbd>
+              <div class="searchResult hidden" id="searchResults"></div>
+            </div>
+            <span class="navActionDivider"></span>
+            <div class="topright" id="topRightActions">
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
+                Institution</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobPublicNav hidden" id="mobPublicNav">
+        <div class="mobPublicActions" id="mobPublicActions">
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
+            Institution</button>
+        </div>
+      </div>
+
+      <!-- ==================== INDEPENDENT STUDENT DASHBOARD ==================== -->
+      <div id="studentPage" class="publicSubPage">
+        <div class="container" id="studentDashboardContainer"></div>
+      </div>
+
+      <footer class="footer" id="publicFooter">
+        <div class="container">
+          <div class="footinner">
+            <div>
+              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
+                students, teachers and parents across Bangladesh.</p>
+            </div>
+            <div>
+              <h4>Discover</h4>
+              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
+              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
+            </div>
+            <div>
+              <h4>For Individuals</h4>
+              <a href="account.html" onclick="event.preventDefault();openPersonalAccountDashboard()">My Account Hub</a>
+              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
+              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
+            </div>
+            <div>
+              <h4>For Institutions</h4>
+              <a href="register.html" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
+              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend Prototype</div>
+      </footer>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

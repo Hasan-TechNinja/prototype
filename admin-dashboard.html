@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Institution Admin Dashboard — Education.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="demo" class="admin-mode">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sbrand">
+        <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+        <div style="font-size:10px;color:#94a69c;margin-top:5px">One platform. Every institution.</div>
+      </div>
+      <div class="instituteBadge" onclick="openInstituteSetup()" title="Configure institution">
+        <span id="instituteIcon">🏫</span>
+        <div><b id="instituteName">Demo Institution</b><span id="instituteType">School · Main Campus</span></div>
+        <span>⚙</span>
+      </div>
+      <small>MANAGEMENT</small>
+      <div id="sidebarLinks"></div>
+      <small>PUBLIC &amp; ACCOUNT</small>
+      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>My Personal Account</div>
+      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>Student Dashboard</div>
+      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>Teacher Dashboard</div>
+      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>Institution Directory</div>
+      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>Course Discovery</div>
+      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>Institute setup</div>
+    </aside>
+
+    <div class="main">
+      <!-- ==================== INSTITUTION ADMIN DEMO PAGE ==================== -->
+      <div id="demoPage" class="demoPage">
+        <div class="demoBack">
+          <button class="button ghost sm" onclick="showPage('home')">← Back to homepage</button>
+        </div>
+        <div class="demoShell">
+          <div class="demoContent">
+            <div class="dashMockTop"
+              style="height:43px;background:#146583;justify-content:space-between;font-size:12px;padding:0 15px">
+              <span>⌕ &nbsp; Search students, staff or pages...</span>
+              <span id="dashInstitutionTitle">🏫 Demo Institution · Main Campus &nbsp; • &nbsp; Online ◉</span>
+            </div>
+            <div class="demoBanner">
+              <span>ⓘ &nbsp; <b>Interactive product preview</b> — Explore example modules and add sample records locally.</span>
+              <button class="button sm" onclick="openCreateInstitutionFlow()">+ Create Institution ↗</button>
+            </div>
+            <div id="demoView"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

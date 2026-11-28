@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account &amp; Institution — Education.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="auth" data-auth-mode="register">
+  <div class="shell">
+    <div class="main">
+      <header class="top">
+        <div class="topInner">
+          <div class="navLeftGroup">
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
+              <i>✦</i>Education<span>.bd</span>
+            </a>
+            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+          </div>
+
+          <div class="navRightGroup">
+            <div class="searchbar">
+              <span class="searchIcon">⌕</span>
+              <input id="globalSearch" oninput="searchFeatures(this.value)"
+                placeholder="Search institutions, courses, modules...">
+              <kbd class="searchKbd">/</kbd>
+              <div class="searchResult hidden" id="searchResults"></div>
+            </div>
+            <span class="navActionDivider"></span>
+            <div class="topright" id="topRightActions">
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
+                Institution</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobPublicNav hidden" id="mobPublicNav">
+        <div class="mobPublicActions" id="mobPublicActions">
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
+            Institution</button>
+        </div>
+      </div>
+
+      <!-- ==================== DEDICATED REGISTRATION & INSTITUTION ONBOARDING PAGE ==================== -->
+      <div id="authPage" class="login-page"></div>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

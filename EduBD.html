@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Education.bd — Unified Education Platform for Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sbrand">
+        <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+        <div style="font-size:10px;color:#94a69c;margin-top:5px">One platform. Every institution.</div>
+      </div>
+      <div class="instituteBadge" onclick="openInstituteSetup()" title="Configure institution during account creation">
+        <span id="instituteIcon">🏫</span>
+        <div><b id="instituteName">Demo Institution</b><span id="instituteType">School · Main Campus</span></div>
+        <span>⚙</span>
+      </div><small>MANAGEMENT</small>
+      <div id="sidebarLinks"></div><small>PUBLIC &amp; ACCOUNT</small>
+      <div class="navitem" onclick="openPersonalAccountDashboard()"><span class="ico">👤</span>My Personal Account</div>
+      <div class="navitem" onclick="openStudentDashboard()"><span class="ico">🎓</span>Student Dashboard</div>
+      <div class="navitem" onclick="openTeacherDashboard()"><span class="ico">👩‍🏫</span>Teacher Dashboard</div>
+      <div class="navitem" onclick="showPage('directory')"><span class="ico">🏛️</span>Institution Directory</div>
+      <div class="navitem" onclick="showPage('courses')"><span class="ico">💻</span>Course Discovery</div>
+      <div class="navitem" onclick="openInstituteSetup()"><span class="ico">⚙️</span>Institute setup</div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="topInner">
+          <div class="navLeftGroup">
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <div class="brand" onclick="showPage('home')" style="cursor:pointer">
+              <i>✦</i>Education<span>.bd</span>
+            </div>
+            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+          </div>
+
+          <div class="navRightGroup">
+            <div class="searchbar">
+              <span class="searchIcon">⌕</span>
+              <input id="globalSearch" oninput="searchFeatures(this.value)"
+                placeholder="Search institutions, courses, modules...">
+              <kbd class="searchKbd">/</kbd>
+              <div class="searchResult hidden" id="searchResults"></div>
+            </div>
+            <span class="navActionDivider"></span>
+            <div class="topright" id="topRightActions">
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
+                Institution</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile public navigation drawer -->
+      <div class="mobPublicNav hidden" id="mobPublicNav">
+        <div class="mobPublicActions" id="mobPublicActions">
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
+            Institution</button>
+        </div>
+      </div>
+
+      <!-- ==================== PUBLIC HOMEPAGE ==================== -->
+      <div id="homePage">
+        <div class="container">
+          <!-- Hero Section -->
+          <section class="hero">
+            <div style="position:relative;z-index:2">
+              <span class="eyebrow">✦ UNIFIED EDUCATION PLATFORM FOR BANGLADESH</span>
+              <h1>One platform.<br><em>Every institution &amp; learner.</em></h1>
+              <p>Discover verified schools, colleges, madrasahs, universities and training centers — or manage
+                admissions, academics, courses and operations under one unified account.</p>
+
+              <!-- Quick Hero Discovery Search Box -->
+              <div class="heroSearchBox">
+                <input id="heroSearchInput" type="text" placeholder="Search institution name, city, or course..."
+                  onkeydown="if(event.key==='Enter')runHeroSearch()">
+                <select id="heroSearchType" aria-label="Filter by institution type">
+                  <option value="All">All Categories</option>
+                  <option value="School">Schools</option>
+                  <option value="College">Colleges</option>
+                  <option value="Madrasah">Madrasahs</option>
+                  <option value="University">Universities</option>
+                  <option value="Training Center">Training Centers</option>
+                </select>
+                <select id="heroSearchLocation" aria-label="Filter by location">
+                  <option value="All">All Locations</option>
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Chattogram">Chattogram</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Khulna">Khulna</option>
+                </select>
+                <button class="button" onclick="runHeroSearch()">Search ↗</button>
+              </div>
+
+              <div class="herocta">
+                <button class="button" onclick="showPage('directory')">Explore Institutions ↗</button>
+                <button class="button ghost" onclick="openAuth('register')">Create Personal Account</button>
+                <button class="button light" onclick="openCreateInstitutionFlow()">+ Create Institution</button>
+                <button class="button ghost" onclick="showPage('demo')">▶ Interactive ERP Demo</button>
+              </div>
+              <div class="herostat">
+                <div><strong id="heroStatInst">8+</strong><span>Verified institutions</span></div>
+                <div><strong>5</strong><span>Institution categories</span></div>
+                <div><strong id="heroStatCourses">12+</strong><span>Featured courses</span></div>
+                <div><strong>1</strong><span>Unified personal account</span></div>
+              </div>
+            </div>
+            <div class="heroArt">
+              <img class="big-photo" alt="Bangladesh classroom"
+                src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=85"
+                onerror="this.style.background='#b4e9cf';this.style.objectFit='contain';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%23bfe9d8%22/%3E%3Ctext x=%22300%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2290%22%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E'" />
+              <div class="floatcard first" onclick="showPage('directory')" style="cursor:pointer">
+                <div class="mini-icon">🏛️</div>
+                <div><b>Verified Institutions</b><small>Schools to Universities &amp; Training</small></div>
+              </div>
+              <div class="floatcard second" onclick="showPage('courses')" style="cursor:pointer">
+                <div class="mini-icon">💻</div>
+                <div><b>Online, Offline &amp; Hybrid</b><small>Discover courses &amp; apply online</small></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Institution Categories -->
+          <section class="section" id="institutions">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">INSTITUTION CATEGORIES</span>
+                <h2>Built for every kind of educational institution</h2>
+                <p>Select a category to browse verified institutions or register your own campus on Education.bd.</p>
+              </div>
+              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">Browse full directory
+                ↗</span>
+            </div>
+            <div class="typegrid five-col" id="institutionCards"></div>
+          </section>
+
+          <!-- Featured Institutions -->
+          <section class="section" id="featuredInstitutions">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">DISCOVER CAMPUSES</span>
+                <h2>Featured institutions across Bangladesh</h2>
+                <p>Explore public profiles, academic programs, faculty, reviews and open admissions.</p>
+              </div>
+              <div class="btnrow">
+                <button class="button ghost sm" onclick="showPage('directory')">View all institutions ↗</button>
+                <button class="button sm" onclick="openCreateInstitutionFlow()">+ Register Institution</button>
+              </div>
+            </div>
+            <div class="chips" id="homeInstFilterChips"></div>
+            <div class="instGrid" id="featuredInstGrid" style="margin-top:18px"></div>
+          </section>
+
+          <!-- Featured Courses -->
+          <section class="section" id="featuredCoursesSection">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">SKILL &amp; ACADEMIC PROGRAMS</span>
+                <h2>Featured courses &amp; programs</h2>
+                <p>Filter by Online, Offline, or Hybrid delivery mode and enroll directly with partner institutions.</p>
+              </div>
+              <span class="textlink" onclick="showPage('courses')" style="cursor:pointer">Explore all courses ↗</span>
+            </div>
+            <div class="chips" id="homeCourseModeChips"></div>
+            <div class="courseGrid" id="featuredCourseGrid" style="margin-top:18px"></div>
+          </section>
+
+          <!-- Education Opportunities -->
+          <section class="section" id="opportunities">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">SCHOLARSHIPS, ADMISSIONS &amp; EVENTS</span>
+                <h2>Education opportunities</h2>
+                <p>Open admission windows, merit scholarships, skill fellowships and national academic events.</p>
+              </div>
+              <span class="textlink" onclick="showPage('directory')" style="cursor:pointer">Find offering institutions
+                ↗</span>
+            </div>
+            <div class="oppGrid" id="opportunityGrid"></div>
+          </section>
+
+          <!-- Promo Banner -->
+          <section class="promo">
+            <div>
+              <span class="eyebrow">MANAGE YOUR INSTITUTE WITH CONFIDENCE</span>
+              <h2>Less paperwork. More time for teaching and learning.</h2>
+              <p>Run daily operations through one clear, organized dashboard that adapts to schools, colleges,
+                madrasahs, universities and training centers.</p>
+              <div class="btnrow" style="margin-top:14px">
+                <button class="button" onclick="showPage('demo')">Preview management dashboard ↗</button>
+                <button class="button ghost" onclick="openCreateInstitutionFlow()">Create Institution Account</button>
+              </div>
+            </div>
+            <div class="illustration">
+              <div class="screen">
+                <div class="bar"></div>
+                <div class="kpi"><span></span><span></span><span></span></div>
+                <div class="graph"></div>
+              </div>
+              <div class="tinyfloat">✅ Attendance completed</div>
+            </div>
+          </section>
+
+          <!-- Platform Features -->
+          <section class="section" id="features">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">UNIFIED ECOSYSTEM MODULES</span>
+                <h2>Everything you need to run your institution</h2>
+                <p>Discover academic, financial and administrative tools connected across all user roles.</p>
+              </div>
+              <a class="textlink" onclick="expandFeatures()" style="cursor:pointer" id="featureSeeAll">See all features
+                ↗</a>
+            </div>
+            <div class="chips" id="featureChips"></div>
+            <div class="features" id="featureGrid" style="margin-top:19px"></div>
+          </section>
+
+          <!-- Dashboard Preview -->
+          <section class="section">
+            <div class="mintpanel">
+              <div class="dashPreview">
+                <div>
+                  <span class="eyebrow">ONE DASHBOARD, COMPLETE VISIBILITY</span>
+                  <h2 style="font-size:29px;letter-spacing:-1px;line-height:1.3;margin:12px 0">Know what's happening at
+                    your institution — instantly.</h2>
+                  <p style="font-size:12px;color:#687e72;line-height:1.8">Monitor admissions, attendance, outstanding
+                    fees, staff activity and academic performance. Switch between campuses, roles and departments
+                    without switching accounts.</p>
+                  <button class="button" onclick="showPage('demo')">Open interactive dashboard ↗</button>
+                </div>
+                <div class="dashMock">
+                  <div class="dashMockTop">✦ &nbsp; Institute overview &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ◉ Main Campus
+                  </div>
+                  <div class="dashkpis">
+                    <div>Students<b>1,248</b>↑ 8.2%</div>
+                    <div>Attendance<b>94%</b>Today</div>
+                    <div>Collections<b>৳ 8.5L</b>This month</div>
+                  </div>
+                  <div style="font-size:11px;font-weight:800;margin:14px 8px 0">Attendance trend</div>
+                  <div class="dashbars">
+                    <span style="height:38%"></span><span style="height:64%"></span><span
+                      style="height:48%"></span><span style="height:82%"></span><span style="height:63%"></span><span
+                      style="height:91%"></span><span style="height:72%"></span><span style="height:89%"></span><span
+                      style="height:100%"></span><span style="height:73%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- User Role Entry Points -->
+          <section class="section">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">EIGHT CONNECTED USER TYPES</span>
+                <h2>Choose how you work on Education.bd</h2>
+                <p>One personal account lets you hold roles across multiple institutions simultaneously.</p>
+              </div>
+            </div>
+            <div class="typegrid" id="portalCards"></div>
+          </section>
+
+          <!-- How It Works -->
+          <section class="section" id="howItWorks">
+            <div class="sectionhead">
+              <div>
+                <span class="eyebrow">HOW IT WORKS</span>
+                <h2>One personal account. Multiple institutions &amp; roles.</h2>
+                <p>Whether you are a student, parent, teacher, or institution owner, getting started takes minutes.</p>
+              </div>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <div class="num">01</div>
+                <h4>Create Personal Account</h4>
+                <p>Register once with your personal profile — no institution required upfront.</p>
+              </div>
+              <div class="step">
+                <div class="num">02</div>
+                <h4>Discover or Create</h4>
+                <p>Browse the public directory to apply, enroll in courses, or register a new institution.</p>
+              </div>
+              <div class="step">
+                <div class="num">03</div>
+                <h4>Join &amp; Switch Roles</h4>
+                <p>Hold Student, Teacher, Parent, Staff or Admin roles across multiple institutions.</p>
+              </div>
+              <div class="step">
+                <div class="num">04</div>
+                <h4>Collaborate &amp; Grow</h4>
+                <p>Manage classes, attendance, exams, fees and certificates in real time.</p>
+              </div>
+            </div>
+            <div class="entryActionCards">
+              <div class="entryCard">
+                <span class="eyebrow">FOR LEARNERS, TEACHERS &amp; PARENTS</span>
+                <h3>Start with your personal Education.bd account</h3>
+                <p>Apply for admission, enroll in online/offline courses, or connect with your institution.</p>
+                <div class="btnrow">
+                  <button class="button sm" onclick="openAuth('register')">Create Account →</button>
+                  <button class="button ghost sm" onclick="openAuth('login')">Sign In</button>
+                </div>
+              </div>
+              <div class="entryCard">
+                <span class="eyebrow">FOR INSTITUTION OWNERS &amp; PRINCIPALS</span>
+                <h3>Bring your campus onto Education.bd</h3>
+                <p>Set up your school, college, madrasah, university or training center and publish your public profile.
+                </p>
+                <div class="btnrow">
+                  <button class="button sm" onclick="openCreateInstitutionFlow()">+ Create Institution →</button>
+                  <button class="button ghost sm" onclick="showPage('demo')">Explore Admin Demo</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ==================== INSTITUTION DIRECTORY PAGE ==================== -->
+      <div id="directoryPage" class="publicSubPage hidden">
+        <div class="container">
+          <div class="subPageHeader">
+            <div>
+              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">Home</a> /
+                Institution Directory</div>
+              <h1>Explore Verified Institutions</h1>
+              <p>Search and filter schools, colleges, madrasahs, universities and training centers across Bangladesh.
+              </p>
+            </div>
+            <div class="btnrow">
+              <button class="button ghost sm" onclick="showPage('courses')">Browse Courses →</button>
+              <button class="button sm" onclick="openCreateInstitutionFlow()">+ Register Your Institution</button>
+            </div>
+          </div>
+
+          <!-- Directory Filter Bar -->
+          <div class="directoryFilterBar">
+            <div class="dirSearchInput">
+              ⌕ <input id="dirSearch" type="text" placeholder="Search by institution name, EIIN, program, or keyword..."
+                oninput="updateDirectoryFilters()">
+            </div>
+            <select id="dirTypeFilter" onchange="updateDirectoryFilters()" aria-label="Institution Type">
+              <option value="All">All Institution Types</option>
+              <option value="School">School</option>
+              <option value="College">College</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="University">University</option>
+              <option value="Training Center">Training Center</option>
+            </select>
+            <select id="dirLocationFilter" onchange="updateDirectoryFilters()" aria-label="Location">
+              <option value="All">All Locations</option>
+              <option value="Dhaka">Dhaka</option>
+              <option value="Chattogram">Chattogram</option>
+              <option value="Rajshahi">Rajshahi</option>
+              <option value="Sylhet">Sylhet</option>
+              <option value="Khulna">Khulna</option>
+              <option value="Barishal">Barishal</option>
+              <option value="Rangpur">Rangpur</option>
+            </select>
+            <select id="dirAdmissionFilter" onchange="updateDirectoryFilters()" aria-label="Admission Status">
+              <option value="All">All Admission Status</option>
+              <option value="Admissions Open">Admissions Open</option>
+              <option value="Year-round Enrollment">Year-round Enrollment</option>
+            </select>
+            <select id="dirSortFilter" onchange="updateDirectoryFilters()" aria-label="Sort By">
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="students">Sort: Most Students</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+            <button class="button ghost sm" onclick="resetDirectoryFilters()">Reset</button>
+          </div>
+
+          <div class="chips" id="dirTypeChips"></div>
+          <div class="dirMetaRow" id="dirMetaSummary"></div>
+          <div class="instGrid" id="directoryGrid"></div>
+        </div>
+      </div>
+
+      <!-- ==================== COURSE DISCOVERY PAGE ==================== -->
+      <div id="coursesPage" class="publicSubPage hidden">
+        <div class="container">
+          <div class="subPageHeader">
+            <div>
+              <div class="admin-crumb"><a href="#" onclick="event.preventDefault();showPage('home')">Home</a> / Course
+                Discovery</div>
+              <h1>Discover Courses &amp; Academic Programs</h1>
+              <p>Compare Online, Offline and Hybrid courses offered by verified institutions across Bangladesh.</p>
+            </div>
+            <div class="btnrow">
+              <button class="button ghost sm" onclick="showPage('directory')">← Browse Institutions</button>
+            </div>
+          </div>
+
+          <div class="directoryFilterBar">
+            <div class="dirSearchInput">
+              ⌕ <input id="courseSearchInput" type="text"
+                placeholder="Search course title, skill, instructor or institution..." oninput="renderCourseCatalog()">
+            </div>
+            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="Delivery Mode">
+              <option value="All">All Modes (Online / Offline / Hybrid)</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="Institution Category">
+              <option value="All">All Institution Types</option>
+              <option value="School">School</option>
+              <option value="College">College</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="University">University</option>
+              <option value="Training Center">Training Center</option>
+            </select>
+            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="Subject Area">
+              <option value="All">All Subject Areas</option>
+              <option value="Technology & IT">Technology &amp; IT</option>
+              <option value="Science & Engineering">Science &amp; Engineering</option>
+              <option value="Business & Finance">Business &amp; Finance</option>
+              <option value="Islamic & Arabic Studies">Islamic &amp; Arabic Studies</option>
+              <option value="Language & Communication">Language &amp; Communication</option>
+              <option value="Board Exam Prep">Board Exam Prep</option>
+            </select>
+            <button class="button ghost sm" onclick="resetCourseFilters()">Reset</button>
+          </div>
+
+          <div class="chips" id="courseCatalogModeChips"></div>
+          <div class="dirMetaRow" id="courseCatalogMeta"></div>
+          <div class="courseGrid" id="courseCatalogGrid"></div>
+        </div>
+      </div>
+
+      <!-- ==================== PUBLIC INSTITUTION PROFILE PAGE ==================== -->
+      <div id="profilePage" class="publicSubPage hidden">
+        <div class="container" id="publicProfileContainer"></div>
+      </div>
+
+      <!-- ==================== PERSONAL ACCOUNT & ROLE SWITCHING DASHBOARD ==================== -->
+      <div id="accountPage" class="publicSubPage hidden">
+        <div class="container" id="personalAccountContainer"></div>
+      </div>
+
+      <!-- ==================== INDEPENDENT STUDENT DASHBOARD (STEP 3) ==================== -->
+      <div id="studentPage" class="publicSubPage hidden">
+        <div class="container" id="studentDashboardContainer"></div>
+      </div>
+
+      <!-- ==================== INDEPENDENT TEACHER DASHBOARD (STEP 4) ==================== -->
+      <div id="teacherPage" class="publicSubPage hidden">
+        <div class="container" id="teacherDashboardContainer"></div>
+      </div>
+
+      <!-- ==================== DEDICATED POST-SIGNUP INSTITUTION SETUP PAGE ==================== -->
+      <div id="instSetupPage" class="instSetupPage hidden">
+        <div class="container" id="instSetupContainer"></div>
+      </div>
+
+      <!-- ==================== SHARED PUBLIC FOOTER ==================== -->
+      <footer class="footer" id="publicFooter">
+        <div class="container">
+          <div class="footinner">
+            <div>
+              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span>
+              </div>
+              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
+                students, teachers and parents across Bangladesh.</p>
+            </div>
+            <div>
+              <h4>Discover</h4>
+              <a href="#directory" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
+              <a href="#courses" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
+              <a href="#opportunities" onclick="event.preventDefault();scrollToId('opportunities')">Scholarships &amp;
+                Admissions</a>
+              <a href="#institutions" onclick="event.preventDefault();scrollToId('institutions')">Institution
+                Categories</a>
+            </div>
+            <div>
+              <h4>For Individuals</h4>
+              <a href="#" onclick="event.preventDefault();openAuth('register')">Create Personal Account</a>
+              <a href="#" onclick="event.preventDefault();openAuth('login')">Sign In</a>
+              <a href="#" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
+              <a href="#" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
+              <a href="#" onclick="event.preventDefault();showPage('courses')">Enroll in a Course</a>
+              <a href="#" onclick="event.preventDefault();showPage('directory')">Apply for Admission</a>
+            </div>
+            <div>
+              <h4>For Institutions</h4>
+              <a href="#" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
+              <a href="#" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
+              <a href="#features" onclick="event.preventDefault();scrollToId('features')">Platform Features</a>
+              <a href="#howItWorks" onclick="event.preventDefault();scrollToId('howItWorks')">How It Works</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend
+          Prototype</div>
+      </footer>
+
+      <!-- ==================== INSTITUTION ADMIN DEMO PAGE (PRESERVED) ==================== -->
+      <div id="demoPage" class="demoPage hidden">
+        <div class="demoBack"><button class="button ghost sm" onclick="showPage('home')">← Back to homepage</button>
+        </div>
+        <div class="demoShell">
+          <div class="demoContent">
+            <div class="dashMockTop"
+              style="height:43px;background:#146583;justify-content:space-between;font-size:12px;padding:0 15px"><span>⌕
+                &nbsp; Search students, staff or pages...</span><span id="dashInstitutionTitle">🏫 Demo Institution ·
+                Main Campus &nbsp; • &nbsp; Online ◉</span></div>
+            <div class="demoBanner"><span>ⓘ &nbsp; <b>Interactive product preview</b> — Explore example modules and add
+                sample records locally.</span><button class="button sm" onclick="openCreateInstitutionFlow()">+ Create
+                Institution
+                ↗</button></div>
+            <div id="demoView"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

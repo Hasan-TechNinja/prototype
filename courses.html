@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Course Discovery — Education.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="courses">
+  <div class="shell">
+    <div class="main">
+      <header class="top">
+        <div class="topInner">
+          <div class="navLeftGroup">
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+            <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
+              <i>✦</i>Education<span>.bd</span>
+            </a>
+            <nav class="topnav" id="topNavLinks" aria-label="Primary Navigation"></nav>
+          </div>
+
+          <div class="navRightGroup">
+            <div class="searchbar">
+              <span class="searchIcon">⌕</span>
+              <input id="globalSearch" oninput="searchFeatures(this.value)"
+                placeholder="Search institutions, courses, modules...">
+              <kbd class="searchKbd">/</kbd>
+              <div class="searchResult hidden" id="searchResults"></div>
+            </div>
+            <span class="navActionDivider"></span>
+            <div class="topright" id="topRightActions">
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ Create
+                Institution</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">Login →</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobPublicNav hidden" id="mobPublicNav">
+        <div class="mobPublicActions" id="mobPublicActions">
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">Login</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ Create
+            Institution</button>
+        </div>
+      </div>
+
+      <!-- ==================== COURSE DISCOVERY PAGE ==================== -->
+      <div id="coursesPage" class="publicSubPage">
+        <div class="container">
+          <div class="subPageHeader">
+            <div>
+              <div class="admin-crumb"><a href="index.html" onclick="event.preventDefault();showPage('home')">Home</a> / Course
+                Discovery</div>
+              <h1>Discover Courses &amp; Academic Programs</h1>
+              <p>Compare Online, Offline and Hybrid courses offered by verified institutions across Bangladesh.</p>
+            </div>
+            <div class="btnrow">
+              <button class="button ghost sm" onclick="showPage('directory')">← Browse Institutions</button>
+            </div>
+          </div>
+
+          <div class="directoryFilterBar">
+            <div class="dirSearchInput">
+              ⌕ <input id="courseSearchInput" type="text"
+                placeholder="Search course title, skill, instructor or institution..." oninput="renderCourseCatalog()">
+            </div>
+            <select id="courseModeSelect" onchange="renderCourseCatalog()" aria-label="Delivery Mode">
+              <option value="All">All Modes (Online / Offline / Hybrid)</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+            <select id="courseInstTypeSelect" onchange="renderCourseCatalog()" aria-label="Institution Category">
+              <option value="All">All Institution Types</option>
+              <option value="School">School</option>
+              <option value="High School">High School</option>
+              <option value="College">College</option>
+              <option value="Madrasah">Madrasah</option>
+              <option value="Polytechnic">Polytechnic</option>
+              <option value="University">University</option>
+              <option value="Training Center">Training Center</option>
+            </select>
+            <select id="courseCategorySelect" onchange="renderCourseCatalog()" aria-label="Subject Area">
+              <option value="All">All Subject Areas</option>
+              <option value="Technology & IT">Technology &amp; IT</option>
+              <option value="Science & Engineering">Science &amp; Engineering</option>
+              <option value="Business & Finance">Business &amp; Finance</option>
+              <option value="Islamic & Arabic Studies">Islamic &amp; Arabic Studies</option>
+              <option value="Language & Communication">Language &amp; Communication</option>
+              <option value="Board Exam Prep">Board Exam Prep</option>
+            </select>
+            <button class="button ghost sm" onclick="resetCourseFilters()">Reset</button>
+          </div>
+
+          <div class="chips" id="courseCatalogModeChips"></div>
+          <div class="dirMetaRow" id="courseCatalogMeta"></div>
+          <div class="courseGrid" id="courseCatalogGrid"></div>
+        </div>
+      </div>
+
+      <footer class="footer" id="publicFooter">
+        <div class="container">
+          <div class="footinner">
+            <div>
+              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+              <p>A unified education ecosystem connecting schools, colleges, madrasahs, universities, training centers,
+                students, teachers and parents across Bangladesh.</p>
+            </div>
+            <div>
+              <h4>Discover</h4>
+              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">Institution Directory</a>
+              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">Course Discovery</a>
+            </div>
+            <div>
+              <h4>For Individuals</h4>
+              <a href="register.html" onclick="event.preventDefault();openAuth('register')">Create Personal Account</a>
+              <a href="login.html" onclick="event.preventDefault();openAuth('login')">Sign In</a>
+              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">Student Dashboard</a>
+              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">Teacher Dashboard</a>
+            </div>
+            <div>
+              <h4>For Institutions</h4>
+              <a href="register.html" onclick="event.preventDefault();openCreateInstitutionFlow()">Create Institution</a>
+              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">Interactive ERP Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">© 2026 Education.bd · Unified Education Platform for Bangladesh · Interactive Frontend Prototype</div>
+      </footer>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
