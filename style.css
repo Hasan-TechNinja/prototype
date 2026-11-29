@@ -12024,20 +12024,38 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 }
 
 .obPhoneFrame {
-  width: 204px;
-  height: 244px;
-  border-radius: 26px;
-  border: 6px solid #16292d;
+  width: 214px;
+  height: 256px;
+  border-radius: 28px;
+  border: 6px solid #132229;
   background: linear-gradient(155deg, #0b4c3f 0%, #0f765c 48%, #0d2b2b 100%);
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(10, 44, 37, 0.16);
+  box-shadow: 0 14px 30px rgba(10, 44, 37, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s, box-shadow 0.2s;
+  padding: 0;
+}
+
+.obPhoneThumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+}
+
+.obPhoneScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 24, 24, 0.16) 0%, rgba(10, 24, 24, 0.08) 45%, rgba(10, 24, 24, 0.72) 100%);
+  z-index: 1;
 }
 
 .obPhoneFrame:hover {
@@ -12471,14 +12489,14 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   color: #5a726a;
 }
 
-/* Standard 2-Column Left-Side Tab Navigation Workspace */
+/* 3-Column Registration Workspace (Left Tabs + Main Form + Right Guide Video & Live Preview) */
 .obTabWorkspace {
-  max-width: 1180px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 28px 24px 72px;
+  padding: 26px 24px 72px;
   display: grid;
-  grid-template-columns: 282px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 264px minmax(0, 1fr) 264px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -13323,13 +13341,25 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   padding: 6px 11px;
 }
 
-/* Responsive Adjustments for 5-Block Grid & Left-Side Tab Workspace */
-@media (max-width: 1160px) {
+/* Responsive Adjustments for 5-Block Grid & 3-Column Left-Side Tab Workspace */
+@media (max-width: 1180px) {
   .obBlockGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .obMultiGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obTabWorkspace {
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .obTabWorkspace .obRightRail {
+    grid-column: 1 / -1;
+    position: static;
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
   }
 }
 
@@ -13338,6 +13368,9 @@ body.ob-page-body .bdLeftSidebarBackdrop {
     grid-template-columns: 1fr;
     padding: 18px 14px 52px;
     gap: 16px;
+  }
+  .obTabWorkspace .obRightRail {
+    grid-template-columns: 1fr;
   }
   .obTabSidebar {
     position: static;
@@ -13350,6 +13383,853 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   .obDegreeSysRow {
     grid-template-columns: 1fr;
   }
+}
+
+/* Interactive Video Guide Modal & Full Preview Modal Styles */
+.obGuideModalStage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #063d34 0%, #0b6e55 55%, #0c2b2c 100%);
+  min-height: 228px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.obGuideModalStageBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.34;
+  z-index: 0;
+}
+
+.obGuideModalStageTop,
+.obGuideModalStageMid,
+.obGuideModalStageFoot {
+  position: relative;
+  z-index: 2;
+}
+
+.obGuideModalStageTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.obGuideModalBadge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.obGuideModalPlayRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 14px;
+}
+
+.obGuideModalPlayBtn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 0;
+  background: #ffffff;
+  color: #065f46;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.obGuideModalBar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.obGuideModalBarFill {
+  height: 100%;
+  background: #34d399;
+  border-radius: 999px;
+  transition: width 0.35s linear;
+}
+
+.obGuideTipsList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.obGuideTipsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f5fbf8;
+  border: 1px solid #e0efe7;
+  font-size: 12.5px;
+  color: #1f3c33;
+  line-height: 1.5;
+}
+
+.obGuideTipNum {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #087b5b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.obPreviewSummaryTag {
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #f2faf6;
+  border: 1px solid #dff0e7;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0a5e47;
+  line-height: 1.45;
+}
+
+/* Others Sub-Selection View & Coaching Step Styles */
+.obOthersBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cfe3d8;
+  background: #ffffff;
+  color: #0b5d47;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.obOthersBackBtn:hover {
+  background: #eef9f3;
+  border-color: #087b5b;
+  transform: none;
+}
+
+.obBlockGrid.obOthersGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1020px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 4-Column Main Category Grid & Structured Sub-Category Grids */
+.obBlockGrid.obMainCatGrid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.obSubCatSections {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.obSubCatSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid #e0ede6;
+}
+
+.obSubCatSectionHead span {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0e3a2f;
+}
+
+.obSubCatSectionHead small {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eaf7f0;
+  color: #07634a;
+}
+
+.obBlockGrid.obSubGridAuto {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.obBlockGrid.obSubGrid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 18px;
+}
+
+.obSubCatCard {
+  min-height: 196px;
+}
+
+@media (max-width: 1040px) {
+  .obBlockGrid.obMainCatGrid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obBlockGrid.obSubGridAuto,
+  .obBlockGrid.obSubGrid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .obBlockGrid.obMainCatGrid4,
+  .obBlockGrid.obSubGridAuto,
+  .obBlockGrid.obSubGrid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.obBlockCard.isOthersCard {
+  border-style: dashed;
+  border-color: #b7d8c8;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+}
+
+.obBlockCard.isOthersCard:hover {
+  border-style: solid;
+  border-color: #087b5b;
+}
+
+.obCoachingDurationRow {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 1020px) {
+  .obBlockGrid.obOthersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .obBlockGrid.obOthersGrid,
+  .obCoachingDurationRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== HIERARCHICAL TREE SIDEBAR WITH SUB-CATEGORIES ==================== */
+.obTreeSidebar {
+  gap: 10px;
+  padding: 18px 15px;
+}
+
+.obTreeTopHead {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eaf2ee;
+}
+
+.obTreeTimeHint {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7c938a;
+  margin-bottom: 2px;
+}
+
+.obTreeMainTitle {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #102a24;
+}
+
+.obTreeNode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+}
+
+.obTreeCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #cfe0d7;
+  background: #ffffff;
+  color: #5b746b;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.obTreeCircle.done {
+  background: #087b5b;
+  border-color: #087b5b;
+  color: #ffffff;
+}
+
+.obTreeCircle.active {
+  background: #065f46;
+  border-color: #065f46;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(6, 95, 70, 0.25);
+}
+
+.obTreeNodeText {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.obTreeNodeText strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #15312a;
+  line-height: 1.25;
+}
+
+.obTreeNodeText small {
+  display: block;
+  font-size: 11px;
+  color: #668077;
+  line-height: 1.35;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obTreeGroupCard {
+  border-radius: 15px;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.obTreeGroupCard.active .obTreeMainBtn {
+  background: linear-gradient(135deg, #e5f8ee 0%, #eefbf4 100%);
+  border-color: #bfe6d2;
+}
+
+.obTreeMainBtn,
+.obTreeStepBtn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.obTreeMainBtn:hover,
+.obTreeStepBtn:hover {
+  background: #f3fbf7;
+  border-color: #dceee5;
+  transform: none;
+}
+
+.obTreeStepBtn.active {
+  background: linear-gradient(135deg, #e5f8ee 0%, #eefbf4 100%);
+  border-color: #bfe6d2;
+}
+
+.obTreeSubList {
+  margin: 6px 0 4px 23px;
+  padding-left: 14px;
+  border-left: 1.5px solid #d7e7df;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.obTreeSubSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.obTreeSubBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.obTreeSubBtn:hover {
+  background: #f2faf6;
+  transform: none;
+}
+
+.obTreeSubBtn.active {
+  background: #eaf7f0;
+}
+
+.obTreeSubLetter {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #eef4f1;
+  color: #5c756c;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.obTreeSubLetter.done {
+  background: #087b5b;
+  color: #ffffff;
+}
+
+.obTreeSubLetter.active {
+  background: #102a24;
+  color: #ffffff;
+}
+
+.obTreeSubTextWrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.obTreeSubTitle {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #16332b;
+  flex: 1;
+  display: block;
+}
+
+.obTreeSubHint {
+  display: block;
+  font-size: 10.5px;
+  color: #6b847b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obTreeSubCount {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #668077;
+}
+
+.obTreeBullets {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 8px;
+}
+
+.obTreeBullet {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.obTreeBullet:hover {
+  background: #f2faf6;
+  transform: none;
+}
+
+.obTreeBullet.current {
+  background: #e6f6ee;
+}
+
+.obTreeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c2d6cc;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.obTreeDot.done {
+  background: #087b5b;
+}
+
+.obTreeDot.active {
+  background: #102a24;
+  box-shadow: 0 0 0 3px rgba(16, 42, 36, 0.14);
+}
+
+.obTreeBullet b {
+  display: block;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #1e3b33;
+  line-height: 1.25;
+}
+
+.obTreeBullet small {
+  display: block;
+  font-size: 10.5px;
+  color: #678278;
+  margin-top: 1px;
+}
+
+.obTreeSwitchTypeLink {
+  margin-top: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #4d6b61;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 4px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.obTreeSwitchTypeLink:hover {
+  color: #087b5b;
+  transform: none;
+}
+
+/* ==================== MULTI-SELECT DROPDOWN & DEGREE SUB-CATEGORY UI ==================== */
+.obMultiDropdown {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.obMultiDropTrigger {
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cde0d6;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.obMultiDropTrigger:hover,
+.obMultiDropdown.open .obMultiDropTrigger {
+  border-color: #087b5b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 91, 0.1);
+  transform: none;
+}
+
+.obMultiDropTriggerContent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.obMultiDropPlaceholder {
+  font-size: 13px;
+  color: #779087;
+  font-weight: 500;
+}
+
+.obMultiDropSummary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0a5f47;
+}
+
+.obMultiDropCaret {
+  font-size: 13px;
+  color: #4b685e;
+  flex-shrink: 0;
+}
+
+.obDropChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #e7f7ef;
+  border: 1px solid #bce4d0;
+  color: #075943;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.obDropChipX {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(7, 89, 67, 0.12);
+  color: #075943;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.obDropChipX:hover {
+  background: #d92d20;
+  color: #ffffff;
+}
+
+.obMultiDropMenu {
+  margin-top: 6px;
+  border-radius: 13px;
+  border: 1.5px solid #c5dfd2;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(8, 56, 44, 0.12);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.obMultiDropSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e9f2ed;
+  background: #f9fcfa;
+}
+
+.obMultiDropSearch input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 12.5px;
+  color: #16332b;
+}
+
+.obMultiDropList {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.obMultiDropOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12.8px;
+  color: #1a352d;
+  font-weight: 600;
+}
+
+.obMultiDropOption:hover {
+  background: #f2faf6;
+  transform: none;
+}
+
+.obMultiDropOption.selected {
+  background: #e8f7f0;
+  border-color: #c1e5d3;
+  color: #065a43;
+  font-weight: 700;
+}
+
+.obMultiDropOptLabel {
+  flex: 1;
+}
+
+.obMultiDropOptMeta {
+  font-size: 11px;
+  color: #6a847b;
+  font-weight: 600;
+}
+
+.obCheckBox.sm {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+.obMultiDropAddFooter {
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  border-top: 1px solid #e6f0ea;
+  background: #f7fbf9;
+}
+
+.obMultiDropAddFooter .obInput {
+  flex: 1;
+  height: 36px;
+  font-size: 12px;
+}
+
+/* Degree Sub-Category Nested Panel & Modify Editor */
+.obDegreeSubGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.obDegSubBox {
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: #f8fcfa;
+  border: 1px solid #dcece3;
+}
+
+.obDegSubBoxHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.obDegSubBadge {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #085d46;
+}
+
+.obDegSubItemList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.obDegSubItem {
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #dfece5;
+  padding: 9px 11px;
+}
+
+.obDegSubItem.editing {
+  border-color: #087b5b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 91, 0.08);
+}
+
+.obDegSubItemView {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.obDegSubItemInfo strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #133029;
+}
+
+.obDegSubItemMeta {
+  font-size: 11.2px;
+  color: #5b766d;
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.obDegSubItemActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.obModifySubBtn {
+  border: 1px solid #c3e2d3;
+  background: #eef9f3;
+  color: #07634a;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.obModifySubBtn:hover {
+  background: #087b5b;
+  color: #ffffff;
+  border-color: #087b5b;
+  transform: none;
+}
+
+.obDegSubEditRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 @media (max-width: 680px) {
@@ -13475,4 +14355,237 @@ html[lang="en"] {
     padding: 0 7px;
     font-size: 10.5px;
   }
+}
+
+/* ==================== VECTOR SVG ICON ALIGNMENT (REGISTER & ONBOARDING FLOW) ==================== */
+.regSvgIcon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.obInlineRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.obAccentIcon {
+  color: #087b5b;
+}
+
+.obMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.45;
+}
+
+.obMetaIcon {
+  color: #087b5b;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.obHintIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #087b5b;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.obDraftBannerIcon,
+.obSearchIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #087b5b;
+  flex-shrink: 0;
+}
+
+.authSuccessOrb {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e7f8ef 0%, #d2f3e2 100%);
+  border: 1px solid #b8e6ce;
+  color: #087b5b;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(8, 123, 91, 0.14);
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.regLogoPreviewBox {
+  color: #087b5b;
+}
+
+.obTabInstIcon {
+  color: #087b5b;
+  overflow: hidden;
+}
+
+.obTabInstIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obTabSaveDraftBtn,
+.obTreeSwitchTypeLink,
+.obFullPreviewBtn,
+.obModifySubBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.obFullPreviewBtn {
+  gap: 5px;
+}
+
+.obPreviewStatusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.obVerifyBannerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.obAvatarCamBtn {
+  color: #087b5b;
+}
+
+.welAccountAvatar {
+  color: #087b5b;
+  overflow: hidden;
+}
+
+.welAccountAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welInstLogo {
+  color: #087b5b;
+}
+
+.welActionIcon {
+  color: #087b5b;
+}
+
+.welActionCard.primary .welActionIcon {
+  color: #ffffff;
+}
+
+.instHeroTypeIcon,
+.instSubSelectIcon {
+  color: #087b5b;
+}
+
+.obBlockCard:hover .obRoleIconBox {
+  background: #087b5b;
+  color: #ffffff;
+}
+
+.obRoleIconBox {
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.obPhonePlayCircle svg {
+  margin-left: 2px;
+}
+
+.obGuideModalPlayBtn svg {
+  display: block;
+}
+
+.navLangGlobe {
+  color: #087b5b;
+}
+
+/* Clean Flat Sub-Items inside প্রতিষ্ঠানের পরিচিতি (No extra sub-category nesting or ক/খ/গ badges) */
+.obTreeSubList.obTreeFlatList {
+  margin: 6px 0 4px 23px;
+  padding-left: 12px;
+  border-left: 1.5px solid #d7e7df;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.obTreeFlatItem {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.obTreeFlatItem:hover {
+  background: #f2faf6;
+  transform: none;
+}
+
+.obTreeFlatItem.active {
+  background: #e6f7ee;
+  border-color: #c5e8d6;
+}
+
+.obTreeFlatItem .obTreeDot {
+  margin-top: 5px;
+}
+
+.obTreeFlatText {
+  min-width: 0;
+  flex: 1;
+}
+
+.obTreeFlatText strong {
+  display: block;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #16332b;
+  line-height: 1.28;
+}
+
+.obTreeFlatItem.active .obTreeFlatText strong {
+  color: #065f46;
+}
+
+.obTreeFlatText small {
+  display: block;
+  font-size: 10.8px;
+  color: #668077;
+  line-height: 1.32;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
