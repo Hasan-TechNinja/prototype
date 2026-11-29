@@ -15640,18 +15640,277 @@ html[lang="en"] {
   }
 }
 
+/* ==================== IN-WORKSPACE INSTITUTION TYPE STEP (AFTER ACCOUNT, BEFORE IDENTITY) ==================== */
+
+.obInPanelTypeTopBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.obInPanelTypeTopBar .obOthersBackBtn,
+.obInPanelTypeTopBar .obEntryEyebrow {
+  margin-bottom: 0;
+}
+
+.obBlockGrid.obInPanelSectorGrid {
+  max-width: none;
+  margin: 0 0 6px;
+  gap: 14px;
+}
+
+.obBlockGrid.obInPanelSectorGrid.obSectorGrid3,
+.obBlockGrid.obInPanelSectorGrid.obUniSectorGrid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.obInPanelSectorGrid .obUniSectorCard {
+  min-height: 196px;
+  padding: 18px 18px 16px;
+}
+
+.obUniSectorCard.isSelected {
+  border-color: #087b5b;
+  background: linear-gradient(180deg, #f1fbf6 0%, #ffffff 100%);
+  box-shadow: 0 8px 22px rgba(8, 123, 91, 0.12);
+}
+
+.obUniDropStageCard.obInPanelDropStage {
+  max-width: none;
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(8, 56, 44, 0.05);
+}
+
+/* ==================== CAMPUS PHOTO GALLERY & STUDENT CLUBS (STEP 3) ==================== */
+
+.obPhotoHeaderUploadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.obCampusPhotoDropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 20px;
+  border: 1.5px dashed #b9d9ca;
+  border-radius: 14px;
+  background: #f6fbf8;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.obCampusPhotoDropzone:hover {
+  border-color: #087b5b;
+  background: #edf8f2;
+}
+
+.obCampusPhotoDropIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e1f4ea;
+  color: #087b5b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.obCampusPhotoDropzone strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #102a24;
+}
+
+.obCampusPhotoDropzone small {
+  font-size: 11.8px;
+  color: #5c766d;
+}
+
+.obCampusPhotoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.obCampusPhotoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #d9eae1;
+  border-radius: 12px;
+  padding: 7px;
+  background: #fbfefd;
+}
+
+.obCampusPhotoThumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #eaf4ef;
+}
+
+.obCampusPhotoThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.obCampusPhotoDelBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(15, 36, 31, 0.78);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.obCampusPhotoDelBtn:hover {
+  background: #c62828;
+}
+
+.obCampusPhotoCapInput {
+  padding: 6px 9px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+
+.obCampusPhotoAddTile {
+  min-height: 132px;
+  border: 1.5px dashed #b9d9ca;
+  border-radius: 12px;
+  background: #f6fbf8;
+  color: #087b5b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.obCampusPhotoAddTile:hover {
+  border-color: #087b5b;
+  background: #eaf7f0;
+}
+
+.obCampusPhotoAddTile strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f382d;
+}
+
+.obCampusPhotoAddTile small {
+  font-size: 11px;
+  color: #5c766d;
+}
+
+.obClubChipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.obClubChip {
+  font-size: 12.4px;
+  padding: 7px 12px;
+}
+
+.obClubCustomAddRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.obClubCustomAddRow .obInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.obReviewPhotoStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.obReviewPhotoTile {
+  border: 1px solid #dcebe3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7fbf9;
+}
+
+.obReviewPhotoTile img {
+  width: 100%;
+  height: 74px;
+  object-fit: cover;
+  display: block;
+}
+
+.obReviewPhotoTile span {
+  display: block;
+  padding: 4px 7px;
+  font-size: 11px;
+  color: #365249;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 680px) {
+  .obCampusPhotoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obClubCustomAddRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 @media (max-width: 960px) {
-  .obBlockGrid.obSectorGrid3 {
+  .obBlockGrid.obSectorGrid3,
+  .obBlockGrid.obInPanelSectorGrid.obSectorGrid3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .obBlockGrid.obUniSectorGrid2,
-  .obBlockGrid.obSectorGrid3 {
+  .obBlockGrid.obSectorGrid3,
+  .obBlockGrid.obInPanelSectorGrid.obUniSectorGrid2,
+  .obBlockGrid.obInPanelSectorGrid.obSectorGrid3 {
     grid-template-columns: 1fr;
   }
-  .obUniDropStageCard {
+  .obUniDropStageCard,
+  .obUniDropStageCard.obInPanelDropStage {
     padding: 18px 16px;
   }
   .obStreamCustomAddRow {
