@@ -63,6 +63,9 @@ const REG_FLOW_ICON_PATHS = {
   'search': '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
   'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
   'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  'whatsapp': '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  'facebook': '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   'bd-flag': '<rect x="1" y="4" width="22" height="16" rx="2.5" fill="#006a4e" stroke="none"/><circle cx="10.5" cy="12" r="4.5" fill="#f42a41" stroke="none"/>'
 };
 
@@ -72,6 +75,8 @@ const REG_INST_ICON_MAP = {
   'College': 'graduation-cap',
   'University': 'landmark',
   'Coaching': 'target',
+  'CoachingTraining': 'target',
+  'Technical': 'cog',
   'Others': 'layout-grid',
   'Kindergarten': 'palette',
   'Polytechnic': 'cog',
@@ -355,7 +360,15 @@ function bnTeacherModule(m) { return isEn() ? (m || '') : (BN_TEACHER_MODULE_MAP
 function bnSidebarGroup(g) { return isEn() ? (g || '') : (BN_SIDEBAR_GROUP_MAP[g] || g || ''); }
 function bnDay(d) { return isEn() ? (d || '') : (BN_DAY_MAP[d] || d || ''); }
 function bnNoticeCat(c) { return isEn() ? (c === 'All' ? EN_ALL_LABELS.noticeCat : (c || '')) : (BN_NOTICE_CAT_MAP[c] || c || ''); }
-function bnDegree(d) { return isEn() ? (d || '') : (BN_DEGREE_MAP[d] || d || ''); }
+const EN_DEGREE_MAP = {
+  undergraduate: 'Undergraduate',
+  postgraduate: 'Postgraduate',
+  phd: 'PhD',
+  Bachelor: 'Bachelor',
+  Masters: 'Masters',
+  PhD: 'PhD'
+};
+function bnDegree(d) { return isEn() ? (EN_DEGREE_MAP[d] || d || '') : (BN_DEGREE_MAP[d] || d || ''); }
 function bnSys(s) { return isEn() ? (s || '') : (BN_SYS_MAP[s] || s || ''); }
 function toBnDigits(val) {
   if (isEn()) return toEnDigits(val);
@@ -2572,7 +2585,700 @@ const BN_TO_EN_EXACT = {
   'নিবন্ধন জমা দিতে তথ্যের সত্যতা ঘোষণা চেকবক্সে টিক দিন।': 'Please check the declaration box to submit registration.',
   'প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!': 'Institution submitted as Pending / Unverified for admin verification!',
   'আপনার প্রোফাইল সফলভাবে তৈরি হয়েছে!': 'Your profile has been created successfully!',
-  'ডেমো রিসেট': 'Demo reset'
+  'ডেমো রিসেট': 'Demo reset',
+
+  // 6-Category Bangladesh Taxonomy & Step 1 Governance / Gender Labels
+  'কারিগরি ও পলিটেকনিক': 'Technical & Polytechnic',
+  'কোচিং ও প্রশিক্ষণ কেন্দ্র': 'Coaching & Training Center',
+  '৮টি ধরন': '8 Types',
+  '১০টি ধরন': '10 Types',
+  '৭টি ধরন': '7 Types',
+  '৫টি ধরন': '5 Types',
+  'সাব-ক্যাটাগরি দেখুন →': 'View Sub-Categories →',
+  'প্রধান ক্যাটাগরিতে ফিরুন': 'Back to Main Categories',
+  '← প্রধান ক্যাটাগরিতে ফিরুন': '← Back to Main Categories',
+  'আপনার প্রতিষ্ঠানের মূল ক্যাটাগরি নির্বাচন করুন': 'Select Your Institution Main Category',
+  'পরিচালনা / মালিকানার ধরন': 'Governance / Ownership Type',
+  'শিক্ষার্থী / ক্যাম্পাস ধরন': 'Student / Campus Type',
+  'শিক্ষার্থী ধরন': 'Student Type',
+  'বালক / বালিকা / সহশিক্ষা': 'Boys / Girls / Co-Ed',
+  'সহশিক্ষা (Co-Ed)': 'Co-Education (Co-Ed)',
+  'শুধু বালক (Boys)': 'Boys Only',
+  'শুধু বালিকা / মহিলা (Girls / Women\'s)': 'Girls / Women\'s Only',
+  'স্বায়ত্তশাসিত / বিশেষায়িত': 'Autonomous / Specialized',
+  'আন্তর্জাতিক': 'International',
+  'এমপিওভুক্ত': 'MPO Listed',
+  'বেসরকারি / কওমি বোর্ড': 'Private / Qawmi Board',
+  'স্বায়ত্তশাসিত / ওয়াকফ': 'Autonomous / Waqf',
+  'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অনুমোদন': 'Islamic Arabic University (IAU) Approval',
+  'বেফাক / আল-হাইআতুল উলয়া নিবন্ধন': 'Befaq / Al-Haiatul Ulya Registration',
+  'বিএমডিসি / বিএনএমসি অনুমোদন': 'BMDC / BNMC Accreditation',
+  'এনএসডিএ (NSDA) নিবন্ধন': 'NSDA Registration',
+  'মাদ্রাসার ধরন নির্বাচন করুন': 'Select Madrasah Type',
+  'কারিগরি বা পলিটেকনিকের ধরন নির্বাচন করুন': 'Select Technical or Polytechnic Type',
+  'কোচিং বা প্রশিক্ষণ কেন্দ্রের ধরন নির্বাচন করুন': 'Select Coaching or Training Center Type',
+  'ক্যাম্পাসের সুযোগ-সুবিধাসমূহ (মাল্টিপল ড্রপডাউন)': 'Campus Facilities (Multi-Select Dropdown)',
+  'সম্পন্ন ✓': 'Done ✓',
+  'মালিকের তথ্য': 'Owner Information',
+  'সারসংক্ষেপ ও জমা': 'Summary & Submit',
+  'পরবর্তী: মালিকের তথ্য →': 'Next: Owner Information →',
+  'পরবর্তী: সারসংক্ষেপ ও জমা →': 'Next: Summary & Submit →',
+  'যাচাইয়ের জন্য চূড়ান্ত জমা দিন ✓': 'Submit for Verification ✓',
+  'মৌলিক তথ্য পরিবর্তন': 'Edit Basic Info',
+  'তথ্যের সত্যতা ঘোষণা ও চূড়ান্ত জমা': 'Declaration & Final Submission',
+  'সরকারি বিশ্ববিদ্যালয় (Public)': 'Public University',
+  'বেসরকারি বিশ্ববিদ্যালয় (Private)': 'Private University',
+  'সরকারি · স্বায়ত্তশাসিত': 'Public · Autonomous',
+  'বেসরকারি · আন্তর্জাতিক': 'Private · International',
+  'তালিকা দেখুন →': 'View List →',
+  '← সরকারি / বেসরকারি নির্বাচনে ফিরুন': '← Back to Public / Private Selection',
+  'সরকারি বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন': 'Select Public University Type',
+  'বেসরকারি বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন': 'Select Private University Type',
+  'সরকারি বিশ্ববিদ্যালয়ের তালিকা': 'Public University List',
+  'বেসরকারি বিশ্ববিদ্যালয়ের তালিকা': 'Private University List',
+  'পরবর্তী ধাপে যান →': 'Continue to Next Step →',
+  '৬টি ধরন': '6 Types',
+  '৪টি ধরন': '4 Types',
+  '৩টি ধরন': '3 Types',
+  '২টি ধরন': '2 Types',
+  'স্কুলের ক্যাটাগরি নির্বাচন করুন': 'Select School Category',
+  'কলেজের ক্যাটাগরি নির্বাচন করুন': 'Select College Category',
+  'মাদ্রাসার ধারা নির্বাচন করুন': 'Select Madrasah Stream',
+  'কারিগরি ও পলিটেকনিক ধারা নির্বাচন করুন': 'Select Technical & Polytechnic Stream',
+  'কোচিং বা প্রশিক্ষণ কেন্দ্রের ধারা নির্বাচন করুন': 'Select Coaching or Training Stream',
+  '← স্কুলের ক্যাটাগরিতে ফিরুন': '← Back to School Categories',
+  '← কলেজের ক্যাটাগরিতে ফিরুন': '← Back to College Categories',
+  '← মাদ্রাসার ধারায় ফিরুন': '← Back to Madrasah Streams',
+  '← কারিগরি ও পলিটেকনিক ধারায় ফিরুন': '← Back to Technical Streams',
+  '← কোচিং ও প্রশিক্ষণ ধারায় ফিরুন': '← Back to Coaching & Training Streams',
+  'কোচিং ও ভর্তি প্রস্তুতি ধারা': 'Coaching & Admission Stream',
+  'দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা': 'Skills & Vocational Training Stream',
+  'কোচিং সেন্টারের ধরন নির্বাচন করুন': 'Select Coaching Center Type',
+  'প্রশিক্ষণ কেন্দ্রের ধরন নির্বাচন করুন': 'Select Training Center Type',
+  'কোচিং সেন্টারের তালিকা': 'Coaching Center List',
+  'প্রশিক্ষণ কেন্দ্রের তালিকা': 'Training Center List',
+  'তালিকায় নেই? নতুন কোচিংয়ের ধরন তৈরি করুন': 'Not listed? Create a new Coaching type',
+  'তালিকায় নেই? নতুন প্রশিক্ষণ কেন্দ্রের ধরন তৈরি করুন': 'Not listed? Create a new Training Center type',
+  '+ তৈরি ও নির্বাচন করুন': '+ Create & Select',
+  'কাস্টম অপশন': 'Custom Option',
+  'মৌলিক তথ্য (প্রতিষ্ঠানের পরিচিতি)': 'Basic Information (About Institution)',
+  'প্রতিষ্ঠানের কভার ব্যানার আপলোড করুন (ঐচ্ছিক)': 'Upload Institution Cover Banner (Optional)',
+  'ব্যানার আপলোড': 'Upload Banner',
+  'ব্যানার পরিবর্তন': 'Change Banner',
+  'লোগো আপলোড করুন': 'Upload Logo',
+  'লোগো পরিবর্তন করুন': 'Change Logo',
+  'প্রতিষ্ঠান সম্পর্কে বিবরণ (Description)': 'About / Description',
+  'প্রতিষ্ঠান সম্পর্কে বিবরণ': 'About Institution',
+  '১. মৌলিক তথ্য ও পরিচিতি': '1. Basic Information & Identity',
+  'লোগো ও ব্যানার': 'Logo & Banner',
+
+  // ── 6-Category Unified 3-Level Chooser (L1, L2, L3) ──
+  'প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ': 'Main Institution Categories',
+  'কিন্ডারগার্টেন, প্রাথমিক, নিম্ন মাধ্যমিক, উচ্চ বিদ্যালয়, স্কুল অ্যান্ড কলেজ, ইংলিশ মিডিয়াম ও ইনক্লুসিভ স্কুল।': 'Kindergarten, Primary, Junior High, High School, School & College, English Medium, and Inclusive schools.',
+  'উচ্চ মাধ্যমিক (এইচএসসি), ডিগ্রি, অনার্স-মাস্টার্স, ক্যাডেট, মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন ও টিটিসি কলেজ।': 'Higher Secondary (HSC), Degree, Honours-Masters, Cadet, Medical, Nursing, Engineering, Law, and TTC colleges.',
+  'ইউজিসি অনুমোদিত সরকারি (সাধারণ, প্রকৌশল, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল, বিশেষায়িত) এবং বেসরকারি ও আন্তর্জাতিক।': 'UGC-approved Public (General, Engineering, Science & Tech, Agricultural, Medical, Specialized), Private, and International universities.',
+  'আলিয়া (ইবতেদায়ী, দাখিল, আলিম, ফাজিল ও কামিল — BMEB/IAU) এবং কওমি ও হিফজুল কুরআন (বেফাক/হাইআতুল উলয়া)।': 'Alia (Ebtedayee, Dakhil, Alim, Fazil & Kamil — BMEB/IAU) and Qawmi & Hifzul Quran (Befaq/Al-Haiatul Ulya).',
+  'পলিটেকনিক, টেক্সটাইল ও মনোটেকনিক, টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC), বিএমটি এবং কৃষি/ম্যাটস/আইএইচটি (BTEB)।': 'Polytechnic, Textile & Monotechnic, Technical School & College (TSC), BMT, and Agriculture/MATS/IHT (BTEB).',
+  'একাডেমিক ও ভর্তি কোচিং, বিসিএস/চাকরি, IELTS/ভাষা, আইটি-ফ্রিল্যান্সিং, টিটিসি/NSDA অথবা নিজের মতো কাস্টম ধরন।': 'Academic & Admission Coaching, BCS/Job, IELTS/Language, IT-Freelancing, TTC/NSDA, or create your own custom type.',
+  'ভর্তির সময়সূচি, বিস্তারিত ফি কাঠামো ও পূর্ণ পরিচালনা কার্যক্রম অনুমোদনের পর': 'Admission schedules, detailed fee structures, and full operational controls can be configured from the',
+  'অ্যাডমিন ড্যাশবোর্ড': 'Admin Dashboard',
+  'থেকে কনফিগার করা যাবে।': 'after approval.',
+  'নিচের ড্রপডাউন তালিকা থেকে আপনার প্রতিষ্ঠানের সঠিক ধরন নির্বাচন করে পরবর্তী ধাপে এগিয়ে যান।': 'Select your exact institution type from the dropdown list below to proceed to the next step.',
+  'ড্রপডাউন তালিকা থেকে আপনার প্রতিষ্ঠানের ধরন নির্বাচন করুন...': 'Select your institution type from the dropdown list...',
+
+  // School L2/L3
+  'স্কুল শিক্ষা ধারা (প্রাক-প্রাথমিক – মাধ্যমিক / ১২শ)': 'School Education Stream (Pre-Primary – Secondary / Class 12)',
+  'প্রথমে আপনার স্কুলের মূল ধারা বা ক্যাটাগরি বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে সঠিক স্কুলের ধরন নির্বাচন করুন।': 'First select your school category — then choose the exact school type from the dropdown list inside.',
+  'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়': 'Pre-Primary & Primary School',
+  'প্রাক-প্রাথমিক, কিন্ডারগার্টেন, মন্টেসরি এবং প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়ের (MoPME) সরকারি ও বেসরকারি প্রাথমিক বিদ্যালয়।': 'Pre-Primary, Kindergarten, Montessori, and MoPME government & private primary schools.',
+  'প্লে–৫ম শ্রেণি · MoPME': 'Play–Class 5 · MoPME',
+  'প্লে–৫ম শ্রেণি': 'Play–Class 5',
+  'মাধ্যমিক ও সমন্বিত বিদ্যালয়': 'Secondary & Combined School',
+  'নিম্ন মাধ্যমিক, মাধ্যমিক/উচ্চ বিদ্যালয় (SSC), সমন্বিত প্রাথমিক-মাধ্যমিক এবং স্কুল অ্যান্ড কলেজ (SSC ও HSC)।': 'Junior High, Secondary/High School (SSC), Combined Primary-Secondary, and School & College (SSC & HSC).',
+  '৬ষ্ঠ–১০ম / ১২শ · SSC + HSC': 'Class 6–10 / 12 · SSC + HSC',
+  '৬ষ্ঠ–৮ম শ্রেণি': 'Class 6–8',
+  '৬ষ্ঠ–১০ম শ্রেণি · SSC': 'Class 6–10 · SSC',
+  '১ম–১২শ · SSC + HSC': 'Class 1–12 · SSC + HSC',
+  'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়': 'International & Specialized School',
+  'ক্যামব্রিজ (CAIE), এডএক্সেল ও আইবি (IB) ইংলিশ মিডিয়াম এবং বিশেষ চাহিদাসম্পন্ন ও ইনক্লুসিভ বিদ্যালয়।': 'Cambridge (CAIE), Edexcel & IB English Medium, and special-needs & inclusive schools.',
+  'O/A-Level · IB · ইনক্লুসিভ': 'O/A-Level · IB · Inclusive',
+  'কিন্ডারগার্টেন, প্রাথমিক বিদ্যালয় খুঁজুন...': 'Search kindergarten, primary school...',
+  'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়ের তালিকা': 'Pre-Primary & Primary Schools List',
+  'প্রাক-প্রাথমিক ও প্রাথমিক শিক্ষা ধারা': 'Pre-Primary & Primary Education Stream',
+  'প্রাক-প্রাথমিক ও প্রাথমিক স্কুলের ধরন নির্বাচন করুন': 'Select Pre-Primary or Primary School Type',
+  'প্রাক-প্রাথমিক ও কিন্ডারগার্টেন (Kindergarten)': 'Pre-Primary & Kindergarten',
+  'প্রাক-প্রাথমিক ও কিন্ডারগার্টেন — প্লে-গ্রুপ, নার্সারি, কেজি থেকে ৫ম শ্রেণি ও মন্টেসরি ভিত্তিমূলক শিক্ষা।': 'Pre-Primary & Kindergarten — Playgroup, Nursery, KG to Class 5 & Montessori foundational learning.',
+  'প্রাথমিক বিদ্যালয় (Primary School)': 'Primary School',
+  'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয় (MoPME) ও এনসিটিবি পাঠ্যক্রমের সরকারি ও বেসরকারি প্রাথমিক বিদ্যালয়।': 'Government & private primary schools under MoPME and NCTB curriculum.',
+  'নিম্ন মাধ্যমিক, হাই স্কুল, স্কুল অ্যান্ড কলেজ খুঁজুন...': 'Search junior high, high school, school & college...',
+  'মাধ্যমিক ও সমন্বিত বিদ্যালয়ের তালিকা': 'Secondary & Combined Schools List',
+  'মাধ্যমিক ও সমন্বিত বিদ্যালয় ধারা': 'Secondary & Combined School Stream',
+  'মাধ্যমিক ও সমন্বিত স্কুলের ধরন নির্বাচন করুন': 'Select Secondary or Combined School Type',
+  'নিম্ন মাধ্যমিক বিদ্যালয় (Junior High)': 'Junior High School',
+  'সাধারণ শিক্ষা বোর্ড ও এনসিটিবি অনুমোদিত নিম্ন মাধ্যমিক বা জুনিয়র হাই স্কুল (৬ষ্ঠ থেকে ৮ম শ্রেণি)।': 'General Education Board & NCTB-approved junior high school (Class 6 to Class 8).',
+  'মাধ্যমিক / উচ্চ বিদ্যালয় (High School)': 'Secondary / High School',
+  'সাধারণ শিক্ষা বোর্ডের মাধ্যমিক উচ্চ বিদ্যালয় (৬ষ্ঠ থেকে ১০ম শ্রেণি — এসএসসি বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক)।': 'General Education Board high school (Class 6 to Class 10 — SSC Science, Business Studies & Humanities).',
+  'সমন্বিত প্রাথমিক ও মাধ্যমিক স্কুল': 'Combined Primary & Secondary School',
+  '১ম থেকে ১০ম শ্রেণি (এসএসসি) পর্যন্ত এনসিটিবি বাংলা মাধ্যম বা ইংলিশ ভার্সন সমন্বিত পূর্ণাঙ্গ বিদ্যালয়।': 'Full combined Class 1 to Class 10 (SSC) school following NCTB Bangla Medium or English Version.',
+  'স্কুল অ্যান্ড কলেজ (School & College)': 'School & College',
+  'একই ক্যাম্পাসে প্রাথমিক/মাধ্যমিক (এসএসসি) এবং উচ্চ মাধ্যমিক (এইচএসসি) সমন্বিত শিক্ষা প্রতিষ্ঠান।': 'Integrated primary/secondary (SSC) and higher secondary (HSC) institution on the same campus.',
+  'ইংলিশ মিডিয়াম, ক্যামব্রিজ, ইনক্লুসিভ খুঁজুন...': 'Search English medium, Cambridge, inclusive...',
+  'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়ের তালিকা': 'International & Specialized Schools List',
+  'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয় ধারা': 'International & Specialized School Stream',
+  'আন্তর্জাতিক বা বিশেষায়িত স্কুলের ধরন নির্বাচন করুন': 'Select International or Specialized School Type',
+  'ইংলিশ মিডিয়াম ও আন্তর্জাতিক স্কুল': 'English Medium & International School',
+  'ক্যামব্রিজ (CAIE), পিয়ারসন এডএক্সেল ও আইবি (IB) পাঠ্যক্রমের ইংলিশ মিডিয়াম ও আন্তর্জাতিক বিদ্যালয়।': 'Cambridge (CAIE), Pearson Edexcel, and IB curriculum English Medium & International schools.',
+  'বিশেষ চাহিদাসম্পন্ন / ইনক্লুসিভ স্কুল': 'Special Needs / Inclusive School',
+  'প্রাক-প্রাথমিক–মাধ্যমিক': 'Pre-Primary–Secondary',
+  'অটিজম, নিউরো-ডেভেলপমেন্টাল ও বিশেষ চাহিদাসম্পন্ন শিক্ষার্থীদের জন্য ইনক্লুসিভ ও বিশেষ শিক্ষা বিদ্যালয়।': 'Inclusive and special-education school for autism, neuro-developmental, and special-needs learners.',
+
+  // College L2/L3
+  'কলেজ ও পেশাগত শিক্ষা ধারা (HSC, স্নাতক ও স্নাতকোত্তর)': 'College & Professional Education Stream (HSC, Bachelor & Masters)',
+  'প্রথমে সাধারণ/উচ্চ মাধ্যমিক অথবা বিশেষায়িত/পেশাগত কলেজ বেছে নিন — এরপর ভেতরের ড্রপডাউন থেকে সঠিক কলেজের ধরন নির্বাচন করুন।': 'First select General/HSC or Specialized/Professional College — then pick the exact type from the dropdown inside.',
+  'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ': 'General, HSC & University College',
+  'উচ্চ মাধ্যমিক (HSC), ডিগ্রি (পাস), অনার্স ও মাস্টার্স বিশ্ববিদ্যালয় কলেজ এবং ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ।': 'Higher Secondary (HSC), Degree (Pass), Honours & Masters University Colleges, and Cadet & Cantonment Public Colleges.',
+  'HSC · ডিগ্রি · অনার্স · ক্যাডেট': 'HSC · Degree · Honours · Cadet',
+  'বিশেষায়িত ও পেশাগত কলেজ': 'Specialized & Professional College',
+  'মেডিকেল ও ডেন্টাল, নার্সিং ও হেলথ, ইঞ্জিনিয়ারিং ও টেক্সটাইল, আইন কলেজ, টিটিসি এবং কৃষি/গার্হস্থ্য/চারুকলা কলেজ।': 'Medical & Dental, Nursing & Health, Engineering & Textile, Law, TTC, and Agriculture/Home Economics/Fine Arts colleges.',
+  'মেডিকেল · ইঞ্জিনিয়ারিং · আইন · টিটিসি': 'Medical · Engineering · Law · TTC',
+  'HSC, ডিগ্রি, অনার্স, ক্যাডেট কলেজ খুঁজুন...': 'Search HSC, Degree, Honours, Cadet college...',
+  'সাধারণ ও বিশ্ববিদ্যালয় কলেজের তালিকা': 'General & University Colleges List',
+  'সাধারণ ও উচ্চ মাধ্যমিক কলেজ ধারা': 'General & Higher Secondary College Stream',
+  'সাধারণ, এইচএসসি বা বিশ্ববিদ্যালয় কলেজ নির্বাচন করুন': 'Select General, HSC or University College',
+  'উচ্চ মাধ্যমিক কলেজ (HSC College)': 'Higher Secondary College (HSC College)',
+  'একাদশ–দ্বাদশ · HSC': 'Class 11–12 · HSC',
+  'আঞ্চলিক সাধারণ শিক্ষা বোর্ডের অধীন উচ্চ মাধ্যমিক কলেজ (বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক শাখা)।': 'Higher secondary college under regional Education Boards (Science, Business Studies & Humanities).',
+  'ডিগ্রি (পাস) কলেজ': 'Degree (Pass) College',
+  'HSC + ৩ বছর ডিগ্রি পাস': 'HSC + 3-Year Degree Pass',
+  'শিক্ষা বোর্ড ও জাতীয় বিশ্ববিদ্যালয় (NU) অধিভুক্ত এইচএসসি এবং ৩ বছর মেয়াদি বি.এ., বি.এস.এস., বি.বি.এস., বি.এস.সি. কলেজ।': 'Education Board & National University (NU) affiliated HSC and 3-year B.A., B.S.S., B.B.S., B.Sc. college.',
+  'অনার্স ও মাস্টার্স কলেজ (University College)': 'Honours & Masters College (University College)',
+  '৪ বছর অনার্স ও মাস্টার্স': '4-Year Honours & Masters',
+  'জাতীয় বিশ্ববিদ্যালয় (NU) বা ঢাকা বিশ্ববিদ্যালয় অধিভুক্ত পূর্ণাঙ্গ অনার্স ও মাস্টার্স কলেজ।': 'Full Honours & Masters college affiliated with National University (NU) or University of Dhaka.',
+  'ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ': 'Cadet & Cantonment Public College',
+  '৭ম–১২শ / ১ম–১২শ': 'Class 7–12 / Class 1–12',
+  'বাংলাদেশ সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত আবাসিক ক্যাডেট কলেজ ও ক্যান্টনমেন্ট পাবলিক কলেজ।': 'Residential Cadet College and Cantonment Public College operated under Bangladesh Army supervision.',
+  'মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন, টিটিসি খুঁজুন...': 'Search Medical, Nursing, Engineering, Law, TTC...',
+  'বিশেষায়িত ও পেশাগত কলেজের তালিকা': 'Specialized & Professional Colleges List',
+  'বিশেষায়িত ও পেশাগত কলেজ ধারা': 'Specialized & Professional College Stream',
+  'বিশেষায়িত বা পেশাগত কলেজের ধরন নির্বাচন করুন': 'Select Specialized or Professional College Type',
+  'মেডিকেল ও ডেন্টাল কলেজ': 'Medical & Dental College',
+  'বিএমডিসি অনুমোদিত ও মেডিকেল বিশ্ববিদ্যালয় অধিভুক্ত ৫ বছর মেয়াদি এমবিবিএস ও বিডিএস কলেজ।': 'BMDC-approved & Medical University-affiliated 5-year MBBS and BDS college.',
+  'নার্সিং ও হেলথ টেকনোলজি কলেজ': 'Nursing & Health Technology College',
+  'বিএনএমসি অনুমোদিত ৪ বছর মেয়াদি বি.এসসি. ইন নার্সিং, মিডওয়াইফারি ও হেলথ সায়েন্স কলেজ।': 'BNMC-approved 4-year B.Sc. in Nursing, Midwifery & Health Science college.',
+  'ইঞ্জিনিয়ারিং ও টেক্সটাইল কলেজ': 'Engineering & Textile College',
+  'ঢাকা, রাজশাহী, চট্টগ্রাম বিশ্ববিদ্যালয় বা বুটেক্স অধিভুক্ত ৪ বছর মেয়াদি বি.এসসি. ইঞ্জিনিয়ারিং ও টেক্সটাইল কলেজ।': '4-year B.Sc. Engineering & Textile college affiliated with DU, RU, CU, or BUTEX.',
+  'আইন কলেজ (Law College)': 'Law College',
+  'জাতীয় বিশ্ববিদ্যালয় ও বাংলাদেশ বার কাউন্সিল অনুমোদিত এলএল.বি. (পাস ও অনার্স) আইন কলেজ।': 'National University & Bangladesh Bar Council approved LL.B. (Pass & Honours) Law College.',
+  'টিচার্স ট্রেনিং ও শারীরিক শিক্ষা কলেজ (TTC)': 'Teachers Training & Physical Education College (TTC)',
+  'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত শিক্ষক প্রশিক্ষণ (টিটিসি — বি.এড., এম.এড.) ও শারীরিক শিক্ষা কলেজ।': 'National University affiliated Teachers Training (B.Ed., M.Ed.) & Physical Education college.',
+  'কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ': 'Agriculture, Home Economics & Fine Arts College',
+  'ঢাকা বিশ্ববিদ্যালয় বা জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ।': 'DU or NU affiliated Agriculture, Home Economics, and Fine Arts college.',
+
+  // University L2/L3
+  'বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন': 'Select University Type',
+  'উচ্চশিক্ষা ও বিশ্ববিদ্যালয় (UGC Bangladesh)': 'Higher Education & Universities (UGC Bangladesh)',
+  'প্রথমে সরকারি অথবা বেসরকারি নির্বাচন করুন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে আপনার বিশ্ববিদ্যালয়ের সঠিক ধরন বেছে নিন।': 'First select Public or Private — then choose your exact university category from the dropdown list inside.',
+  'ইউজিসি অনুমোদিত সরকারি সাধারণ, প্রকৌশল ও প্রযুক্তি, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল এবং বিশেষায়িত স্বায়ত্তশাসিত বিশ্ববিদ্যালয়।': 'UGC-approved Public General, Engineering & Tech, Science & Tech, Agricultural, Medical, and Specialized autonomous universities.',
+  'ইউজিসি অনুমোদিত বেসরকারি সাধারণ ও বহু-অনুষদ, প্রকৌশল ও প্রযুক্তি, বিশেষায়িত এবং আন্তর্জাতিক বিশ্ববিদ্যালয়।': 'UGC-approved Private General & Multi-Faculty, Engineering & Tech, Specialized, and International universities.',
+  'BUET, SUST, কৃষি, মেডিকেল, জাতীয় খুঁজুন...': 'Search BUET, SUST, Agricultural, Medical, National...',
+  'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)': 'Public & Autonomous Universities (UGC)',
+  'সরকারি সাধারণ বিশ্ববিদ্যালয় (Public General)': 'Public General University',
+  'সরকারি · ইউজিসি': 'Public · UGC',
+  'ঢাবি, রাবি, চবি, জাবি ও জবিসহ কলা, বিজ্ঞান, সামাজিক বিজ্ঞান, ব্যবসায় ও আইন অনুষদভিত্তিক সরকারি বিশ্ববিদ্যালয়।': 'Multi-faculty public universities including DU, RU, CU, JU & JnU across Arts, Science, Social Sciences, Business & Law.',
+  'প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Engineering)': 'Engineering & Technology University',
+  'বুয়েট, চুয়েট, রুয়েট, কুয়েট ও ডুয়েটসহ বিশেষায়িত প্রকৌশল, স্থাপত্য ও নগর পরিকল্পনা বিশ্ববিদ্যালয়।': 'Specialized engineering, architecture & urban planning universities including BUET, CUET, RUET, KUET & DUET.',
+  'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (Science & Tech)': 'Science & Technology University',
+  'শাবিপ্রবি, যবিপ্রবি, মাভাবিপ্রবি ও হাবিপ্রবিসহ ফলিত বিজ্ঞান, ইঞ্জিনিয়ারিং ও আইটি-কেন্দ্রিক বিশ্ববিদ্যালয়।': 'Applied science, engineering & IT-focused universities including SUST, JUST, MBSTU & HSTU.',
+  'কৃষি ও ভেটেরিনারি বিশ্ববিদ্যালয় (Agricultural)': 'Agricultural & Veterinary University',
+  'বাকৃবি, শেকৃবি ও সিভাসুসহ কৃষি, মৎস্য, পশুচিকিৎসা (DVM) ও কৃষি প্রকৌশল বিশ্ববিদ্যালয়।': 'Agriculture, fisheries, veterinary medicine (DVM) & agricultural engineering universities including BAU, SAU & CVASU.',
+  'মেডিকেল বিশ্ববিদ্যালয় (Medical)': 'Medical University',
+  'বিএসএমএমইউ, চট্টগ্রাম, রাজশাহী ও সিলেট মেডিকেল বিশ্ববিদ্যালয় — উচ্চতর চিকিৎসা শিক্ষা ও গবেষণা।': 'BSMMU, Chattogram, Rajshahi & Sylhet Medical Universities — postgraduate medical education & research.',
+  'বিশেষায়িত সরকারি বিশ্ববিদ্যালয় (Specialized)': 'Specialized Public University',
+  'টেক্সটাইল, মেরিটাইম, এভিয়েশন, ডিজিটাল এবং অধিভুক্তিকারী/দূরশিক্ষণ বিশ্ববিদ্যালয় (জাতীয়, উন্মুক্ত ও ইসলামী আরবি)।': 'Textile, Maritime, Aviation, Digital, and affiliating/open universities (National, Open & Islamic Arabic University).',
+  'NSU, AUST, বিশেষায়িত, আন্তর্জাতিক খুঁজুন...': 'Search NSU, AUST, Specialized, International...',
+  'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)': 'Private & International Universities (UGC)',
+  'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয় (Private General)': 'Private General & Multi-Faculty University',
+  'ইউজিসি অনুমোদিত বহু-অনুষদভিত্তিক বেসরকারি বিশ্ববিদ্যালয় — ব্যবসায়, প্রকৌশল, আইন, ফার্মেসি, বিজ্ঞান ও কলা।': 'UGC-approved multi-faculty private universities across Business, Engineering, Law, Pharmacy, Science & Arts.',
+  'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Private Engg & Tech)': 'Private Engineering & Technology University',
+  'ইউজিসি অনুমোদিত প্রকৌশল, কম্পিউটার সায়েন্স, স্থাপত্য ও প্রযুক্তি-কেন্দ্রিক বেসরকারি বিশ্ববিদ্যালয়।': 'UGC-approved engineering, computer science, architecture & tech-focused private universities.',
+  'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয় (Private Specialized)': 'Private Specialized University',
+  'ফ্যাশন / টেক্সটাইল / কৃষি / ইসলামি': 'Fashion / Textile / Agriculture / Islamic',
+  'ফ্যাশন ও টেক্সটাইল (BUFT), কৃষি, ইসলামি ও বিশেষায়িত বিষয়ভিত্তিক ইউজিসি অনুমোদিত বেসরকারি বিশ্ববিদ্যালয়।': 'UGC-approved specialized private universities in Fashion & Textile (BUFT), Agriculture, Islamic studies, and niche fields.',
+  'আন্তর্জাতিক বিশ্ববিদ্যালয় (International)': 'International University',
+  'আন্তর্জাতিক সনদ ও আন্তঃরাষ্ট্রীয় ব্যবস্থাপনায় পরিচালিত উচ্চশিক্ষা বিশ্ববিদ্যালয়।': 'International charter and inter-governmental higher education universities.',
+
+  // Madrasah L2/L3
+  'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)': 'Madrasah Education Stream (Alia & Qawmi)',
+  'প্রথমে আলিয়া অথবা কওমি ও হিফজ মাদ্রাসা ধারা বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে সঠিক স্তর নির্বাচন করুন।': 'First select Alia or Qawmi & Hifz Madrasah stream — then choose the exact level from the dropdown inside.',
+  'আলিয়া মাদ্রাসা ধারা': 'Alia Madrasah Stream',
+  'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) ও ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অধিভুক্ত ইবতেদায়ী, দাখিল, আলিম, ফাজিল ও কামিল মাদ্রাসা।': 'BMEB & Islamic Arabic University (IAU) affiliated Ebtedayee, Dakhil, Alim, Fazil & Kamil madrasahs.',
+  'BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়': 'BMEB & Islamic Arabic University',
+  'কওমি ও হিফজ মাদ্রাসা ধারা': 'Qawmi & Hifz Madrasah Stream',
+  'নূরানী, মক্তব, ৩০ পারা হিফজুল কুরআন এবং বেফাক ও আল-হাইআতুল উলয়া অধিভুক্ত কওমি কিতাব ও দাওরায়ে হাদীস (জামিয়া)।': 'Noorani, Maktab, 30-Para Hifzul Quran, and Befaq & Al-Haiatul Ulya affiliated Qawmi Kitab & Dawra-e-Hadith (Jamia).',
+  'বেফাক ও আল-হাইআতুল উলয়া': 'Befaq & Al-Haiatul Ulya',
+  'ইবতেদায়ী, দাখিল, আলিম, ফাজিল, কামিল খুঁজুন...': 'Search Ebtedayee, Dakhil, Alim, Fazil, Kamil...',
+  'আলিয়া মাদ্রাসার তালিকা': 'Alia Madrasahs List',
+  'আলিয়া মাদ্রাসা শিক্ষা ধারা (BMEB / IAU)': 'Alia Madrasah Education Stream (BMEB / IAU)',
+  'আলিয়া মাদ্রাসার স্তর নির্বাচন করুন': 'Select Alia Madrasah Level',
+  'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা (Ebtedayee)': 'Independent Ebtedayee Madrasah',
+  '১ম–৫ম · প্রাথমিক সমমান': 'Class 1–5 · Primary Equivalent',
+  'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) অনুমোদিত প্রাথমিক স্তরের স্বতন্ত্র ইবতেদায়ী মাদ্রাসা।': 'Primary-level independent Ebtedayee madrasah approved by Bangladesh Madrasah Education Board (BMEB).',
+  'দাখিল মাদ্রাসা (Dakhil)': 'Dakhil Madrasah',
+  '১ম/৬ষ্ঠ–১০ম · SSC সমমান': 'Class 1/6–10 · SSC Equivalent',
+  'BMEB অধিভুক্ত মাধ্যমিক (এসএসসি সমমান) স্তরের দাখিল মাদ্রাসা — সাধারণ, বিজ্ঞান ও মুজাব্বিদ বিভাগ।': 'BMEB-affiliated secondary (SSC equivalent) Dakhil madrasah — General, Science & Mujabbid groups.',
+  'আলিম মাদ্রাসা (Alim)': 'Alim Madrasah',
+  'দাখিল–১২শ · HSC সমমান': 'Dakhil–Class 12 · HSC Equivalent',
+  'BMEB অধিভুক্ত উচ্চ মাধ্যমিক (এইচএসসি সমমান) স্তরের আলিম মাদ্রাসা।': 'BMEB-affiliated higher secondary (HSC equivalent) Alim madrasah.',
+  'ফাজিল (স্নাতক) মাদ্রাসা': 'Fazil (Bachelor) Madrasah',
+  'ডিগ্রি/অনার্স সমমান · IAU': 'Degree/Honours Equivalent · IAU',
+  'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB অধিভুক্ত আলিম এবং ৩ বছর পাস / ৪ বছর অনার্স ফাজিল মাদ্রাসা।': 'IAU & BMEB affiliated Alim and 3-year Pass / 4-year Honours Fazil madrasah.',
+  'কামিল (স্নাতকোত্তর) মাদ্রাসা': 'Kamil (Masters) Madrasah',
+  'মাস্টার্স সমমান · IAU': 'Masters Equivalent · IAU',
+  'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অধিভুক্ত সর্বোচ্চ স্তরের মাদ্রাসা — কামিল হাদিস, তাফসির, ফিকহ ও আদব।': 'Highest-level IAU-affiliated madrasah — Kamil in Hadith, Tafsir, Fiqh & Adab.',
+  'নূরানী, হিফজ, দাওরায়ে হাদীস, জামিয়া খুঁজুন...': 'Search Noorani, Hifz, Dawra-e-Hadith, Jamia...',
+  'কওমি ও হিফজ মাদ্রাসার তালিকা': 'Qawmi & Hifz Madrasahs List',
+  'কওমি ও হিফজুল কুরআন ধারা': 'Qawmi & Hifzul Quran Stream',
+  'কওমি বা হিফজ মাদ্রাসার ধরন নির্বাচন করুন': 'Select Qawmi or Hifz Madrasah Type',
+  'নূরানী, মক্তব ও হিফজুল কুরআন মাদ্রাসা': 'Noorani, Maktab & Hifzul Quran Madrasah',
+  'নূরানী, নাজেরা ও ৩০ পারা হিফজ': 'Noorani, Nazera & 30-Para Hifz',
+  'নূরানী তালিমুল কুরআন বোর্ড ও বেফাক অধিভুক্ত প্রাক-প্রাথমিক নূরানী, নাজেরা ও ৩০ পারা হিফজ মাদ্রাসা।': 'Pre-primary Noorani, Nazera & 30-Para Hifz madrasah under Noorani Talimul Quran Board & Befaq.',
+  'কওমি কিতাব ও দাওরায়ে হাদীস (জামিয়া)': 'Qawmi Kitab & Dawra-e-Hadith (Jamia)',
+  'মাস্টার্স সমমান · হাইআতুল উলয়া': 'Masters Equivalent · Al-Haiatul Ulya',
+  'ইবতিদাইয়্যাহ থেকে ফযীলত ও তাকমীল (দাওরায়ে হাদীস — ২০১৮ আইন অনুযায়ী মাস্টার্স সমমান) পূর্ণাঙ্গ কওমি জামিয়া।': 'Full Qawmi Jamia from Ibtidaiyyah through Fazilat & Takmil (Dawra-e-Hadith — Masters equivalent under 2018 Act).',
+
+  // Technical & Vocational L2/L3
+  'কারিগরি ও বৃত্তিমূলক শিক্ষা ধারা (BTEB / TVET)': 'Technical & Vocational Education Stream (BTEB / TVET)',
+  'প্রথমে ডিপ্লোমা/পলিটেকনিক অথবা ভোকেশনাল/বিএমটি ধারা বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে প্রতিষ্ঠানের ধরন নির্বাচন করুন।': 'First select Diploma/Polytechnic or Vocational/BMT stream — then choose the institution type from the dropdown inside.',
+  'পলিটেকনিক, মনোটেকনিক ও ডিপ্লোমা': 'Polytechnic, Monotechnic & Diploma',
+  '৪ বছর মেয়াদি ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পলিটেকনিক, টেক্সটাইল/মেরিন মনোটেকনিক এবং কৃষি/ম্যাটস/আইএইচটি ইনস্টিটিউট।': '4-year Diploma-in-Engineering polytechnics, Textile/Marine monotechnics, and Agriculture/MATS/IHT institutes.',
+  '৪ বছর ডিপ্লোমা · BTEB': '4-Year Diploma · BTEB',
+  'ভোকেশনাল ও বিএমটি (TSC / BMT)': 'Vocational & BMT (TSC / BMT)',
+  'কারিগরি শিক্ষা অধিদপ্তর (DTE) ও BTEB অধিভুক্ত টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC) এবং এইচএসসি বিএমটি ও ভোকেশনাল কলেজ।': 'DTE & BTEB affiliated Technical School & College (TSC), HSC BMT, and Vocational colleges.',
+  'SSC/HSC ভোকেশনাল · BMT': 'SSC/HSC Vocational · BMT',
+  'পলিটেকনিক, টেক্সটাইল, মেরিন, কৃষি, ম্যাটস খুঁজুন...': 'Search Polytechnic, Textile, Marine, Agriculture, MATS...',
+  'পলিটেকনিক ও ডিপ্লোমা ইনস্টিটিউটের তালিকা': 'Polytechnic & Diploma Institutes List',
+  'ডিপ্লোমা ইঞ্জিনিয়ারিং ও মনোটেকনিক ধারা (BTEB)': 'Diploma Engineering & Monotechnic Stream (BTEB)',
+  'পলিটেকনিক বা ডিপ্লোমা ইনস্টিটিউট নির্বাচন করুন': 'Select Polytechnic or Diploma Institute',
+  'পলিটেকনিক ইনস্টিটিউট (Polytechnic)': 'Polytechnic Institute',
+  'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB) অধিভুক্ত ৪ বছর (৮ সেমিস্টার) ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং ইনস্টিটিউট।': 'BTEB-affiliated 4-year (8-semester) Diploma-in-Engineering institute.',
+  'টেক্সটাইল, মেরিন ও মনোটেকনিক ইনস্টিটিউট': 'Textile, Marine & Monotechnic Institute',
+  'টেক্সটাইল / মেরিন / সিরামিক': 'Textile / Marine / Ceramic',
+  'বিশেষায়িত ৪ বছর মেয়াদি ডিপ্লোমা — টেক্সটাইল, মেরিন, শিপবিল্ডিং, সার্ভেয়িং, সিরামিক ও গ্রাফিক আর্টস ইনস্টিটিউট।': 'Specialized 4-year diploma institutes in Textile, Marine, Shipbuilding, Surveying, Ceramics & Graphic Arts.',
+  'কৃষি, ম্যাটস ও হেলথ টেকনোলজি ইনস্টিটিউট': 'Agriculture, MATS & Health Technology Institute',
+  'ATI / MATS / IHT ডিপ্লোমা': 'ATI / MATS / IHT Diploma',
+  '৪ বছর মেয়াদি ডিপ্লোমা-ইন-অ্যাগ্রিকালচার (ATI) এবং ডিপ্লোমা ইন মেডিকেল ফ্যাকাল্টি ও হেলথ টেকনোলজি (MATS / IHT)।': '4-year Diploma-in-Agriculture (ATI) and Diploma in Medical Faculty & Health Technology (MATS / IHT).',
+  'TSC, ভোকেশনাল, বিএমটি, কমার্স খুঁজুন...': 'Search TSC, Vocational, BMT, Commerce...',
+  'ভোকেশনাল ও বিএমটি প্রতিষ্ঠানের তালিকা': 'Vocational & BMT Institutions List',
+  'ভোকেশনাল ও বিএমটি শিক্ষা ধারা (BTEB / DTE)': 'Vocational & BMT Education Stream (BTEB / DTE)',
+  'ভোকেশনাল বা বিএমটি প্রতিষ্ঠানের ধরন নির্বাচন করুন': 'Select Vocational or BMT Institution Type',
+  'টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC)': 'Technical School & College (TSC)',
+  'SSC/HSC ভোকেশনাল ও ডিপ্লোমা': 'SSC/HSC Vocational & Diploma',
+  'কারিগরি শিক্ষা অধিদপ্তর (DTE) ও BTEB অধিভুক্ত এসএসসি (ভোকেশনাল), এইচএসসি (ভোকেশনাল) ও ডিপ্লোমা প্রতিষ্ঠান।': 'DTE & BTEB affiliated SSC (Vocational), HSC (Vocational), and Diploma institution.',
+  'বিএমটি ও ভোকেশনাল কলেজ/ইনস্টিটিউট': 'BMT & Vocational College/Institute',
+  'HSC (BMT) / ডিপ্লোমা ইন কমার্স': 'HSC (BMT) / Diploma in Commerce',
+  'বিটিইবি অনুমোদিত এইচএসসি (বিজনেস ম্যানেজমেন্ট অ্যান্ড টেকনোলজি — BMT) ও ভোকেশনাল ইনস্টিটিউট।': 'BTEB-approved HSC (Business Management & Technology — BMT) and Vocational institute.',
+
+  // Coaching & Training L2/L3
+  'কোচিং ও দক্ষতা প্রশিক্ষণ ধারা (NSDA / BTEB RTO)': 'Coaching & Skills Training Stream (NSDA / BTEB RTO)',
+  'প্রথমে কোচিং ও ভর্তি প্রস্তুতি অথবা দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা বেছে নিন — ভেতরে ঢুকে তালিকা থেকে নির্বাচন বা নতুন ধরন তৈরি করতে পারবেন।': 'First select Coaching & Admission Prep or Skills & Vocational Training — inside, pick from the list or create a custom type.',
+  'এসএসসি/এইচএসসি একাডেমিক ও ভর্তি কোচিং, বিসিএস/ব্যাংক/চাকরি প্রস্তুতি এবং IELTS ও বিদেশি ভাষা শিক্ষা কেন্দ্র।': 'SSC/HSC Academic & Admission coaching, BCS/Bank/Job prep, and IELTS & foreign language centers.',
+  'একাডেমিক · ভর্তি · বিসিএস · ভাষা': 'Academic · Admission · BCS · Language',
+  'আইটি, সফটওয়্যার ও ফ্রিল্যান্সিং প্রশিক্ষণ কেন্দ্র এবং NSDA/BTEB অনুমোদিত ৩৬০ ঘণ্টা বেসিক ট্রেড ও টিটিসি দক্ষতা কেন্দ্র।': 'IT, Software & Freelancing training centers and NSDA/BTEB-approved 360-hour basic trade & TTC skills centers.',
+  'আইটি · ফ্রিল্যান্সিং · NSDA / TTC': 'IT · Freelancing · NSDA / TTC',
+  'একাডেমিক, ভর্তি, বিসিএস, IELTS, ভাষা খুঁজুন...': 'Search Academic, Admission, BCS, IELTS, Language...',
+  'যেমন: ক্যাডেট ভর্তি কোচিং, অলিম্পিয়াড প্রস্তুতি, গণিত কেয়ার...': 'e.g., Cadet Admission Coaching, Olympiad Prep, Math Care...',
+  'কোচিং ও পরীক্ষা প্রস্তুতি ধারা': 'Coaching & Exam Preparation Stream',
+  'একাডেমিক ও ভর্তি কোচিং সেন্টার': 'Academic & Admission Coaching Center',
+  'SSC/HSC ও ভর্তি কোচিং': 'SSC/HSC & Admission Coaching',
+  'এসএসসি/এইচএসসি একাডেমিক এবং মেডিকেল, ইঞ্জিনিয়ারিং, বিশ্ববিদ্যালয় ও ক্যাডেট ভর্তি প্রস্তুতি কোচিং।': 'SSC/HSC academic coaching and Medical, Engineering, University & Cadet admission prep.',
+  'বিসিএস, ব্যাংক ও চাকরি প্রস্তুতি কোচিং': 'BCS, Bank & Job Prep Coaching',
+  'বিসিএস / ব্যাংক / এনটিআরসিএ': 'BCS / Bank / NTRCA',
+  'বিসিএস প্রিলি-লিখিত-ভাইভা, ব্যাংক জব, এনটিআরসিএ ও সরকারি নিয়োগ পরীক্ষা প্রস্তুতি কেন্দ্র।': 'BCS Preliminary-Written-Viva, Bank Job, NTRCA, and government recruitment exam prep center.',
+  'ভাষা ও আন্তর্জাতিক পরীক্ষা কেন্দ্র': 'Language & International Test Center',
+  'IELTS / TOEFL / বিদেশি ভাষা': 'IELTS / TOEFL / Foreign Languages',
+  'IELTS, TOEFL, GRE, SAT, স্পোকেন ইংলিশ এবং জাপানি, কোরিয়ান, জার্মানসহ বিদেশি ভাষা শিক্ষা কেন্দ্র।': 'IELTS, TOEFL, GRE, SAT, Spoken English, and Japanese, Korean, German & foreign language center.',
+  'আইটি, ফ্রিল্যান্সিং, টিটিসি, NSDA খুঁজুন...': 'Search IT, Freelancing, TTC, NSDA...',
+  'যেমন: আর্ট ও সংগীত একাডেমি, ড্রাইভিং প্রশিক্ষণ, গ্রাফিক ও অ্যানিমেশন...': 'e.g., Art & Music Academy, Driving Training, Graphic & Animation...',
+  'দক্ষতা উন্নয়ন ও কারিগরি প্রশিক্ষণ ধারা (NSDA / BTEB)': 'Skills Development & Vocational Training Stream (NSDA / BTEB)',
+  'আইটি, সফটওয়্যার ও ফ্রিল্যান্সিং প্রশিক্ষণ কেন্দ্র': 'IT, Software & Freelancing Training Center',
+  'আইটি ও ফ্রিল্যান্সিং': 'IT & Freelancing',
+  'ওয়েব ও অ্যাপ ডেভেলপমেন্ট, গ্রাফিক ডিজাইন, UI/UX, ডেটা সায়েন্স ও ডিজিটাল মার্কেটিং প্রশিক্ষণ কেন্দ্র।': 'Web & App Development, Graphic Design, UI/UX, Data Science, and Digital Marketing training center.',
+  'কারিগরি দক্ষতা ও টিটিসি (TTC / NSDA)': 'Technical Skills & TTC (TTC / NSDA)',
+  '৩৬০ ঘণ্টা ট্রেড / NSDA / NTVQF': '360-Hour Trade / NSDA / NTVQF',
+  'NSDA ও BTEB (RTO) অনুমোদিত ৩৬০ ঘণ্টা বেসিক ট্রেড, NTVQF স্কিল সার্টিফিকেট ও প্রবাসী প্রশিক্ষণ কেন্দ্র।': 'NSDA & BTEB (RTO) approved 360-hour basic trade, NTVQF skill certificate, and overseas training center.',
+
+  // ── 7-Step Sidebar, Step Headers, Basic Info, Facilities, Contact, Certs, Owner, Review ──
+  'একাডেমিক কাঠামো': 'Academic Structure',
+  'ক্যাম্পাস সুবিধা': 'Campus Facilities',
+  'ক্যাম্পাসের সুযোগ-সুবিধা': 'Campus Facilities',
+  'ক্যাম্পাসের সুযোগ-সুবিধাসমূহ': 'Campus Facilities',
+  'ক্যাম্পাসের সুযোগ-সুবিধাসমূহ (মাল্টিপল ড্রপডাউন)': 'Campus Facilities (Multi-Select Dropdown)',
+  '← একাডেমিক কাঠামো': '← Academic Structure',
+  '← ক্যাম্পাস সুবিধা': '← Campus Facilities',
+  '← মালিকের তথ্য': '← Owner Info',
+  'সনদের ধরন বেছে ফাইল আপলোড': 'Select certificate type & upload file',
+  'প্রতিনিধি ও এনআইডি তথ্য': 'Representative & NID details',
+  'সকল তথ্য যাচাই ও চূড়ান্ত জমা': 'Review all details & final submit',
+  'লোগো আপলোড বা পরিবর্তন করুন': 'Upload or change logo',
+  'আপনার প্রতিষ্ঠানের ইতিহাস, শিক্ষার মান, লক্ষ্য ও বিশেষত্ব সম্পর্কে সংক্ষেপে লিখুন...': 'Briefly describe your institution\'s history, academic quality, mission, and key highlights...',
+  'আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং পরিচালনা ও শিক্ষার্থী ধরন যুক্ত করুন।': 'Add your institution\'s banner, logo, name, tagline, description, governance, and campus type.',
+  'প্রতিষ্ঠানের অফিশিয়াল লোগো (PNG, JPG বা WebP · সর্বোচ্চ ৩ মেগাবাইট)': 'Official institution logo (PNG, JPG, or WebP · Max 3 MB)',
+  'বেসরকারি': 'Private',
+  'সরকারি': 'Public / Government',
+  'এমপিওভুক্ত': 'MPO-Listed',
+  'স্বায়ত্তশাসিত / বিশেষায়িত': 'Autonomous / Specialized',
+  'আন্তর্জাতিক': 'International',
+  'এমপিওভুক্ত / বেসরকারি': 'MPO / Private',
+  'আন্তর্জাতিক / ইংলিশ মিডিয়াম': 'International / English Medium',
+  'মন্টেসরি / আন্তর্জাতিক': 'Montessori / International',
+  'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত': 'National University Affiliated',
+  'ক্যাডেট / ক্যান্টনমেন্ট': 'Cadet / Cantonment',
+  'মনোটেকনিক / বিশেষায়িত': 'Monotechnic / Specialized',
+  'বেসরকারি / কওমি বোর্ড': 'Private / Qawmi Board',
+  'স্বায়ত্তশাসিত / ওয়াকফ': 'Autonomous / Waqf',
+  'সহশিক্ষা (বালক ও বালিকা উভয়)': 'Co-Education (Boys & Girls)',
+  'শুধু বালক / ছাত্র (Boys Only)': 'Boys Only',
+  'শুধু বালিকা / ছাত্রী (Girls Only)': 'Girls Only',
+  'বালক ও বালিকা পৃথক শাখা (Separate Shifts/Wings)': 'Separate Boys & Girls Shifts/Wings',
+  'যোগাযোগ': 'Contact',
+  'যোগাযোগ ও ঠিকানা': 'Contact & Address',
+  'প্রতিষ্ঠানের যোগাযোগ (কন্টাক্ট)': 'Institution Contact Details',
+  'অফিশিয়াল ফোন ও ইমেইল': 'Official Phone & Email',
+  'আবশ্যক যোগাযোগ': 'Required Contact',
+  'অফিশিয়াল ফোন নম্বর': 'Official Phone Number',
+  'ভর্তি ও সাধারণ অনুসন্ধানের প্রধান নম্বর': 'Primary number for admissions & general inquiries',
+  'অফিশিয়াল ইমেইল ঠিকানা': 'Official Email Address',
+  'প্রতিষ্ঠানের অফিশিয়াল বা ভর্তি অফিসের ইমেইল': 'Institution\'s official or admission office email',
+  'বিকল্প ফোন / হেল্পলাইন': 'Alternative Phone / Helpline',
+  'অফিশিয়াল ওয়েবসাইট': 'Official Website',
+  'অফিশিয়াল ওয়েবসাইট ও অতিরিক্ত লিংকসমূহ': 'Official Websites & Portal Links',
+  '+ আরও ওয়েবসাইট যোগ করুন': '+ Add another website',
+  'হোয়াটসঅ্যাপ নম্বর': 'WhatsApp Number',
+  'অফিশিয়াল নম্বর দিন': 'Same as phone',
+  'তাৎক্ষণিক যোগাযোগ বা ভর্তি সহায়তার জন্য হোয়াটসঅ্যাপ নম্বর': 'WhatsApp number for quick admission inquiries & support',
+  'ফেসবুক পেজ': 'Facebook Page',
+  'ফেসবুক পেজ লিংক': 'Facebook Page Link',
+  'প্রতিষ্ঠানের অফিশিয়াল ফেসবুক পেজের লিংক': 'Link to your institution\'s official Facebook page',
+  'প্রধান ওয়েবসাইট, ভর্তি পোর্টাল বা অনলাইন লার্নিং পোর্টালের একাধিক লিংক যোগ করতে পারবেন': 'Add your main website, admission portal, LMS, or other official links',
+  'যেমন: https://admission.institution.edu.bd (ভর্তি / স্টুডেন্ট পোর্টাল)': 'e.g., https://admission.institution.edu.bd (Admission / Student Portal)',
+  'ওয়েবসাইট লিংকসমূহ': 'Website Links',
+  'হোয়াটসঅ্যাপ': 'WhatsApp',
+  'ওয়েবসাইট সরান': 'Remove website',
+  'অফিশিয়াল ফোন নম্বর হোয়াটসঅ্যাপে বসানো হয়েছে।': 'Official phone number copied to WhatsApp.',
+  'ক্যাম্পাসের অবস্থান ও ঠিকানা': 'Campus Location & Address',
+  'ক্যাম্পাসের পূর্ণ ঠিকানা': 'Full Campus Address',
+  'যেমন: ঢাকা, চট্টগ্রাম, কুমিল্লা': 'e.g., Dhaka, Chattogram, Cumilla',
+  'বাড়ি / প্লট, রোড, এলাকা, পোস্ট কোড': 'House / Plot, Road, Area, Postal Code',
+  'সনদপত্র ও নথিপত্র যাচাইকরণ': 'Certificates & Document Verification',
+  'সনদপত্র ও যাচাইকরণ': 'Certificates & Verification',
+  'সনদপত্র': 'Certificates',
+  'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও জাতীয় পরিচয়পত্র (NID) তথ্য পূরণ করুন। পরবর্তী ধাপে সকল তথ্য একসাথে যাচাই করে জমা দিতে পারবেন।': 'Enter contact and National ID (NID) details of the owner or authorized representative. You can review all information together in the next step.',
+  'পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা': 'Full Review & Final Submission',
+  'আপনার প্রতিষ্ঠানের লোগো, নাম এবং পূরণকৃত সকল তথ্য নিচে একসাথে দেখানো হলো। সবকিছু ঠিক থাকলে ঘোষণা নিশ্চিত করে অ্যাডমিন যাচাইয়ের জন্য জমা দিন।': 'Your institution\'s logo, name, and all entered information are shown below. If everything looks right, confirm the declaration and submit for admin verification.',
+  'সংক্ষিপ্ত শিরোনাম': 'Short Title',
+  'মূল ক্যাটাগরি': 'Main Category',
+  'প্রতিষ্ঠানের উপ-ধরন': 'Institution Sub-Type',
+  'পরিচালনা / মালিকানা': 'Governance / Ownership',
+  'লোগো ✓': 'Logo ✓',
+  'ডিফল্ট লোগো': 'Default Logo',
+  'ব্যানার ✓': 'Banner ✓',
+  'ডিফল্ট ব্যানার': 'Default Banner',
+  'ডিফল্ট লোগো · ডিফল্ট ব্যানার': 'Default Logo · Default Banner',
+  'যোগাযোগ ও ক্যাম্পাসের ঠিকানা': 'Contact & Campus Address',
+  'অফিশিয়াল ইমেইল': 'Official Email',
+  'এখনো কোনো সনদপত্র নম্বর বা ফাইল সংযুক্ত করা হয়নি।': 'No certificate number or file attached yet.',
+  'মালিক / অনুমোদিত প্রতিনিধি': 'Owner / Authorized Representative',
+  'জাতীয় পরিচয়পত্র (NID)': 'National ID (NID)',
+  'এনআইডি ডকুমেন্ট': 'NID Document',
+  'সংযুক্ত করা হয়নি': 'Not attached',
+  'সকল তথ্য যাচাইয়ের জন্য প্রস্তুত': 'All details ready for verification',
+  'শাখা নির্বাচন করা হয়নি': 'No track selected',
+  'ব্যাচ নির্বাচন করা হয়নি': 'No batch selected',
+  'বিশেষ কোচিং বৈশিষ্ট্য': 'Special Coaching Features',
+  'শ্রেণি পরিসর': 'Class Range',
+  'শিক্ষাবর্ষ শুরু': 'Session Starts',
+  'পাঠ্যক্রম / মাধ্যম': 'Curriculum / Medium',
+  'বিভাগসমূহ': 'Groups / Streams',
+  'এখনো কোনো ক্যাম্পাস সুবিধা নির্বাচন করা হয়নি।': 'No campus facilities selected yet.',
+  'এখনো কোনো ক্যাম্পাস সুবিধা নির্বাচন করা হয়নি': 'No campus facilities selected yet',
+
+  // ── University Multi-Select Academic Dropdowns & Modify Form ──
+  'ড্রপডাউন থেকে একাধিক অনুষদ ও বিভাগ নির্বাচন করুন, প্রয়োজনে নতুন যোগ করুন এবং প্রতিটি বিভাগের ডিগ্রি কনফিগার করুন।': 'Select multiple faculties and departments from the dropdowns, add custom ones if needed, and configure degrees for each department.',
+  'অনুষদ গ্রুপ নির্বাচন করুন (মাল্টিপল ড্রপডাউন)': 'Select Faculty Groups (Multi-Select Dropdown)',
+  'অনুষদ গ্রুপ নির্বাচন করুন (একাধিক সিলেক্ট করা যাবে)...': 'Select faculty groups (multi-select)...',
+  'অনুষদ খুঁজুন...': 'Search faculties...',
+  'নতুন অনুষদ গ্রুপের নাম লিখুন...': 'Enter new faculty group name...',
+  '+ নতুন অনুষদ': '+ New Faculty',
+  'উপরের ড্রপডাউন থেকে কমপক্ষে একটি অনুষদ গ্রুপ নির্বাচন করুন': 'Select at least one faculty group from the dropdown above',
+  'অনুষদ নির্বাচন করলে প্রতিটি অনুষদের জন্য আলাদা বিভাগ ড্রপডাউন এখানে প্রদর্শিত হবে এবং প্রতিটি বিভাগের অধীনে ব্যাচেলর, মাস্টার্স ও পিএইচডি-র সাব-ক্যাটাগরি নির্বাচন ও মডিফাই করা যাবে।': 'Selecting a faculty shows a dedicated department dropdown below, where you can select and customize Bachelor, Masters, and PhD sub-categories for each department.',
+  'বিভাগ খুঁজুন...': 'Search departments...',
+  'নতুন বিভাগের নাম লিখুন...': 'Enter new department name...',
+  '+ নতুন বিভাগ': '+ New Department',
+  'নতুন সাব-ক্যাটাগরি লিখুন (যেমন: B.Sc. Evening / Honours)...': 'Enter new sub-category (e.g., B.Sc. Evening / Honours)...',
+  '+ নতুন যোগ': '+ Add New',
+  'মডিফাই': 'Modify',
+  'সাব-ক্যাটাগরির নাম মডিফাই করুন': 'Modify Sub-Category Name',
+  'ক্রেডিট': 'Credits',
+  '✓ সংরক্ষণ করুন': '✓ Save',
+  'উপরের ড্রপডাউন থেকে এক বা একাধিক বিভাগ নির্বাচন করলে স্নাতক, স্নাতকোত্তর ও পিএইচডি সাব-ক্যাটাগরি কনফিগার করতে পারবেন।': 'Select one or more departments from the dropdown above to configure Undergraduate, Postgraduate, and PhD sub-categories.',
+  'বিজ্ঞান ও প্রকৌশল অনুষদ (Science & Engineering)': 'Faculty of Science & Engineering',
+  'কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (CSE)': 'Computer Science & Engineering (CSE)',
+
+  // ── Facilities Step & Catalog ──
+  'আপনার ক্যাম্পাসে বর্তমানে যেসব সুযোগ-সুবিধা চালু আছে তা ড্রপডাউন থেকে নির্বাচন করুন। তালিকায় না থাকলে নতুন সুবিধা যোগ করতে পারবেন।': 'Select the campus facilities currently available from the dropdown. You can also add custom facilities if not listed.',
+  'ড্রপডাউন থেকে আপনার ক্যাম্পাসে চালুকৃত একাধিক সুযোগ-সুবিধা নির্বাচন করুন। তালিকায় না থাকলে ড্রপডাউনের নিচে নতুন সুবিধা যোগ করতে পারবেন।': 'Select multiple facilities available on your campus from the dropdown. You can add new ones at the bottom of the dropdown.',
+  'ক্যাম্পাসের সুযোগ-সুবিধা নির্বাচন করুন (একাধিক সিলেক্ট করা যাবে)...': 'Select campus facilities (multi-select)...',
+  'সুবিধা খুঁজুন...': 'Search facilities...',
+  'নতুন ক্যাম্পাস সুবিধা লিখুন (যেমন: রোবোটিক্স ল্যাব, সুইমিং পুল)...': 'Enter new campus facility (e.g., Robotics Lab, Swimming Pool)...',
+  'আধুনিক লাইব্রেরি': 'Modern Library',
+  'কম্পিউটার ল্যাব': 'Computer Lab',
+  'শীতাতপ নিয়ন্ত্রিত শ্রেণিকক্ষ': 'Air-Conditioned Classrooms',
+  'ওএমআর (OMR) মডেল টেস্ট হল': 'OMR Model Test Hall',
+  'অনলাইন স্টুডেন্ট পোর্টাল ও অ্যাপ': 'Online Student Portal & App',
+  'অভিভাবক ওয়েটিং রুম': 'Parents Waiting Room',
+  'প্রিন্টেড লেকচার শিট ও রিডিং রুম': 'Printed Lecture Sheets & Reading Room',
+  'আবাসিক ছাত্রাবাস ও এতিমখানা': 'Residential Hostel & Orphanage',
+  'মসজিদ ও ইসলামী কুতুবখানা': 'Mosque & Islamic Library',
+  'হিফজ ও কিরাত অনুশীলন কক্ষ': 'Hifz & Qirat Practice Room',
+  'হাই-কনফিগারেশন কম্পিউটার ল্যাব': 'High-Configuration Computer Lab',
+  'ফ্রিল্যান্সিং ও জব প্লেসমেন্ট সাপোর্ট': 'Freelancing & Job Placement Support',
+  'স্টুডিও ও প্র্যাকটিক্যাল ওয়ার্কশপ': 'Studio & Practical Workshop',
+
+  // ── School, Kindergarten, Madrasah Classes, Curriculums & Groups ──
+  '১১শ শ্রেণি': 'Class 11',
+  '১২শ শ্রেণি': 'Class 12',
+  'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল / IB)': 'English Medium (Cambridge / Edexcel / IB)',
+  'বিশেষ শিক্ষা ও ইনক্লুসিভ পাঠ্যক্রম': 'Special Education & Inclusive Curriculum',
+  'স্তর, শ্রেণি ও শিক্ষাবর্ষ': 'Levels, Classes & Session',
+  'ইবতেদায়ী থেকে কামিল বা দাওরায়ে হাদীস': 'Ebtedayee to Kamil or Dawra-e-Hadith',
+  'নূরানী / মক্তব': 'Noorani / Maktab',
+  'হিফজুল কুরআন': 'Hifzul Quran',
+  'ইবতেদায়ী ১ম': 'Ebtedayee Class 1',
+  'ইবতেদায়ী ২য়': 'Ebtedayee Class 2',
+  'ইবতেদায়ী ৩য়': 'Ebtedayee Class 3',
+  'ইবতেদায়ী ৪র্থ': 'Ebtedayee Class 4',
+  'ইবতেদায়ী ৫ম': 'Ebtedayee Class 5',
+  'দাখিল ৬ষ্ঠ': 'Dakhil Class 6',
+  'দাখিল ৭ম': 'Dakhil Class 7',
+  'দাখিল ৮ম': 'Dakhil Class 8',
+  'দাখিল ৯ম': 'Dakhil Class 9',
+  'দাখিল ১০ম': 'Dakhil Class 10',
+  'আলিম (১১–১২)': 'Alim (Class 11–12)',
+  'ফাজিল (স্নাতক)': 'Fazil (Bachelor)',
+  'কামিল (স্নাতকোত্তর)': 'Kamil (Masters)',
+  'দাওরায়ে হাদীস (তাকমীল)': 'Dawra-e-Hadith (Takmil)',
+  'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)': 'Bangladesh Madrasah Education Board (Alia)',
+  'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB': 'Islamic Arabic University (IAU) & BMEB',
+  'কওমি (বেফাক / আল-হাইআতুল উলয়া)': 'Qawmi (Befaq / Al-Haiatul Ulya)',
+  'হিফজ ও নূরানী শিক্ষা বোর্ড': 'Hifz & Noorani Education Board',
+  'সমন্বিত আধুনিক ও ইসলামী ধারা': 'Integrated Modern & Islamic Stream',
+  'সাধারণ বিভাগ': 'General Group',
+  'বিজ্ঞান বিভাগ': 'Science Group',
+  'মুজাব্বিদ / হিফজ': 'Mujabbid / Hifz',
+  'দাখিল / আলিম বিভাগ': 'Dakhil / Alim Groups',
+  'মাধ্যমিক ও উচ্চ মাধ্যমিক বিভাগ (৯ম–১২শ শ্রেণি)': 'Secondary & Higher Secondary Groups (Class 9–12)',
+  'যেমন: আল-নূর মডেল কামিল মাদ্রাসা': 'e.g., Al-Noor Model Kamil Madrasah',
+  'যেমন: দ্বীনি ও আধুনিক বিজ্ঞানের সমন্বিত শিক্ষা': 'e.g., Integrated Islamic & Modern Science Education',
+
+  // ── College, Polytechnic, Coaching & Training Center Catalogs ──
+  'উচ্চ মাধ্যমিক (HSC)': 'Higher Secondary (HSC)',
+  'বিজ্ঞান (Science)': 'Science',
+  'সিভিল ও কনস্ট্রাকশন': 'Civil & Construction',
+  'ভোকেশনাল ও বিএমটি (BTEB)': 'Vocational & BMT (BTEB)',
+  'কৃষি ও হেলথ টেকনোলজি (ATI / MATS / IHT)': 'Agriculture & Health Technology (ATI / MATS / IHT)',
+  'এসএসসি (ভোকেশনাল)': 'SSC (Vocational)',
+  'এইচএসসি (ভোকেশনাল)': 'HSC (Vocational)',
+  'এইচএসসি (বিএমটি — কম্পিউটার / হিসাবরক্ষণ)': 'HSC (BMT — Computer / Accounting)',
+  'ডিপ্লোমা ইন কমার্স': 'Diploma in Commerce',
+  'ডিপ্লোমা-ইন-অ্যাগ্রিকালচার': 'Diploma-in-Agriculture',
+  'ডিপ্লোমা-ইন-ফিশারিজ / লাইভস্টক': 'Diploma-in-Fisheries / Livestock',
+  'ডিপ্লোমা ইন মেডিকেল ফ্যাকাল্টি (MATS)': 'Diploma in Medical Faculty (MATS)',
+  'ল্যাবরেটরি / ফার্মেসি / ডেন্টাল টেকনোলজি (IHT)': 'Laboratory / Pharmacy / Dental Technology (IHT)',
+  'কোচিংয়ের ধরন': 'Coaching Type',
+  'যেমন: উদ্ভাস একাডেমিক অ্যান্ড অ্যাডমিশন কেয়ার': 'e.g., Udvash Academic & Admission Care',
+  'যেমন: একাডেমিক ও ভর্তি প্রস্তুতিতে নির্ভরযোগ্য দিকনির্দেশনা': 'e.g., Trusted Guidance for Academic & Admission Prep',
+  'একাডেমিক কোচিং (স্কুল / কলেজ)': 'Academic Coaching (School / College)',
+  'বিশ্ববিদ্যালয় / মেডিকেল / ইঞ্জিনিয়ারিং ভর্তি কোচিং': 'University / Medical / Engineering Admission Coaching',
+  'বিসিএস ও চাকরি প্রস্তুতি কোচিং': 'BCS & Job Preparation Coaching',
+  'আইইএলটিএস / ভাষা ও স্কিল কোচিং': 'IELTS / Language & Skills Coaching',
+  'প্রোগ্রাম ও ব্যাচ': 'Programs & Batches',
+  'প্রোগ্রাম ও ব্যাচ কাঠামো': 'Program & Batch Structure',
+  'আপনার কোচিং সেন্টারে কোন কোন ক্যাটাগরির ব্যাচ চালানো হয়, ক্লাস মাধ্যম এবং বিশেষ সেবাসমূহ নির্ধারণ করুন।': 'Configure which coaching categories, batch modes, and special services your coaching center offers.',
+  'কোচিং ক্যাটাগরি নির্বাচন করুন (মূল গ্রুপ)': 'Select Coaching Categories (Main Group)',
+  'একাডেমিক কোচিং (৬ষ্ঠ–১২শ)': 'Academic Coaching (Class 6–12)',
+  'একাডেমিক কোচিং (এসএসসি / এইচএসসি)': 'Academic Coaching (SSC / HSC)',
+  'বিশ্ববিদ্যালয় ও মেডিকেল ভর্তি': 'University & Medical Admission',
+  'বিসিএস ও চাকরি প্রস্তুতি': 'BCS & Job Preparation',
+  'আইইএলটিএস, ভাষা ও স্কিল': 'IELTS, Language & Skills',
+  'তালিকায় নেই? নতুন কোচিং ক্যাটাগরি যোগ করুন (যেমন: ক্যাডেট কলেজ ভর্তি, অলিম্পিয়াড)...': 'Not listed? Add a new coaching category (e.g., Cadet College Admission, Olympiad)...',
+  '+ নতুন ক্যাটাগরি যোগ': '+ Add Category',
+  'ব্যাচ / প্রোগ্রাম ও ক্লাস মাধ্যম কনফিগারেশন': 'Batch / Program & Class Mode Configuration',
+  'ক্যাটাগরি সরান': 'Remove Category',
+  '+ নতুন ব্যাচ যোগ': '+ Add Batch',
+  'ক্লাস মাধ্যম ও ব্যাচের মেয়াদ নির্ধারণ করতে উপরে এক বা একাধিক প্রোগ্রাম নির্বাচন করুন।': 'Select one or more programs above to configure class delivery modes and batch duration.',
+  'কোচিং বিশেষ সেবাসমূহ': 'Special Coaching Services',
+  'অন্য কোনো বিশেষ কোচিং সেবা যোগ করুন (যেমন: হোস্টেল কেয়ার, সাপ্তাহিক প্যারেন্ট মিটিং)...': 'Add another special coaching service (e.g., Hostel Care, Weekly Parent Meeting)...',
+  'সাপ্তাহিক ওএমআর (OMR) মডেল টেস্ট': 'Weekly OMR Model Tests',
+  'প্রিন্টেড লেকচার শিট ও প্রশ্নব্যাংক': 'Printed Lecture Sheets & Question Bank',
+  'এসএমএস-এ উপস্থিতি ও ফলাফল আপডেট': 'SMS Attendance & Result Updates',
+  'রেকর্ডেড ব্যাকআপ ক্লাস': 'Recorded Backup Classes',
+  '১-টু-১ ডাউট সলভিং সাপোর্ট': '1-to-1 Doubt Solving Support',
+  'অভিভাবক প্রোগ্রেস রিপোর্ট': 'Parent Progress Reports',
+  'এসএসসি একাডেমিক': 'SSC Academic',
+  'এসএসসি বিজ্ঞান ব্যাচ': 'SSC Science Batch',
+  'এসএসসি ব্যবসায় শিক্ষা ও মানবিক': 'SSC Business Studies & Humanities',
+  'এইচএসসি বিজ্ঞান (পদার্থ, রসায়ন, গণিত, জীববিজ্ঞান)': 'HSC Science (Physics, Chemistry, Math, Biology)',
+  'এইচএসসি আইসিটি ও ইংরেজি': 'HSC ICT & English',
+  'বোর্ড মডেল টেস্ট ও সল্ভ ক্লাস': 'Board Model Test & Solve Classes',
+  'ইঞ্জিনিয়ারিং ভর্তি (BUET / CKRUET)': 'Engineering Admission (BUET / CKRUET)',
+  'মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি': 'Medical & Dental Admission Prep',
+  'ঢাকা বিশ্ববিদ্যালয় (ক, খ, গ ইউনিট)': 'University of Dhaka (A, B, C Units)',
+  'গুচ্ছ (GST) ও কৃষি বিশ্ববিদ্যালয় ভর্তি': 'GST Cluster & Agricultural University Admission',
+  'আইবিএ (IBA) ও প্রাইভেট ইউনিভার্সিটি': 'IBA & Private University Admission',
+  'বিসিএস প্রিলিমিনারি ও লিখিত': 'BCS Preliminary & Written',
+  'ব্যাংক জব প্রিপারেশন': 'Bank Job Preparation',
+  'প্রাথমিক শিক্ষক ও এনটিআরসিএ নিয়োগ': 'Primary Teacher & NTRCA Recruitment',
+  'ভাইভা ও মডেল টেস্ট ব্যাচ': 'Viva & Model Test Batch',
+  'আইইএলটিএস (IELTS Academic / GT)': 'IELTS (Academic / GT)',
+  'স্পোকেন ইংলিশ ও ফোনেটিক্স': 'Spoken English & Phonetics',
+  'ইংলিশ গ্রামার ও রাইটিং কেয়ার': 'English Grammar & Writing Care',
+  'কম্পিউটার অফিস ও বেসিক আইসিটি': 'Computer Office & Basic ICT',
+  'ক্লাস মাধ্যম:': 'Class Mode:',
+  'ব্যাচ মেয়াদ': 'Batch Duration',
+  'অফলাইন (ক্যাম্পাস)': 'Offline (Campus)',
+  'অনলাইন (লাইভ)': 'Online (Live)',
+  'হাইব্রিড': 'Hybrid',
+  'প্রশিক্ষণ কেন্দ্রের ধরন': 'Training Center Type',
+  'যেমন: নেক্সটজেন স্কিলস অ্যান্ড আইটি ট্রেনিং সেন্টার': 'e.g., NextGen Skills & IT Training Center',
+  'যেমন: কর্মমুখী আইটি, ফ্রিল্যান্সিং ও পেশাগত দক্ষতা উন্নয়ন': 'e.g., Career-Oriented IT, Freelancing & Professional Skills',
+  'আইটি ও ফ্রিল্যান্সিং ইনস্টিটিউট': 'IT & Freelancing Institute',
+  'বিটিইবি / এনএসডিএ অনুমোদিত': 'BTEB / NSDA Approved',
+  'কারিগরি ও ভোকেশনাল সেন্টার': 'Technical & Vocational Center',
+  'কর্পোরেট ও ভাষা প্রশিক্ষণ কেন্দ্র': 'Corporate & Language Training Center',
+  'প্রশিক্ষণ ট্র্যাক ও কোর্স': 'Training Tracks & Courses',
+  'প্রশিক্ষণ ট্র্যাক ও কোর্স কাঠামো': 'Training Tracks & Courses Structure',
+  'প্রশিক্ষণ ট্র্যাক নির্বাচন করলে সংশ্লিষ্ট কোর্সগুলো লোড হবে। নতুন ট্র্যাক বা কোর্স যোগ করে সময়কাল নির্ধারণ করুন।': 'Select training tracks to load matching courses. Add custom tracks or courses and set durations.',
+  'প্রশিক্ষণ ট্র্যাক নির্বাচন করুন (মূল গ্রুপ)': 'Select Training Tracks (Main Group)',
+  'সফটওয়্যার ও ওয়েব ডেভেলপমেন্ট': 'Software & Web Development',
+  'ডিজাইন ও মাল্টিমিডিয়া': 'Design & Multimedia',
+  'ডিজিটাল মার্কেটিং ও ফ্রিল্যান্সিং': 'Digital Marketing & Freelancing',
+  'কারিগরি ও ভোকেশনাল ট্রেড': 'Technical & Vocational Trades',
+  'আইটি, সফটওয়্যার ও ফ্রিল্যান্সিং': 'IT, Software & Freelancing',
+  'ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট': 'Full-Stack Web Development',
+  'পাইথন ও ডেটা সায়েন্স': 'Python & Data Science',
+  'মোবাইল অ্যাপ ডেভেলপমেন্ট (Flutter)': 'Mobile App Development (Flutter)',
+  'সফটওয়্যার কিউএ ও টেস্টিং': 'Software QA & Testing',
+  'ইউআই/ইউএক্স ডিজাইন (Figma)': 'UI/UX Design (Figma)',
+  'গ্রাফিক ডিজাইন ও ব্র্যান্ডিং': 'Graphic Design & Branding',
+  'ভিডিও এডিটিং ও মোশন গ্রাফিক্স': 'Video Editing & Motion Graphics',
+  'ডিজিটাল মার্কেটিং ও এসইও': 'Digital Marketing & SEO',
+  'সোশ্যাল মিডিয়া ও অ্যাডস ম্যানেজমেন্ট': 'Social Media & Ads Management',
+  'কম্পিউটার অফিস অ্যাপ্লিকেশন': 'Computer Office Applications',
+  'ইলেকট্রিক্যাল হাউস ওয়্যারিং ও পিএলসি': 'Electrical House Wiring & PLC',
+  'অটোক্যাড ২ডি/৩ডি ডিজাইন': 'AutoCAD 2D/3D Design',
+  'রেফ্রিজারেশন ও এসি সার্ভিসিং': 'Refrigeration & AC Servicing',
+
+  // ── Right Rail, Video Guides & Full Preview Modals ──
+  'ভিডিও গাইড ও লাইভ প্রিভিউ': 'Video Guide & Live Preview',
+  'ধাপে ধাপে ভিডিও গাইড': 'Step-by-Step Video Guide',
+  'ধাপে ধাপে ভিডিও গাইড · EDUCATION.BD': 'STEP-BY-STEP VIDEO GUIDE · EDUCATION.BD',
+  'লাইভ প্রিভিউ': 'Live Preview',
+  '● লাইভ পূর্ণ প্রিভিউ': '● Live Full Preview',
+  '● লাইভ পূর্ণ প্রিভিউ · EDUCATION.BD': '● LIVE FULL PREVIEW · EDUCATION.BD',
+  'প্রতিষ্ঠান প্রোফাইল প্রিভিউ': 'Institution Profile Preview',
+  'শিক্ষক প্রোফাইল প্রিভিউ': 'Teacher Profile Preview',
+  'শিক্ষার্থী প্রোফাইল প্রিভিউ': 'Student Profile Preview',
+  'নিবন্ধন জমা দেওয়ার পর Education.bd-এ আপনার প্রতিষ্ঠানটি যেভাবে প্রদর্শিত হবে।': 'Preview of how your institution will appear on Education.bd after submission.',
+  'প্রতিষ্ঠানের ফোন:': 'Institution Phone:',
+  'প্রতিষ্ঠানের ইমেইল:': 'Institution Email:',
+  'মালিক / প্রতিনিধি:': 'Owner / Representative:',
+  'এখনো পূরণ হয়নি (প্রতিষ্ঠাতা / চেয়ারম্যান)': 'Not filled yet (Founder / Chairman)',
+  'এখনো যুক্ত হয়নি': 'Not added yet',
+  'এখনো সংযুক্ত হয়নি': 'Not attached yet',
+  'সম্পাদনায় ফিরুন': 'Back to Editing',
+  'সারসংক্ষেপ ও চূড়ান্ত ধাপে যান →': 'Go to Summary & Final Step →',
+  'ভিডিও গাইড প্রশিক্ষক': 'Video Guide Instructor',
+  'ভিডিও চালান বা থামান': 'Play or pause video',
+  'চলছে · বাংলা ভয়েস গাইড': 'Playing · Guided Walkthrough',
+  'বিরতি দেওয়া হয়েছে': 'Paused',
+  'ভিডিও গাইড সম্পন্ন ✓': 'Video Guide Completed ✓',
+  'Education.bd অনবোর্ডিং সহায়ক': 'Education.bd Onboarding Assistant',
+  'বুঝেছি, ফর্ম পূরণ করি →': 'Got it, continue filling →',
+  'শিক্ষার্থী প্রোফাইল': 'Student Profile',
+  'শিক্ষক প্রোফাইল': 'Teacher Profile',
+  'শিক্ষক / ফ্যাকাল্টি': 'Teacher / Faculty',
+  'শিক্ষা ও পেশা': 'Education & Career',
+  'পরিচয় পূরণ': 'Profile Identity',
+  'প্রতিষ্ঠানের ব্যানার, লোগো ও মৌলিক তথ্য পূরণ': 'Fill Institution Banner, Logo & Basic Info',
+  'আপনার প্রতিষ্ঠানের কভার ব্যানার, লোগো, পূর্ণ নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ, প্রতিষ্ঠাকাল এবং পরিচালনা ও শিক্ষার্থী ধরন যোগ করুন।': 'Add your institution cover banner, logo, full name, tagline, description, established year, governance, and campus type.',
+  'অফিশিয়াল সনদ অনুযায়ী প্রতিষ্ঠানের পূর্ণ নাম, ব্যানার ও লোগো যুক্ত করুন — শিক্ষার্থী ও অভিভাবকরা এভাবেই দেখবেন।': 'Add your official institution name, banner, and logo as shown on certificates — students and parents will see this.',
+  'প্রতিষ্ঠান সম্পর্কে সংক্ষিপ্ত বিবরণ (Description) লিখলে প্রোফাইলটি আরও সমৃদ্ধ দেখাবে।': 'Writing a short description about your institution makes the profile richer and more informative.',
+  'ড্রপডাউন থেকে পরিচালনা ধরন এবং শিক্ষার্থী/ক্যাম্পাস ধরন সঠিকভাবে নির্বাচন করুন।': 'Select the appropriate governance type and student/campus type from the dropdowns.',
+  'একাডেমিক কাঠামো, অনুষদ ও শ্রেণি নির্ধারণ': 'Configure Academic Structure, Faculties & Classes',
+  'আপনার প্রতিষ্ঠানের অনুষদ, বিভাগ, শ্রেণি, টেকনোলজি বা প্রোগ্রাম কাঠামো নির্ধারণ করুন।': 'Set up your institution\'s faculties, departments, classes, technologies, or program structure.',
+  'তালিকায় আপনার অনুষদ, বিভাগ, টেকনোলজি বা প্রোগ্রাম না থাকলে "নতুন যোগ" বক্সে লিখে যুক্ত করতে পারবেন।': 'If your faculty, department, technology, or program isn\'t listed, add it using the "Add New" input.',
+  'বিশ্ববিদ্যালয়ের প্রতিটি বিভাগের জন্য স্নাতক, স্নাতকোত্তর ও পিএইচডি এবং সেমিস্টার/বার্ষিক পদ্ধতি কনফিগার করুন।': 'For each university department, configure Undergraduate, Postgraduate, and PhD options with Semester or Yearly systems.',
+  'পরবর্তী ধাপে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ আলাদাভাবে নির্বাচন করতে পারবেন।': 'You can select campus facilities separately in the next step.',
+  'ক্যাম্পাসের সুযোগ-সুবিধাসমূহ নির্বাচন': 'Select Campus Facilities',
+  'মাল্টিপল ড্রপডাউন থেকে আপনার ক্যাম্পাসে চালুকৃত লাইব্রেরি, ল্যাব, ওয়াই-ফাই, পরিবহন ও হোস্টেল সুবিধা নির্বাচন করুন।': 'Choose available library, lab, Wi-Fi, transport, and hostel facilities from the multi-select dropdown.',
+  'ড্রপডাউনে সার্চ করে একাধিক ক্যাম্পাস সুবিধা একসাথে নির্বাচন করতে পারবেন।': 'Search inside the dropdown to select multiple campus facilities at once.',
+  'তালিকায় আপনার কোনো বিশেষ সুবিধা না থাকলে ড্রপডাউনের নিচে "+ নতুন সুবিধা যোগ" থেকে যোগ করুন।': 'If a special facility isn\'t listed, add it via "+ Add Facility" at the bottom of the dropdown.',
+  'প্রতিষ্ঠানের অফিশিয়াল ফোন নম্বর, ইমেইল ও ঠিকানা': 'Institution Official Phone, Email & Address',
+  'শিক্ষার্থী ও অভিভাবকদের সহজ যোগাযোগের জন্য সচল ফোন নম্বর, অফিশিয়াল ইমেইল, ওয়েবসাইট ও ক্যাম্পাসের ঠিকানা দিন।': 'Provide an active phone number, official email, website, and campus address so students and parents can reach you easily.',
+  'প্রতিষ্ঠানের ভর্তি অফিস বা হেল্পলাইনের সচল ফোন নম্বর ও ইমেইল ঠিকানা যুক্ত করুন।': 'Enter an active admission office or helpline phone number and official email.',
+  'ক্যাম্পাসের পূর্ণ ঠিকানা ও বিভাগ সঠিকভাবে দিলে ডিরেক্টরি সার্চে সহজেই খুঁজে পাওয়া যাবে।': 'Providing accurate division and campus address helps users find your institution in directory search.',
+  'সরকারি অনুমোদন সনদপত্র ও নথি আপলোড': 'Upload Official Approval Certificates & Documents',
+  'ইউজিসি সনদ, ট্রেড লাইসেন্স, ফায়ার সার্ভিস সনদ বা সরকারি অনুমোদনের কপি আপলোড করে যাচাইকরণ নিশ্চিত করুন।': 'Upload UGC certificate, trade license, fire safety certificate, or government approval copies for verification.',
+  'প্রতিটি সনদের ধরন নির্বাচন করুন, সনদ নম্বর লিখুন এবং PDF বা স্পষ্ট ছবি (সর্বোচ্চ ৫ মেগাবাইট) আপলোড করুন।': 'Choose each certificate type, enter the certificate number, and upload a PDF or clear photo (max 5 MB).',
+  'একাধিক সনদপত্র যুক্ত করতে "+ আরও একটি সনদপত্র যোগ করুন" বাটনে ক্লিক করুন।': 'Click "+ Add Another Certificate" to attach multiple certificates.',
+  'আপলোডকৃত সনদপত্রগুলো Education.bd অ্যাডমিন যাচাই করার পরই আপনার প্রতিষ্ঠান "যাচাইকৃত / অনুমোদিত" ব্যাজ পাবে।': 'Once Education.bd admins verify your uploaded documents, your institution will receive the "Verified / Approved" badge.',
+  'মালিক বা অনুমোদিত প্রতিনিধির পরিচয় (NID)': 'Owner or Authorized Representative Identity (NID)',
+  'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির পূর্ণ নাম, পদবি, মোবাইল নম্বর, ইমেইল ও এনআইডি তথ্য পূরণ করুন।': 'Enter the full name, designation, mobile number, email, and NID details of the owner or authorized representative.',
+  'এনআইডি অনুযায়ী পূর্ণ নাম, সচল মোবাইল নম্বর, ইমেইল এবং ১০/১৩/১৭ সংখ্যার এনআইডি নম্বর দিন।': 'Provide the full name as on NID, active mobile number, email, and 10/13/17-digit NID number.',
+  'এনআইডি কপি বা স্পষ্ট ছবি আপলোড করলে যাচাইকরণ দ্রুত সম্পন্ন হয়।': 'Uploading a copy or clear photo of the NID speeds up verification.',
+  'তথ্য পূরণ শেষে পরবর্তী ধাপে সকল ডেটা একসঙ্গে দেখে চূড়ান্ত জমা দিতে পারবেন।': 'After filling these details, you can review all data together in the final step before submitting.',
+  'সকল তথ্যের পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা': 'Complete Review & Final Submission',
+  'প্রতিষ্ঠানের লোগো, নাম, একাডেমিক কাঠামো, সুবিধা, যোগাযোগ, সনদপত্র ও মালিকের তথ্য একসঙ্গে যাচাই করে জমা দিন।': 'Review your institution\'s logo, name, academics, facilities, contact, certificates, and owner details together before submitting.',
+  'কোনো তথ্য পরিবর্তন করতে চাইলে সংশ্লিষ্ট কার্ডের "পরিবর্তন" বাটনে ক্লিক করে সরাসরি সেই ধাপে যেতে পারবেন।': 'Click the "Change" button on any card to jump directly back to that step and update details.',
+  'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ / অযাচাইকৃত" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।': 'After submission, your listing is saved as "Pending / Unverified"; once approved by admin, you can manage admissions and fees from the Dashboard.',
+  'ব্যক্তিগত পরিচয় ও প্রোফাইল ছবি যুক্ত করুন': 'Add Personal Identity & Profile Photo',
+  'বাংলা ও ইংরেজি নাম, মোবাইল নম্বর এবং ঐচ্ছিক প্রোফাইল ছবি যোগ করে আপনার সমন্বিত Education.bd প্রোফাইল তৈরি করুন।': 'Add your Bangla & English name, mobile number, and optional profile photo to create your unified Education.bd profile.',
+  'সচল বাংলাদেশি মোবাইল নম্বর দিন যাতে ভর্তি ও ফলাফলের আপডেট পেতে পারেন।': 'Provide an active Bangladeshi mobile number to receive admission and result updates.',
+  'পছন্দমতো কভার থিম বা নিজস্ব প্রোফাইল ছবি আপলোড করুন।': 'Choose a cover theme or upload your own profile photo.',
+  'বিভাগ ও জেলার তথ্য নির্বাচন': 'Select Division & District',
+  'আপনার এলাকার কাছাকাছি যাচাইকৃত শিক্ষা প্রতিষ্ঠান ও কোর্স খুঁজে পেতে বিভাগ ও জেলা নির্বাচন করুন।': 'Select your division and district to discover verified institutions and courses nearby.',
+  'বিভাগ ও জেলা সঠিকভাবে দিলে ডিরেক্টরিতে আপনার এলাকার প্রতিষ্ঠানগুলো আগে দেখাবে।': 'Accurate division and district details prioritize local institutions in the directory.',
+  'শিক্ষাগত বা শিক্ষকতার তথ্য সম্পন্ন করুন': 'Complete Academic or Teaching Information',
+  'আপনার বর্তমান শ্রেণি/পদবি এবং আগ্রহের বিষয়গুলো নির্বাচন করে নিবন্ধন সম্পন্ন করুন।': 'Select your current class/designation and interests to complete registration.',
+  'একাধিক আগ্রহের বিষয় বা পড়ানোর বিষয় নির্বাচন করা যাবে এবং পরে যেকোনো সময় পরিবর্তন করা যাবে।': 'You can choose multiple interests or teaching subjects and update them anytime later.',
+  'ড. রফিকুল ইসলাম': 'Dr. Rafiqul Islam',
+  'আয়েশা রহমান': 'Ayesha Rahman',
+  'কোর্স, ব্যাচ ও ক্লাস মাধ্যম': 'Courses, Batches & Class Mode',
+  'ক্যাটাগরি ও দক্ষতা কোর্স': 'Categories & Skills Courses',
+  '৬টি মূল ক্যাটাগরি নির্বাচন স্ক্রিনে ফিরে যান': 'Return to the 6 main institution categories',
+  'যুক্ত হয়েছে ✓': 'Added ✓',
+  'কোনো বিবরণ যুক্ত করা হয়নি': 'No description added',
+  'এখনো কোনো অনুষদ বা বিভাগ নির্বাচন করা হয়নি।': 'No faculty or department selected yet.',
+  'এখনো কোনো কোচিং প্রোগ্রাম বা ব্যাচ নির্বাচন করা হয়নি।': 'No coaching program or batch selected yet.',
+  'এখনো কোনো একাডেমিক গ্রুপ বা শাখা নির্বাচন করা হয়নি।': 'No academic group or track selected yet.',
+  'এখনো কোনো গ্রুপ নির্বাচন করা হয়নি।': 'No group selected yet.',
+  'বিভাগ নির্বাচন করা হয়নি': 'No department selected',
+  'উপরে কমপক্ষে একটি কোচিং ক্যাটাগরি নির্বাচন করুন': 'Select at least one coaching category above',
+  'যেকোনো ক্যাটাগরি নির্বাচন করলে তার অধীনস্থ ব্যাচ ও প্রোগ্রামগুলো এখানে লোড হবে এবং প্রতিটি ব্যাচের জন্য অফলাইন/অনলাইন/হাইব্রিড মাধ্যম সেট করতে পারবেন।': 'Selecting any category loads its batches and programs below so you can configure Offline/Online/Hybrid modes for each batch.',
+  'উপরে কমপক্ষে একটি টেকনোলজি গ্রুপ নির্বাচন করুন': 'Select at least one technology group above',
+  'উপরে কমপক্ষে একটি একাডেমিক গ্রুপ নির্বাচন করুন': 'Select at least one academic group above',
+  'গ্রুপ নির্বাচন করলে নিচে তার অধীন ইঞ্জিনিয়ারিং টেকনোলজিসমূহ লোড হবে।': 'Selecting a group loads its engineering technologies below.',
+  'গ্রুপ নির্বাচন করলে নিচে তার অধীন শাখা ও প্রোগ্রামসমূহ লোড হবে।': 'Selecting a group loads its tracks and programs below.',
+  'প্রতিষ্ঠাতাগণ': 'Founders',
+  'কোনো সংক্ষিপ্ত শিরোনাম যুক্ত করা হয়নি': 'No short title added',
+  'সুবিধাসমূহ নির্বাচন': 'Select facilities',
+  'ফোন নম্বর, ইমেইল ও ঠিকানা': 'Phone, email & address',
+  'তথ্য পূরণ করলে এখানে লাইভ দেখাবে': 'Your live preview updates as you fill in details',
+  'ফোন নম্বর এখনো যুক্ত হয়নি': 'Phone number not added yet',
+  'ইমেইল এখনো যুক্ত হয়নি': 'Email not added yet',
+  'আপনার প্রতিষ্ঠানের সংক্ষিপ্ত শিরোনাম এখানে দেখাবে': 'Your institution short title will appear here',
+  'এখনো কোনো সুবিধা নির্বাচিত হয়নি': 'No facilities selected yet',
+  'এখনো পূরণ হয়নি': 'Not filled yet'
 };
 
 // Build automatic reverse map from existing English -> Bangla UI dictionaries
@@ -2623,6 +3329,8 @@ const BN_TO_EN_PATTERNS = [
   // Notice / Profile / Card dynamic counters
   [/^([০-৯0-9]+)টি তালিকাভুক্ত$/, (_, n) => `${toEnDigits(n)} listed`],
   [/^(.+) দেখুন →$/, (_, a) => `Explore ${translateBnToken(a)} →`],
+  [/^([০-৯0-9]+)\.\s+(.+)$/, (_, num, rest) => `${toEnDigits(num)}. ${localizeTextToEnglish(rest)}`],
+  [/^([০-৯0-9]+)টি কোর্স$/, (_, n) => `${toEnDigits(n)} courses`],
   [/^(.+) কোর্স$/, (_, m) => `${translateBnToken(m)} Courses`],
   [/^শেষ তারিখ:$/, () => 'Deadline:'],
   [/^📍 (.+) · স্থাপিত ([০-৯0-9]+)$/, (_, loc, yr) => `📍 ${translateBnToken(loc)} · Est. ${toEnDigits(yr)}`],
@@ -2651,6 +3359,10 @@ const BN_TO_EN_PATTERNS = [
     const parts = s.trim().split(/\s+/);
     return `📅 Session starts: ${parts.map(translateBnToken).join(' ')}`;
   }],
+  [/^শিক্ষাবর্ষ শুরু:\s*(.+)$/, (_, s) => {
+    const parts = s.trim().split(/\s+/);
+    return `Session starts: ${parts.map(translateBnToken).join(' ')}`;
+  }],
 
   // Admin / Verification / CRUD dynamic patterns
   [/^🛡️ ([০-৯0-9]+)টি প্রতিষ্ঠান নিবন্ধন যাচাইয়ের অপেক্ষায় রয়েছে$/, (_, n) => `🛡️ ${toEnDigits(n)} institution registration(s) awaiting verification`],
@@ -2673,15 +3385,41 @@ const BN_TO_EN_PATTERNS = [
   [/^শিক্ষক পোর্টাল \/ (.+) \/ (.+)$/, (_, inst, mod) => `Teacher Portal / ${inst} / ${translateBnToken(mod)}`],
 
   // Onboarding dynamic strings & counts
-  [/^নতুন (.+)$/, (_, t) => `New ${translateBnToken(t)}`],
-  [/^(.+) নিবন্ধন$/, (_, t) => `${translateBnToken(t)} Registration`],
-  [/^৫টির মধ্যে ([০-৯0-9]+)টি ধাপ পূরণ হয়েছে$/, (_, n) => `${toEnDigits(n)} of 5 steps completed`],
+  [/^~([০-৯0-9]+) মিনিট$/, (_, n) => `~${toEnDigits(n)} min`],
+  [/^([০-৯0-9]+)টি \+ কাস্টম$/, (_, n) => `${toEnDigits(n)} + Custom`],
+  [/^([০-৯0-9]+)টি ধরন$/, (_, n) => `${toEnDigits(n)} Types`],
+  [/^([০-৯0-9]+)টির মধ্যে ([০-৯0-9]+)টি ধাপ পূরণ হয়েছে$/, (_, total, n) => `${toEnDigits(n)} of ${toEnDigits(total)} steps completed`],
   [/^ধাপ ([০-৯0-9]+) \/ ([০-৯0-9]+) · (.+) একাডেমিক তথ্য$/, (_, a, b, t) => `Step ${toEnDigits(a)} / ${toEnDigits(b)} · ${translateBnToken(t)} Academic Info`],
   [/^ধাপ ([০-৯0-9]+) \/ ([০-৯0-9]+) · (.+) একাডেমিক কাঠামো$/, (_, a, b, t) => `Step ${toEnDigits(a)} / ${toEnDigits(b)} · ${translateBnToken(t)} Academic Structure`],
-  [/^ধাপ ([০-৯0-9]+) \/ ([০-৯0-9]+) · (.+)$/, (_, a, b, rest) => `Step ${toEnDigits(a)} / ${toEnDigits(b)} · ${translateBnToken(rest)}`],
-  [/^পরবর্তী:\s*(.+) →$/, (_, t) => `Next: ${translateBnToken(t)} →`],
+  [/^ধাপ ([০-৯0-9]+) \/ ([০-৯0-9]+) · (.+)$/, (_, a, b, rest) => `Step ${toEnDigits(a)} / ${toEnDigits(b)} · ${rest.split(' · ').map(localizeTextToEnglish).join(' · ')}`],
+  [/^ধাপ ([০-৯0-9]+) · (.+)$/, (_, a, rest) => `Step ${toEnDigits(a)} · ${rest.split(' · ').map(localizeTextToEnglish).join(' · ')}`],
+  [/^ধাপে ধাপে ভিডিও গাইড দেখুন — (.+)$/, (_, s) => `Watch step-by-step video guide — ${localizeTextToEnglish(s)}`],
+  [/^এই ধাপ:\s*(.+)$/, (_, s) => `This step: ${localizeTextToEnglish(s)}`],
+  [/^সময়কাল:\s*([০-৯0-9:]+)$/, (_, t) => `Duration: ${toEnDigits(t)}`],
+  [/^স্থাপিত ([০-৯0-9]+)$/, (_, y) => `Est. ${toEnDigits(y)}`],
+  [/^(.+) লোগো$/, (_, n) => `${localizeTextToEnglish(n)} Logo`],
+  [/^(জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s+([০-৯0-9]+)$/, (_, mo, yr) => `${translateBnToken(mo)} ${toEnDigits(yr)}`],
+  [/^([০-৯0-9]+)\.\s+(.+)$/, (_, num, rest) => `${toEnDigits(num)}. ${localizeTextToEnglish(rest)}`],
+  [/^সনদপত্র:\s*([০-৯0-9]+)টি · এনআইডি:\s*(.+)$/, (_, c, nid) => `Certificates: ${toEnDigits(c)} · NID: ${localizeTextToEnglish(nid)}`],
+  [/^পরবর্তী:\s*(.+) →$/, (_, t) => `Next: ${localizeTextToEnglish(t)} →`],
   [/^আপনার (.+)-এ চালুকৃত শ্রেণি পরিসর এবং শিক্ষাবর্ষ শুরুর প্রাথমিক তথ্য নির্ধারণ করুন।$/, (_, t) => `Set the class range and academic session start details for your ${translateBnToken(t)}.`],
+  [/^শিক্ষার্থী, অভিভাবক ও ভিজিটররা যাতে সহজেই যোগাযোগ করতে পারেন সেজন্য আপনার (.+)-এর অফিশিয়াল ফোন নম্বর, ইমেইল ও ঠিকানা যুক্ত করুন।$/, (_, t) => `Add your ${translateBnToken(t)}'s official phone number, email, and address so students, parents, and visitors can easily contact you.`],
+  [/^আপনার (.+)-এর নাম$/, (_, t) => `Your ${translateBnToken(t)} Name`],
+  [/^(.+)-এর বিভাগসমূহ নির্বাচন করুন \(একাধিক\)\.\.\.$/, (_, f) => `Select departments under ${localizeTextToEnglish(f)} (multi-select)...`],
+  [/^([০-৯0-9]+)টি (.+) সাব-ক্যাটাগরি নির্বাচিত \(আরও যোগ বা পরিবর্তন করুন\)$/, (_, n, d) => `${toEnDigits(n)} ${localizeTextToEnglish(d)} sub-category(ies) selected (add or edit)`],
+  [/^(.+)-এর সাব-ক্যাটাগরি নির্বাচন করুন \(একাধিক\)\.\.\.$/, (_, d) => `Select ${localizeTextToEnglish(d)} sub-categories (multi-select)...`],
+  [/^(.+) — সাব-ক্যাটাগরি$/, (_, d) => `${localizeTextToEnglish(d)} — Sub-Categories`],
+  [/^· ([০-৯0-9]+) সেমিস্টার$/, (_, n) => `· ${toEnDigits(n)} Semesters`],
+  [/^· ([০-৯0-9]+) বছর$/, (_, n) => `· ${toEnDigits(n)} Years`],
+  [/^· ([০-৯0-9]+) ক্রেডিট$/, (_, n) => `· ${toEnDigits(n)} Credits`],
+  [/^(.+) থেকে (.+) \(([০-৯0-9]+)টি শ্রেণি\)$/, (_, a, b, n) => `${localizeTextToEnglish(a)} to ${localizeTextToEnglish(b)} (${toEnDigits(n)} classes)`],
+  [/^(.+) থেকে (.+)$/, (_, a, b) => `${localizeTextToEnglish(a)} to ${localizeTextToEnglish(b)}`],
+  [/^(.+) – (.+)$/, (_, a, b) => `${localizeTextToEnglish(a)} – ${localizeTextToEnglish(b)}`],
+  [/^(.+) \(([০-৯0-9]+)টি নির্বাচিত\)$/, (_, lbl, n) => `${localizeTextToEnglish(lbl)} (${toEnDigits(n)} selected)`],
+  [/^(.+) \(([০-৯0-9]+)টি\)$/, (_, lbl, n) => `${localizeTextToEnglish(lbl)} (${toEnDigits(n)})`],
   [/^মোট ([০-৯0-9]+)টি শ্রেণি$/, (_, n) => `${toEnDigits(n)} classes total`],
+  [/^([০-৯0-9]+)টি প্রোগ্রাম নির্বাচিত$/, (_, n) => `${toEnDigits(n)} program(s) selected`],
+  [/^([০-৯0-9]+)টির মধ্যে ([০-৯0-9]+)টি প্রোগ্রাম নির্বাচিত$/, (_, total, sel) => `${toEnDigits(sel)} of ${toEnDigits(total)} programs selected`],
   [/^([০-৯0-9]+)টি নির্বাচিত$/, (_, n) => `${toEnDigits(n)} selected`],
   [/^([০-৯0-9]+)টি সংযুক্ত$/, (_, n) => `${toEnDigits(n)} attached`],
   [/^([০-৯0-9]+)টি বিভাগ কনফিগার করা হয়েছে$/, (_, n) => `${toEnDigits(n)} department(s) configured`],
@@ -2695,12 +3433,22 @@ const BN_TO_EN_PATTERNS = [
   [/^([০-৯0-9]+)টি অনুষদ$/, (_, n) => `${toEnDigits(n)} faculties`],
   [/^([০-৯0-9]+)টি শাখা$/, (_, n) => `${toEnDigits(n)} tracks`],
   [/^([০-৯0-9]+)টি গ্রুপ$/, (_, n) => `${toEnDigits(n)} groups`],
+  [/^([০-৯0-9]+)টি টেকনোলজি$/, (_, n) => `${toEnDigits(n)} technologies`],
   [/^([০-৯0-9]+)টি টেক\.$/, (_, n) => `${toEnDigits(n)} tech`],
+  [/^([০-৯0-9]+)টি সুবিধা$/, (_, n) => `${toEnDigits(n)} facilities`],
+  [/^([০-৯0-9]+)টি ক্যাটাগরি$/, (_, n) => `${toEnDigits(n)} categories`],
+  [/^([০-৯0-9]+)টি ব্যাচ$/, (_, n) => `${toEnDigits(n)} batches`],
+  [/^([০-৯0-9]+)টি ট্র্যাক$/, (_, n) => `${toEnDigits(n)} tracks`],
+  [/^([০-৯0-9]+)টি কোর্স$/, (_, n) => `${toEnDigits(n)} courses`],
   [/^([০-৯0-9]+)টি সনদ$/, (_, n) => `${toEnDigits(n)} cert(s)`],
   [/^([০-৯0-9]+)টি$/, (_, n) => `${toEnDigits(n)}`],
   [/^সনদপত্র #([০-৯0-9]+)$/, (_, n) => `Certificate #${toEnDigits(n)}`],
-  [/^(.+)-এর অধীনে নতুন বিভাগ যোগ করুন\.\.\.$/, (_, f) => `Add a new department under ${translateBnToken(f)}...`],
-  [/^(.+)-এর অধীনে নতুন টেকনোলজি যোগ করুন\.\.\.$/, (_, g) => `Add a new technology under ${translateBnToken(g)}...`],
+  [/^(.+)-এর অধীনে নতুন বিভাগ যোগ করুন\.\.\.$/, (_, f) => `Add a new department under ${localizeTextToEnglish(f)}...`],
+  [/^(.+)-এর অধীনে নতুন টেকনোলজি যোগ করুন\.\.\.$/, (_, g) => `Add a new technology under ${localizeTextToEnglish(g)}...`],
+  [/^(.+)-এর অধীনে নতুন শাখা যোগ করুন\.\.\.$/, (_, g) => `Add a new track under ${localizeTextToEnglish(g)}...`],
+  [/^(.+)-এর অধীনে নতুন ব্যাচ \/ প্রোগ্রাম যোগ করুন\.\.\.$/, (_, g) => `Add a new batch / program under ${localizeTextToEnglish(g)}...`],
+  [/^নতুন (.+)$/, (_, t) => `New ${localizeTextToEnglish(t)}`],
+  [/^(.+) নিবন্ধন$/, (_, t) => `${localizeTextToEnglish(t)} Registration`],
   [/^(.+)-এর অধীনে নতুন শাখা যোগ করুন\.\.\.$/, (_, g) => `Add a new track under ${translateBnToken(g)}...`],
   [/^যেমন:\s*([০-৯0-9]+) সেমিস্টার \(ঐচ্ছিক\)$/, (_, n) => `e.g. ${toEnDigits(n)} semesters (Optional)`],
   [/^যেমন:\s*([০-৯0-9]+) বছর \(ঐচ্ছিক\)$/, (_, n) => `e.g. ${toEnDigits(n)} years (Optional)`],
@@ -2763,12 +3511,27 @@ function localizeTextToEnglish(raw) {
     }
   }
 
-  // 4. Compound separator (" · ") fallback
+  // 4. Compound separator (" · " or " — ") & parenthetical suffix fallback
   if (core.includes(' · ')) {
     const parts = core.split(' · ');
     const mapped = parts.map(p => localizeTextToEnglish(p));
     if (mapped.some((p, i) => p !== parts[i])) {
       return lead + toEnDigits(mapped.join(' · ')) + trail;
+    }
+  }
+  if (core.includes(' — ')) {
+    const parts = core.split(' — ');
+    const mapped = parts.map(p => localizeTextToEnglish(p));
+    if (mapped.some((p, i) => p !== parts[i])) {
+      return lead + toEnDigits(mapped.join(' — ')) + trail;
+    }
+  }
+  const parenSuffix = core.match(/^(.+?)\s*\(([^()]+)\)$/);
+  if (parenSuffix) {
+    const headTr = localizeTextToEnglish(parenSuffix[1]);
+    const innerTr = localizeTextToEnglish(parenSuffix[2]);
+    if (headTr !== parenSuffix[1] || innerTr !== parenSuffix[2]) {
+      return lead + toEnDigits(`${headTr} (${innerTr})`) + trail;
     }
   }
 
@@ -2904,8 +3667,8 @@ function rerenderDynamicViewsForLanguage() {
     if (page === 'student' && typeof renderStudentDashboard === 'function') renderStudentDashboard();
     if (page === 'teacher' && typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
     if (page === 'demo' && typeof renderDemo === 'function') renderDemo();
-    if (page === 'auth' && typeof renderAuth === 'function') renderAuth();
-    if (page === 'inst-setup' && typeof renderInstitutionSetupPage === 'function') renderInstitutionSetupPage();
+    if ((page === 'auth' || $('authPage')) && typeof renderAuth === 'function') renderAuth();
+    if ((page === 'inst-setup' || $('instSetupContainer')) && typeof renderInstitutionSetupPage === 'function') renderInstitutionSetupPage();
     if (page === 'user-profile' && typeof renderUserPersonalProfilePage === 'function') renderUserPersonalProfilePage();
   } catch (e) { }
 }
@@ -6225,15 +6988,17 @@ let regDraft = {
   accountStepDone: false,
   instType: 'University', // 'School' | 'College' | 'University' | 'Polytechnic' | 'Kindergarten'
   instTypePicked: false,
-  instActiveTab: 1, // 1..5 left-side tab navigation
+  instActiveTab: 1, // 1..7 left-side tab navigation
   // Step 1: Basic Information (Portfolio)
   createInstName: '',
   instShortTitle: '',
+  instDescription: '',
   instEstYear: '',
   instGovernanceType: 'Public (Govt)',
   instFounders: [''],
   instLogoEmoji: '🏛️',
   instLogoUrl: '',
+  instBannerUrl: '',
   // Step 2: University (Main Faculty Group -> Subgroup Department -> Degrees & System)
   uniSelectedFaculties: [],
   uniCustomFaculties: [],
@@ -6268,17 +7033,25 @@ let regDraft = {
   trainingCustomCourses: {},
   trainingCourseConfigs: {},
   onboardingActiveMainGroup: '',
+  onboardingActiveSubGroup: '',
+  onboardingSelectedSubId: '',
+  onboardingUniSector: '',
+  onboardingUniSelectedSubId: '',
   instSubCategoryId: '',
   instSubCategoryLabel: '',
+  instGenderType: 'সহশিক্ষা (Co-Ed)',
   onboardingOthersOpen: false,
   // Step 3: Campus Facilities
   instFacilities: [],
   instCustomFacilities: [],
-  // Step 4: Contact Information (Phone, Email, Website & Address)
+  // Step 4: Contact Information (Phone, Email, WhatsApp, Facebook, Websites & Address)
   instContactPhone: '',
   instContactAltPhone: '',
   instContactEmail: '',
+  instWhatsapp: '',
+  instFacebook: '',
   instWebsite: '',
+  instWebsites: [''],
   // Step 5: Certifications & Verification (Repeatable)
   instCertifications: [
     {
@@ -7251,445 +8024,867 @@ const INSTITUTION_ONBOARDING_PROFILES = {
 };
 
 // ==================== 2-LEVEL BANGLADESH INSTITUTION CATEGORY & SUB-CATEGORY TAXONOMY ====================
+// Structured per Bangladesh MoE, MoPME, BANBEIS, BMEB, IAU, Al-Haiatul Ulya, BTEB, NSDA & UGC official curriculum standards.
+
+const ONBOARDING_GENDER_TYPES = [
+  'সহশিক্ষা (Co-Ed)',
+  'শুধু বালক (Boys)',
+  'শুধু বালিকা / মহিলা (Girls / Women\'s)'
+];
 
 const ONBOARDING_INST_BLOCKS = [
   {
     id: 'School',
     label: 'স্কুল',
     icon: '🏫',
-    badge: '১৩টি ধরন',
-    desc: 'প্রাইমারি, নিম্ন মাধ্যমিক, হাই স্কুল, ইংলিশ মিডিয়াম এবং ইবতেদায়ী, দাখিল, আলিম, ফাজিল, কামিল ও কওমি মাদ্রাসা।',
+    badge: '৮টি ধরন',
+    desc: 'কিন্ডারগার্টেন, প্রাথমিক, নিম্ন মাধ্যমিক, উচ্চ বিদ্যালয়, স্কুল অ্যান্ড কলেজ, ইংলিশ মিডিয়াম ও ইনক্লুসিভ স্কুল।',
     isGroup: true
   },
   {
     id: 'College',
     label: 'কলেজ',
     icon: '🎓',
-    badge: '৯টি ধরন',
-    desc: 'উচ্চ মাধ্যমিক (এইচএসসি), সরকারি, ডিগ্রি, অনার্স-মাস্টার্স, মহিলা, ক্যাডেট, মেডিকেল, ইঞ্জিনিয়ারিং ও কারিগরি কলেজ।',
+    badge: '১০টি ধরন',
+    desc: 'উচ্চ মাধ্যমিক (এইচএসসি), ডিগ্রি, অনার্স-মাস্টার্স, ক্যাডেট, মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন ও টিটিসি কলেজ।',
     isGroup: true
   },
   {
     id: 'University',
     label: 'বিশ্ববিদ্যালয়',
     icon: '🏛️',
-    badge: '৯টি ধরন',
-    desc: 'সরকারি সাধারণ, বেসরকারি, প্রকৌশল, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল, জাতীয়, উন্মুক্ত ও আন্তর্জাতিক বিশ্ববিদ্যালয়।',
+    badge: '১০টি ধরন',
+    desc: 'ইউজিসি অনুমোদিত সরকারি (সাধারণ, প্রকৌশল, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল, বিশেষায়িত) এবং বেসরকারি ও আন্তর্জাতিক।',
     isGroup: true
   },
   {
-    id: 'Others',
-    label: 'অন্যান্য',
-    icon: '📂',
-    badge: '৩টি ধরন',
-    desc: 'কিন্ডারগার্টেন (প্লে–৫ম শ্রেণি), পলিটেকনিক ইনস্টিটিউট এবং আইটি বা কারিগরি প্রশিক্ষণ কেন্দ্র।',
+    id: 'Madrasah',
+    label: 'মাদ্রাসা',
+    icon: '🕌',
+    badge: '৭টি ধরন',
+    desc: 'আলিয়া (ইবতেদায়ী, দাখিল, আলিম, ফাজিল ও কামিল — BMEB/IAU) এবং কওমি ও হিফজুল কুরআন (বেফাক/হাইআতুল উলয়া)।',
+    isGroup: true
+  },
+  {
+    id: 'Technical',
+    label: 'কারিগরি ও পলিটেকনিক',
+    icon: '⚙️',
+    badge: '৫টি ধরন',
+    desc: 'পলিটেকনিক, টেক্সটাইল ও মনোটেকনিক, টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC), বিএমটি এবং কৃষি/ম্যাটস/আইএইচটি (BTEB)।',
+    isGroup: true
+  },
+  {
+    id: 'CoachingTraining',
+    label: 'কোচিং ও প্রশিক্ষণ কেন্দ্র',
+    icon: '🎯',
+    badge: '৫টি + কাস্টম',
+    desc: 'একাডেমিক ও ভর্তি কোচিং, বিসিএস/চাকরি, IELTS/ভাষা, আইটি-ফ্রিল্যান্সিং, টিটিসি/NSDA অথবা নিজের মতো কাস্টম ধরন।',
     isGroup: true
   }
 ];
 
 const ONBOARDING_MAIN_CATEGORY_META = {
   School: {
-    eyebrow: 'স্কুল ও মাদ্রাসা শিক্ষা ধারা',
-    title: 'স্কুলের ধরন নির্বাচন করুন',
-    subtitle: 'বাংলাদেশের প্রাথমিক, মাধ্যমিক, ইংলিশ মিডিয়াম, ভোকেশনাল ও আলিয়া/কওমি মাদ্রাসার মধ্য থেকে আপনার প্রতিষ্ঠানের সঠিক ধরন বেছে নিন।'
+    eyebrow: 'স্কুল শিক্ষা ধারা (প্রাক-প্রাথমিক – মাধ্যমিক / ১২শ)',
+    title: 'স্কুলের ক্যাটাগরি নির্বাচন করুন',
+    subtitle: 'প্রথমে আপনার স্কুলের মূল ধারা বা ক্যাটাগরি বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে সঠিক স্কুলের ধরন নির্বাচন করুন।',
+    backToGroupsLabel: '← স্কুলের ক্যাটাগরিতে ফিরুন'
   },
   College: {
-    eyebrow: 'কলেজ ও উচ্চ মাধ্যমিক শিক্ষা ধারা',
-    title: 'কলেজের ধরন নির্বাচন করুন',
-    subtitle: 'এইচএসসি, ডিগ্রি, অনার্স-মাস্টার্স, মেডিকেল, ইঞ্জিনিয়ারিং বা বিশেষায়িত কলেজের ধরন নির্বাচন করে নিবন্ধন শুরু করুন।'
+    eyebrow: 'কলেজ ও পেশাগত শিক্ষা ধারা (HSC, স্নাতক ও স্নাতকোত্তর)',
+    title: 'কলেজের ক্যাটাগরি নির্বাচন করুন',
+    subtitle: 'প্রথমে সাধারণ/উচ্চ মাধ্যমিক অথবা বিশেষায়িত/পেশাগত কলেজ বেছে নিন — এরপর ভেতরের ড্রপডাউন থেকে সঠিক কলেজের ধরন নির্বাচন করুন।',
+    backToGroupsLabel: '← কলেজের ক্যাটাগরিতে ফিরুন'
   },
   University: {
-    eyebrow: 'উচ্চশিক্ষা ও বিশ্ববিদ্যালয় (ইউজিসি)',
+    eyebrow: 'উচ্চশিক্ষা ও বিশ্ববিদ্যালয় (UGC Bangladesh)',
     title: 'বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন',
-    subtitle: 'সরকারি, বেসরকারি, প্রকৌশল, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল, জাতীয় বা উন্মুক্ত বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন।'
+    subtitle: 'প্রথমে সরকারি অথবা বেসরকারি নির্বাচন করুন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে আপনার বিশ্ববিদ্যালয়ের সঠিক ধরন বেছে নিন।',
+    backToGroupsLabel: '← সরকারি / বেসরকারি নির্বাচনে ফিরুন'
   },
-  Others: {
-    eyebrow: 'অন্যান্য শিক্ষা প্রতিষ্ঠান',
-    title: 'অন্যান্য প্রতিষ্ঠানের ধরন নির্বাচন করুন',
-    subtitle: 'কিন্ডারগার্টেন, পলিটেকনিক ইনস্টিটিউট অথবা প্রশিক্ষণ কেন্দ্র নির্বাচন করে নিবন্ধন শুরু করুন।'
+  Madrasah: {
+    eyebrow: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
+    title: 'মাদ্রাসার ধারা নির্বাচন করুন',
+    subtitle: 'প্রথমে আলিয়া অথবা কওমি ও হিফজ মাদ্রাসা ধারা বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে সঠিক স্তর নির্বাচন করুন।',
+    backToGroupsLabel: '← মাদ্রাসার ধারায় ফিরুন'
+  },
+  Technical: {
+    eyebrow: 'কারিগরি ও বৃত্তিমূলক শিক্ষা ধারা (BTEB / TVET)',
+    title: 'কারিগরি ও পলিটেকনিক ধারা নির্বাচন করুন',
+    subtitle: 'প্রথমে ডিপ্লোমা/পলিটেকনিক অথবা ভোকেশনাল/বিএমটি ধারা বেছে নিন — এরপর ভেতরের ড্রপডাউন তালিকা থেকে প্রতিষ্ঠানের ধরন নির্বাচন করুন।',
+    backToGroupsLabel: '← কারিগরি ও পলিটেকনিক ধারায় ফিরুন'
+  },
+  CoachingTraining: {
+    eyebrow: 'কোচিং ও দক্ষতা প্রশিক্ষণ ধারা (NSDA / BTEB RTO)',
+    title: 'কোচিং বা প্রশিক্ষণ কেন্দ্রের ধারা নির্বাচন করুন',
+    subtitle: 'প্রথমে কোচিং ও ভর্তি প্রস্তুতি অথবা দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা বেছে নিন — ভেতরে ঢুকে তালিকা থেকে নির্বাচন বা নতুন ধরন তৈরি করতে পারবেন।',
+    backToGroupsLabel: '← কোচিং ও প্রশিক্ষণ ধারায় ফিরুন'
   }
+};
+
+const ONBOARDING_CATEGORY_GROUPS = {
+  School: [
+    {
+      id: 'pre_primary',
+      label: 'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়',
+      iconName: 'palette',
+      footerTag: 'প্লে–৫ম শ্রেণি · MoPME',
+      eyebrow: 'প্রাক-প্রাথমিক ও প্রাথমিক শিক্ষা ধারা',
+      dropTitle: 'প্রাক-প্রাথমিক ও প্রাথমিক স্কুলের ধরন নির্বাচন করুন',
+      listLabel: 'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়ের তালিকা',
+      searchPlaceholder: 'কিন্ডারগার্টেন, প্রাথমিক বিদ্যালয় খুঁজুন...',
+      desc: 'প্রাক-প্রাথমিক, কিন্ডারগার্টেন, মন্টেসরি এবং প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়ের (MoPME) সরকারি ও বেসরকারি প্রাথমিক বিদ্যালয়।'
+    },
+    {
+      id: 'secondary_combined',
+      label: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়',
+      iconName: 'school',
+      footerTag: '৬ষ্ঠ–১০ম / ১২শ · SSC + HSC',
+      eyebrow: 'মাধ্যমিক ও সমন্বিত বিদ্যালয় ধারা',
+      dropTitle: 'মাধ্যমিক ও সমন্বিত স্কুলের ধরন নির্বাচন করুন',
+      listLabel: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়ের তালিকা',
+      searchPlaceholder: 'নিম্ন মাধ্যমিক, হাই স্কুল, স্কুল অ্যান্ড কলেজ খুঁজুন...',
+      desc: 'নিম্ন মাধ্যমিক, মাধ্যমিক/উচ্চ বিদ্যালয় (SSC), সমন্বিত প্রাথমিক-মাধ্যমিক এবং স্কুল অ্যান্ড কলেজ (SSC ও HSC)।'
+    },
+    {
+      id: 'intl_special',
+      label: 'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়',
+      iconName: 'globe',
+      footerTag: 'O/A-Level · IB · ইনক্লুসিভ',
+      eyebrow: 'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয় ধারা',
+      dropTitle: 'আন্তর্জাতিক বা বিশেষায়িত স্কুলের ধরন নির্বাচন করুন',
+      listLabel: 'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়ের তালিকা',
+      searchPlaceholder: 'ইংলিশ মিডিয়াম, ক্যামব্রিজ, ইনক্লুসিভ খুঁজুন...',
+      desc: 'ক্যামব্রিজ (CAIE), এডএক্সেল ও আইবি (IB) ইংলিশ মিডিয়াম এবং বিশেষ চাহিদাসম্পন্ন ও ইনক্লুসিভ বিদ্যালয়।'
+    }
+  ],
+  College: [
+    {
+      id: 'general_hsc_uni',
+      label: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      iconName: 'graduation-cap',
+      footerTag: 'HSC · ডিগ্রি · অনার্স · ক্যাডেট',
+      eyebrow: 'সাধারণ ও উচ্চ মাধ্যমিক কলেজ ধারা',
+      dropTitle: 'সাধারণ, এইচএসসি বা বিশ্ববিদ্যালয় কলেজ নির্বাচন করুন',
+      listLabel: 'সাধারণ ও বিশ্ববিদ্যালয় কলেজের তালিকা',
+      searchPlaceholder: 'HSC, ডিগ্রি, অনার্স, ক্যাডেট কলেজ খুঁজুন...',
+      desc: 'উচ্চ মাধ্যমিক (HSC), ডিগ্রি (পাস), অনার্স ও মাস্টার্স বিশ্ববিদ্যালয় কলেজ এবং ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ।'
+    },
+    {
+      id: 'specialized_prof',
+      label: 'বিশেষায়িত ও পেশাগত কলেজ',
+      iconName: 'microscope',
+      footerTag: 'মেডিকেল · ইঞ্জিনিয়ারিং · আইন · টিটিসি',
+      eyebrow: 'বিশেষায়িত ও পেশাগত কলেজ ধারা',
+      dropTitle: 'বিশেষায়িত বা পেশাগত কলেজের ধরন নির্বাচন করুন',
+      listLabel: 'বিশেষায়িত ও পেশাগত কলেজের তালিকা',
+      searchPlaceholder: 'মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন, টিটিসি খুঁজুন...',
+      desc: 'মেডিকেল ও ডেন্টাল, নার্সিং ও হেলথ, ইঞ্জিনিয়ারিং ও টেক্সটাইল, আইন কলেজ, টিটিসি এবং কৃষি/গার্হস্থ্য/চারুকলা কলেজ।'
+    }
+  ],
+  University: [
+    {
+      id: 'public',
+      label: 'সরকারি বিশ্ববিদ্যালয় (Public)',
+      iconName: 'landmark',
+      footerTag: 'সরকারি · স্বায়ত্তশাসিত',
+      eyebrow: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      dropTitle: 'সরকারি বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন',
+      listLabel: 'সরকারি বিশ্ববিদ্যালয়ের তালিকা',
+      searchPlaceholder: 'BUET, SUST, কৃষি, মেডিকেল, জাতীয় খুঁজুন...',
+      desc: 'ইউজিসি অনুমোদিত সরকারি সাধারণ, প্রকৌশল ও প্রযুক্তি, বিজ্ঞান ও প্রযুক্তি, কৃষি, মেডিকেল এবং বিশেষায়িত স্বায়ত্তশাসিত বিশ্ববিদ্যালয়।'
+    },
+    {
+      id: 'private',
+      label: 'বেসরকারি বিশ্ববিদ্যালয় (Private)',
+      iconName: 'building',
+      footerTag: 'বেসরকারি · আন্তর্জাতিক',
+      eyebrow: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      dropTitle: 'বেসরকারি বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন',
+      listLabel: 'বেসরকারি বিশ্ববিদ্যালয়ের তালিকা',
+      searchPlaceholder: 'NSU, AUST, বিশেষায়িত, আন্তর্জাতিক খুঁজুন...',
+      desc: 'ইউজিসি অনুমোদিত বেসরকারি সাধারণ ও বহু-অনুষদ, প্রকৌশল ও প্রযুক্তি, বিশেষায়িত এবং আন্তর্জাতিক বিশ্ববিদ্যালয়।'
+    }
+  ],
+  Madrasah: [
+    {
+      id: 'alia',
+      label: 'আলিয়া মাদ্রাসা ধারা',
+      iconName: 'mosque',
+      footerTag: 'BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়',
+      eyebrow: 'আলিয়া মাদ্রাসা শিক্ষা ধারা (BMEB / IAU)',
+      dropTitle: 'আলিয়া মাদ্রাসার স্তর নির্বাচন করুন',
+      listLabel: 'আলিয়া মাদ্রাসার তালিকা',
+      searchPlaceholder: 'ইবতেদায়ী, দাখিল, আলিম, ফাজিল, কামিল খুঁজুন...',
+      desc: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) ও ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অধিভুক্ত ইবতেদায়ী, দাখিল, আলিম, ফাজিল ও কামিল মাদ্রাসা।'
+    },
+    {
+      id: 'qawmi',
+      label: 'কওমি ও হিফজ মাদ্রাসা ধারা',
+      iconName: 'book-open',
+      footerTag: 'বেফাক ও আল-হাইআতুল উলয়া',
+      eyebrow: 'কওমি ও হিফজুল কুরআন ধারা',
+      dropTitle: 'কওমি বা হিফজ মাদ্রাসার ধরন নির্বাচন করুন',
+      listLabel: 'কওমি ও হিফজ মাদ্রাসার তালিকা',
+      searchPlaceholder: 'নূরানী, হিফজ, দাওরায়ে হাদীস, জামিয়া খুঁজুন...',
+      desc: 'নূরানী, মক্তব, ৩০ পারা হিফজুল কুরআন এবং বেফাক ও আল-হাইআতুল উলয়া অধিভুক্ত কওমি কিতাব ও দাওরায়ে হাদীস (জামিয়া)।'
+    }
+  ],
+  Technical: [
+    {
+      id: 'diploma_poly',
+      label: 'পলিটেকনিক, মনোটেকনিক ও ডিপ্লোমা',
+      iconName: 'cog',
+      footerTag: '৪ বছর ডিপ্লোমা · BTEB',
+      eyebrow: 'ডিপ্লোমা ইঞ্জিনিয়ারিং ও মনোটেকনিক ধারা (BTEB)',
+      dropTitle: 'পলিটেকনিক বা ডিপ্লোমা ইনস্টিটিউট নির্বাচন করুন',
+      listLabel: 'পলিটেকনিক ও ডিপ্লোমা ইনস্টিটিউটের তালিকা',
+      searchPlaceholder: 'পলিটেকনিক, টেক্সটাইল, মেরিন, কৃষি, ম্যাটস খুঁজুন...',
+      desc: '৪ বছর মেয়াদি ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পলিটেকনিক, টেক্সটাইল/মেরিন মনোটেকনিক এবং কৃষি/ম্যাটস/আইএইচটি ইনস্টিটিউট।'
+    },
+    {
+      id: 'vocational_bmt',
+      label: 'ভোকেশনাল ও বিএমটি (TSC / BMT)',
+      iconName: 'file-text',
+      footerTag: 'SSC/HSC ভোকেশনাল · BMT',
+      eyebrow: 'ভোকেশনাল ও বিএমটি শিক্ষা ধারা (BTEB / DTE)',
+      dropTitle: 'ভোকেশনাল বা বিএমটি প্রতিষ্ঠানের ধরন নির্বাচন করুন',
+      listLabel: 'ভোকেশনাল ও বিএমটি প্রতিষ্ঠানের তালিকা',
+      searchPlaceholder: 'TSC, ভোকেশনাল, বিএমটি, কমার্স খুঁজুন...',
+      desc: 'কারিগরি শিক্ষা অধিদপ্তর (DTE) ও BTEB অধিভুক্ত টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC) এবং এইচএসসি বিএমটি ও ভোকেশনাল কলেজ।'
+    }
+  ],
+  CoachingTraining: [
+    {
+      id: 'coaching_stream',
+      label: 'কোচিং ও ভর্তি প্রস্তুতি ধারা',
+      iconName: 'target',
+      footerTag: 'একাডেমিক · ভর্তি · বিসিএস · ভাষা',
+      eyebrow: 'কোচিং ও পরীক্ষা প্রস্তুতি ধারা',
+      dropTitle: 'কোচিং সেন্টারের ধরন নির্বাচন করুন',
+      listLabel: 'কোচিং সেন্টারের তালিকা',
+      searchPlaceholder: 'একাডেমিক, ভর্তি, বিসিএস, IELTS, ভাষা খুঁজুন...',
+      desc: 'এসএসসি/এইচএসসি একাডেমিক ও ভর্তি কোচিং, বিসিএস/ব্যাংক/চাকরি প্রস্তুতি এবং IELTS ও বিদেশি ভাষা শিক্ষা কেন্দ্র।'
+    },
+    {
+      id: 'training_stream',
+      label: 'দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা',
+      iconName: 'laptop',
+      footerTag: 'আইটি · ফ্রিল্যান্সিং · NSDA / TTC',
+      eyebrow: 'দক্ষতা উন্নয়ন ও কারিগরি প্রশিক্ষণ ধারা (NSDA / BTEB)',
+      dropTitle: 'প্রশিক্ষণ কেন্দ্রের ধরন নির্বাচন করুন',
+      listLabel: 'প্রশিক্ষণ কেন্দ্রের তালিকা',
+      searchPlaceholder: 'আইটি, ফ্রিল্যান্সিং, টিটিসি, NSDA খুঁজুন...',
+      desc: 'আইটি, সফটওয়্যার ও ফ্রিল্যান্সিং প্রশিক্ষণ কেন্দ্র এবং NSDA/BTEB অনুমোদিত ৩৬০ ঘণ্টা বেসিক ট্রেড ও টিটিসি দক্ষতা কেন্দ্র।'
+    }
+  ]
 };
 
 const ONBOARDING_SUB_CATEGORIES = {
   School: [
-    // সাধারণ বিদ্যালয় ধারা (General Schools)
+    {
+      id: 'kindergarten',
+      group: 'pre_primary',
+      section: 'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়',
+      label: 'প্রাক-প্রাথমিক ও কিন্ডারগার্টেন (Kindergarten)',
+      iconName: 'palette',
+      badge: 'প্লে–৫ম শ্রেণি',
+      desc: 'প্রাক-প্রাথমিক ও কিন্ডারগার্টেন — প্লে-গ্রুপ, নার্সারি, কেজি থেকে ৫ম শ্রেণি ও মন্টেসরি ভিত্তিমূলক শিক্ষা।',
+      mapsToType: 'Kindergarten',
+      defaultRangeFrom: 'প্লে-গ্রুপ',
+      defaultRangeTo: '৫ম শ্রেণি',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'ট্রেড লাইসেন্স'
+    },
     {
       id: 'primary_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'প্রাথমিক বিদ্যালয় (Primary)',
+      group: 'pre_primary',
+      section: 'প্রাক-প্রাথমিক ও প্রাথমিক বিদ্যালয়',
+      label: 'প্রাথমিক বিদ্যালয় (Primary School)',
       iconName: 'school',
       badge: '১ম–৫ম শ্রেণি',
-      desc: 'সরকারি, বেসরকারি ও রেজিস্টার্ড প্রাথমিক বিদ্যালয় (১ম থেকে ৫ম শ্রেণি)।',
+      desc: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয় (MoPME) ও এনসিটিবি পাঠ্যক্রমের সরকারি ও বেসরকারি প্রাথমিক বিদ্যালয়।',
       mapsToType: 'School',
       defaultRangeFrom: '১ম শ্রেণি',
       defaultRangeTo: '৫ম শ্রেণি',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'junior_high_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
+      group: 'secondary_combined',
+      section: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়',
       label: 'নিম্ন মাধ্যমিক বিদ্যালয় (Junior High)',
       iconName: 'book-open',
       badge: '৬ষ্ঠ–৮ম শ্রেণি',
-      desc: 'নিম্ন মাধ্যমিক বা জুনিয়র হাই স্কুল (৬ষ্ঠ থেকে ৮ম শ্রেণি)।',
+      desc: 'সাধারণ শিক্ষা বোর্ড ও এনসিটিবি অনুমোদিত নিম্ন মাধ্যমিক বা জুনিয়র হাই স্কুল (৬ষ্ঠ থেকে ৮ম শ্রেণি)।',
       mapsToType: 'School',
       defaultRangeFrom: '৬ষ্ঠ শ্রেণি',
       defaultRangeTo: '৮ম শ্রেণি',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
+      defaultGovernance: 'এমপিওভুক্ত / বেসরকারি',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'high_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'উচ্চ বিদ্যালয় (High School)',
+      group: 'secondary_combined',
+      section: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়',
+      label: 'মাধ্যমিক / উচ্চ বিদ্যালয় (High School)',
       iconName: 'school',
-      badge: '৬ষ্ঠ–১০ম শ্রেণি',
-      desc: 'মাধ্যমিক উচ্চ বিদ্যালয় (৬ষ্ঠ থেকে ১০ম শ্রেণি — এসএসসি বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক)।',
+      badge: '৬ষ্ঠ–১০ম শ্রেণি · SSC',
+      desc: 'সাধারণ শিক্ষা বোর্ডের মাধ্যমিক উচ্চ বিদ্যালয় (৬ষ্ঠ থেকে ১০ম শ্রেণি — এসএসসি বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক)।',
       mapsToType: 'School',
       defaultRangeFrom: '৬ষ্ঠ শ্রেণি',
       defaultRangeTo: '১০ম শ্রেণি',
-      defaultGovernance: 'এমপিওভুক্ত / বেসরকারি'
+      defaultGovernance: 'এমপিওভুক্ত / বেসরকারি',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'combined_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
+      group: 'secondary_combined',
+      section: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়',
       label: 'সমন্বিত প্রাথমিক ও মাধ্যমিক স্কুল',
       iconName: 'building',
-      badge: '১ম–১০ম শ্রেণি',
-      desc: '১ম শ্রেণি থেকে ১০ম শ্রেণি (এসএসসি) পর্যন্ত পূর্ণাঙ্গ সাধারণ বিদ্যালয়।',
+      badge: '১ম–১০ম শ্রেণি · SSC',
+      desc: '১ম থেকে ১০ম শ্রেণি (এসএসসি) পর্যন্ত এনসিটিবি বাংলা মাধ্যম বা ইংলিশ ভার্সন সমন্বিত পূর্ণাঙ্গ বিদ্যালয়।',
       mapsToType: 'School',
       defaultRangeFrom: '১ম শ্রেণি',
       defaultRangeTo: '১০ম শ্রেণি',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'school_and_college',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'স্কুল অ্যান্ড কলেজ',
+      group: 'secondary_combined',
+      section: 'মাধ্যমিক ও সমন্বিত বিদ্যালয়',
+      label: 'স্কুল অ্যান্ড কলেজ (School & College)',
       iconName: 'graduation-cap',
-      badge: '১ম–১২শ শ্রেণি',
-      desc: 'প্রাথমিক/মাধ্যমিক ও উচ্চ মাধ্যমিক (এসএসসি ও এইচএসসি) সমন্বিত শিক্ষা প্রতিষ্ঠান।',
+      badge: '১ম–১২শ · SSC + HSC',
+      desc: 'একই ক্যাম্পাসে প্রাথমিক/মাধ্যমিক (এসএসসি) এবং উচ্চ মাধ্যমিক (এইচএসসি) সমন্বিত শিক্ষা প্রতিষ্ঠান।',
       mapsToType: 'School',
       defaultRangeFrom: '১ম শ্রেণি',
-      defaultRangeTo: '১০ম শ্রেণি',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
+      defaultRangeTo: '১২শ শ্রেণি',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'english_medium_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'ইংলিশ মিডিয়াম স্কুল',
+      group: 'intl_special',
+      section: 'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়',
+      label: 'ইংলিশ মিডিয়াম ও আন্তর্জাতিক স্কুল',
       iconName: 'globe',
-      badge: 'ও-লেভেল / এ-লেভেল',
-      desc: 'ক্যামব্রিজ (CAIE), এডএক্সেল ও আইবি পাঠ্যক্রমের আন্তর্জাতিক ইংলিশ মিডিয়াম স্কুল।',
+      badge: 'O-Level / A-Level / IB',
+      desc: 'ক্যামব্রিজ (CAIE), পিয়ারসন এডএক্সেল ও আইবি (IB) পাঠ্যক্রমের ইংলিশ মিডিয়াম ও আন্তর্জাতিক বিদ্যালয়।',
       mapsToType: 'School',
-      defaultRangeFrom: '১ম শ্রেণি',
-      defaultRangeTo: '১০ম শ্রেণি',
+      defaultRangeFrom: 'প্লে-গ্রুপ',
+      defaultRangeTo: '১২শ শ্রেণি',
       defaultGovernance: 'আন্তর্জাতিক / ইংলিশ মিডিয়াম',
-      defaultCurriculum: 'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল)'
+      defaultCurriculum: 'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল / IB)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     },
     {
-      id: 'cadet_cantt_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক স্কুল',
-      iconName: 'shield-check',
-      badge: 'আবাসিক / ক্যান্টনমেন্ট',
-      desc: 'ক্যাডেট কলেজ ও ক্যান্টনমেন্ট পাবলিক আবাসিক মাধ্যমিক বিদ্যালয়।',
+      id: 'special_inclusive_school',
+      group: 'intl_special',
+      section: 'আন্তর্জাতিক ও বিশেষায়িত বিদ্যালয়',
+      label: 'বিশেষ চাহিদাসম্পন্ন / ইনক্লুসিভ স্কুল',
+      iconName: 'sparkles',
+      badge: 'প্রাক-প্রাথমিক–মাধ্যমিক',
+      desc: 'অটিজম, নিউরো-ডেভেলপমেন্টাল ও বিশেষ চাহিদাসম্পন্ন শিক্ষার্থীদের জন্য ইনক্লুসিভ ও বিশেষ শিক্ষা বিদ্যালয়।',
       mapsToType: 'School',
-      defaultRangeFrom: '৬ষ্ঠ শ্রেণি',
+      defaultRangeFrom: 'প্লে-গ্রুপ',
       defaultRangeTo: '১০ম শ্রেণি',
-      defaultGovernance: 'সরকারি (পাবলিক)'
-    },
-    {
-      id: 'vocational_school',
-      section: 'সাধারণ বিদ্যালয় ধারা',
-      label: 'কারিগরি / এসএসসি ভোকেশনাল স্কুল',
-      iconName: 'cog',
-      badge: '৯ম–১০ম ভোকেশনাল',
-      desc: 'বিটিইবি অধিভুক্ত এসএসসি (ভোকেশনাল) ও টেকনিক্যাল স্কুল।',
-      mapsToType: 'School',
-      defaultRangeFrom: '৯ম শ্রেণি',
-      defaultRangeTo: '১০ম শ্রেণি',
-      defaultGovernance: 'সরকারি (পাবলিক)'
-    },
-    // মাদ্রাসা শিক্ষা ধারা (Alia & Qawmi Madrasah)
-    {
-      id: 'ebtedayee_madrasah',
-      section: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
-      label: 'ইবতেদায়ী মাদ্রাসা (Ebtedayee)',
-      iconName: 'mosque',
-      badge: '১ম–৫ম শ্রেণি',
-      desc: 'প্রাথমিক স্তরের আলিয়া মাদ্রাসা — ইবতেদায়ী ১ম থেকে ৫ম শ্রেণি।',
-      mapsToType: 'Madrasah',
-      defaultRangeFrom: 'ইবতেদায়ী ১ম',
-      defaultRangeTo: 'ইবতেদায়ী ৫ম',
-      defaultGovernance: 'আলিয়া (বোর্ড অনুমোদিত)'
-    },
-    {
-      id: 'dakhil_madrasah',
-      section: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
-      label: 'দাখিল মাদ্রাসা (Dakhil)',
-      iconName: 'mosque',
-      badge: '৬ষ্ঠ–১০ম শ্রেণি',
-      desc: 'মাধ্যমিক (এসএসসি সমমান) স্তরের আলিয়া মাদ্রাসা — দাখিল ৬ষ্ঠ থেকে ১০ম শ্রেণি।',
-      mapsToType: 'Madrasah',
-      defaultRangeFrom: 'দাখিল ৬ষ্ঠ',
-      defaultRangeTo: 'দাখিল ১০ম',
-      defaultGovernance: 'আলিয়া (বোর্ড অনুমোদিত)'
-    },
-    {
-      id: 'alim_madrasah',
-      section: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
-      label: 'আলিম মাদ্রাসা (Alim)',
-      iconName: 'mosque',
-      badge: 'দাখিল–আলিম (১১–১২)',
-      desc: 'উচ্চ মাধ্যমিক (এইচএসসি সমমান) স্তরের আলিয়া মাদ্রাসা (দাখিল ও আলিম)।',
-      mapsToType: 'Madrasah',
-      defaultRangeFrom: 'দাখিল ৬ষ্ঠ',
-      defaultRangeTo: 'আলিম (১১–১২)',
-      defaultGovernance: 'আলিয়া (বোর্ড অনুমোদিত)'
-    },
-    {
-      id: 'fazil_kamil_madrasah',
-      section: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
-      label: 'ফাজিল ও কামিল মাদ্রাসা',
-      iconName: 'mosque',
-      badge: 'আলিম, ফাজিল ও কামিল',
-      desc: 'ইসলামী আরবি বিশ্ববিদ্যালয় অধিভুক্ত উচ্চতর মাদ্রাসা — আলিম, ফাজিল (স্নাতক) ও কামিল (স্নাতকোত্তর)।',
-      mapsToType: 'Madrasah',
-      defaultRangeFrom: 'ইবতেদায়ী ১ম',
-      defaultRangeTo: 'কামিল',
-      defaultGovernance: 'আলিয়া (বোর্ড অনুমোদিত)'
-    },
-    {
-      id: 'qawmi_hifz_madrasah',
-      section: 'মাদ্রাসা শিক্ষা ধারা (আলিয়া ও কওমি)',
-      label: 'কওমি ও হিফজুল কুরআন মাদ্রাসা',
-      iconName: 'book-open',
-      badge: 'নূরানী–দাওরায়ে হাদিস',
-      desc: 'আল-হাইআতুল উলয়া ও বেফাক অধিভুক্ত কওমি, নূরানী, নাজেরা ও হিফজ মাদ্রাসা।',
-      mapsToType: 'Madrasah',
-      defaultRangeFrom: 'নূরানী / প্লে',
-      defaultRangeTo: 'দাখিল ১০ম',
-      defaultGovernance: 'কওমি মাদ্রাসা'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCurriculum: 'বিশেষ শিক্ষা ও ইনক্লুসিভ পাঠ্যক্রম',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     }
   ],
   College: [
     {
       id: 'hsc_college',
-      section: 'সাধারণ ও উচ্চ মাধ্যমিক কলেজ',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
       label: 'উচ্চ মাধ্যমিক কলেজ (HSC College)',
       iconName: 'graduation-cap',
-      badge: 'একাদশ–দ্বাদশ শ্রেণি',
-      desc: 'বেসরকারি ও এমপিওভুক্ত উচ্চ মাধ্যমিক কলেজ (বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক)।',
+      badge: 'একাদশ–দ্বাদশ · HSC',
+      desc: 'আঞ্চলিক সাধারণ শিক্ষা বোর্ডের অধীন উচ্চ মাধ্যমিক কলেজ (বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক শাখা)।',
       mapsToType: 'College',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
-    },
-    {
-      id: 'govt_college',
-      section: 'সাধারণ ও উচ্চ মাধ্যমিক কলেজ',
-      label: 'সরকারি কলেজ (Govt. College)',
-      iconName: 'landmark',
-      badge: 'সরকারি · এইচএসসি–ডিগ্রি',
-      desc: 'শিক্ষা মন্ত্রণালয় ও মাউশি পরিচালিত সরকারি উচ্চ মাধ্যমিক ও স্নাতক কলেজ।',
-      mapsToType: 'College',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'degree_pass_college',
-      section: 'স্নাতক, অনার্স ও মাস্টার্স কলেজ',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
       label: 'ডিগ্রি (পাস) কলেজ',
       iconName: 'book-open',
-      badge: 'বি.এ. / বি.এস.এস. / বি.এস.সি.',
-      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত ৩ বছর মেয়াদি ডিগ্রি (পাস) ও এইচএসসি কলেজ।',
+      badge: 'HSC + ৩ বছর ডিগ্রি পাস',
+      desc: 'শিক্ষা বোর্ড ও জাতীয় বিশ্ববিদ্যালয় (NU) অধিভুক্ত এইচএসসি এবং ৩ বছর মেয়াদি বি.এ., বি.এস.এস., বি.বি.এস., বি.এস.সি. কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত'
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'honours_masters_college',
-      section: 'স্নাতক, অনার্স ও মাস্টার্স কলেজ',
-      label: 'অনার্স ও মাস্টার্স বিশ্ববিদ্যালয় কলেজ',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'অনার্স ও মাস্টার্স কলেজ (University College)',
       iconName: 'award',
-      badge: 'অনার্স ও মাস্টার্স',
-      desc: 'জাতীয় বিশ্ববিদ্যালয় বা ঢাকা বিশ্ববিদ্যালয় অধিভুক্ত পূর্ণাঙ্গ অনার্স ও মাস্টার্স কলেজ।',
+      badge: '৪ বছর অনার্স ও মাস্টার্স',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় (NU) বা ঢাকা বিশ্ববিদ্যালয় অধিভুক্ত পূর্ণাঙ্গ অনার্স ও মাস্টার্স কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত'
-    },
-    {
-      id: 'womens_college',
-      section: 'সাধারণ ও উচ্চ মাধ্যমিক কলেজ',
-      label: 'মহিলা কলেজ (Women\'s College)',
-      iconName: 'users',
-      badge: 'শুধু ছাত্রীদের জন্য',
-      desc: 'সরকারি ও বেসরকারি মহিলা উচ্চ মাধ্যমিক, ডিগ্রি ও অনার্স কলেজ।',
-      mapsToType: 'College',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'cadet_cantt_college',
-      section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'ক্যাডেট ও ক্যান্টনমেন্ট কলেজ',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ',
       iconName: 'shield-check',
-      badge: 'আবাসিক / বিশেষায়িত',
-      desc: 'সেনাবাহিনী পরিচালিত ক্যাডেট কলেজ ও ক্যান্টনমেন্ট পাবলিক কলেজ।',
+      badge: '৭ম–১২শ / ১ম–১২শ',
+      desc: 'বাংলাদেশ সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত আবাসিক ক্যাডেট কলেজ ও ক্যান্টনমেন্ট পাবলিক কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'ক্যাডেট / ক্যান্টনমেন্ট'
+      defaultGovernance: 'ক্যাডেট / ক্যান্টনমেন্ট',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
       id: 'medical_dental_college',
+      group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'মেডিকেল, ডেন্টাল ও নার্সিং কলেজ',
+      label: 'মেডিকেল ও ডেন্টাল কলেজ',
       iconName: 'microscope',
-      badge: 'এমবিবিএস / বিডিএস / বি.এসসি.',
-      desc: 'বিএমডিসি ও বিএনএমসি অনুমোদিত সরকারি ও বেসরকারি মেডিকেল, ডেন্টাল ও নার্সিং কলেজ।',
+      badge: 'MBBS / BDS · BMDC',
+      desc: 'বিএমডিসি অনুমোদিত ও মেডিকেল বিশ্ববিদ্যালয় অধিভুক্ত ৫ বছর মেয়াদি এমবিবিএস ও বিডিএস কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'বিএমডিসি / বিএনএমসি অনুমোদন'
+    },
+    {
+      id: 'nursing_health_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'নার্সিং ও হেলথ টেকনোলজি কলেজ',
+      iconName: 'shield-check',
+      badge: 'B.Sc. Nursing · BNMC',
+      desc: 'বিএনএমসি অনুমোদিত ৪ বছর মেয়াদি বি.এসসি. ইন নার্সিং, মিডওয়াইফারি ও হেলথ সায়েন্স কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'বিএমডিসি / বিএনএমসি অনুমোদন'
     },
     {
       id: 'engineering_textile_college',
+      group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
       label: 'ইঞ্জিনিয়ারিং ও টেক্সটাইল কলেজ',
       iconName: 'cog',
-      badge: 'বি.এসসি. ইঞ্জিনিয়ারিং',
-      desc: 'সরকারি ও অধিভুক্ত ইঞ্জিনিয়ারিং, টেক্সটাইল ও মেরিন সায়েন্স কলেজ।',
+      badge: 'B.Sc. Engineering / Textile',
+      desc: 'ঢাকা, রাজশাহী, চট্টগ্রাম বিশ্ববিদ্যালয় বা বুটেক্স অধিভুক্ত ৪ বছর মেয়াদি বি.এসসি. ইঞ্জিনিয়ারিং ও টেক্সটাইল কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     },
     {
-      id: 'bmt_law_ttc_college',
+      id: 'law_college',
+      group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'বিএমটি, আইন ও টিচার্স ট্রেনিং কলেজ',
+      label: 'আইন কলেজ (Law College)',
       iconName: 'file-text',
-      badge: 'বিটিইবি / এলএলবি / বি.এড.',
-      desc: 'এইচএসসি (বিএমটি) কারিগরি, আইন (ল\' কলেজ), টিচার্স ট্রেনিং (টিটিসি) ও গার্হস্থ্য অর্থনীতি কলেজ।',
+      badge: 'LL.B. Pass / Hons · NU',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় ও বাংলাদেশ বার কাউন্সিল অনুমোদিত এলএল.বি. (পাস ও অনার্স) আইন কলেজ।',
       mapsToType: 'College',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'ttc_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'টিচার্স ট্রেনিং ও শারীরিক শিক্ষা কলেজ (TTC)',
+      iconName: 'teacher',
+      badge: 'B.Ed. / M.Ed. / B.P.Ed.',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত শিক্ষক প্রশিক্ষণ (টিটিসি — বি.এড., এম.এড.) ও শারীরিক শিক্ষা কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'agri_home_finearts_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ',
+      iconName: 'palette',
+      badge: 'B.Sc. Hons / B.F.A.',
+      desc: 'ঢাকা বিশ্ববিদ্যালয় বা জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     }
   ],
   University: [
     {
       id: 'public_general_uni',
-      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়',
-      label: 'সরকারি সাধারণ বিশ্ববিদ্যালয় (Public)',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      label: 'সরকারি সাধারণ বিশ্ববিদ্যালয় (Public General)',
       iconName: 'landmark',
       badge: 'সরকারি · ইউজিসি',
-      desc: 'ঢাকা, রাজশাহী, চট্টগ্রাম, জাহাঙ্গীরনগরসহ সরকারি সাধারণ ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়।',
+      desc: 'ঢাবি, রাবি, চবি, জাবি ও জবিসহ কলা, বিজ্ঞান, সামাজিক বিজ্ঞান, ব্যবসায় ও আইন অনুষদভিত্তিক সরকারি বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
       id: 'engineering_uni',
-      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
       label: 'প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Engineering)',
       iconName: 'cog',
-      badge: 'ইঞ্জিনিয়ারিং (BUET/CKRUET)',
-      desc: 'বুয়েট, চুয়েট, রুয়েট, কুয়েট, ডুয়েটসহ বিশেষায়িত প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়।',
+      badge: 'BUET / CKRUET / DUET',
+      desc: 'বুয়েট, চুয়েট, রুয়েট, কুয়েট ও ডুয়েটসহ বিশেষায়িত প্রকৌশল, স্থাপত্য ও নগর পরিকল্পনা বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
       id: 'science_tech_uni',
-      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়',
-      label: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      label: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (Science & Tech)',
       iconName: 'microscope',
-      badge: 'বিজ্ঞান ও প্রযুক্তি',
-      desc: 'শাবিপ্রবি (SUST), যবিপ্রবি, হাজী দানেশসহ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়।',
+      badge: 'SUST / JUST / MBSTU',
+      desc: 'শাবিপ্রবি, যবিপ্রবি, মাভাবিপ্রবি ও হাবিপ্রবিসহ ফলিত বিজ্ঞান, ইঞ্জিনিয়ারিং ও আইটি-কেন্দ্রিক বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
       id: 'agricultural_uni',
-      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়',
-      label: 'কৃষি ও ভেটেরিনারি বিশ্ববিদ্যালয়',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      label: 'কৃষি ও ভেটেরিনারি বিশ্ববিদ্যালয় (Agricultural)',
       iconName: 'sparkles',
-      badge: 'কৃষি ও মৎস্য',
-      desc: 'বাকৃবি, শেকৃবি, সিভাসুসহ কৃষি, মৎস্য ও পশুচিকিৎসা বিশ্ববিদ্যালয়।',
+      badge: 'BAU / SAU / CVASU',
+      desc: 'বাকৃবি, শেকৃবি ও সিভাসুসহ কৃষি, মৎস্য, পশুচিকিৎসা (DVM) ও কৃষি প্রকৌশল বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
       id: 'medical_uni',
-      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয়',
-      label: 'মেডিকেল বিশ্ববিদ্যালয়',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      label: 'মেডিকেল বিশ্ববিদ্যালয় (Medical)',
       iconName: 'shield-check',
-      badge: 'উচ্চতর চিকিৎসা',
-      desc: 'বিএসএমএমইউ, চট্টগ্রাম, রাজশাহী ও সিলেট মেডিকেল বিশ্ববিদ্যালয়।',
+      badge: 'BSMMU / MD / MS / MPH',
+      desc: 'বিএসএমএমইউ, চট্টগ্রাম, রাজশাহী ও সিলেট মেডিকেল বিশ্ববিদ্যালয় — উচ্চতর চিকিৎসা শিক্ষা ও গবেষণা।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'specialized_public_uni',
+      group: 'public',
+      sector: 'public',
+      section: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
+      label: 'বিশেষায়িত সরকারি বিশ্ববিদ্যালয় (Specialized)',
+      iconName: 'award',
+      badge: 'BUTEX / NU / BOU / IAU',
+      desc: 'টেক্সটাইল, মেরিটাইম, এভিয়েশন, ডিজিটাল এবং অধিভুক্তিকারী/দূরশিক্ষণ বিশ্ববিদ্যালয় (জাতীয়, উন্মুক্ত ও ইসলামী আরবি)।',
+      mapsToType: 'University',
+      defaultGovernance: 'স্বায়ত্তশাসিত / বিশেষায়িত',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
       id: 'private_uni',
-      section: 'বেসরকারি, জাতীয়, উন্মুক্ত ও আন্তর্জাতিক',
-      label: 'বেসরকারি বিশ্ববিদ্যালয় (Private)',
+      group: 'private',
+      sector: 'private',
+      section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      label: 'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয় (Private General)',
       iconName: 'building',
-      badge: 'বেসরকারি · ইউজিসি',
-      desc: 'ইউজিসি অনুমোদিত বেসরকারি বিশ্ববিদ্যালয় — প্রকৌশল, ব্যবসায়, আইন, বিজ্ঞান ও কলা।',
+      badge: 'NSU / BRACU / IUB / DIU',
+      desc: 'ইউজিসি অনুমোদিত বহু-অনুষদভিত্তিক বেসরকারি বিশ্ববিদ্যালয় — ব্যবসায়, প্রকৌশল, আইন, ফার্মেসি, বিজ্ঞান ও কলা।',
       mapsToType: 'University',
-      defaultGovernance: 'বেসরকারি (প্রাইভেট)'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
-      id: 'national_uni',
-      section: 'বেসরকারি, জাতীয়, উন্মুক্ত ও আন্তর্জাতিক',
-      label: 'জাতীয় বিশ্ববিদ্যালয় (National)',
-      iconName: 'graduation-cap',
-      badge: 'জাতীয় (ন্যাশনাল)',
-      desc: 'জাতীয় বিশ্ববিদ্যালয় ও এর অধিভুক্ত স্নাতক/স্নাতকোত্তর প্রোগ্রাম পরিচালনা।',
+      id: 'private_eng_tech_uni',
+      group: 'private',
+      sector: 'private',
+      section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      label: 'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Private Engg & Tech)',
+      iconName: 'cog',
+      badge: 'AUST / UIU / UAP / BUBT',
+      desc: 'ইউজিসি অনুমোদিত প্রকৌশল, কম্পিউটার সায়েন্স, স্থাপত্য ও প্রযুক্তি-কেন্দ্রিক বেসরকারি বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'জাতীয় (ন্যাশনাল)'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     },
     {
-      id: 'open_uni',
-      section: 'বেসরকারি, জাতীয়, উন্মুক্ত ও আন্তর্জাতিক',
-      label: 'উন্মুক্ত বিশ্ববিদ্যালয় (Open)',
-      iconName: 'globe',
-      badge: 'উন্মুক্ত · দূরশিক্ষণ',
-      desc: 'বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (বাউবি) ও দূরশিক্ষণ/অনলাইন ডিগ্রি কার্যক্রম।',
-      mapsToType: 'University',
-      defaultGovernance: 'উন্মুক্ত (ওপেন)'
-    },
-    {
-      id: 'specialized_intl_uni',
-      section: 'বেসরকারি, জাতীয়, উন্মুক্ত ও আন্তর্জাতিক',
-      label: 'বিশেষায়িত ও আন্তর্জাতিক বিশ্ববিদ্যালয়',
+      id: 'private_specialized_uni',
+      group: 'private',
+      sector: 'private',
+      section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      label: 'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয় (Private Specialized)',
       iconName: 'award',
-      badge: 'আন্তর্জাতিক / বিশেষায়িত',
-      desc: 'টেক্সটাইল, মেরিটাইম, এভিয়েশন, ইসলামী আরবি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (IUT, AUW)।',
+      badge: 'ফ্যাশন / টেক্সটাইল / কৃষি / ইসলামি',
+      desc: 'ফ্যাশন ও টেক্সটাইল (BUFT), কৃষি, ইসলামি ও বিশেষায়িত বিষয়ভিত্তিক ইউজিসি অনুমোদিত বেসরকারি বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
-      defaultGovernance: 'সরকারি (পাবলিক)'
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'international_uni',
+      group: 'private',
+      sector: 'private',
+      section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      label: 'আন্তর্জাতিক বিশ্ববিদ্যালয় (International)',
+      iconName: 'globe',
+      badge: 'IUT / AUW / SAU',
+      desc: 'আন্তর্জাতিক সনদ ও আন্তঃরাষ্ট্রীয় ব্যবস্থাপনায় পরিচালিত উচ্চশিক্ষা বিশ্ববিদ্যালয়।',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তর্জাতিক',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     }
   ],
-  Others: [
+  Madrasah: [
     {
-      id: 'kindergarten',
-      section: 'অন্যান্য বিশেষায়িত প্রতিষ্ঠান',
-      label: 'কিন্ডারগার্টেন',
-      iconName: 'palette',
-      badge: 'প্লে–৫ম শ্রেণি',
-      desc: 'প্রাক-প্রাথমিক ও কিন্ডারগার্টেন — প্লে-গ্রুপ, নার্সারি, কেজি থেকে ৫ম শ্রেণি ও শিক্ষাবর্ষের তথ্য।',
-      mapsToType: 'Kindergarten',
-      defaultRangeFrom: '১ম শ্রেণি',
-      defaultRangeTo: '৫ম শ্রেণি'
+      id: 'ebtedayee_madrasah',
+      group: 'alia',
+      section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
+      label: 'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা (Ebtedayee)',
+      iconName: 'mosque',
+      badge: '১ম–৫ম · প্রাথমিক সমমান',
+      desc: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) অনুমোদিত প্রাথমিক স্তরের স্বতন্ত্র ইবতেদায়ী মাদ্রাসা।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'ইবতেদায়ী ১ম',
+      defaultRangeTo: 'ইবতেদায়ী ৫ম',
+      defaultGovernance: 'এমপিওভুক্ত',
+      defaultCurriculum: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
-      id: 'polytechnic',
-      section: 'অন্যান্য বিশেষায়িত প্রতিষ্ঠান',
-      label: 'পলিটেকনিক',
+      id: 'dakhil_madrasah',
+      group: 'alia',
+      section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
+      label: 'দাখিল মাদ্রাসা (Dakhil)',
+      iconName: 'mosque',
+      badge: '১ম/৬ষ্ঠ–১০ম · SSC সমমান',
+      desc: 'BMEB অধিভুক্ত মাধ্যমিক (এসএসসি সমমান) স্তরের দাখিল মাদ্রাসা — সাধারণ, বিজ্ঞান ও মুজাব্বিদ বিভাগ।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'দাখিল ৬ষ্ঠ',
+      defaultRangeTo: 'দাখিল ১০ম',
+      defaultGovernance: 'এমপিওভুক্ত',
+      defaultCurriculum: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+    },
+    {
+      id: 'alim_madrasah',
+      group: 'alia',
+      section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
+      label: 'আলিম মাদ্রাসা (Alim)',
+      iconName: 'mosque',
+      badge: 'দাখিল–১২শ · HSC সমমান',
+      desc: 'BMEB অধিভুক্ত উচ্চ মাধ্যমিক (এইচএসসি সমমান) স্তরের আলিম মাদ্রাসা।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'দাখিল ৬ষ্ঠ',
+      defaultRangeTo: 'আলিম (১১–১২)',
+      defaultGovernance: 'এমপিওভুক্ত',
+      defaultCurriculum: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+    },
+    {
+      id: 'fazil_madrasah',
+      group: 'alia',
+      section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
+      label: 'ফাজিল (স্নাতক) মাদ্রাসা',
+      iconName: 'graduation-cap',
+      badge: 'ডিগ্রি/অনার্স সমমান · IAU',
+      desc: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB অধিভুক্ত আলিম এবং ৩ বছর পাস / ৪ বছর অনার্স ফাজিল মাদ্রাসা।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'ইবতেদায়ী ১ম',
+      defaultRangeTo: 'ফাজিল (স্নাতক)',
+      defaultGovernance: 'এমপিওভুক্ত',
+      defaultCurriculum: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB',
+      defaultCertType: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অনুমোদন'
+    },
+    {
+      id: 'kamil_madrasah',
+      group: 'alia',
+      section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
+      label: 'কামিল (স্নাতকোত্তর) মাদ্রাসা',
+      iconName: 'award',
+      badge: 'মাস্টার্স সমমান · IAU',
+      desc: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অধিভুক্ত সর্বোচ্চ স্তরের মাদ্রাসা — কামিল হাদিস, তাফসির, ফিকহ ও আদব।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'ইবতেদায়ী ১ম',
+      defaultRangeTo: 'কামিল (স্নাতকোত্তর)',
+      defaultGovernance: 'এমপিওভুক্ত',
+      defaultCurriculum: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB',
+      defaultCertType: 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অনুমোদন'
+    },
+    {
+      id: 'noorani_hifz_madrasah',
+      group: 'qawmi',
+      section: 'কওমি ও হিফজ মাদ্রাসা ধারা (বেফাক ও আল-হাইআতুল উলয়া)',
+      label: 'নূরানী, মক্তব ও হিফজুল কুরআন মাদ্রাসা',
+      iconName: 'book-open',
+      badge: 'নূরানী, নাজেরা ও ৩০ পারা হিফজ',
+      desc: 'নূরানী তালিমুল কুরআন বোর্ড ও বেফাক অধিভুক্ত প্রাক-প্রাথমিক নূরানী, নাজেরা ও ৩০ পারা হিফজ মাদ্রাসা।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'নূরানী / মক্তব',
+      defaultRangeTo: 'হিফজুল কুরআন',
+      defaultGovernance: 'বেসরকারি / কওমি বোর্ড',
+      defaultCurriculum: 'হিফজ ও নূরানী শিক্ষা বোর্ড',
+      defaultCertType: 'বেফাক / আল-হাইআতুল উলয়া নিবন্ধন'
+    },
+    {
+      id: 'qawmi_dawra_madrasah',
+      group: 'qawmi',
+      section: 'কওমি ও হিফজ মাদ্রাসা ধারা (বেফাক ও আল-হাইআতুল উলয়া)',
+      label: 'কওমি কিতাব ও দাওরায়ে হাদীস (জামিয়া)',
+      iconName: 'landmark',
+      badge: 'মাস্টার্স সমমান · হাইআতুল উলয়া',
+      desc: 'ইবতিদাইয়্যাহ থেকে ফযীলত ও তাকমীল (দাওরায়ে হাদীস — ২০১৮ আইন অনুযায়ী মাস্টার্স সমমান) পূর্ণাঙ্গ কওমি জামিয়া।',
+      mapsToType: 'Madrasah',
+      defaultRangeFrom: 'নূরানী / মক্তব',
+      defaultRangeTo: 'দাওরায়ে হাদীস (তাকমীল)',
+      defaultGovernance: 'বেসরকারি / কওমি বোর্ড',
+      defaultCurriculum: 'কওমি (বেফাক / আল-হাইআতুল উলয়া)',
+      defaultCertType: 'বেফাক / আল-হাইআতুল উলয়া নিবন্ধন'
+    }
+  ],
+  Technical: [
+    {
+      id: 'polytechnic_inst',
+      group: 'diploma_poly',
+      section: 'পলিটেকনিক, মনোটেকনিক ও ডিপ্লোমা (BTEB)',
+      label: 'পলিটেকনিক ইনস্টিটিউট (Polytechnic)',
       iconName: 'cog',
-      badge: 'ডিপ্লোমা টেক',
-      desc: 'কারিগরি ও ডিপ্লোমা ইনস্টিটিউটের ৪ বছর মেয়াদি ইঞ্জিনিয়ারিং টেকনোলজি এবং বিটিইবি যাচাইকরণ।',
-      mapsToType: 'Polytechnic'
+      badge: '৪ বছর ডিপ্লোমা · BTEB',
+      desc: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB) অধিভুক্ত ৪ বছর (৮ সেমিস্টার) ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং ইনস্টিটিউট।',
+      mapsToType: 'Polytechnic',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'বিটিইবি (BTEB) সনদপত্র'
     },
     {
-      id: 'training_center',
-      section: 'অন্যান্য বিশেষায়িত প্রতিষ্ঠান',
-      label: 'প্রশিক্ষণ কেন্দ্র',
+      id: 'monotechnic_textile_inst',
+      group: 'diploma_poly',
+      section: 'পলিটেকনিক, মনোটেকনিক ও ডিপ্লোমা (BTEB)',
+      label: 'টেক্সটাইল, মেরিন ও মনোটেকনিক ইনস্টিটিউট',
+      iconName: 'sparkles',
+      badge: 'টেক্সটাইল / মেরিন / সিরামিক',
+      desc: 'বিশেষায়িত ৪ বছর মেয়াদি ডিপ্লোমা — টেক্সটাইল, মেরিন, শিপবিল্ডিং, সার্ভেয়িং, সিরামিক ও গ্রাফিক আর্টস ইনস্টিটিউট।',
+      mapsToType: 'Polytechnic',
+      defaultGovernance: 'মনোটেকনিক / বিশেষায়িত',
+      defaultCertType: 'বিটিইবি (BTEB) সনদপত্র'
+    },
+    {
+      id: 'ati_mats_iht_inst',
+      group: 'diploma_poly',
+      section: 'পলিটেকনিক, মনোটেকনিক ও ডিপ্লোমা (BTEB)',
+      label: 'কৃষি, ম্যাটস ও হেলথ টেকনোলজি ইনস্টিটিউট',
+      iconName: 'microscope',
+      badge: 'ATI / MATS / IHT ডিপ্লোমা',
+      desc: '৪ বছর মেয়াদি ডিপ্লোমা-ইন-অ্যাগ্রিকালচার (ATI) এবং ডিপ্লোমা ইন মেডিকেল ফ্যাকাল্টি ও হেলথ টেকনোলজি (MATS / IHT)।',
+      mapsToType: 'Polytechnic',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'বিটিইবি (BTEB) সনদপত্র'
+    },
+    {
+      id: 'tsc_inst',
+      group: 'vocational_bmt',
+      section: 'ভোকেশনাল ও বিএমটি (TSC / BMT)',
+      label: 'টেকনিক্যাল স্কুল অ্যান্ড কলেজ (TSC)',
+      iconName: 'school',
+      badge: 'SSC/HSC ভোকেশনাল ও ডিপ্লোমা',
+      desc: 'কারিগরি শিক্ষা অধিদপ্তর (DTE) ও BTEB অধিভুক্ত এসএসসি (ভোকেশনাল), এইচএসসি (ভোকেশনাল) ও ডিপ্লোমা প্রতিষ্ঠান।',
+      mapsToType: 'Polytechnic',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'বিটিইবি (BTEB) সনদপত্র'
+    },
+    {
+      id: 'bmt_vocational_inst',
+      group: 'vocational_bmt',
+      section: 'ভোকেশনাল ও বিএমটি (TSC / BMT)',
+      label: 'বিএমটি ও ভোকেশনাল কলেজ/ইনস্টিটিউট',
+      iconName: 'file-text',
+      badge: 'HSC (BMT) / ডিপ্লোমা ইন কমার্স',
+      desc: 'বিটিইবি অনুমোদিত এইচএসসি (বিজনেস ম্যানেজমেন্ট অ্যান্ড টেকনোলজি — BMT) ও ভোকেশনাল ইনস্টিটিউট।',
+      mapsToType: 'Polytechnic',
+      defaultGovernance: 'এমপিওভুক্ত / বেসরকারি',
+      defaultCertType: 'বিটিইবি (BTEB) সনদপত্র'
+    }
+  ],
+  CoachingTraining: [
+    {
+      id: 'academic_admission_coaching',
+      group: 'coaching_stream',
+      section: 'কোচিং ও ভর্তি প্রস্তুতি ধারা',
+      label: 'একাডেমিক ও ভর্তি কোচিং সেন্টার',
+      iconName: 'target',
+      badge: 'SSC/HSC ও ভর্তি কোচিং',
+      desc: 'এসএসসি/এইচএসসি একাডেমিক এবং মেডিকেল, ইঞ্জিনিয়ারিং, বিশ্ববিদ্যালয় ও ক্যাডেট ভর্তি প্রস্তুতি কোচিং।',
+      mapsToType: 'Coaching',
+      defaultGovernance: 'একাডেমিক কোচিং (স্কুল / কলেজ)',
+      defaultCertType: 'ট্রেড লাইসেন্স'
+    },
+    {
+      id: 'bcs_job_coaching',
+      group: 'coaching_stream',
+      section: 'কোচিং ও ভর্তি প্রস্তুতি ধারা',
+      label: 'বিসিএস, ব্যাংক ও চাকরি প্রস্তুতি কোচিং',
+      iconName: 'clipboard-list',
+      badge: 'বিসিএস / ব্যাংক / এনটিআরসিএ',
+      desc: 'বিসিএস প্রিলি-লিখিত-ভাইভা, ব্যাংক জব, এনটিআরসিএ ও সরকারি নিয়োগ পরীক্ষা প্রস্তুতি কেন্দ্র।',
+      mapsToType: 'Coaching',
+      defaultGovernance: 'বিসিএস ও চাকরি প্রস্তুতি কোচিং',
+      defaultCertType: 'ট্রেড লাইসেন্স'
+    },
+    {
+      id: 'language_ielts_center',
+      group: 'coaching_stream',
+      section: 'কোচিং ও ভর্তি প্রস্তুতি ধারা',
+      label: 'ভাষা ও আন্তর্জাতিক পরীক্ষা কেন্দ্র',
+      iconName: 'globe',
+      badge: 'IELTS / TOEFL / বিদেশি ভাষা',
+      desc: 'IELTS, TOEFL, GRE, SAT, স্পোকেন ইংলিশ এবং জাপানি, কোরিয়ান, জার্মানসহ বিদেশি ভাষা শিক্ষা কেন্দ্র।',
+      mapsToType: 'Coaching',
+      defaultGovernance: 'আইইএলটিএস / ভাষা ও স্কিল কোচিং',
+      defaultCertType: 'ট্রেড লাইসেন্স'
+    },
+    {
+      id: 'it_freelancing_center',
+      group: 'training_stream',
+      section: 'দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা',
+      label: 'আইটি, সফটওয়্যার ও ফ্রিল্যান্সিং প্রশিক্ষণ কেন্দ্র',
       iconName: 'laptop',
-      badge: 'আইটি ও ভোকেশনাল',
-      desc: 'আইটি, ফ্রিল্যান্সিং, ভাষা, কারিগরি ও পেশাগত দক্ষতা উন্নয়ন প্রশিক্ষণ কেন্দ্র।',
-      mapsToType: 'Training Center'
+      badge: 'আইটি ও ফ্রিল্যান্সিং',
+      desc: 'ওয়েব ও অ্যাপ ডেভেলপমেন্ট, গ্রাফিক ডিজাইন, UI/UX, ডেটা সায়েন্স ও ডিজিটাল মার্কেটিং প্রশিক্ষণ কেন্দ্র।',
+      mapsToType: 'Training Center',
+      defaultGovernance: 'আইটি ও ফ্রিল্যান্সিং ইনস্টিটিউট',
+      defaultCertType: 'ট্রেড লাইসেন্স'
+    },
+    {
+      id: 'ttc_nsda_center',
+      group: 'training_stream',
+      section: 'দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা',
+      label: 'কারিগরি দক্ষতা ও টিটিসি (TTC / NSDA)',
+      iconName: 'award',
+      badge: '৩৬০ ঘণ্টা ট্রেড / NSDA / NTVQF',
+      desc: 'NSDA ও BTEB (RTO) অনুমোদিত ৩৬০ ঘণ্টা বেসিক ট্রেড, NTVQF স্কিল সার্টিফিকেট ও প্রবাসী প্রশিক্ষণ কেন্দ্র।',
+      mapsToType: 'Training Center',
+      defaultGovernance: 'বিটিইবি / এনএসডিএ অনুমোদিত',
+      defaultCertType: 'এনএসডিএ (NSDA) নিবন্ধন'
     }
   ]
 };
 
-const ONBOARDING_OTHERS_BLOCKS = ONBOARDING_SUB_CATEGORIES.Others.map(s => ({
+const ONBOARDING_OTHERS_BLOCKS = [...ONBOARDING_SUB_CATEGORIES.Technical, ...ONBOARDING_SUB_CATEGORIES.CoachingTraining].map(s => ({
   id: s.mapsToType,
   subId: s.id,
   label: s.label,
@@ -7713,8 +8908,8 @@ const ONBOARDING_FLOW_CONFIG = {
     labelBn: 'বিশ্ববিদ্যালয়',
     namePlaceholder: 'যেমন: বেঙ্গল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
     shortTitlePlaceholder: 'যেমন: গবেষণা, উদ্ভাবন ও উচ্চশিক্ষায় উৎকর্ষ',
-    governanceLabel: 'বিশ্ববিদ্যালয়ের ধরন',
-    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'জাতীয় (ন্যাশনাল)', 'উন্মুক্ত (ওপেন)'],
+    governanceLabel: 'পরিচালনা / মালিকানার ধরন',
+    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'স্বায়ত্তশাসিত / বিশেষায়িত', 'আন্তর্জাতিক'],
     defaultCertType: 'ইউজিসি সনদপত্র (UGC)',
     step2TabTitle: 'অনুষদ ও একাডেমিক কাঠামো',
     step2TabSub: 'অনুষদ, বিভাগ ও ডিগ্রি',
@@ -7739,15 +8934,15 @@ const ONBOARDING_FLOW_CONFIG = {
     labelBn: 'স্কুল',
     namePlaceholder: 'যেমন: গ্রিন ভ্যালি মডেল স্কুল',
     shortTitlePlaceholder: 'যেমন: এনসিটিবি পাঠ্যক্রমে মানসম্মত প্রাথমিক ও মাধ্যমিক শিক্ষা',
-    governanceLabel: 'স্কুলের ধরন',
+    governanceLabel: 'পরিচালনা / মালিকানার ধরন',
     institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'এমপিওভুক্ত / বেসরকারি', 'আন্তর্জাতিক / ইংলিশ মিডিয়াম'],
     defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন',
     step2TabTitle: 'শ্রেণি ও শিক্ষাবর্ষ',
     step2TabSub: 'শ্রেণি পরিসর ও সেশন শুরু',
-    classList: ['প্লে-গ্রুপ', 'নার্সারি', 'কেজি', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি', '৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি', '৯ম শ্রেণি', '১০ম শ্রেণি'],
+    classList: ['প্লে-গ্রুপ', 'নার্সারি', 'কেজি', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি', '৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি', '৯ম শ্রেণি', '১০ম শ্রেণি', '১১শ শ্রেণি', '১২শ শ্রেণি'],
     defaultRangeFrom: '১ম শ্রেণি',
     defaultRangeTo: '১০ম শ্রেণি',
-    curriculums: ['এনসিটিবি বাংলা মাধ্যম', 'ইংলিশ ভার্সন', 'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল)', 'মাদ্রাসা / সাধারণ ধারা'],
+    curriculums: ['এনসিটিবি বাংলা মাধ্যম', 'ইংলিশ ভার্সন', 'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল / IB)', 'বিশেষ শিক্ষা ও ইনক্লুসিভ পাঠ্যক্রম'],
     secondaryGroups: ['বিজ্ঞান', 'ব্যবসায় শিক্ষা', 'মানবিক']
   },
   Kindergarten: {
@@ -7771,7 +8966,7 @@ const ONBOARDING_FLOW_CONFIG = {
     labelBn: 'কলেজ',
     namePlaceholder: 'যেমন: ঢাকা ইম্পেরিয়াল কলেজ',
     shortTitlePlaceholder: 'যেমন: উচ্চ মাধ্যমিক ও ডিগ্রি শিক্ষায় উৎকর্ষ',
-    governanceLabel: 'কলেজের ধরন',
+    governanceLabel: 'পরিচালনা / মালিকানার ধরন',
     institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত', 'ক্যাডেট / ক্যান্টনমেন্ট'],
     defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন',
     step2TabTitle: 'একাডেমিক গ্রুপ',
@@ -7789,8 +8984,8 @@ const ONBOARDING_FLOW_CONFIG = {
     labelBn: 'পলিটেকনিক',
     namePlaceholder: 'যেমন: ঢাকা সেন্ট্রাল পলিটেকনিক ইনস্টিটিউট',
     shortTitlePlaceholder: 'যেমন: ব্যবহারিক ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং ও কারিগরি শিক্ষা',
-    governanceLabel: 'পলিটেকনিকের ধরন',
-    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'মনোটেকনিক / বিশেষায়িত'],
+    governanceLabel: 'পরিচালনা / মালিকানার ধরন',
+    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'এমপিওভুক্ত / বেসরকারি', 'মনোটেকনিক / বিশেষায়িত'],
     defaultCertType: 'বিটিইবি (BTEB) সনদপত্র',
     step2TabTitle: 'টেকনোলজি ও প্রোগ্রাম',
     step2TabSub: 'ডিপ্লোমা গ্রুপ ও টেকনোলজি',
@@ -7799,7 +8994,9 @@ const ONBOARDING_FLOW_CONFIG = {
       'আইটি ও কম্পিউটিং': ['ডাটা টেলিকমিউনিকেশন ও নেটওয়ার্কিং', 'গ্রাফিক ডিজাইন ও মাল্টিমিডিয়া', 'সফটওয়্যার ও ওয়েব টেকনোলজি'],
       'টেক্সটাইল ও অ্যাপারেল': ['টেক্সটাইল ইঞ্জিনিয়ারিং টেকনোলজি', 'অ্যাপারেল ম্যানুফ্যাকচারিং টেকনোলজি', 'ওয়েট প্রসেসিং টেকনোলজি'],
       'অটোমোবাইল ও পাওয়ার': ['অটোমোবাইল টেকনোলজি', 'পাওয়ার টেকনোলজি', 'রেফ্রিজারেশন ও এয়ার কন্ডিশনিং (আরএসি)'],
-      'মেরিন ও সার্ভেয়িং': ['মেরিন টেকনোলজি', 'শিপবিল্ডিং টেকনোলজি', 'সার্ভেয়িং টেকনোলজি']
+      'মেরিন ও সার্ভেয়িং': ['মেরিন টেকনোলজি', 'শিপবিল্ডিং টেকনোলজি', 'সার্ভেয়িং টেকনোলজি'],
+      'ভোকেশনাল ও বিএমটি (BTEB)': ['এসএসসি (ভোকেশনাল)', 'এইচএসসি (ভোকেশনাল)', 'এইচএসসি (বিএমটি — কম্পিউটার / হিসাবরক্ষণ)', 'ডিপ্লোমা ইন কমার্স'],
+      'কৃষি ও হেলথ টেকনোলজি (ATI / MATS / IHT)': ['ডিপ্লোমা-ইন-অ্যাগ্রিকালচার', 'ডিপ্লোমা-ইন-ফিশারিজ / লাইভস্টক', 'ডিপ্লোমা ইন মেডিকেল ফ্যাকাল্টি (MATS)', 'ল্যাবরেটরি / ফার্মেসি / ডেন্টাল টেকনোলজি (IHT)']
     }
   },
   Coaching: {
@@ -7829,15 +9026,15 @@ const ONBOARDING_FLOW_CONFIG = {
     labelBn: 'মাদ্রাসা',
     namePlaceholder: 'যেমন: আল-নূর মডেল কামিল মাদ্রাসা',
     shortTitlePlaceholder: 'যেমন: দ্বীনি ও আধুনিক বিজ্ঞানের সমন্বিত শিক্ষা',
-    governanceLabel: 'মাদ্রাসার ধরন',
-    institutionTypes: ['আলিয়া (বোর্ড অনুমোদিত)', 'কওমি মাদ্রাসা', 'হিফজুল কুরআন ও নূরানী', 'সরকারি / এমপিওভুক্ত মাদ্রাসা'],
+    governanceLabel: 'পরিচালনা / মালিকানার ধরন',
+    institutionTypes: ['সরকারি (পাবলিক)', 'এমপিওভুক্ত', 'বেসরকারি / কওমি বোর্ড', 'স্বায়ত্তশাসিত / ওয়াকফ'],
     defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন',
-    step2TabTitle: 'শ্রেণি ও শিক্ষাবর্ষ',
-    step2TabSub: 'ইবতেদায়ী থেকে কামিল / কওমি',
-    classList: ['নূরানী / প্লে', 'ইবতেদায়ী ১ম', 'ইবতেদায়ী ২য়', 'ইবতেদায়ী ৩য়', 'ইবতেদায়ী ৪র্থ', 'ইবতেদায়ী ৫ম', 'দাখিল ৬ষ্ঠ', 'দাখিল ৭ম', 'দাখিল ৮ম', 'দাখিল ৯ম', 'দাখিল ১০ম', 'আলিম (১১–১২)', 'ফাজিল', 'কামিল'],
+    step2TabTitle: 'স্তর, শ্রেণি ও শিক্ষাবর্ষ',
+    step2TabSub: 'ইবতেদায়ী থেকে কামিল বা দাওরায়ে হাদীস',
+    classList: ['নূরানী / মক্তব', 'হিফজুল কুরআন', 'ইবতেদায়ী ১ম', 'ইবতেদায়ী ২য়', 'ইবতেদায়ী ৩য়', 'ইবতেদায়ী ৪র্থ', 'ইবতেদায়ী ৫ম', 'দাখিল ৬ষ্ঠ', 'দাখিল ৭ম', 'দাখিল ৮ম', 'দাখিল ৯ম', 'দাখিল ১০ম', 'আলিম (১১–১২)', 'ফাজিল (স্নাতক)', 'কামিল (স্নাতকোত্তর)', 'দাওরায়ে হাদীস (তাকমীল)'],
     defaultRangeFrom: 'ইবতেদায়ী ১ম',
     defaultRangeTo: 'দাখিল ১০ম',
-    curriculums: ['বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)', 'কওমি (বেফাক / আল-হাইআতুল উলয়া)', 'হিফজ ও তাজবীদ বিভাগ', 'সমন্বিত আধুনিক ও ইসলামী ধারা'],
+    curriculums: ['বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (আলিয়া)', 'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) ও BMEB', 'কওমি (বেফাক / আল-হাইআতুল উলয়া)', 'হিফজ ও নূরানী শিক্ষা বোর্ড', 'সমন্বিত আধুনিক ও ইসলামী ধারা'],
     secondaryGroups: ['সাধারণ বিভাগ', 'বিজ্ঞান বিভাগ', 'মুজাব্বিদ / হিফজ']
   },
   'Training Center': {
@@ -7888,12 +9085,16 @@ const ONBOARDING_FACILITIES_CATALOG = {
 
 const ONBOARDING_CERT_TYPES = [
   'ইউজিসি সনদপত্র (UGC)',
+  'শিক্ষা বোর্ড / EIIN অনুমোদন',
+  'ইসলামী আরবি বিশ্ববিদ্যালয় (IAU) অনুমোদন',
+  'বেফাক / আল-হাইআতুল উলয়া নিবন্ধন',
+  'বিটিইবি (BTEB) সনদপত্র',
+  'বিএমডিসি / বিএনএমসি অনুমোদন',
+  'এনএসডিএ (NSDA) নিবন্ধন',
   'ট্রেড লাইসেন্স',
   'ফায়ার সার্ভিস সনদপত্র',
   'জমি / সম্পত্তির দলিল',
   'সরকারি লাইসেন্স / অনুমোদনপত্র',
-  'শিক্ষা বোর্ড / EIIN অনুমোদন',
-  'বিটিইবি (BTEB) সনদপত্র',
   'Custom'
 ];
 
@@ -7902,24 +9103,26 @@ const ONBOARDING_MONTHS = [
   'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
 ];
 
-const INSTITUTION_HIERARCHY_TABS = [...ONBOARDING_INST_BLOCKS.filter(b => !b.isGroup), ...ONBOARDING_OTHERS_BLOCKS].map(b => ({
+const INSTITUTION_HIERARCHY_TABS = ONBOARDING_INST_BLOCKS.map(b => ({
   id: b.id,
   label: b.label,
   icon: b.icon,
   tagline: b.desc,
   subSectionTitle: `${b.label}-এর ধরন নির্বাচন করুন`,
-  subCategories: (ONBOARDING_FLOW_CONFIG[b.id]?.institutionTypes || ['বেসরকারি (প্রাইভেট)']).map(t => ({
-    id: t,
-    label: t,
+  subCategories: (ONBOARDING_SUB_CATEGORIES[b.id] || []).map(s => ({
+    id: s.id,
+    label: s.label,
     icon: b.icon,
-    desc: `${t} ${b.label}`,
-    mapsToType: b.id
+    desc: s.desc,
+    mapsToType: s.mapsToType
   }))
 }));
 
 function normalizeOnboardingBlockType(rawType) {
   if (ONBOARDING_FLOW_CONFIG[rawType]) return rawType;
   if (rawType === 'High School') return 'School';
+  if (rawType === 'Technical') return 'Polytechnic';
+  if (rawType === 'CoachingTraining') return 'Coaching';
   return 'University';
 }
 
@@ -7928,7 +9131,7 @@ function getMainCategoryForInstType(instType) {
 }
 
 function getHierarchyTabById(tabId) {
-  return INSTITUTION_HIERARCHY_TABS.find(t => t.id === tabId) || INSTITUTION_HIERARCHY_TABS[2];
+  return INSTITUTION_HIERARCHY_TABS.find(t => t.id === tabId) || INSTITUTION_HIERARCHY_TABS[0];
 }
 
 function getOnboardingConfig(instType) {
@@ -7953,10 +9156,13 @@ function createDefaultCertRow(instType, idx = 1) {
 function ensureRegOnboardingState() {
   regDraft.instType = normalizeOnboardingBlockType(regDraft.instType);
   const cfg = getOnboardingConfig(regDraft.instType);
-  regDraft.instActiveTab = Math.max(1, Math.min(5, Number(regDraft.instActiveTab) || 1));
+  regDraft.instActiveTab = Math.max(1, Math.min(7, Number(regDraft.instActiveTab) || 1));
 
   if (!cfg.institutionTypes.includes(regDraft.instGovernanceType)) {
     regDraft.instGovernanceType = cfg.institutionTypes[0];
+  }
+  if (!ONBOARDING_GENDER_TYPES.includes(regDraft.instGenderType)) {
+    regDraft.instGenderType = ONBOARDING_GENDER_TYPES[0];
   }
   if (!Array.isArray(regDraft.instFounders) || !regDraft.instFounders.length) {
     regDraft.instFounders = [''];
@@ -8005,10 +9211,19 @@ function ensureRegOnboardingState() {
   if (!Array.isArray(regDraft.trainingCustomGroups)) regDraft.trainingCustomGroups = [];
   if (!regDraft.trainingCustomCourses || typeof regDraft.trainingCustomCourses !== 'object') regDraft.trainingCustomCourses = {};
   if (!regDraft.trainingCourseConfigs || typeof regDraft.trainingCourseConfigs !== 'object') regDraft.trainingCourseConfigs = {};
+  if (!Array.isArray(regDraft.customCoachingTrainingOptions)) regDraft.customCoachingTrainingOptions = [];
+  if (!['Coaching', 'Training Center'].includes(regDraft.customCoachTrainFlowType)) regDraft.customCoachTrainFlowType = 'Coaching';
 
   // Step 3: Facilities
   if (!Array.isArray(regDraft.instFacilities)) regDraft.instFacilities = [];
   if (!Array.isArray(regDraft.instCustomFacilities)) regDraft.instCustomFacilities = [];
+
+  // Step 4: Websites, WhatsApp & Facebook
+  if (!Array.isArray(regDraft.instWebsites) || !regDraft.instWebsites.length) {
+    regDraft.instWebsites = [(regDraft.instWebsite || '').trim()];
+  }
+  if (typeof regDraft.instWhatsapp !== 'string') regDraft.instWhatsapp = '';
+  if (typeof regDraft.instFacebook !== 'string') regDraft.instFacebook = '';
 
   // Step 4: Certifications
   if (!Array.isArray(regDraft.instCertifications) || !regDraft.instCertifications.length) {
@@ -8278,48 +9493,147 @@ function refreshInstitutionSetupOrAuth() {
 
 function submitRegStep1Account(e) {
   e.preventDefault();
+  ensureStep2Data();
   const d = Object.fromEntries(new FormData(e.target).entries());
-  Object.assign(regDraft, d);
+  const fullName = String(d.name || '').trim();
+  const rawId = String(d.identifier || d.email || d.phone || '').trim();
+  const password = String(d.password || '');
+  const confirmPassword = String(d.confirmPassword || '');
 
-  if (d.password && d.confirmPassword && d.password !== d.confirmPassword) {
+  const showRegErr = (msg) => {
     const errEl = $('eduRegError');
     if (errEl) {
-      errEl.textContent = 'পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে একই পাসওয়ার্ড পুনরায় লিখুন।';
+      errEl.textContent = msg;
       errEl.style.display = 'block';
     } else {
-      notify('পাসওয়ার্ড দুটি মেলেনি।');
+      notify(msg);
     }
+  };
+
+  if (!fullName) {
+    showRegErr('অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।');
+    return;
+  }
+  if (!rawId) {
+    showRegErr('অনুগ্রহ করে মোবাইল নম্বর অথবা ইমেইল ঠিকানা লিখুন।');
+    return;
+  }
+  if (password && confirmPassword && password !== confirmPassword) {
+    showRegErr('পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে একই পাসওয়ার্ড পুনরায় লিখুন।');
     return;
   }
 
-  const rawId = (d.identifier || d.email || d.phone || '').trim();
-  if (rawId) {
-    if (rawId.includes('@')) {
-      regDraft.email = rawId;
-      if (!regDraft.phone) regDraft.phone = '01711000000';
-    } else {
-      regDraft.phone = rawId;
-      const slug = (regDraft.name || 'user').toLowerCase().replace(/[^a-z0-9]+/g, '.') || 'user';
-      if (!regDraft.email) regDraft.email = `${slug}@education.bd`;
-    }
+  let resolvedEmail = '';
+  let resolvedPhone = '';
+  if (rawId.includes('@')) {
+    resolvedEmail = rawId;
+    resolvedPhone = '';
+  } else {
+    let cleaned = rawId.replace(/[^\d]/g, '');
+    if (cleaned.startsWith('880') && cleaned.length > 10) cleaned = cleaned.slice(3);
+    cleaned = cleaned.slice(0, 11);
+    resolvedPhone = cleaned.startsWith('0') ? cleaned : (cleaned ? '0' + cleaned : rawId);
+    const slug = fullName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || ('user.' + Date.now().toString(36));
+    resolvedEmail = `${slug}@education.bd`;
   }
 
+  // Create (or reuse matching) personal account immediately upon Stage 1 registration
+  if (!Array.isArray(db.personalAccounts)) db.personalAccounts = [];
+  let userAcc = db.personalAccounts.find(a =>
+    (resolvedEmail && a.email && a.email.toLowerCase() === resolvedEmail.toLowerCase()) ||
+    (resolvedPhone && a.phone && a.phone.replace(/\D/g, '') === resolvedPhone.replace(/\D/g, ''))
+  );
+  if (!userAcc) {
+    userAcc = {
+      id: uid('USR'),
+      name: fullName,
+      nameEn: '',
+      onboardingPath: 'institution',
+      email: resolvedEmail,
+      phone: resolvedPhone,
+      password: password || 'demo123',
+      dob: '',
+      gender: '',
+      bloodGroup: '',
+      nid: '',
+      address: 'Dhaka, Bangladesh',
+      division: 'Dhaka',
+      district: '',
+      upazila: '',
+      emergencyContact: '',
+      avatar: '👤',
+      avatarUrl: '',
+      coverTheme: 'emerald',
+      coverUrl: '',
+      verificationStatus: 'Verified',
+      idDocName: '',
+      bio: 'Education.bd Member',
+      createdAt: today(),
+      createdInstitutionId: '',
+      settings: { emailNotif: true, smsNotif: true, inAppNotif: true, twoFactor: false },
+      activeMembershipId: '',
+      memberships: [],
+      notifications: [
+        {
+          id: uid('NTF'),
+          title: 'Education.bd অ্যাকাউন্ট তৈরি হয়েছে',
+          body: `স্বাগতম ${fullName}! এখন আপনার প্রতিষ্ঠানের তথ্য পূরণ করে নিবন্ধন সম্পন্ন করতে পারবেন।`,
+          date: today(),
+          read: false
+        }
+      ]
+    };
+    db.personalAccounts.unshift(userAcc);
+  } else {
+    userAcc.name = fullName;
+    if (resolvedPhone) userAcc.phone = resolvedPhone;
+    if (resolvedEmail) userAcc.email = resolvedEmail;
+  }
+
+  db.currentAccountId = userAcc.id;
+  session = userAcc.email || userAcc.phone || userAcc.name;
+  try { sessionStorage.setItem('edubd_session_v6', session); } catch (err) { }
+  persist(`নতুন অ্যাকাউন্ট তৈরি হয়েছে: ${userAcc.name}`);
+
+  // Reset stale previous draft fields so the newly created user starts completely clean
+  const keepPreselected = Boolean(regDraft.preselectedInstFlow);
+  const preselectedType = regDraft.instType;
+  if (typeof clearOnboardingDraft === 'function') clearOnboardingDraft(true);
+
+  regDraft.name = fullName;
+  regDraft.email = resolvedEmail;
+  regDraft.phone = resolvedPhone;
+  regDraft.password = password;
+  regDraft.confirmPassword = confirmPassword;
   regDraft.accountStepDone = true;
   regDraft.skipInstitution = false;
-  if (regDraft.name) regDraft.ownerFullName = regDraft.name;
-  if (regDraft.phone) regDraft.ownerPhone = regDraft.phone;
-  if (regDraft.email) regDraft.ownerEmail = regDraft.email;
-  if (!regDraft.preselectedInstFlow) {
+  regDraft.ownerFullName = fullName;
+  regDraft.ownerPhone = resolvedPhone;
+  regDraft.ownerEmail = resolvedEmail;
+  regDraft.ownerNidNumber = '';
+
+  if (keepPreselected && preselectedType) {
+    const normalized = normalizeOnboardingBlockType(preselectedType);
+    const cfg = getOnboardingConfig(normalized);
+    regDraft.instType = normalized;
+    regDraft.instGovernanceType = cfg.institutionTypes[0];
+    regDraft.onboardingPath = 'institution';
+    regDraft.instTypePicked = true;
+  } else {
     regDraft.onboardingPath = '';
     regDraft.instTypePicked = false;
   }
   regDraft.preselectedInstFlow = false;
   regDraft.instActiveTab = 1;
   regWizardStep = 2;
-  if (typeof saveOnboardingDraft === 'function') saveOnboardingDraft();
+  authMode = 'register';
+  lastRegisteredUser = null;
+
   if (typeof saveMultiPageNavState === 'function') {
-    saveMultiPageNavState({ regWizardStep: 2, regDraft });
+    saveMultiPageNavState({ authMode: 'register', regWizardStep: 2, regInstType: regDraft.instType, regDraft });
   }
+  if (typeof renderTopHeaderAuthAndContextBar === 'function') renderTopHeaderAuthAndContextBar();
+  notify(`স্বাগতম ${fullName}! আপনার অ্যাকাউন্ট তৈরি হয়েছে।`);
   changePage('inst-setup');
 }
 
@@ -8757,14 +10071,23 @@ function completePersonalAccountRegistration(e) {
     const ownerNid = (regDraft.ownerNidNumber || '').trim();
 
     if (!ownerName) {
+      regDraft.instActiveTab = 6;
+      saveOnboardingDraft();
+      renderInstitutionSetupPage();
       notify('জমা দেওয়ার আগে মালিকের পূর্ণ নাম লিখুন।');
       return;
     }
     if (!ownerPhone && !ownerEmail) {
+      regDraft.instActiveTab = 6;
+      saveOnboardingDraft();
+      renderInstitutionSetupPage();
       notify('মালিকের কমপক্ষে মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন।');
       return;
     }
     if (!ownerNid) {
+      regDraft.instActiveTab = 6;
+      saveOnboardingDraft();
+      renderInstitutionSetupPage();
       notify('জমা দেওয়ার আগে মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।');
       return;
     }
@@ -8818,6 +10141,7 @@ function completePersonalAccountRegistration(e) {
       subType: regDraft.instSubCategoryLabel || govType,
       institutionCategory: govType,
       institutionSubCategory: regDraft.instSubCategoryLabel || '',
+      genderType: regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0],
       tagline: shortTitle || `${govType} ${instType}`,
       established: regDraft.instEstYear ? Number(regDraft.instEstYear) : '',
       founders,
@@ -8854,6 +10178,8 @@ function completePersonalAccountRegistration(e) {
       submittedAt: new Date().toISOString(),
       logoEmoji: regDraft.instLogoEmoji || cfg.icon || iconFor[instType] || '🏛️',
       logoUrl: regDraft.instLogoUrl || '',
+      bannerUrl: regDraft.instBannerUrl || '',
+      coverUrl: regDraft.instBannerUrl || '',
       location: regDraft.district || regDraft.division || 'Dhaka',
       address: fullAddr,
       eiin: primaryCert?.number || '',
@@ -8863,12 +10189,18 @@ function completePersonalAccountRegistration(e) {
       phone: (regDraft.instContactPhone || '').trim() || ownerPhone || '',
       altPhone: (regDraft.instContactAltPhone || '').trim() || '',
       email: (regDraft.instContactEmail || '').trim() || ownerEmail || '',
-      website: (regDraft.instWebsite || '').trim() || '',
+      whatsapp: (regDraft.instWhatsapp || '').trim() || '',
+      facebook: (regDraft.instFacebook || '').trim() || '',
+      website: (getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean)[0] || (regDraft.instWebsite || '').trim() || ''),
+      websites: getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean),
       contact: {
         phone: (regDraft.instContactPhone || '').trim() || ownerPhone || '',
         altPhone: (regDraft.instContactAltPhone || '').trim() || '',
         email: (regDraft.instContactEmail || '').trim() || ownerEmail || '',
-        website: (regDraft.instWebsite || '').trim() || '',
+        whatsapp: (regDraft.instWhatsapp || '').trim() || '',
+        facebook: (regDraft.instFacebook || '').trim() || '',
+        website: (getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean)[0] || (regDraft.instWebsite || '').trim() || ''),
+        websites: getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean),
         division: regDraft.division || 'Dhaka',
         district: regDraft.district || '',
         address: fullAddr
@@ -8879,9 +10211,11 @@ function completePersonalAccountRegistration(e) {
       principalName: ownerName,
       principalRole: (regDraft.ownerDesignation || 'Founder / Owner').trim(),
       principalPhone: ownerPhone,
-      about: shortTitle
-        ? `${instName} — ${shortTitle}. Registered as a ${govType} ${instType}${regDraft.instEstYear ? ` (Est. ${regDraft.instEstYear})` : ''}. Currently pending document verification by Education.bd Admin.`
-        : `${instName} is a ${govType} ${instType}${regDraft.instEstYear ? ` established in ${regDraft.instEstYear}` : ''}. Currently pending document verification by Education.bd Admin.`,
+      about: (regDraft.instDescription || '').trim()
+        ? (regDraft.instDescription || '').trim()
+        : (shortTitle
+          ? `${instName} — ${shortTitle}. Registered as a ${govType} ${instType}${regDraft.instEstYear ? ` (Est. ${regDraft.instEstYear})` : ''}. Currently pending document verification by Education.bd Admin.`
+          : `${instName} is a ${govType} ${instType}${regDraft.instEstYear ? ` established in ${regDraft.instEstYear}` : ''}. Currently pending document verification by Education.bd Admin.`),
       programs: summaryPrograms,
       teachers: [
         {
@@ -9006,6 +10340,9 @@ function completePersonalAccountRegistration(e) {
   if (typeof clearOnboardingDraft === 'function') clearOnboardingDraft(true);
   persist(isInstitutionFlow && newInstObj ? `Submitted institution ${newInstObj.name} (Pending / Unverified)` : `Created account ${finalUser.name} (${path})`);
   authMode = 'register-success';
+  if (typeof saveMultiPageNavState === 'function') {
+    saveMultiPageNavState({ authMode: 'register-success', regWizardStep: 5, regDraft });
+  }
   renderTopHeaderAuthAndContextBar();
   refreshInstitutionSetupOrAuth();
   notify(isInstitutionFlow ? 'প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!' : 'আপনার প্রোফাইল সফলভাবে তৈরি হয়েছে!');
@@ -13662,6 +14999,7 @@ const OB_PATH_LABELS = {
 
 function getBnDivisionLabel(divVal) {
   const found = OB_DIVISIONS_BN.find(([v]) => v === divVal);
+  if (isEn()) return found ? found[0] : (divVal || 'Dhaka');
   return found ? found[1] : (divVal || 'ঢাকা');
 }
 
@@ -13702,17 +15040,25 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instActiveTab = 1;
   regDraft.createInstName = '';
   regDraft.instShortTitle = '';
+  regDraft.instDescription = '';
   regDraft.instEstYear = '';
   regDraft.instGovernanceType = cfg.institutionTypes[0];
+  regDraft.instGenderType = ONBOARDING_GENDER_TYPES[0];
+  regDraft.instSubCategoryId = '';
+  regDraft.instSubCategoryLabel = '';
   regDraft.instFounders = [''];
   regDraft.instLogoEmoji = cfg.icon;
   regDraft.instLogoUrl = '';
+  regDraft.instBannerUrl = '';
   regDraft.district = '';
   regDraft.address = '';
   regDraft.instContactPhone = '';
   regDraft.instContactAltPhone = '';
   regDraft.instContactEmail = '';
+  regDraft.instWhatsapp = '';
+  regDraft.instFacebook = '';
   regDraft.instWebsite = '';
+  regDraft.instWebsites = [''];
   regDraft.uniSelectedFaculties = [];
   regDraft.uniCustomFaculties = [];
   regDraft.uniCustomDepartments = {};
@@ -13743,6 +15089,11 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.trainingCustomGroups = [];
   regDraft.trainingCustomCourses = {};
   regDraft.trainingCourseConfigs = {};
+  regDraft.onboardingActiveMainGroup = '';
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
   regDraft.onboardingOthersOpen = false;
   regDraft.instFacilities = [];
   regDraft.instCustomFacilities = [];
@@ -13764,10 +15115,17 @@ function clearOnboardingDraft(silent = false) {
   regDraft.draftUpdatedAt = '';
   regDraft.onboardingPath = '';
   regDraft.instTypePicked = false;
+  regDraft.onboardingActiveMainGroup = '';
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
   regDraft.personalStep = 1;
   resetInstitutionDraftFields('University');
-  if (!silent) {
+  if (typeof saveMultiPageNavState === 'function') {
     saveMultiPageNavState({ regDraft });
+  }
+  if (!silent) {
     renderInstitutionSetupPage();
     notify('সংরক্ষিত খসড়া মুছে ফেলা হয়েছে।');
   }
@@ -13845,6 +15203,10 @@ function switchOnboardingPath() {
   regDraft.onboardingPath = '';
   regDraft.instTypePicked = false;
   regDraft.onboardingActiveMainGroup = '';
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
   regDraft.onboardingOthersOpen = false;
   if (typeof saveMultiPageNavState === 'function') saveMultiPageNavState({ regDraft });
   renderInstitutionSetupPage();
@@ -13852,12 +15214,17 @@ function switchOnboardingPath() {
 }
 
 function openOnboardingMainCategory(mainId) {
-  if (!ONBOARDING_SUB_CATEGORIES[mainId]) {
-    selectOnboardingInstitutionBlock(mainId);
+  const resolvedId = mainId === 'Others' ? 'CoachingTraining' : mainId;
+  if (!ONBOARDING_SUB_CATEGORIES[resolvedId]) {
+    selectOnboardingInstitutionBlock(resolvedId);
     return;
   }
-  regDraft.onboardingActiveMainGroup = mainId;
-  regDraft.onboardingOthersOpen = mainId === 'Others';
+  regDraft.onboardingActiveMainGroup = resolvedId;
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
+  regDraft.onboardingOthersOpen = false;
   regDraft.onboardingPath = '';
   regDraft.instTypePicked = false;
   renderInstitutionSetupPage();
@@ -13866,22 +15233,183 @@ function openOnboardingMainCategory(mainId) {
 
 function closeOnboardingMainCategory() {
   regDraft.onboardingActiveMainGroup = '';
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
   regDraft.onboardingOthersOpen = false;
   renderInstitutionSetupPage();
   window.scrollTo(0, 0);
 }
 
+function openOnboardingSubGroup(mainId, groupId) {
+  const resolvedMain = mainId || regDraft.onboardingActiveMainGroup || 'School';
+  regDraft.onboardingActiveMainGroup = resolvedMain;
+  regDraft.onboardingActiveSubGroup = groupId;
+  regDraft.onboardingSelectedSubId = '';
+  if (resolvedMain === 'University') {
+    regDraft.onboardingUniSector = groupId === 'private' ? 'private' : 'public';
+    regDraft.onboardingUniSelectedSubId = '';
+  }
+  obUniDropdownState.subChooserOpen = true;
+  obUniDropdownState.uniChooserOpen = true;
+  renderInstitutionSetupPage();
+  window.scrollTo(0, 0);
+}
+
+function closeOnboardingSubGroup() {
+  regDraft.onboardingActiveSubGroup = '';
+  regDraft.onboardingSelectedSubId = '';
+  regDraft.onboardingUniSector = '';
+  regDraft.onboardingUniSelectedSubId = '';
+  obUniDropdownState.subChooserOpen = false;
+  obUniDropdownState.uniChooserOpen = false;
+  renderInstitutionSetupPage();
+  window.scrollTo(0, 0);
+}
+
+function pickOnboardingSubGroupOption(subId) {
+  regDraft.onboardingSelectedSubId = subId;
+  if (regDraft.onboardingActiveMainGroup === 'University') {
+    regDraft.onboardingUniSelectedSubId = subId;
+  }
+  obUniDropdownState.subChooserOpen = false;
+  obUniDropdownState.uniChooserOpen = false;
+  renderInstitutionSetupPage();
+}
+
+function proceedOnboardingSubGroupOption(mainId) {
+  const resolvedMain = mainId || regDraft.onboardingActiveMainGroup || 'School';
+  const subId = regDraft.onboardingSelectedSubId || (resolvedMain === 'University' ? regDraft.onboardingUniSelectedSubId : '');
+  if (!subId) {
+    obUniDropdownState.subChooserOpen = true;
+    obUniDropdownState.uniChooserOpen = true;
+    renderInstitutionSetupPage();
+    notify('প্রথমে ড্রপডাউন তালিকা থেকে আপনার প্রতিষ্ঠানের একটি ধরন নির্বাচন করুন।');
+    return;
+  }
+  selectOnboardingSubCategory(resolvedMain, subId);
+}
+
+function openOnboardingUniSector(sector) {
+  openOnboardingSubGroup('University', sector === 'private' ? 'private' : 'public');
+}
+
+function closeOnboardingUniSector() {
+  closeOnboardingSubGroup();
+}
+
+function pickOnboardingUniSubCategory(subId) {
+  pickOnboardingSubGroupOption(subId);
+}
+
+function proceedOnboardingUniSubCategory() {
+  proceedOnboardingSubGroupOption('University');
+}
+
 function openOnboardingOthersView() {
-  openOnboardingMainCategory('Others');
+  openOnboardingMainCategory('CoachingTraining');
 }
 
 function closeOnboardingOthersView() {
   closeOnboardingMainCategory();
 }
 
+function setCustomCoachTrainFlowType(flowType) {
+  regDraft.customCoachTrainFlowType = flowType === 'Training Center' ? 'Training Center' : 'Coaching';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  setTimeout(() => { $('obCustomCoachTrainInput')?.focus(); }, 20);
+}
+
+function removeCustomCoachingTrainingOption(subId) {
+  if (!Array.isArray(regDraft.customCoachingTrainingOptions)) return;
+  regDraft.customCoachingTrainingOptions = regDraft.customCoachingTrainingOptions.filter(x => x.id !== subId);
+  if (regDraft.onboardingSelectedSubId === subId) regDraft.onboardingSelectedSubId = '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify('কাস্টম ধরনটি তালিকা থেকে সরানো হয়েছে।');
+}
+
+function createCustomStreamCoachingTraining(groupId, autoProceed = false) {
+  const inp = $('obCustomCoachTrainInput');
+  const val = (inp?.value || '').trim();
+  const isTraining = groupId === 'training_stream'
+    || (!groupId && regDraft.onboardingActiveSubGroup === 'training_stream')
+    || (!groupId && !regDraft.onboardingActiveSubGroup && regDraft.customCoachTrainFlowType === 'Training Center');
+  const resolvedGroup = isTraining ? 'training_stream' : 'coaching_stream';
+  const flowType = isTraining ? 'Training Center' : 'Coaching';
+
+  if (!val) {
+    notify(isTraining ? 'প্রথমে নতুন প্রশিক্ষণ কেন্দ্রের ধরন লিখুন।' : 'প্রথমে নতুন কোচিংয়ের ধরন লিখুন।');
+    inp?.focus();
+    return;
+  }
+  if (!Array.isArray(regDraft.customCoachingTrainingOptions)) regDraft.customCoachingTrainingOptions = [];
+
+  let existing = regDraft.customCoachingTrainingOptions.find(
+    x => x.label.toLowerCase() === val.toLowerCase() && (x.group || (x.mapsToType === 'Training Center' ? 'training_stream' : 'coaching_stream')) === resolvedGroup
+  );
+  if (!existing) {
+    existing = {
+      id: 'custom_ct_' + Date.now().toString(36),
+      group: resolvedGroup,
+      section: isTraining ? 'দক্ষতা ও কারিগরি প্রশিক্ষণ ধারা' : 'কোচিং ও ভর্তি প্রস্তুতি ধারা',
+      label: val,
+      iconName: isTraining ? 'laptop' : 'sparkles',
+      badge: isTraining ? 'কাস্টম প্রশিক্ষণ' : 'কাস্টম কোচিং',
+      desc: isTraining
+        ? `${val} — কাস্টম প্রশিক্ষণ ট্র্যাক, কোর্স ও যাচাইকরণ ফ্লো।`
+        : `${val} — কাস্টম কোচিং ব্যাচ, ক্লাস মাধ্যম ও যাচাইকরণ ফ্লো।`,
+      mapsToType: flowType,
+      defaultGovernance: isTraining ? 'বিটিইবি / এনএসডিএ অনুমোদিত' : 'একাডেমিক কোচিং (স্কুল / কলেজ)',
+      defaultCertType: 'ট্রেড লাইসেন্স',
+      isCustom: true
+    };
+    regDraft.customCoachingTrainingOptions.push(existing);
+  } else {
+    existing.group = resolvedGroup;
+    existing.mapsToType = flowType;
+  }
+
+  // Pre-seed this custom option as a ready-to-configure category in Step 2 so the user proceeds seamlessly
+  if (flowType === 'Coaching') {
+    if (!Array.isArray(regDraft.coachingCustomGroups)) regDraft.coachingCustomGroups = [];
+    if (!Array.isArray(regDraft.coachingSelectedGroups)) regDraft.coachingSelectedGroups = [];
+    if (!regDraft.coachingCustomGroups.includes(val)) regDraft.coachingCustomGroups.push(val);
+    if (!regDraft.coachingSelectedGroups.includes(val)) regDraft.coachingSelectedGroups.push(val);
+  } else {
+    if (!Array.isArray(regDraft.trainingCustomGroups)) regDraft.trainingCustomGroups = [];
+    if (!Array.isArray(regDraft.trainingSelectedGroups)) regDraft.trainingSelectedGroups = [];
+    if (!regDraft.trainingCustomGroups.includes(val)) regDraft.trainingCustomGroups.push(val);
+    if (!regDraft.trainingSelectedGroups.includes(val)) regDraft.trainingSelectedGroups.push(val);
+  }
+
+  regDraft.onboardingActiveMainGroup = 'CoachingTraining';
+  regDraft.onboardingActiveSubGroup = resolvedGroup;
+  regDraft.onboardingSelectedSubId = existing.id;
+  obUniDropdownState.subChooserOpen = false;
+  saveOnboardingDraft();
+
+  if (autoProceed) {
+    selectOnboardingSubCategory('CoachingTraining', existing.id);
+    notify(`"${val}" নতুন ধরন হিসেবে তৈরি হয়েছে — এখন নিবন্ধন সম্পন্ন করুন।`);
+    return;
+  }
+  renderInstitutionSetupPage();
+  notify(`"${val}" নতুন ধরন হিসেবে তালিকায় যুক্ত ও নির্বাচিত হয়েছে।`);
+}
+
+function createAndProceedCustomCoachingTraining(groupId) {
+  createCustomStreamCoachingTraining(groupId || regDraft.onboardingActiveSubGroup || '', true);
+}
+
 function selectOnboardingSubCategory(mainId, subId) {
-  const list = ONBOARDING_SUB_CATEGORIES[mainId] || [];
-  const sub = list.find(x => x.id === subId);
+  const baseList = ONBOARDING_SUB_CATEGORIES[mainId] || [];
+  const customList = mainId === 'CoachingTraining' && Array.isArray(regDraft.customCoachingTrainingOptions)
+    ? regDraft.customCoachingTrainingOptions
+    : [];
+  const sub = [...baseList, ...customList].find(x => x.id === subId);
   if (!sub) {
     selectOnboardingInstitutionBlock(mainId);
     return;
@@ -13897,6 +15425,9 @@ function selectOnboardingSubCategory(mainId, subId) {
   regDraft.instGovernanceType = (sub.defaultGovernance && cfg.institutionTypes.includes(sub.defaultGovernance))
     ? sub.defaultGovernance
     : cfg.institutionTypes[0];
+  if (!ONBOARDING_GENDER_TYPES.includes(regDraft.instGenderType)) {
+    regDraft.instGenderType = ONBOARDING_GENDER_TYPES[0];
+  }
   regDraft.instLogoEmoji = cfg.icon;
 
   if (cfg.classList) {
@@ -13916,7 +15447,7 @@ function selectOnboardingSubCategory(mainId, subId) {
     !regDraft.instCertifications[0].number &&
     !regDraft.instCertifications[0].fileName
   ) {
-    regDraft.instCertifications[0].type = cfg.defaultCertType;
+    regDraft.instCertifications[0].type = sub.defaultCertType || cfg.defaultCertType;
   }
 
   const acc = getCurrentAccount();
@@ -13941,7 +15472,7 @@ function selectOnboardingSubCategory(mainId, subId) {
 
 function selectOnboardingInstitutionBlock(blockId) {
   if (blockId === 'Others') {
-    openOnboardingMainCategory('Others');
+    openOnboardingMainCategory('CoachingTraining');
     return;
   }
   regDraft.onboardingOthersOpen = false;
@@ -13995,7 +15526,7 @@ function chooseInstitutionMainTypeFromChooser(blockId) {
 }
 
 function setInstitutionTab(tabNum) {
-  const target = Math.max(1, Math.min(5, Number(tabNum) || 1));
+  const target = Math.max(1, Math.min(7, Number(tabNum) || 1));
   regDraft.instActiveTab = target;
   saveOnboardingDraft();
   renderInstitutionSetupPage();
@@ -14019,6 +15550,7 @@ function renderOnboardingTopBar(mode) {
          <button type="button" class="obLogoutLink" onclick="logout()">লগআউট</button>`
       : `<a class="obTopPillBtn" href="login.html" onclick="event.preventDefault();openAuth('login')">লগইন করুন</a>`}
   `;
+  if (typeof localizeDomForCurrentLanguage === 'function') localizeDomForCurrentLanguage(barRight);
 }
 
 function syncOnboardingField(field, value) {
@@ -14034,10 +15566,28 @@ function syncOnboardingField(field, value) {
 }
 
 function syncOnboardingPhoneField(field, raw) {
-  const cleaned = String(raw || '').replace(/[^\d]/g, '').slice(0, 11);
+  let cleaned = String(raw || '').replace(/[^\d]/g, '');
+  if (cleaned.startsWith('880') && cleaned.length > 10) cleaned = cleaned.slice(3);
+  cleaned = cleaned.slice(0, 11);
   regDraft[field] = cleaned.startsWith('0') ? cleaned : (cleaned ? '0' + cleaned : '');
   saveOnboardingDraft();
   updateOnboardingLiveSidebarDom();
+}
+
+function proceedFromContactStepToCerts() {
+  const ph = (regDraft.instContactPhone || '').trim();
+  const em = (regDraft.instContactEmail || '').trim();
+  if (!ph) {
+    notify('প্রতিষ্ঠানের অফিশিয়াল ফোন নম্বর লিখুন।');
+    $('obInstContactPhone')?.focus();
+    return;
+  }
+  if (!em) {
+    notify('প্রতিষ্ঠানের অফিশিয়াল ইমেইল ঠিকানা লিখুন।');
+    $('obInstContactEmail')?.focus();
+    return;
+  }
+  setInstitutionTab(5);
 }
 
 function selectCoverTheme(theme) {
@@ -14085,6 +15635,40 @@ function handleOnboardingAvatarUpload(e, isInstLogo = false) {
   reader.readAsDataURL(file);
 }
 
+function handleInstBannerUpload(e) {
+  const file = e?.target?.files?.[0];
+  if (!file || !file.type.startsWith('image/')) {
+    notify('অনুগ্রহ করে একটি বৈধ ছবি ফাইল নির্বাচন করুন (PNG, JPG, WebP)।');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    notify('ব্যানার ছবির আকার সর্বোচ্চ ৫ মেগাবাইট হতে পারবে।');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    regDraft.instBannerUrl = String(ev.target?.result || '');
+    saveOnboardingDraft();
+    renderInstitutionSetupPage();
+    notify('প্রতিষ্ঠানের ব্যানার আপলোড হয়েছে।');
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearInstBanner() {
+  regDraft.instBannerUrl = '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify('ব্যানার সরানো হয়েছে।');
+}
+
+function clearInstLogo() {
+  regDraft.instLogoUrl = '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify('লোগো সরানো হয়েছে।');
+}
+
 function toggleOnboardingPersonalChip(draftKey, val) {
   if (!Array.isArray(regDraft[draftKey])) regDraft[draftKey] = [];
   const idx = regDraft[draftKey].indexOf(val);
@@ -14121,6 +15705,12 @@ function syncInstBasicField(field, value) {
 
 function selectInstGovernanceType(val) {
   regDraft.instGovernanceType = val;
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function selectInstGenderType(val) {
+  regDraft.instGenderType = val;
   saveOnboardingDraft();
   renderInstitutionSetupPage();
 }
@@ -14197,7 +15787,10 @@ let obUniDropdownState = {
   facultyOpen: false,
   deptOpen: {},
   degSubOpen: {},
-  editingSubKey: ''
+  editingSubKey: '',
+  facilitiesOpen: false,
+  uniChooserOpen: true,
+  subChooserOpen: true
 };
 
 function getUniDegreeSubCategoryPresets(faculty, degreeName) {
@@ -14246,6 +15839,12 @@ function toggleObUniDropdown(kind, key = '') {
   } else if (kind === 'degSub') {
     const next = !obUniDropdownState.degSubOpen[key];
     obUniDropdownState.degSubOpen = next ? { [key]: true } : {};
+  } else if (kind === 'facilities') {
+    obUniDropdownState.facilitiesOpen = !obUniDropdownState.facilitiesOpen;
+  } else if (kind === 'uniChooser' || kind === 'subChooser') {
+    const next = !obUniDropdownState.subChooserOpen;
+    obUniDropdownState.subChooserOpen = next;
+    obUniDropdownState.uniChooserOpen = next;
   }
   renderInstitutionSetupPage();
 }
@@ -14255,7 +15854,7 @@ function filterObDropdownList(inputEl, listId) {
   const listEl = $(listId);
   if (!listEl || !listEl.querySelectorAll) return;
   listEl.querySelectorAll('[data-ob-opt]').forEach(row => {
-    const txt = (row.getAttribute('data-ob-opt') || '').toLowerCase();
+    const txt = ((row.getAttribute('data-ob-opt') || '') + ' ' + (row.textContent || '')).toLowerCase();
     row.style.display = !q || txt.includes(q) ? '' : 'none';
   });
 }
@@ -14767,6 +16366,7 @@ function addCustomInstFacility() {
   if (!Array.isArray(regDraft.instFacilities)) regDraft.instFacilities = [];
   if (!getAvailableFacilitiesForType(regDraft.instType).includes(val)) regDraft.instCustomFacilities.push(val);
   if (!regDraft.instFacilities.includes(val)) regDraft.instFacilities.push(val);
+  obUniDropdownState.facilitiesOpen = true;
   saveOnboardingDraft();
   renderInstitutionSetupPage();
   notify(`"${val}" নতুন ক্যাম্পাস সুবিধা হিসেবে যোগ করা হয়েছে।`);
@@ -14895,6 +16495,30 @@ function clearOwnerNidUpload() {
   renderInstitutionSetupPage();
 }
 
+function proceedFromOwnerStepToReview(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const ownerName = (regDraft.ownerFullName || '').trim();
+  const ownerPhone = (regDraft.ownerPhone || '').trim();
+  const ownerEmail = (regDraft.ownerEmail || '').trim();
+  const ownerNid = (regDraft.ownerNidNumber || '').trim();
+  if (!ownerName) {
+    notify('মালিকের পূর্ণ নাম লিখুন।');
+    $('obOwnerNameInput')?.focus();
+    return;
+  }
+  if (!ownerPhone && !ownerEmail) {
+    notify('মালিকের কমপক্ষে মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন।');
+    $('obOwnerPhoneInput')?.focus();
+    return;
+  }
+  if (!ownerNid) {
+    notify('মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।');
+    $('obOwnerNidInput')?.focus();
+    return;
+  }
+  setInstitutionTab(7);
+}
+
 function getInstitutionStepCompletionMap() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const step1Done = Boolean((regDraft.createInstName || '').trim());
@@ -14932,34 +16556,35 @@ function getInstitutionStepCompletionMap() {
   }
 
   const facCount = (regDraft.instFacilities || []).length;
-  const step2CombinedDone = step2Done || facCount > 0;
-  const step2CombinedParts = [];
-  if (step2Badge) step2CombinedParts.push(step2Badge);
-  if (facCount) step2CombinedParts.push(`${toBnDigits(facCount)}টি সুবিধা`);
-  const step2CombinedBadge = step2CombinedParts.join(' · ');
+  const step3FacDone = facCount > 0;
+  const step3FacBadge = facCount ? `${toBnDigits(facCount)}টি সুবিধা` : '';
 
-  const step3ContactDone = Boolean((regDraft.instContactPhone || '').trim() || (regDraft.instContactEmail || '').trim());
-  const step3ContactBadge = (regDraft.instContactPhone || '').trim() && (regDraft.instContactEmail || '').trim() ? 'সম্পন্ন' : (step3ContactDone ? 'আংশিক' : '');
+  const step4ContactDone = Boolean((regDraft.instContactPhone || '').trim() || (regDraft.instContactEmail || '').trim());
+  const step4ContactBadge = (regDraft.instContactPhone || '').trim() && (regDraft.instContactEmail || '').trim() ? 'সম্পন্ন' : (step4ContactDone ? 'আংশিক' : '');
 
   const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName);
-  const step4CertDone = filledCerts.length > 0;
-  const step4CertBadge = filledCerts.length ? `${toBnDigits(filledCerts.length)}টি সনদ` : '';
+  const step5CertDone = filledCerts.length > 0;
+  const step5CertBadge = filledCerts.length ? `${toBnDigits(filledCerts.length)}টি সনদ` : '';
 
-  const step5OwnerDone = Boolean(
+  const step6OwnerDone = Boolean(
     (regDraft.ownerFullName || '').trim() &&
     ((regDraft.ownerPhone || '').trim() || (regDraft.ownerEmail || '').trim()) &&
     (regDraft.ownerNidNumber || '').trim()
   );
 
-  const completedCount = [step1Done, step2CombinedDone, step3ContactDone, step4CertDone, step5OwnerDone].filter(Boolean).length;
+  const step7ReviewDone = Boolean(step1Done && step6OwnerDone && regDraft.declarationAccepted);
+
+  const completedCount = [step1Done, step2Done, step3FacDone, step4ContactDone, step5CertDone, step6OwnerDone, step7ReviewDone].filter(Boolean).length;
   return {
     1: { done: step1Done, badge: '' },
-    2: { done: step2CombinedDone, badge: step2CombinedBadge },
-    3: { done: step3ContactDone, badge: step3ContactBadge },
-    4: { done: step4CertDone, badge: step4CertBadge },
-    5: { done: step5OwnerDone, badge: '' },
+    2: { done: step2Done, badge: step2Badge },
+    3: { done: step3FacDone, badge: step3FacBadge },
+    4: { done: step4ContactDone, badge: step4ContactBadge },
+    5: { done: step5CertDone, badge: step5CertBadge },
+    6: { done: step6OwnerDone, badge: '' },
+    7: { done: step7ReviewDone, badge: '' },
     completedCount,
-    totalSteps: 5
+    totalSteps: 7
   };
 }
 
@@ -15014,7 +16639,7 @@ function updateOnboardingLiveSidebarDom() {
   const statusMap = getInstitutionStepCompletionMap();
   const progLabel = $('obSideProgLabel');
   const progFill = $('obSideProgFill');
-  const totalSteps = statusMap.totalSteps || 5;
+  const totalSteps = statusMap.totalSteps || 7;
   if (progLabel) progLabel.textContent = `${toBnDigits(totalSteps)}টির মধ্যে ${toBnDigits(statusMap.completedCount)}টি ধাপ পূরণ হয়েছে`;
   if (progFill) progFill.style.width = `${Math.round((statusMap.completedCount / totalSteps) * 100)}%`;
 
@@ -15034,7 +16659,7 @@ function updateOnboardingLiveSidebarDom() {
       const tag = (regDraft.instShortTitle || '').trim();
       prevTag.textContent = tag || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
     }
-    if (prevType) prevType.textContent = `${regDraft.instSubCategoryLabel || instTypeBn}${regDraft.instGovernanceType ? ' · ' + regDraft.instGovernanceType : ''}`;
+    if (prevType) prevType.textContent = [regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType, regDraft.instGenderType].filter(Boolean).join(' · ');
     if (prevSummary) prevSummary.textContent = getOnboardingLiveSummaryText();
     if (prevLoc) {
       const addrParts = [regDraft.address, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
@@ -15047,6 +16672,16 @@ function updateOnboardingLiveSidebarDom() {
     if (prevEmail) {
       const em = (regDraft.instContactEmail || regDraft.ownerEmail || '').trim();
       prevEmail.textContent = em || 'ইমেইল এখনো যুক্ত হয়নি';
+    }
+    const prevWeb = $('obLivePrevWeb');
+    if (prevWeb) {
+      const sites = getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean);
+      const socialParts = [];
+      if (sites.length) socialParts.push(sites.length > 1 ? `${sites[0]} (+${toBnDigits(sites.length - 1)})` : sites[0]);
+      if ((regDraft.instWhatsapp || '').trim()) socialParts.push(`WhatsApp: ${toBnDigits(regDraft.instWhatsapp.trim())}`);
+      if ((regDraft.instFacebook || '').trim()) socialParts.push('Facebook ✓');
+      prevWeb.textContent = socialParts.join(' · ');
+      if (prevWeb.parentElement) prevWeb.parentElement.style.display = socialParts.length ? '' : 'none';
     }
     if (prevCerts) {
       const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
@@ -15074,63 +16709,166 @@ function updateLivePreviewDom() {
 function renderRoleChooser() {
   renderOnboardingTopBar('chooser');
   const draftInfo = getSavedDraftInfo();
-  const activeMainGroup = regDraft.onboardingActiveMainGroup || (regDraft.onboardingOthersOpen ? 'Others' : '');
+  const activeMainGroup = regDraft.onboardingActiveMainGroup || (regDraft.onboardingOthersOpen ? 'CoachingTraining' : '');
 
   if (activeMainGroup && ONBOARDING_SUB_CATEGORIES[activeMainGroup]) {
-    const meta = ONBOARDING_MAIN_CATEGORY_META[activeMainGroup] || ONBOARDING_MAIN_CATEGORY_META.Others;
-    const subItems = ONBOARDING_SUB_CATEGORIES[activeMainGroup];
-    // Group items by their section heading (preserving order)
-    const sectionOrder = [];
-    const grouped = {};
-    subItems.forEach(item => {
-      const sec = item.section || meta.eyebrow;
-      if (!grouped[sec]) {
-        grouped[sec] = [];
-        sectionOrder.push(sec);
-      }
-      grouped[sec].push(item);
-    });
-    const showSectionHeads = sectionOrder.length > 1;
-    const isThreeCol = activeMainGroup === 'Others' || subItems.length <= 3;
+    const meta = ONBOARDING_MAIN_CATEGORY_META[activeMainGroup] || ONBOARDING_MAIN_CATEGORY_META.School;
+    const customSubItems = activeMainGroup === 'CoachingTraining' && Array.isArray(regDraft.customCoachingTrainingOptions)
+      ? regDraft.customCoachingTrainingOptions.map(c => ({
+          ...c,
+          group: c.group || (c.mapsToType === 'Training Center' ? 'training_stream' : 'coaching_stream')
+        }))
+      : [];
+    const allMainSubs = [...ONBOARDING_SUB_CATEGORIES[activeMainGroup], ...customSubItems];
+    const groups = ONBOARDING_CATEGORY_GROUPS[activeMainGroup] || [];
+    const activeGroupId = regDraft.onboardingActiveSubGroup
+      || (activeMainGroup === 'University' ? regDraft.onboardingUniSector : '');
+    const activeGroup = groups.find(g => g.id === activeGroupId) || null;
+    const selectedCustomFlow = regDraft.customCoachTrainFlowType === 'Training Center' ? 'Training Center' : 'Coaching';
+
+    // Level 2: Show clean Category / Stream Cards (e.g., Public vs Private, Pre-Primary / Secondary / Intl, Alia vs Qawmi)
+    if (groups.length && !activeGroup) {
+      const gridCls = groups.length >= 3 ? 'obSectorGrid3' : 'obUniSectorGrid2';
+      return `
+        <div class="obChooserWrap obChooserWide">
+          <div class="obChooserHeader">
+            <button type="button" class="obOthersBackBtn" onclick="closeOnboardingMainCategory()">← প্রধান ক্যাটাগরিতে ফিরুন</button>
+            <span class="obEntryEyebrow">${esc(meta.eyebrow)}</span>
+            <h1>${esc(meta.title)}</h1>
+            <p>${esc(meta.subtitle)}</p>
+          </div>
+
+          <div class="obBlockGrid ${gridCls}" role="list" aria-label="${esc(meta.title)}">
+            ${groups.map(grp => {
+              const grpSubs = allMainSubs.filter(item => (item.group || item.sector) === grp.id);
+              return `
+                <button type="button" class="obBlockCard obUniSectorCard" onclick="openOnboardingSubGroup('${esc(activeMainGroup)}', '${esc(grp.id)}')" role="listitem">
+                  <div>
+                    <div class="obBlockCardTop">
+                      <div class="obRoleIconBox" aria-hidden="true">${regIcon(grp.iconName || 'school', 24)}</div>
+                      <span class="obBlockPill">${toBnDigits(grpSubs.length)}টি ধরন</span>
+                    </div>
+                    <h3>${esc(grp.label)}</h3>
+                    <p>${esc(grp.desc)}</p>
+                  </div>
+                  <div class="obRoleCardFooter">
+                    <span class="obRoleTime">${esc(grp.footerTag || '')}</span>
+                    <span class="obRoleCta">তালিকা দেখুন →</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="obChooserFooterNote">
+            ভর্তির সময়সূচি, বিস্তারিত ফি কাঠামো ও পূর্ণ পরিচালনা কার্যক্রম অনুমোদনের পর <b>অ্যাডমিন ড্যাশবোর্ড</b> থেকে কনফিগার করা যাবে।
+          </p>
+        </div>
+      `;
+    }
+
+    // Level 3: Inside selected Category / Stream Card -> Searchable Dropdown List + Selected Preview + Next Button
+    const grpSubs = activeGroup
+      ? allMainSubs.filter(item => (item.group || item.sector) === activeGroup.id)
+      : allMainSubs;
+    const pickedId = regDraft.onboardingSelectedSubId
+      || (activeMainGroup === 'University' ? regDraft.onboardingUniSelectedSubId : '');
+    const selectedSub = grpSubs.find(u => u.id === pickedId) || null;
+    const dropOpen = Boolean(obUniDropdownState.subChooserOpen);
 
     return `
       <div class="obChooserWrap obChooserWide">
         <div class="obChooserHeader">
-          <button type="button" class="obOthersBackBtn" onclick="closeOnboardingMainCategory()">← প্রধান ক্যাটাগরিতে ফিরুন</button>
-          <span class="obEntryEyebrow">${esc(meta.eyebrow)}</span>
-          <h1>${esc(meta.title)}</h1>
-          <p>${esc(meta.subtitle)}</p>
+          <button type="button" class="obOthersBackBtn" onclick="closeOnboardingSubGroup()">${esc(meta.backToGroupsLabel || '← পিছনে ফিরুন')}</button>
+          <span class="obEntryEyebrow">${esc(activeGroup ? activeGroup.eyebrow : meta.eyebrow)}</span>
+          <h1>${esc(activeGroup ? activeGroup.dropTitle : meta.title)}</h1>
+          <p>নিচের ড্রপডাউন তালিকা থেকে আপনার প্রতিষ্ঠানের সঠিক ধরন নির্বাচন করে পরবর্তী ধাপে এগিয়ে যান।</p>
         </div>
 
-        <div class="obSubCatSections">
-          ${sectionOrder.map(secTitle => `
-            <div class="obSubCatSection">
-              ${showSectionHeads ? `
-                <div class="obSubCatSectionHead">
-                  <span>${esc(secTitle)}</span>
-                  <small>${toBnDigits(grouped[secTitle].length)}টি ধরন</small>
+        <div class="obUniDropStageCard">
+          <div class="obUniDropStageHead">
+            <span class="obCardSectionTitle">
+              <span class="obCardSectionIcon">${regIcon(activeGroup?.iconName || getRegInstIconName(activeMainGroup), 16)}</span>
+              ${esc(activeGroup ? activeGroup.listLabel : meta.title)}
+            </span>
+            <span class="obCardSectionHint">${toBnDigits(grpSubs.length)}টি ধরন</span>
+          </div>
+
+          <div class="obMultiDropdown obUniChooserDropdown ${dropOpen ? 'open' : ''}">
+            <button type="button" class="obMultiDropTrigger obUniDropTrigger" onclick="toggleObUniDropdown('subChooser')" aria-expanded="${dropOpen ? 'true' : 'false'}">
+              <span class="obMultiDropTriggerContent">
+                ${selectedSub
+                  ? `<span class="obUniTriggerSelected">
+                       <span class="obUniTriggerIcon">${regIcon(selectedSub.iconName || 'school', 16)}</span>
+                       <span class="obUniTriggerLabel">${esc(selectedSub.label)}</span>
+                       <span class="obBlockPill">${esc(selectedSub.badge)}</span>
+                     </span>`
+                  : `<span class="obMultiDropPlaceholder">ড্রপডাউন তালিকা থেকে আপনার প্রতিষ্ঠানের ধরন নির্বাচন করুন...</span>`}
+              </span>
+              <span class="obMultiDropCaret">${dropOpen ? '▴' : '▾'}</span>
+            </button>
+
+            ${dropOpen ? `
+              <div class="obMultiDropMenu">
+                <div class="obMultiDropSearch">
+                  <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                  <input type="text" placeholder="${esc(activeGroup?.searchPlaceholder || 'প্রতিষ্ঠানের ধরন খুঁজুন...')}" oninput="filterObDropdownList(this, 'obSectorSubDropList')">
                 </div>
-              ` : ''}
-              <div class="obBlockGrid ${isThreeCol ? 'obSubGrid3' : 'obSubGridAuto'}" role="list" aria-label="${esc(secTitle)}">
-                ${grouped[secTitle].map(sub => `
-                  <button type="button" class="obBlockCard obSubCatCard" onclick="selectOnboardingSubCategory('${esc(activeMainGroup)}', '${esc(sub.id)}')" role="listitem">
-                    <div>
-                      <div class="obBlockCardTop">
-                        <div class="obRoleIconBox" aria-hidden="true">${regIcon(sub.iconName || 'school', 21)}</div>
-                        <span class="obBlockPill">${esc(sub.badge)}</span>
-                      </div>
-                      <h3>${esc(sub.label)}</h3>
-                      <p>${esc(sub.desc)}</p>
-                    </div>
-                    <div class="obRoleCardFooter">
-                      <span class="obRoleTime">নিবন্ধন ফ্লো</span>
-                      <span class="obRoleCta">নির্বাচন করুন →</span>
-                    </div>
-                  </button>
-                `).join('')}
+                <div id="obSectorSubDropList" class="obMultiDropList obUniDropList" role="listbox" aria-label="${esc(activeGroup?.listLabel || 'প্রতিষ্ঠানের তালিকা')}">
+                  ${grpSubs.map(sub => {
+                    const isSel = selectedSub && selectedSub.id === sub.id;
+                    return `
+                      <button type="button" role="option" aria-selected="${isSel ? 'true' : 'false'}"
+                        data-ob-opt="${esc(sub.label + ' ' + sub.badge + ' ' + sub.desc)}"
+                        class="obUniDropOption ${isSel ? 'selected' : ''}"
+                        onclick="pickOnboardingSubGroupOption('${esc(sub.id)}')">
+                        <span class="obUniDropOptIcon">${regIcon(sub.iconName || 'school', 18)}</span>
+                        <span class="obUniDropOptBody">
+                          <span class="obUniDropOptTop">
+                            <strong>${esc(sub.label)}</strong>
+                            <span class="obUniDropOptBadge">${esc(sub.badge)}</span>
+                            ${sub.isCustom ? `<span class="obCustomCardDel" title="মুছে ফেলুন" onclick="event.stopPropagation();removeCustomCoachingTrainingOption('${esc(sub.id)}')">×</span>` : ''}
+                          </span>
+                          <small>${esc(sub.desc)}</small>
+                        </span>
+                        <span class="obUniDropOptCheck">${isSel ? regIcon('check', 15) : ''}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${selectedSub ? `
+            <div class="obUniSelectedPreview">
+              <div class="obUniSelectedPreviewHead">
+                <span class="obInlineRow">${regIcon('check-circle', 15, 'obAccentIcon')}<strong>নির্বাচিত ধরন: ${esc(selectedSub.label)}</strong></span>
+                <span class="obBlockPill">${esc(selectedSub.defaultGovernance || selectedSub.badge || '')}</span>
+              </div>
+              <p>${esc(selectedSub.desc)}</p>
+            </div>
+          ` : ''}
+
+          ${activeMainGroup === 'CoachingTraining' && activeGroup ? `
+            <div class="obStreamCustomAddBox">
+              <div class="obStreamCustomAddHead">
+                <span class="obInlineRow">${regIcon('plus-circle', 16, 'obAccentIcon')}<strong>${activeGroup.id === 'training_stream' ? 'তালিকায় নেই? নতুন প্রশিক্ষণ কেন্দ্রের ধরন তৈরি করুন' : 'তালিকায় নেই? নতুন কোচিংয়ের ধরন তৈরি করুন'}</strong></span>
+                <span class="obCardSectionHint">কাস্টম অপশন</span>
+              </div>
+              <div class="obStreamCustomAddRow">
+                <input id="obCustomCoachTrainInput" class="obInput" type="text"
+                  placeholder="${activeGroup.id === 'training_stream' ? 'যেমন: আর্ট ও সংগীত একাডেমি, ড্রাইভিং প্রশিক্ষণ, গ্রাফিক ও অ্যানিমেশন...' : 'যেমন: ক্যাডেট ভর্তি কোচিং, অলিম্পিয়াড প্রস্তুতি, গণিত কেয়ার...'}"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();createCustomStreamCoachingTraining('${esc(activeGroup.id)}', false);}">
+                <button type="button" class="obAddNewBtn" onclick="createCustomStreamCoachingTraining('${esc(activeGroup.id)}', false)">+ তৈরি ও নির্বাচন করুন</button>
               </div>
             </div>
-          `).join('')}
+          ` : ''}
+
+          <div class="obUniDropActionBar">
+            <button type="button" class="obBtnBack" onclick="closeOnboardingSubGroup()">← পিছনে</button>
+            <button type="button" class="obBtnNext ${selectedSub ? '' : 'isPendingPick'}" onclick="proceedOnboardingSubGroupOption('${esc(activeMainGroup)}')">পরবর্তী ধাপে যান →</button>
+          </div>
         </div>
 
         <p class="obChooserFooterNote">
@@ -15161,9 +16899,9 @@ function renderRoleChooser() {
         </div>
       ` : ''}
 
-      <div class="obBlockGrid obMainCatGrid4" role="list" aria-label="প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ">
+      <div class="obBlockGrid obMainCatGrid6" role="list" aria-label="প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ">
         ${ONBOARDING_INST_BLOCKS.map(block => `
-          <button type="button" class="obBlockCard ${block.id === 'Others' ? 'isOthersCard' : ''}" onclick="openOnboardingMainCategory('${esc(block.id)}')" role="listitem">
+          <button type="button" class="obBlockCard" onclick="openOnboardingMainCategory('${esc(block.id)}')" role="listitem">
             <div>
               <div class="obBlockCardTop">
                 <div class="obRoleIconBox" aria-hidden="true">${regInstIcon(block.id, 22)}</div>
@@ -15193,25 +16931,27 @@ function renderInstitutionTabSidebar() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
-  const activeTab = Math.max(1, Math.min(5, Number(regDraft.instActiveTab) || 1));
+  const activeTab = Math.max(1, Math.min(7, Number(regDraft.instActiveTab) || 1));
   const statusMap = getInstitutionStepCompletionMap();
   const displayName = (regDraft.createInstName || '').trim() || `নতুন ${instTypeBn}`;
-  const totalSteps = statusMap.totalSteps || 5;
+  const totalSteps = statusMap.totalSteps || 7;
   const pct = Math.round((statusMap.completedCount / totalSteps) * 100);
   const accountName = getOnboardingAccountName();
 
-  const inGroup1 = [1, 2, 3].includes(activeTab);
-  const group1Done = Boolean(statusMap[1]?.done && statusMap[2]?.done && statusMap[3]?.done);
+  const inGroup1 = [1, 2, 3, 4].includes(activeTab);
+  const group1Done = Boolean(statusMap[1]?.done && statusMap[2]?.done && statusMap[3]?.done && statusMap[4]?.done);
   const basicPreview = [regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType || ''].filter(Boolean).join(' · ');
-  const acadPreview = statusMap[2]?.badge || 'একাডেমিক কাঠামো ও ক্যাম্পাস সুবিধা';
+  const acadPreview = statusMap[2]?.badge || cfg.step2TabSub || 'অনুষদ, বিভাগ ও কাঠামো';
+  const facPreview = statusMap[3]?.badge || 'সুবিধাসমূহ নির্বাচন';
   const contactPreview = (regDraft.instContactPhone || '').trim()
     ? toBnDigits(regDraft.instContactPhone.trim())
     : ((regDraft.instContactEmail || '').trim() || 'ফোন নম্বর, ইমেইল ও ঠিকানা');
 
   const identityItems = [
     { tab: 1, title: 'মৌলিক তথ্য', hint: basicPreview, done: Boolean(statusMap[1]?.done) },
-    { tab: 2, title: 'একাডেমিক ও সুবিধা', hint: acadPreview, done: Boolean(statusMap[2]?.done) },
-    { tab: 3, title: 'যোগাযোগ (কন্টাক্ট)', hint: contactPreview, done: Boolean(statusMap[3]?.done) }
+    { tab: 2, title: 'একাডেমিক কাঠামো', hint: acadPreview, done: Boolean(statusMap[2]?.done) },
+    { tab: 3, title: 'ক্যাম্পাস সুবিধা', hint: facPreview, done: Boolean(statusMap[3]?.done) },
+    { tab: 4, title: 'যোগাযোগ (কন্টাক্ট)', hint: contactPreview, done: Boolean(statusMap[4]?.done) }
   ];
 
   return `
@@ -15261,26 +17001,38 @@ function renderInstitutionTabSidebar() {
       </div>
 
       <!-- Main Step 2: সনদপত্র ও যাচাইকরণ -->
-      <button type="button" role="tab" aria-selected="${activeTab === 4 ? 'true' : 'false'}"
-        class="obTreeStepBtn ${activeTab === 4 ? 'active' : ''}" onclick="setInstitutionTab(4)">
-        <span class="obTreeCircle ${activeTab === 4 ? 'active' : (statusMap[4]?.done ? 'done' : '')}">
-          ${statusMap[4]?.done && activeTab !== 4 ? '✓' : '২'}
-        </span>
-        <span class="obTreeNodeText">
-          <strong>সনদপত্র ও যাচাইকরণ</strong>
-          <small>${statusMap[4]?.badge ? `${esc(statusMap[4].badge)} সংযুক্ত` : 'সনদের ধরন বেছে ফাইল আপলোড'}</small>
-        </span>
-      </button>
-
-      <!-- Main Step 3: মালিকের তথ্য ও জমা -->
       <button type="button" role="tab" aria-selected="${activeTab === 5 ? 'true' : 'false'}"
         class="obTreeStepBtn ${activeTab === 5 ? 'active' : ''}" onclick="setInstitutionTab(5)">
         <span class="obTreeCircle ${activeTab === 5 ? 'active' : (statusMap[5]?.done ? 'done' : '')}">
-          ${statusMap[5]?.done && activeTab !== 5 ? '✓' : '৩'}
+          ${statusMap[5]?.done && activeTab !== 5 ? '✓' : '২'}
         </span>
         <span class="obTreeNodeText">
-          <strong>মালিকের তথ্য ও জমা</strong>
-          <small>এনআইডি, সারসংক্ষেপ ও ঘোষণা</small>
+          <strong>সনদপত্র ও যাচাইকরণ</strong>
+          <small>${statusMap[5]?.badge ? `${esc(statusMap[5].badge)} সংযুক্ত` : 'সনদের ধরন বেছে ফাইল আপলোড'}</small>
+        </span>
+      </button>
+
+      <!-- Main Step 3: মালিকের তথ্য -->
+      <button type="button" role="tab" aria-selected="${activeTab === 6 ? 'true' : 'false'}"
+        class="obTreeStepBtn ${activeTab === 6 ? 'active' : ''}" onclick="setInstitutionTab(6)">
+        <span class="obTreeCircle ${activeTab === 6 ? 'active' : (statusMap[6]?.done ? 'done' : '')}">
+          ${statusMap[6]?.done && activeTab !== 6 ? '✓' : '৩'}
+        </span>
+        <span class="obTreeNodeText">
+          <strong>মালিকের তথ্য</strong>
+          <small>${(regDraft.ownerFullName || '').trim() ? esc(regDraft.ownerFullName.trim()) : 'প্রতিনিধি ও এনআইডি তথ্য'}</small>
+        </span>
+      </button>
+
+      <!-- Main Step 4: সারসংক্ষেপ ও চূড়ান্ত জমা -->
+      <button type="button" role="tab" aria-selected="${activeTab === 7 ? 'true' : 'false'}"
+        class="obTreeStepBtn ${activeTab === 7 ? 'active' : ''}" onclick="setInstitutionTab(7)">
+        <span class="obTreeCircle ${activeTab === 7 ? 'active' : (statusMap[7]?.done ? 'done' : '')}">
+          ${statusMap[7]?.done && activeTab !== 7 ? '✓' : '৪'}
+        </span>
+        <span class="obTreeNodeText">
+          <strong>সারসংক্ষেপ ও জমা</strong>
+          <small>সকল তথ্য যাচাই ও চূড়ান্ত জমা</small>
         </span>
       </button>
 
@@ -15305,112 +17057,108 @@ function renderInstStep1BasicInfo() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
-  const founders = Array.isArray(regDraft.instFounders) && regDraft.instFounders.length ? regDraft.instFounders : [''];
+  const hasBanner = Boolean(regDraft.instBannerUrl);
+  const hasLogo = Boolean(regDraft.instLogoUrl);
 
   return `
     <div class="obStepHeader">
       <div class="obStepEyebrow">ধাপ ১ · মৌলিক তথ্য · ${esc(instTypeBn)}</div>
-      <h1 class="obStepHeading">মৌলিক তথ্য (পোর্টফোলিও)</h1>
-      <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের প্রাথমিক পোর্টফোলিও তথ্য দিন। অনুমোদন সনদপত্র ও যাচাইকরণ নথি সনদপত্র ধাপে আলাদাভাবে সংযুক্ত করা হবে।</p>
+      <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং পরিচালনা ও শিক্ষার্থী ধরন যুক্ত করুন।</p>
     </div>
 
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regInstIcon(instType, 16)}</span> প্রতিষ্ঠানের পরিচিতি</span>
-        <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক তথ্য</span>
-      </div>
-
-      <div class="obField">
-        <label for="obInstNameInput">প্রতিষ্ঠানের নাম <span class="obReq">*</span></label>
-        <input id="obInstNameInput" class="obInput" type="text" required
-          value="${esc(regDraft.createInstName || '')}"
-          placeholder="${esc(cfg.namePlaceholder)}"
-          oninput="syncInstBasicField('createInstName', this.value)">
-      </div>
-
-      <div class="obFormGrid2">
-        <div class="obField">
-          <label for="obInstShortTitleInput">সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন <span class="obOpt">ঐচ্ছিক</span></label>
-          <input id="obInstShortTitleInput" class="obInput" type="text"
-            value="${esc(regDraft.instShortTitle || '')}"
-            placeholder="${esc(cfg.shortTitlePlaceholder)}"
-            oninput="syncInstBasicField('instShortTitle', this.value)">
-        </div>
-        <div class="obField">
-          <label for="obInstEstYearInput">প্রতিষ্ঠাকাল (স্থাপিত সাল) <span class="obOpt">ঐচ্ছিক</span></label>
-          <input id="obInstEstYearInput" class="obInput" type="number" min="1800" max="2026"
-            value="${esc(regDraft.instEstYear || '')}"
-            placeholder="যেমন: ২০০৫"
-            oninput="syncInstBasicField('instEstYear', this.value)">
-        </div>
-      </div>
-
-      <div class="obField" style="margin-top:6px">
-        <label>${esc(cfg.governanceLabel)} <span class="obReq">*</span></label>
-        <div class="obRadioGrid" role="radiogroup" aria-label="${esc(cfg.governanceLabel)}">
-          ${cfg.institutionTypes.map(typeOpt => {
-            const checked = regDraft.instGovernanceType === typeOpt;
-            return `
-              <label class="obRadioCard ${checked ? 'selected' : ''}" onclick="selectInstGovernanceType('${esc(typeOpt).replace(/'/g, "\\'")}')">
-                <input type="radio" name="instGovernanceType" value="${esc(typeOpt)}" ${checked ? 'checked' : ''} onchange="selectInstGovernanceType('${esc(typeOpt).replace(/'/g, "\\'")}')">
-                <span class="obRadioDot"></span>
-                <span class="obRadioText">${esc(typeOpt)}</span>
-              </label>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    </div>
-
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('users', 16)}</span> প্রতিষ্ঠাতাগণ <span class="obOpt">একাধিক যোগ করা যাবে</span></span>
-        <button type="button" class="obAddInlineBtn" onclick="addInstFounder()">+ প্রতিষ্ঠাতা যোগ করুন</button>
-      </div>
-      <p class="obCardDesc">প্রতিষ্ঠানটির এক বা একাধিক প্রতিষ্ঠাতার নাম যুক্ত করুন।</p>
-
-      <div class="obRepeatableStack">
-        ${founders.map((fName, idx) => `
-          <div class="obFounderRow">
-            <span class="obRowIndexBadge">${toBnDigits(idx + 1)}</span>
-            <input id="obFounderInput_${idx}" class="obInput" type="text"
-              value="${esc(fName)}"
-              placeholder="প্রতিষ্ঠাতার পূর্ণ নাম (যেমন: অধ্যাপক ড. এম. এ. রহিম)"
-              oninput="updateInstFounder(${idx}, this.value)">
-            <button type="button" class="obRowRemoveBtn" onclick="removeInstFounder(${idx})" title="মুছুন" aria-label="প্রতিষ্ঠাতা মুছুন">×</button>
+    <div class="obCard obBasicProfileCard">
+      <!-- Banner Cover Area -->
+      <div class="obBasicBannerArea ${hasBanner ? 'hasImage' : ''}" ${hasBanner ? `style="background-image:url('${esc(regDraft.instBannerUrl)}')"` : ''}>
+        ${!hasBanner ? `
+          <div class="obBasicBannerHint">
+            ${regIcon('camera', 18)}
+            <span>প্রতিষ্ঠানের কভার ব্যানার আপলোড করুন (ঐচ্ছিক)</span>
           </div>
-        `).join('')}
-      </div>
-    </div>
-
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('map-pin', 16)}</span> ক্যাম্পাসের অবস্থান ও লোগো <span class="obOpt">ঐচ্ছিক</span></span>
-      </div>
-      <div class="obFormGrid3">
-        <div class="obField">
-          <label>বিভাগ</label>
-          <select class="obSelect" onchange="syncInstBasicField('division', this.value)">
-            ${OB_DIVISIONS_BN.map(([v, l]) => `<option value="${esc(v)}" ${regDraft.division === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="obField">
-          <label>জেলা / শহর</label>
-          <input class="obInput" type="text" value="${esc(regDraft.district || '')}" placeholder="যেমন: ঢাকা, চট্টগ্রাম"
-            oninput="syncInstBasicField('district', this.value)">
-        </div>
-        <div class="obField">
-          <label>প্রতিষ্ঠানের লোগো</label>
-          <label class="obCompactUploadBtn">
-            <span class="obInlineRow">${regDraft.instLogoUrl ? `${regIcon('check-circle', 15)}<span>লোগো আপলোড হয়েছে (পরিবর্তন)</span>` : `${regIcon('camera', 15)}<span>লোগো আপলোড করুন</span>`}</span>
-            <input type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" style="display:none">
+        ` : ''}
+        <div class="obBasicBannerActions">
+          <label class="obBasicBannerBtn">
+            ${regIcon('camera', 14)}
+            <span>${hasBanner ? 'ব্যানার পরিবর্তন' : 'ব্যানার আপলোড'}</span>
+            <input type="file" accept="image/*" onchange="handleInstBannerUpload(event)" style="display:none">
           </label>
+          ${hasBanner ? `<button type="button" class="obBasicBannerClearBtn" onclick="clearInstBanner()" title="ব্যানার সরান" aria-label="ব্যানার সরান">×</button>` : ''}
         </div>
       </div>
-      <div class="obField">
-        <label>ক্যাম্পাসের ঠিকানা</label>
-        <input class="obInput" type="text" value="${esc(regDraft.address || '')}" placeholder="প্লট / বাড়ি, রোড, এলাকা"
-          oninput="syncInstBasicField('address', this.value)">
+
+      <!-- Overlapping Left-Side Logo + Institution Name & About Info Below -->
+      <div class="obBasicProfileBody">
+        <div class="obBasicLogoRow">
+          <div class="obBasicLogoBoxWrap">
+            <div class="obBasicLogoBox">
+              ${hasLogo
+                ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">`
+                : regInstIcon(instType, 34)}
+            </div>
+            <label class="obBasicLogoUploadBtn" title="লোগো আপলোড বা পরিবর্তন করুন">
+              ${regIcon('camera', 13)}
+              <input type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" style="display:none">
+            </label>
+          </div>
+          <div class="obBasicLogoMeta">
+            <div class="obBasicLogoBtnRow">
+              <label class="obBasicLogoTextBtn">
+                ${regIcon('camera', 13)}
+                <span>${hasLogo ? 'লোগো পরিবর্তন করুন' : 'লোগো আপলোড করুন'}</span>
+                <input type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" style="display:none">
+              </label>
+              ${hasLogo ? `<button type="button" class="obTextDangerBtn" onclick="clearInstLogo()">মুছুন</button>` : ''}
+            </div>
+            <small>প্রতিষ্ঠানের অফিশিয়াল লোগো (PNG, JPG বা WebP · সর্বোচ্চ ৩ মেগাবাইট)</small>
+          </div>
+        </div>
+
+        <div class="obField obBasicNameField">
+          <label for="obInstNameInput">প্রতিষ্ঠানের নাম <span class="obReq">*</span></label>
+          <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
+            value="${esc(regDraft.createInstName || '')}"
+            placeholder="${esc(cfg.namePlaceholder)}"
+            oninput="syncInstBasicField('createInstName', this.value)">
+        </div>
+
+        <div class="obFormGrid2">
+          <div class="obField">
+            <label for="obInstShortTitleInput">সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন <span class="obOpt">ঐচ্ছিক</span></label>
+            <input id="obInstShortTitleInput" class="obInput" type="text"
+              value="${esc(regDraft.instShortTitle || '')}"
+              placeholder="${esc(cfg.shortTitlePlaceholder)}"
+              oninput="syncInstBasicField('instShortTitle', this.value)">
+          </div>
+          <div class="obField">
+            <label for="obInstEstYearInput">প্রতিষ্ঠাকাল (স্থাপিত সাল) <span class="obOpt">ঐচ্ছিক</span></label>
+            <input id="obInstEstYearInput" class="obInput" type="number" min="1800" max="2026"
+              value="${esc(regDraft.instEstYear || '')}"
+              placeholder="যেমন: ২০০৫"
+              oninput="syncInstBasicField('instEstYear', this.value)">
+          </div>
+        </div>
+
+        <div class="obField">
+          <label for="obInstDescInput">প্রতিষ্ঠান সম্পর্কে বিবরণ (Description) <span class="obOpt">ঐচ্ছিক</span></label>
+          <textarea id="obInstDescInput" class="obInput obTextarea" rows="3"
+            placeholder="আপনার প্রতিষ্ঠানের ইতিহাস, শিক্ষার মান, লক্ষ্য ও বিশেষত্ব সম্পর্কে সংক্ষেপে লিখুন..."
+            oninput="syncInstBasicField('instDescription', this.value)">${esc(regDraft.instDescription || '')}</textarea>
+        </div>
+
+        <div class="obFormGrid2" style="margin-bottom:0">
+          <div class="obField" style="margin-bottom:0">
+            <label for="obInstGovernanceSelect">${esc(cfg.governanceLabel)} <span class="obReq">*</span></label>
+            <select id="obInstGovernanceSelect" class="obSelect" onchange="selectInstGovernanceType(this.value)">
+              ${cfg.institutionTypes.map(typeOpt => `<option value="${esc(typeOpt)}" ${regDraft.instGovernanceType === typeOpt ? 'selected' : ''}>${esc(typeOpt)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="obField" style="margin-bottom:0">
+            <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন <span class="obOpt">বালক / বালিকা / সহশিক্ষা</span></label>
+            <select id="obInstGenderSelect" class="obSelect" onchange="selectInstGenderType(this.value)">
+              ${ONBOARDING_GENDER_TYPES.map(gOpt => `<option value="${esc(gOpt)}" ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'selected' : ''}>${esc(gOpt)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -15418,7 +17166,7 @@ function renderInstStep1BasicInfo() {
       <button type="button" class="obBtnBack" onclick="switchOnboardingPath()">← ধরন পরিবর্তন</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের নাম লিখুন।');$('obInstNameInput')?.focus();return;}setInstitutionTab(2)">পরবর্তী: একাডেমিক ও সুবিধা →</button>
+        <button type="button" class="obBtnNext" onclick="if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের নাম লিখুন।');$('obInstNameInput')?.focus();return;}setInstitutionTab(2)">পরবর্তী: একাডেমিক কাঠামো →</button>
       </div>
     </div>
   `;
@@ -15436,9 +17184,9 @@ function renderUniversityAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক ও সুবিধা</div>
-      <h1 class="obStepHeading">অনুষদ, বিভাগ ও ক্যাম্পাস সুবিধা</h1>
-      <p class="obStepSubtitle">ড্রপডাউন থেকে একাধিক অনুষদ ও বিভাগ নির্বাচন করুন, প্রয়োজনে নতুন যোগ করুন এবং নিচে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ বাছাই করুন।</p>
+      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক কাঠামো</div>
+      <h1 class="obStepHeading">অনুষদ, বিভাগ ও একাডেমিক কাঠামো</h1>
+      <p class="obStepSubtitle">ড্রপডাউন থেকে একাধিক অনুষদ ও বিভাগ নির্বাচন করুন, প্রয়োজনে নতুন যোগ করুন এবং প্রতিটি বিভাগের ডিগ্রি কনফিগার করুন।</p>
     </div>
 
     <!-- 1. Multi-Select Faculty Dropdown -->
@@ -15737,14 +17485,19 @@ function renderSchoolKindergartenAcademicStep() {
   const fromIdx = Math.max(0, classList.indexOf(regDraft.classRangeFrom));
   const toIdx = Math.max(fromIdx, classList.indexOf(regDraft.classRangeTo));
   const coveredClasses = classList.slice(fromIdx, toIdx + 1);
-  const includesSecondary = instType === 'School' && (coveredClasses.includes('৯ম শ্রেণি') || coveredClasses.includes('১০ম শ্রেণি'));
+  const includesHsc = instType === 'School' && (coveredClasses.includes('১১শ শ্রেণি') || coveredClasses.includes('১২শ শ্রেণি'));
+  const includesSecondary = (instType === 'School' && (coveredClasses.includes('৯ম শ্রেণি') || coveredClasses.includes('১০ম শ্রেণি') || includesHsc))
+    || (instType === 'Madrasah' && (coveredClasses.includes('দাখিল ৯ম') || coveredClasses.includes('দাখিল ১০ম') || coveredClasses.includes('আলিম (১১–১২)')));
+  const secondaryGroupLabel = instType === 'Madrasah'
+    ? 'দাখিল / আলিম বিভাগ'
+    : (includesHsc ? 'মাধ্যমিক ও উচ্চ মাধ্যমিক বিভাগ (৯ম–১২শ শ্রেণি)' : 'মাধ্যমিক বিভাগ (৯ম–১০ম শ্রেণি)');
   const allCurriculums = [...new Set([...(cfg.curriculums || []), ...(regDraft.schoolCustomCurriculums || [])])];
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক ও সুবিধা · ${esc(instTypeBn)}</div>
-      <h1 class="obStepHeading">${esc(cfg.step2TabTitle)} ও সুবিধা</h1>
-      <p class="obStepSubtitle">আপনার ${esc(instTypeBn)}-এ চালুকৃত শ্রেণি পরিসর, শিক্ষাবর্ষ শুরুর তথ্য ও ক্যাম্পাস সুবিধাসমূহ নির্ধারণ করুন।</p>
+      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক কাঠামো · ${esc(instTypeBn)}</div>
+      <h1 class="obStepHeading">${esc(cfg.step2TabTitle)}</h1>
+      <p class="obStepSubtitle">আপনার ${esc(instTypeBn)}-এ চালুকৃত শ্রেণি পরিসর এবং শিক্ষাবর্ষ শুরুর প্রাথমিক তথ্য নির্ধারণ করুন।</p>
     </div>
 
     <div class="obCard">
@@ -15777,7 +17530,7 @@ function renderSchoolKindergartenAcademicStep() {
 
       ${includesSecondary ? `
         <div class="obField" style="margin-top:16px">
-          <label>মাধ্যমিক বিভাগ (৯ম–১০ম শ্রেণি) <span class="obOpt">ঐচ্ছিক</span></label>
+          <label>${esc(secondaryGroupLabel)} <span class="obOpt">ঐচ্ছিক</span></label>
           <div class="obPopularRow" style="margin-top:6px">
             ${(cfg.secondaryGroups || []).map(grp => {
               const on = (regDraft.schoolGroups || []).includes(grp);
@@ -15850,13 +17603,13 @@ function renderGroupSubgroupAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক ও সুবিধা · ${esc(cfg.labelBn)}</div>
-      <h1 class="obStepHeading">${isPoly ? 'ইঞ্জিনিয়ারিং টেকনোলজি ও ক্যাম্পাস সুবিধা' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক, কোর্স ও সুবিধা' : 'একাডেমিক গ্রুপ ও ক্যাম্পাস সুবিধা')}</h1>
+      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক কাঠামো · ${esc(cfg.labelBn)}</div>
+      <h1 class="obStepHeading">${isPoly ? 'ইঞ্জিনিয়ারিং টেকনোলজি ও ডিপ্লোমা কাঠামো' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক ও কোর্স কাঠামো' : 'একাডেমিক গ্রুপ ও প্রোগ্রাম কাঠামো')}</h1>
       <p class="obStepSubtitle">${isPoly
-        ? 'টেকনোলজি গ্রুপ নির্বাচন করলে সংশ্লিষ্ট ডিপ্লোমা টেকনোলজিগুলো লোড হবে। সাথে নিচে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ নির্বাচন করুন।'
+        ? 'টেকনোলজি গ্রুপ নির্বাচন করলে সংশ্লিষ্ট ডিপ্লোমা টেকনোলজিগুলো লোড হবে। নতুন গ্রুপ বা টেকনোলজি যোগ করুন এবং সেমিস্টার/বার্ষিক সিস্টেম নির্ধারণ করুন।'
         : (isTrain
-          ? 'প্রশিক্ষণ ট্র্যাক নির্বাচন করলে সংশ্লিষ্ট কোর্সগুলো লোড হবে। সাথে নিচে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ নির্বাচন করুন।'
-          : 'একাডেমিক গ্রুপ নির্বাচন করলে সংশ্লিষ্ট শাখা ও প্রোগ্রামগুলো লোড হবে। সাথে নিচে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ নির্বাচন করুন।')}</p>
+          ? 'প্রশিক্ষণ ট্র্যাক নির্বাচন করলে সংশ্লিষ্ট কোর্সগুলো লোড হবে। নতুন ট্র্যাক বা কোর্স যোগ করে সময়কাল নির্ধারণ করুন।'
+          : 'একাডেমিক গ্রুপ নির্বাচন করলে সংশ্লিষ্ট শাখা ও প্রোগ্রামগুলো লোড হবে। নতুন গ্রুপ বা শাখা যোগ করে একাডেমিক সিস্টেম নির্ধারণ করুন।')}</p>
     </div>
 
     <div class="obCard">
@@ -15999,9 +17752,9 @@ function renderCoachingAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক ও সুবিধা · কোচিং</div>
-      <h1 class="obStepHeading">প্রোগ্রাম, ব্যাচ ও ক্যাম্পাস সুবিধা</h1>
-      <p class="obStepSubtitle">আপনার কোচিং সেন্টারে কোন কোন ক্যাটাগরির ব্যাচ চালানো হয়, ক্লাস মাধ্যম এবং বিশেষ সেবাসমূহ ও ক্যাম্পাস সুবিধা নির্ধারণ করুন।</p>
+      <div class="obStepEyebrow">ধাপ ১ · একাডেমিক কাঠামো · কোচিং</div>
+      <h1 class="obStepHeading">প্রোগ্রাম ও ব্যাচ কাঠামো</h1>
+      <p class="obStepSubtitle">আপনার কোচিং সেন্টারে কোন কোন ক্যাটাগরির ব্যাচ চালানো হয়, ক্লাস মাধ্যম এবং বিশেষ সেবাসমূহ নির্ধারণ করুন।</p>
     </div>
 
     <div class="obCard">
@@ -16153,36 +17906,57 @@ function renderInstCampusFacilitiesCard() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const allFacilities = getAvailableFacilitiesForType(instType);
   const selected = Array.isArray(regDraft.instFacilities) ? regDraft.instFacilities : [];
+  const facDropOpen = Boolean(obUniDropdownState.facilitiesOpen);
 
   return `
     <div class="obCard">
       <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('building', 16)}</span> ক্যাম্পাসের সুযোগ-সুবিধাসমূহ</span>
+        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('building', 16)}</span> ক্যাম্পাসের সুযোগ-সুবিধাসমূহ (মাল্টিপল ড্রপডাউন)</span>
         <div style="display:flex;align-items:center;gap:10px">
           <span class="obCardSectionHint">${toBnDigits(selected.length)}টি নির্বাচিত</span>
           ${selected.length ? `<button type="button" class="obSelChangeBtn" onclick="clearInstFacilities()">সব মুছুন</button>` : ''}
         </div>
       </div>
-      <p class="obCardDesc">আপনার ক্যাম্পাসে বর্তমানে যেসব সুযোগ-সুবিধা চালু আছে তা নির্বাচন করুন। তালিকায় না থাকলে নিচে নতুন সুবিধা যোগ করুন।</p>
+      <p class="obCardDesc">ড্রপডাউন থেকে আপনার ক্যাম্পাসে চালুকৃত একাধিক সুযোগ-সুবিধা নির্বাচন করুন। তালিকায় না থাকলে ড্রপডাউনের নিচে নতুন সুবিধা যোগ করতে পারবেন।</p>
 
-      <div class="obMultiGrid">
-        ${allFacilities.map(fac => {
-          const isOn = selected.includes(fac);
-          const safe = esc(fac).replace(/'/g, "\\'");
-          return `
-            <button type="button" class="obCheckCard ${isOn ? 'selected' : ''}" onclick="toggleInstFacility('${safe}')">
-              <span class="obCheckBox">${isOn ? '✓' : ''}</span>
-              <span class="obCheckLabel">${esc(fac)}</span>
-            </button>
-          `;
-        }).join('')}
-      </div>
+      <div class="obMultiDropdown ${facDropOpen ? 'open' : ''}">
+        <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('facilities')" aria-expanded="${facDropOpen ? 'true' : 'false'}">
+          <span class="obMultiDropTriggerContent">
+            ${selected.length
+              ? selected.map(fac => `
+                  <span class="obDropChip">${esc(fac)}<span class="obDropChipX" data-fac="${esc(fac)}" onclick="event.stopPropagation();toggleInstFacility(this.dataset.fac)" title="সরান">×</span></span>
+                `).join('')
+              : `<span class="obMultiDropPlaceholder">ক্যাম্পাসের সুযোগ-সুবিধা নির্বাচন করুন (একাধিক সিলেক্ট করা যাবে)...</span>`}
+          </span>
+          <span class="obMultiDropCaret">${facDropOpen ? '▴' : '▾'}</span>
+        </button>
 
-      <div class="obAddNewRow">
-        <input id="obCustomFacilityInput" class="obInput" type="text"
-          placeholder="নতুন ক্যাম্পাস সুবিধা যোগ করুন (যেমন: রোবোটিক্স ল্যাব, সুইমিং পুল, সোলার ক্যাম্পাস)..."
-          onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomInstFacility();}">
-        <button type="button" class="obAddNewBtn" onclick="addCustomInstFacility()">+ নতুন সুবিধা যোগ</button>
+        ${facDropOpen ? `
+          <div class="obMultiDropMenu">
+            <div class="obMultiDropSearch">
+              <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+              <input type="text" placeholder="সুবিধা খুঁজুন..." oninput="filterObDropdownList(this, 'obFacilitiesDropList')">
+              <button type="button" class="obSelChangeBtn" onclick="toggleObUniDropdown('facilities')" style="flex-shrink:0">সম্পন্ন ✓</button>
+            </div>
+            <div id="obFacilitiesDropList" class="obMultiDropList">
+              ${allFacilities.map(fac => {
+                const isOn = selected.includes(fac);
+                return `
+                  <button type="button" data-ob-opt="${esc(fac)}" data-fac="${esc(fac)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" onclick="toggleInstFacility(this.dataset.fac)">
+                    <span class="obCheckBox sm">${isOn ? '✓' : ''}</span>
+                    <span class="obMultiDropOptLabel">${esc(fac)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="obMultiDropAddFooter">
+              <input id="obCustomFacilityInput" class="obInput" type="text"
+                placeholder="নতুন ক্যাম্পাস সুবিধা লিখুন (যেমন: রোবোটিক্স ল্যাব, সুইমিং পুল)..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomInstFacility();}">
+              <button type="button" class="obAddNewBtn sm" onclick="addCustomInstFacility()">+ নতুন সুবিধা যোগ</button>
+            </div>
+          </div>
+        ` : ''}
       </div>
     </div>
   `;
@@ -16198,24 +17972,90 @@ function renderInstStep2Academics() {
 
   return `
     ${academicSection}
-    ${renderInstCampusFacilitiesCard()}
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(1)">← মৌলিক তথ্য</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="setInstitutionTab(3)">পরবর্তী: যোগাযোগ (কন্টাক্ট) →</button>
+        <button type="button" class="obBtnNext" onclick="setInstitutionTab(3)">পরবর্তী: ক্যাম্পাস সুবিধা →</button>
       </div>
     </div>
   `;
 }
 
-// ==================== CAMPUS FACILITIES STANDALONE WRAPPER (COMPAT) ====================
+// ==================== STEP 3: DEDICATED CAMPUS FACILITIES STEP ====================
 
 function renderInstStep3Facilities() {
-  return renderInstStep2Academics();
+  const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const cfg = getOnboardingConfig(instType);
+  const instTypeBn = cfg.labelBn || bnType(instType);
+
+  return `
+    <div class="obStepHeader">
+      <div class="obStepEyebrow">ধাপ ১ · ক্যাম্পাসের সুযোগ-সুবিধা · ${esc(instTypeBn)}</div>
+      <h1 class="obStepHeading">ক্যাম্পাসের সুযোগ-সুবিধাসমূহ</h1>
+      <p class="obStepSubtitle">আপনার ক্যাম্পাসে বর্তমানে যেসব সুযোগ-সুবিধা চালু আছে তা ড্রপডাউন থেকে নির্বাচন করুন। তালিকায় না থাকলে নতুন সুবিধা যোগ করতে পারবেন।</p>
+    </div>
+
+    ${renderInstCampusFacilitiesCard()}
+
+    <div class="obActionBar">
+      <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক কাঠামো</button>
+      <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
+      <div class="obActionRight">
+        <button type="button" class="obBtnNext" onclick="setInstitutionTab(4)">পরবর্তী: যোগাযোগ (কন্টাক্ট) →</button>
+      </div>
+    </div>
+  `;
 }
 
-// ==================== STEP 4: INSTITUTION CONTACT (PHONE, EMAIL, WEBSITE & ADDRESS) ====================
+// ==================== STEP 4: INSTITUTION CONTACT (PHONE, EMAIL, WHATSAPP, FACEBOOK, MULTIPLE WEBSITES & ADDRESS) ====================
+
+function getNormalizedInstWebsites() {
+  if (!Array.isArray(regDraft.instWebsites) || !regDraft.instWebsites.length) {
+    regDraft.instWebsites = [(regDraft.instWebsite || '').trim()];
+  }
+  return regDraft.instWebsites;
+}
+
+function updateInstWebsite(idx, value) {
+  const list = getNormalizedInstWebsites();
+  list[idx] = value;
+  const filled = list.map(w => String(w || '').trim()).filter(Boolean);
+  regDraft.instWebsite = filled[0] || '';
+  saveOnboardingDraft();
+  updateOnboardingLiveSidebarDom();
+}
+
+function addInstWebsiteRow() {
+  const list = getNormalizedInstWebsites();
+  list.push('');
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  const newIdx = list.length - 1;
+  setTimeout(() => {
+    const el = $('obInstWebsite_' + newIdx);
+    if (el) el.focus();
+  }, 20);
+}
+
+function removeInstWebsiteRow(idx) {
+  const list = getNormalizedInstWebsites();
+  if (list.length <= 1) list[0] = '';
+  else list.splice(idx, 1);
+  const filled = list.map(w => String(w || '').trim()).filter(Boolean);
+  regDraft.instWebsite = filled[0] || '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function copyOfficialPhoneToWhatsapp() {
+  const ph = (regDraft.instContactPhone || '').trim();
+  if (!ph) return;
+  regDraft.instWhatsapp = ph;
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify('অফিশিয়াল ফোন নম্বর হোয়াটসঅ্যাপে বসানো হয়েছে।');
+}
 
 function renderInstStep4Contact() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
@@ -16223,6 +18063,9 @@ function renderInstStep4Contact() {
   const instTypeBn = cfg.labelBn || bnType(instType);
   const rawContactPhone = String(regDraft.instContactPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
   const rawAltPhone = String(regDraft.instContactAltPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
+  const rawWhatsapp = String(regDraft.instWhatsapp || '').replace(/^\+?880/, '').replace(/^0/, '');
+  const websites = getNormalizedInstWebsites();
+  const filledWebsitesCount = websites.map(w => String(w || '').trim()).filter(Boolean).length;
 
   return `
     <div class="obStepHeader">
@@ -16273,12 +18116,56 @@ function renderInstStep4Contact() {
         </div>
 
         <div class="obField">
-          <label for="obInstWebsite">অফিশিয়াল ওয়েবসাইট <span class="obOpt">ঐচ্ছিক</span></label>
-          <input id="obInstWebsite" class="obInput" type="url"
-            value="${esc(regDraft.instWebsite || '')}"
-            placeholder="https://www.institution.edu.bd"
-            oninput="syncInstBasicField('instWebsite', this.value)">
+          <div class="obLabelActionRow">
+            <label for="obInstWhatsapp">হোয়াটসঅ্যাপ নম্বর <span class="obOpt">ঐচ্ছিক</span></label>
+            ${rawContactPhone ? `<button type="button" class="obMiniFillBtn" onclick="copyOfficialPhoneToWhatsapp()">অফিশিয়াল নম্বর দিন</button>` : ''}
+          </div>
+          <div class="obPhoneWrap obWhatsappWrap">
+            <span class="obPhonePrefix">${regIcon('whatsapp', 15, 'obWaIcon')}${regIcon('bd-flag', 18)}<span>+880</span></span>
+            <input id="obInstWhatsapp" type="tel"
+              value="${esc(rawWhatsapp)}"
+              placeholder="1711223344"
+              oninput="syncOnboardingPhoneField('instWhatsapp', this.value)">
+          </div>
+          <span class="obFieldHint">তাৎক্ষণিক যোগাযোগ বা ভর্তি সহায়তার জন্য হোয়াটসঅ্যাপ নম্বর</span>
         </div>
+      </div>
+
+      <div class="obField">
+        <label for="obInstFacebook">ফেসবুক পেজ লিংক <span class="obOpt">ঐচ্ছিক</span></label>
+        <div class="obSocialInputWrap">
+          <span class="obSocialPrefix isFb" aria-hidden="true">${regIcon('facebook', 16)}</span>
+          <input id="obInstFacebook" type="url"
+            value="${esc(regDraft.instFacebook || '')}"
+            placeholder="https://www.facebook.com/yourinstitution"
+            oninput="syncInstBasicField('instFacebook', this.value)">
+        </div>
+        <span class="obFieldHint">প্রতিষ্ঠানের অফিশিয়াল ফেসবুক পেজের লিংক</span>
+      </div>
+
+      <div class="obField" style="margin-bottom:0">
+        <div class="obLabelActionRow">
+          <label for="obInstWebsite_0">অফিশিয়াল ওয়েবসাইট ও অতিরিক্ত লিংকসমূহ <span class="obOpt">ঐচ্ছিক</span></label>
+          ${filledWebsitesCount > 1 ? `<span class="obCardSectionHint">${toBnDigits(filledWebsitesCount)}টি লিংক</span>` : ''}
+        </div>
+        <div class="obWebsiteStack">
+          ${websites.map((siteUrl, idx) => `
+            <div class="obWebsiteRow">
+              <div class="obSocialInputWrap">
+                <span class="obSocialPrefix isWeb" aria-hidden="true">${regIcon(idx === 0 ? 'globe' : 'link', 15)}</span>
+                <input id="obInstWebsite_${idx}" type="url"
+                  value="${esc(siteUrl || '')}"
+                  placeholder="${idx === 0 ? 'https://www.institution.edu.bd' : 'যেমন: https://admission.institution.edu.bd (ভর্তি / স্টুডেন্ট পোর্টাল)'}"
+                  oninput="updateInstWebsite(${idx}, this.value)">
+              </div>
+              ${websites.length > 1 || (siteUrl || '').trim() ? `
+                <button type="button" class="obRowRemoveBtn" onclick="removeInstWebsiteRow(${idx})" aria-label="ওয়েবসাইট সরান" title="ওয়েবসাইট সরান">×</button>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="obAddWebsiteBtn" onclick="addInstWebsiteRow()">+ আরও ওয়েবসাইট যোগ করুন</button>
+        <span class="obFieldHint">প্রধান ওয়েবসাইট, ভর্তি পোর্টাল বা অনলাইন লার্নিং পোর্টালের একাধিক লিংক যোগ করতে পারবেন</span>
       </div>
     </div>
 
@@ -16309,10 +18196,10 @@ function renderInstStep4Contact() {
     </div>
 
     <div class="obActionBar">
-      <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক ও সুবিধা</button>
+      <button type="button" class="obBtnBack" onclick="setInstitutionTab(3)">← ক্যাম্পাস সুবিধা</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="setInstitutionTab(4)">পরবর্তী: সনদপত্র ও যাচাইকরণ →</button>
+        <button type="button" class="obBtnNext" onclick="proceedFromContactStepToCerts()">পরবর্তী: সনদপত্র ও যাচাইকরণ →</button>
       </div>
     </div>
   `;
@@ -16408,59 +18295,29 @@ function renderInstStep4Certifications() {
     </div>
 
     <div class="obActionBar">
-      <button type="button" class="obBtnBack" onclick="setInstitutionTab(3)">← যোগাযোগ (কন্টাক্ট)</button>
+      <button type="button" class="obBtnBack" onclick="setInstitutionTab(4)">← যোগাযোগ (কন্টাক্ট)</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="setInstitutionTab(5)">পরবর্তী: মালিকের তথ্য ও জমা →</button>
+        <button type="button" class="obBtnNext" onclick="setInstitutionTab(6)">পরবর্তী: মালিকের তথ্য →</button>
       </div>
     </div>
   `;
 }
 
-// ==================== STEP 5: OWNER INFORMATION & FINAL SUBMISSION ====================
+// ==================== STEP 5: OWNER / AUTHORIZED REPRESENTATIVE INFORMATION ====================
 
 function renderInstStep5OwnerAndSubmit() {
-  const instType = normalizeOnboardingBlockType(regDraft.instType);
-  const cfg = getOnboardingConfig(instType);
-  const instTypeBn = cfg.labelBn || bnType(instType);
   const rawPhoneDigits = String(regDraft.ownerPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
   const hasNidDoc = Boolean(regDraft.ownerNidDocName);
-  const founders = (regDraft.instFounders || []).map(f => f.trim()).filter(Boolean);
-  const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName);
-
-  let academicSummaryText = 'এখনো যুক্ত করা হয়নি';
-  if (instType === 'University') {
-    const fCnt = (regDraft.uniSelectedFaculties || []).length;
-    const dCnt = Object.keys(regDraft.uniDepartmentConfigs || {}).length;
-    if (fCnt || dCnt) academicSummaryText = `${toBnDigits(fCnt)}টি অনুষদ গ্রুপ, ${toBnDigits(dCnt)}টি বিভাগ`;
-  } else if (instType === 'School' || instType === 'Kindergarten' || instType === 'Madrasah') {
-    academicSummaryText = `${regDraft.classRangeFrom} থেকে ${regDraft.classRangeTo} · সেশন ${regDraft.schoolSessionStartMonth} ${toBnDigits(regDraft.schoolSessionYear)}`;
-  } else if (instType === 'Coaching') {
-    const gCnt = (regDraft.coachingSelectedGroups || []).length;
-    const pCnt = Object.keys(regDraft.coachingProgramConfigs || {}).length;
-    if (gCnt || pCnt) academicSummaryText = `${toBnDigits(gCnt)}টি ক্যাটাগরি, ${toBnDigits(pCnt)}টি ব্যাচ/প্রোগ্রাম`;
-  } else if (instType === 'College') {
-    const gCnt = (regDraft.collegeSelectedGroups || []).length;
-    const tCnt = Object.keys(regDraft.collegeSubgroupConfigs || {}).length;
-    if (gCnt || tCnt) academicSummaryText = `${toBnDigits(gCnt)}টি গ্রুপ, ${toBnDigits(tCnt)}টি শাখা`;
-  } else if (instType === 'Training Center') {
-    const gCnt = (regDraft.trainingSelectedGroups || []).length;
-    const tCnt = Object.keys(regDraft.trainingCourseConfigs || {}).length;
-    if (gCnt || tCnt) academicSummaryText = `${toBnDigits(gCnt)}টি ট্র্যাক, ${toBnDigits(tCnt)}টি কোর্স`;
-  } else {
-    const gCnt = (regDraft.polySelectedGroups || []).length;
-    const tCnt = Object.keys(regDraft.polyTechConfigs || {}).length;
-    if (gCnt || tCnt) academicSummaryText = `${toBnDigits(gCnt)}টি গ্রুপ, ${toBnDigits(tCnt)}টি টেকনোলজি`;
-  }
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ৩ · মালিকের পরিচয় ও চূড়ান্ত জমা</div>
-      <h1 class="obStepHeading">মালিকের তথ্য ও চূড়ান্ত জমা</h1>
-      <p class="obStepSubtitle">প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির জাতীয় পরিচয়পত্র (NID) তথ্য দিয়ে অ্যাডমিন অনুমোদনের জন্য জমা দিন।</p>
+      <div class="obStepEyebrow">ধাপ ৩ · মালিক / অনুমোদিত প্রতিনিধির তথ্য</div>
+      <h1 class="obStepHeading">মালিকের তথ্য</h1>
+      <p class="obStepSubtitle">প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও জাতীয় পরিচয়পত্র (NID) তথ্য পূরণ করুন। পরবর্তী ধাপে সকল তথ্য একসাথে যাচাই করে জমা দিতে পারবেন।</p>
     </div>
 
-    <form onsubmit="completePersonalAccountRegistration(event)">
+    <form onsubmit="proceedFromOwnerStepToReview(event)">
       <div class="obCard">
         <div class="obCardSectionHead">
           <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('id-card', 16)}</span> মালিক / অনুমোদিত প্রতিনিধির তথ্য</span>
@@ -16531,39 +18388,298 @@ function renderInstStep5OwnerAndSubmit() {
         </div>
       </div>
 
-      <!-- Compact Pre-Submission Summary -->
-      <div class="obCard">
-        <div class="obCardSectionHead">
-          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('clipboard-check', 16)}</span> জমার আগে সারসংক্ষেপ</span>
-          <span class="obUnverifiedMiniPill">${regIcon('clock', 12)}<span>অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে</span></span>
+      <div class="obActionBar">
+        <button type="button" class="obBtnBack" onclick="setInstitutionTab(5)">← সনদপত্র ও যাচাইকরণ</button>
+        <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
+        <div class="obActionRight">
+          <button type="submit" class="obBtnNext">পরবর্তী: সারসংক্ষেপ ও জমা →</button>
         </div>
+      </div>
+    </form>
+  `;
+}
 
-        <div class="obReviewGrid">
-          <div class="obReviewBlock">
-            <div class="obReviewBlockHead">
-              <strong>১. মৌলিক তথ্য</strong>
-              <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">পরিবর্তন</button>
+// ==================== STEP 6: FULL ALL-DATA SUMMARY & FINAL SUBMISSION PAGE ====================
+
+function renderInstStep6ReviewAndSubmit() {
+  const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const cfg = getOnboardingConfig(instType);
+  const instTypeBn = cfg.labelBn || bnType(instType);
+  const instName = (regDraft.createInstName || '').trim() || `নতুন ${instTypeBn}`;
+  const tagline = (regDraft.instShortTitle || '').trim() || 'কোনো সংক্ষিপ্ত শিরোনাম যুক্ত করা হয়নি';
+  const founders = (regDraft.instFounders || []).map(f => String(f || '').trim()).filter(Boolean);
+  const facilities = Array.isArray(regDraft.instFacilities) ? regDraft.instFacilities : [];
+  const certs = Array.isArray(regDraft.instCertifications) ? regDraft.instCertifications : [];
+  const filledCerts = certs.filter(c => (c.number || '').trim() || c.fileName);
+  const divLabel = getBnDivisionLabel(regDraft.division);
+  const fullLoc = [regDraft.address, regDraft.district, divLabel].map(x => String(x || '').trim()).filter(Boolean).join(', ');
+  const genderLabel = regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0];
+
+  // Build detailed academic overview HTML based on institution type
+  let academicDetailHtml = '';
+  if (instType === 'University') {
+    const facs = Array.isArray(regDraft.uniSelectedFaculties) ? regDraft.uniSelectedFaculties : [];
+    const deptMap = regDraft.uniDepartmentConfigs || {};
+    academicDetailHtml = facs.length
+      ? `<div class="obReviewAcadStack">
+          ${facs.map(fac => {
+            const depts = Object.values(deptMap).filter(d => d && d.faculty === fac);
+            return `
+              <div class="obReviewAcadItem">
+                <strong>${esc(fac)}</strong>
+                <div class="obReviewAcadSub">
+                  ${depts.length ? depts.map(d => {
+                    const degs = Object.entries(d.degrees || {}).filter(([, v]) => v && v.enabled).map(([k, v]) => {
+                      const subList = Array.isArray(v.subCategories) && v.subCategories.length
+                        ? ' [' + v.subCategories.map(sc => `${sc.name}${sc.count ? ' · ' + toBnDigits(sc.count) : ''}`).join(', ') + ']'
+                        : ` (${bnSys(v.system)}${v.count ? ' · ' + toBnDigits(v.count) : ''})`;
+                      return `${bnDegree(k)}${subList}`;
+                    }).join(', ');
+                    return `<span class="obReviewChip">${esc(d.department)}${degs ? ` — ${esc(degs)}` : ''}</span>`;
+                  }).join('') : '<span class="muted">বিভাগ নির্বাচন করা হয়নি</span>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>`
+      : '<p class="obReviewEmptyText">এখনো কোনো অনুষদ বা বিভাগ নির্বাচন করা হয়নি।</p>';
+  } else if (instType === 'School' || instType === 'Kindergarten' || instType === 'Madrasah') {
+    const classList = cfg.classList || [];
+    const fromIdx = Math.max(0, classList.indexOf(regDraft.classRangeFrom));
+    const toIdx = Math.max(fromIdx, classList.indexOf(regDraft.classRangeTo));
+    const coveredCount = classList.length ? (toIdx - fromIdx + 1) : 0;
+    const curriculums = Array.isArray(regDraft.schoolCurriculums) ? regDraft.schoolCurriculums : [];
+    const groups = Array.isArray(regDraft.schoolGroups) ? regDraft.schoolGroups : [];
+
+    academicDetailHtml = `
+      <div class="obReviewKVGrid">
+        <div class="obReviewRow"><span>শ্রেণি পরিসর</span><b>${esc(regDraft.classRangeFrom || '—')} থেকে ${esc(regDraft.classRangeTo || '—')}${coveredCount ? ` (${toBnDigits(coveredCount)}টি শ্রেণি)` : ''}</b></div>
+        <div class="obReviewRow"><span>শিক্ষাবর্ষ শুরু</span><b>${esc(regDraft.schoolSessionStartMonth || 'জানুয়ারি')} ${esc(toBnDigits(regDraft.schoolSessionYear || '2026'))}</b></div>
+        <div class="obReviewRow"><span>সাধারণ ভর্তি সময়কাল</span><b>${esc((regDraft.schoolAdmissionWindow || '').trim() || '—')}</b></div>
+      </div>
+      ${curriculums.length ? `
+        <div class="obReviewSubBlock">
+          <span class="obReviewSubLabel">পাঠ্যক্রম / মাধ্যম</span>
+          <div class="obReviewChipWrap">
+            ${curriculums.map(c => `<span class="obReviewChip">${regIcon('book-open', 12)}<span>${esc(c)}</span></span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+      ${groups.length ? `
+        <div class="obReviewSubBlock">
+          <span class="obReviewSubLabel">বিভাগসমূহ</span>
+          <div class="obReviewChipWrap">
+            ${groups.map(g => `<span class="obReviewChip">${regIcon('check', 12)}<span>${esc(g)}</span></span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+    `;
+  } else if (instType === 'Coaching') {
+    const selGroups = Array.isArray(regDraft.coachingSelectedGroups) ? regDraft.coachingSelectedGroups : [];
+    const progMap = regDraft.coachingProgramConfigs || {};
+    const highlights = Array.isArray(regDraft.coachingHighlights) ? regDraft.coachingHighlights : [];
+    academicDetailHtml = selGroups.length
+      ? `<div class="obReviewAcadStack">
+          ${selGroups.map(g => {
+            const items = Object.values(progMap).filter(x => x && x.group === g);
+            return `
+              <div class="obReviewAcadItem">
+                <strong>${esc(g)}</strong>
+                <div class="obReviewAcadSub">
+                  ${items.length ? items.map(x => `<span class="obReviewChip">${esc(x.program)} (${(x.modes || ['Offline']).map(m => bnMode(m)).join('/')}${x.duration ? ' · ' + esc(x.duration) : ''})</span>`).join('') : '<span class="muted">ব্যাচ নির্বাচন করা হয়নি</span>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${highlights.length ? `
+          <div class="obReviewSubBlock">
+            <span class="obReviewSubLabel">বিশেষ কোচিং বৈশিষ্ট্য</span>
+            <div class="obReviewChipWrap">${highlights.map(h => `<span class="obReviewChip">${regIcon('sparkles', 12)}<span>${esc(h)}</span></span>`).join('')}</div>
+          </div>
+        ` : ''}`
+      : '<p class="obReviewEmptyText">এখনো কোনো কোচিং প্রোগ্রাম বা ব্যাচ নির্বাচন করা হয়নি।</p>';
+  } else {
+    const isPoly = instType === 'Polytechnic';
+    const isTrain = instType === 'Training Center';
+    const selGroups = isPoly ? (regDraft.polySelectedGroups || []) : (isTrain ? (regDraft.trainingSelectedGroups || []) : (regDraft.collegeSelectedGroups || []));
+    const itemMap = isPoly ? (regDraft.polyTechConfigs || {}) : (isTrain ? (regDraft.trainingCourseConfigs || {}) : (regDraft.collegeSubgroupConfigs || {}));
+    academicDetailHtml = selGroups.length
+      ? `<div class="obReviewAcadStack">
+          ${selGroups.map(g => {
+            const items = Object.values(itemMap).filter(x => x && x.group === g);
+            return `
+              <div class="obReviewAcadItem">
+                <strong>${esc(g)}</strong>
+                <div class="obReviewAcadSub">
+                  ${items.length ? items.map(x => {
+                    const label = x.technology || x.course || x.subgroup || x.name;
+                    const meta = x.system ? ` (${bnSys(x.system)}${x.count ? ' · ' + toBnDigits(x.count) : ''})` : '';
+                    return `<span class="obReviewChip">${esc(label)}${esc(meta)}</span>`;
+                  }).join('') : '<span class="muted">শাখা নির্বাচন করা হয়নি</span>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>`
+      : '<p class="obReviewEmptyText">এখনো কোনো একাডেমিক গ্রুপ বা শাখা নির্বাচন করা হয়নি।</p>';
+  }
+
+  return `
+    <div class="obStepHeader">
+      <div class="obStepEyebrow">ধাপ ৪ · পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা</div>
+      <h1 class="obStepHeading">জমার আগে সারসংক্ষেপ</h1>
+      <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের লোগো, নাম এবং পূরণকৃত সকল তথ্য নিচে একসাথে দেখানো হলো। সবকিছু ঠিক থাকলে ঘোষণা নিশ্চিত করে অ্যাডমিন যাচাইয়ের জন্য জমা দিন।</p>
+    </div>
+
+    <form onsubmit="completePersonalAccountRegistration(event)">
+      <!-- Institution Identity Hero Banner (Banner + Logo + Name + Key Tags) -->
+      <div class="obReviewHeroCard">
+        <div class="obReviewHeroBanner ${regDraft.instBannerUrl ? 'hasImage' : ''}" ${regDraft.instBannerUrl ? `style="background-image:url('${esc(regDraft.instBannerUrl)}')"` : ''}></div>
+        <div class="obReviewHeroBody">
+          <div class="obReviewHeroTopRow">
+            <div class="obReviewHeroLogo">
+              ${regDraft.instLogoUrl
+                ? `<img src="${esc(regDraft.instLogoUrl)}" alt="${esc(instName)} লোগো">`
+                : regInstIcon(instType, 32)}
             </div>
-            <div class="obReviewRow"><span>প্রতিষ্ঠানের নাম</span><b>${esc(regDraft.createInstName || 'পূরণ আবশ্যক')}</b></div>
-            <div class="obReviewRow"><span>ক্যাটাগরি ও ধরন</span><b>${esc(instTypeBn)} · ${esc(regDraft.instGovernanceType)}</b></div>
-            <div class="obReviewRow"><span>প্রতিষ্ঠাকাল</span><b>${esc(regDraft.instEstYear ? toBnDigits(regDraft.instEstYear) : '—')}</b></div>
-            <div class="obReviewRow"><span>প্রতিষ্ঠাতাগণ</span><b>${founders.length ? esc(founders.join(', ')) : '—'}</b></div>
+            <div class="obReviewHeroHeadActions">
+              <span class="obUnverifiedMiniPill">${regIcon('clock', 12)}<span>অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে</span></span>
+              <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">মৌলিক তথ্য পরিবর্তন</button>
+            </div>
           </div>
 
-          <div class="obReviewBlock">
-            <div class="obReviewBlockHead">
-              <strong>২–৪. একাডেমিক, সুবিধা ও সনদপত্র</strong>
-              <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(2)">পরিবর্তন</button>
-            </div>
-            <div class="obReviewRow"><span>${esc(cfg.step2TabTitle)}</span><b>${esc(academicSummaryText)}</b></div>
-            <div class="obReviewRow"><span>ক্যাম্পাস সুবিধা</span><b>${toBnDigits((regDraft.instFacilities || []).length)}টি নির্বাচিত</b></div>
-            <div class="obReviewRow"><span>অফিশিয়াল যোগাযোগ</span><b>${esc((regDraft.instContactPhone ? toBnDigits(regDraft.instContactPhone) : '') || regDraft.instContactEmail || '—')}${regDraft.instContactPhone && regDraft.instContactEmail ? ` · ${esc(regDraft.instContactEmail)}` : ''}</b></div>
-            <div class="obReviewRow"><span>সনদপত্র</span><b>${toBnDigits(filledCerts.length)}টি সংযুক্ত</b></div>
-            <div class="obReviewRow"><span>প্রাথমিক অবস্থা</span><b style="color:#b45309">অপেক্ষমাণ / অযাচাইকৃত</b></div>
+          <h2 class="obReviewHeroName">${esc(instName)}</h2>
+          <p class="obReviewHeroTagline">${esc(tagline)}</p>
+
+          <div class="obReviewHeroBadges">
+            <span class="obReviewHeroPill primary">${regInstIcon(instType, 13)}<span>${esc(regDraft.instSubCategoryLabel || instTypeBn)}</span></span>
+            ${regDraft.instGovernanceType ? `<span class="obReviewHeroPill">${regIcon('landmark', 13)}<span>${esc(regDraft.instGovernanceType)}</span></span>` : ''}
+            <span class="obReviewHeroPill">${regIcon('users', 13)}<span>${esc(genderLabel)}</span></span>
+            ${regDraft.instEstYear ? `<span class="obReviewHeroPill">${regIcon('calendar', 13)}<span>স্থাপিত ${esc(toBnDigits(regDraft.instEstYear))}</span></span>` : ''}
+            ${fullLoc ? `<span class="obReviewHeroPill">${regIcon('map-pin', 13)}<span>${esc(fullLoc)}</span></span>` : ''}
           </div>
         </div>
+      </div>
 
-        <div class="obHintCallout" style="margin-top:14px">
+      <!-- Complete Multi-Section Review Grid -->
+      <div class="obFullReviewGrid">
+        <!-- 1. Basic Info & Description -->
+        <div class="obCard obReviewSectionCard">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regInstIcon(instType, 16, 'obAccentIcon')}<span>১. মৌলিক তথ্য ও পরিচিতি</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">পরিবর্তন</button>
+          </div>
+          <div class="obReviewRow"><span>প্রতিষ্ঠানের নাম</span><b>${esc((regDraft.createInstName || '').trim() || 'পূরণ আবশ্যক')}</b></div>
+          <div class="obReviewRow"><span>সংক্ষিপ্ত শিরোনাম</span><b>${esc((regDraft.instShortTitle || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>মূল ক্যাটাগরি</span><b>${esc(instTypeBn)}</b></div>
+          <div class="obReviewRow"><span>প্রতিষ্ঠানের উপ-ধরন</span><b>${esc(regDraft.instSubCategoryLabel || '—')}</b></div>
+          <div class="obReviewRow"><span>পরিচালনা / মালিকানা</span><b>${esc(regDraft.instGovernanceType || '—')}</b></div>
+          <div class="obReviewRow"><span>শিক্ষার্থী / ক্যাম্পাস ধরন</span><b>${esc(genderLabel)}</b></div>
+          <div class="obReviewRow"><span>প্রতিষ্ঠাকাল</span><b>${esc(regDraft.instEstYear ? toBnDigits(regDraft.instEstYear) : '—')}</b></div>
+          <div class="obReviewRow"><span>লোগো ও ব্যানার</span><b>${regDraft.instLogoUrl ? 'লোগো ✓' : 'ডিফল্ট লোগো'} · ${regDraft.instBannerUrl ? 'ব্যানার ✓' : 'ডিফল্ট ব্যানার'}</b></div>
+          <div class="obReviewSubBlock">
+            <span class="obReviewSubLabel">প্রতিষ্ঠান সম্পর্কে বিবরণ</span>
+            ${(regDraft.instDescription || '').trim()
+              ? `<p class="obReviewDescText">${esc(regDraft.instDescription.trim())}</p>`
+              : '<span class="obReviewEmptyText">কোনো বিবরণ যুক্ত করা হয়নি</span>'}
+          </div>
+          ${founders.length ? `
+            <div class="obReviewSubBlock">
+              <span class="obReviewSubLabel">প্রতিষ্ঠাতাগণ</span>
+              <div class="obReviewChipWrap">${founders.map(f => `<span class="obReviewChip">${regIcon('user', 12)}<span>${esc(f)}</span></span>`).join('')}</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- 2. Contact & Location -->
+        <div class="obCard obReviewSectionCard">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regIcon('phone', 16, 'obAccentIcon')}<span>২. যোগাযোগ ও ক্যাম্পাসের ঠিকানা</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(4)">পরিবর্তন</button>
+          </div>
+          <div class="obReviewRow"><span>অফিশিয়াল ফোন নম্বর</span><b>${esc(regDraft.instContactPhone ? toBnDigits(regDraft.instContactPhone) : '—')}</b></div>
+          <div class="obReviewRow"><span>বিকল্প ফোন / হেল্পলাইন</span><b>${esc(regDraft.instContactAltPhone ? toBnDigits(regDraft.instContactAltPhone) : '—')}</b></div>
+          <div class="obReviewRow"><span>হোয়াটসঅ্যাপ নম্বর</span><b>${esc(regDraft.instWhatsapp ? toBnDigits(regDraft.instWhatsapp) : '—')}</b></div>
+          <div class="obReviewRow"><span>অফিশিয়াল ইমেইল</span><b>${esc((regDraft.instContactEmail || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>ফেসবুক পেজ</span><b>${esc((regDraft.instFacebook || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>ওয়েবসাইট লিংকসমূহ</span><b>${esc(getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).join(', ') || '—')}</b></div>
+          <div class="obReviewRow"><span>বিভাগ</span><b>${esc(divLabel || '—')}</b></div>
+          <div class="obReviewRow"><span>জেলা / শহর</span><b>${esc((regDraft.district || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>ক্যাম্পাসের পূর্ণ ঠিকানা</span><b>${esc((regDraft.address || '').trim() || '—')}</b></div>
+        </div>
+
+        <!-- 3. Academics (Full Width) -->
+        <div class="obCard obReviewSectionCard isFullSpan">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regIcon('book-open', 16, 'obAccentIcon')}<span>৩. ${esc(cfg.step2TabTitle)}</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(2)">পরিবর্তন</button>
+          </div>
+          ${academicDetailHtml}
+        </div>
+
+        <!-- 4. Campus Facilities (Dedicated Full Width) -->
+        <div class="obCard obReviewSectionCard isFullSpan">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regIcon('building', 16, 'obAccentIcon')}<span>৪. ক্যাম্পাসের সুযোগ-সুবিধাসমূহ (${toBnDigits(facilities.length)}টি নির্বাচিত)</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(3)">পরিবর্তন</button>
+          </div>
+          ${facilities.length
+            ? `<div class="obReviewChipWrap">${facilities.map(f => `<span class="obReviewChip isFacility">${regIcon('check', 12)}<span>${esc(f)}</span></span>`).join('')}</div>`
+            : '<p class="obReviewEmptyText">এখনো কোনো ক্যাম্পাস সুবিধা নির্বাচন করা হয়নি।</p>'}
+        </div>
+
+        <!-- 5. Certifications & Verification -->
+        <div class="obCard obReviewSectionCard">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regIcon('award', 16, 'obAccentIcon')}<span>৫. সনদপত্র ও যাচাইকরণ (${toBnDigits(filledCerts.length)}টি)</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(5)">পরিবর্তন</button>
+          </div>
+          ${filledCerts.length ? `
+            <div class="obReviewCertList">
+              ${filledCerts.map((c, i) => {
+                const cTitle = c.type === 'Custom' ? ((c.customName || '').trim() || 'অন্যান্য সনদপত্র') : c.type;
+                return `
+                  <div class="obReviewCertItem">
+                    <div class="obReviewCertTop">
+                      <span class="obInlineRow">${regIcon('file-text', 14, 'obAccentIcon')}<strong>${toBnDigits(i + 1)}. ${esc(cTitle)}</strong></span>
+                      ${c.number ? `<span class="obReviewCertNum">${esc(c.number)}</span>` : ''}
+                    </div>
+                    <div class="obReviewCertFile">
+                      ${c.fileName
+                        ? `${regIcon('paperclip', 12)}<span>${esc(c.fileName)}${c.fileSize ? ` (${esc(c.fileSize)})` : ''}</span>`
+                        : '<span class="muted">কোনো ফাইল আপলোড করা হয়নি</span>'}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<p class="obReviewEmptyText">এখনো কোনো সনদপত্র নম্বর বা ফাইল সংযুক্ত করা হয়নি।</p>'}
+        </div>
+
+        <!-- 6. Owner / Authorized Representative -->
+        <div class="obCard obReviewSectionCard">
+          <div class="obReviewBlockHead">
+            <strong class="obInlineRow">${regIcon('id-card', 16, 'obAccentIcon')}<span>৬. মালিক / অনুমোদিত প্রতিনিধি</span></strong>
+            <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(6)">পরিবর্তন</button>
+          </div>
+          <div class="obReviewRow"><span>পূর্ণ নাম</span><b>${esc((regDraft.ownerFullName || '').trim() || 'পূরণ আবশ্যক')}</b></div>
+          <div class="obReviewRow"><span>পদবি / ভূমিকা</span><b>${esc((regDraft.ownerDesignation || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>মোবাইল নম্বর</span><b>${esc(regDraft.ownerPhone ? toBnDigits(regDraft.ownerPhone) : '—')}</b></div>
+          <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${esc((regDraft.ownerEmail || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(regDraft.ownerNidNumber ? toBnDigits(regDraft.ownerNidNumber) : 'পূরণ আবশ্যক')}</b></div>
+          <div class="obReviewRow"><span>এনআইডি ডকুমেন্ট</span><b>${regDraft.ownerNidDocName ? `${esc(regDraft.ownerNidDocName)}${regDraft.ownerNidDocSize ? ` (${esc(regDraft.ownerNidDocSize)})` : ''}` : 'সংযুক্ত করা হয়নি'}</b></div>
+        </div>
+      </div>
+
+      <!-- Final Declaration & Submit -->
+      <div class="obCard" style="margin-top:16px">
+        <div class="obCardSectionHead" style="margin-bottom:10px">
+          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('shield-check', 16)}</span> তথ্যের সত্যতা ঘোষণা ও চূড়ান্ত জমা</span>
+          <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>
+        </div>
+
+        <div class="obHintCallout">
           <span class="obHintIcon">${regIcon('info', 16)}</span>
           <span>${isEn() ? 'Admission schedules, detailed fee structures, and teacher-student operations can be managed from your <b>Admin Dashboard</b> after approval.' : 'ভর্তির সময়সূচি, বিস্তারিত ফি কাঠামো এবং শিক্ষক-শিক্ষার্থী ব্যবস্থাপনা অনুমোদনের পর আপনার <b>অ্যাডমিন ড্যাশবোর্ড</b> থেকে পরিচালনা করা যাবে।'}</span>
         </div>
@@ -16575,10 +18691,10 @@ function renderInstStep5OwnerAndSubmit() {
       </div>
 
       <div class="obActionBar">
-        <button type="button" class="obBtnBack" onclick="setInstitutionTab(4)">← সনদপত্র ও যাচাইকরণ</button>
-        <span class="obAutoSaveText">যাচাইয়ের জন্য জমার প্রস্তুত</span>
+        <button type="button" class="obBtnBack" onclick="setInstitutionTab(6)">← মালিকের তথ্য</button>
+        <span class="obAutoSaveText">সকল তথ্য যাচাইয়ের জন্য প্রস্তুত</span>
         <div class="obActionRight">
-          <button type="submit" class="obBtnNext">যাচাইয়ের জন্য জমা দিন ✓</button>
+          <button type="submit" class="obBtnNext">যাচাইয়ের জন্য চূড়ান্ত জমা দিন ✓</button>
         </div>
       </div>
     </form>
@@ -16589,9 +18705,11 @@ function renderInstitutionOnboardingCenter() {
   const tab = regDraft.instActiveTab || 1;
   if (tab === 1) return renderInstStep1BasicInfo();
   if (tab === 2) return renderInstStep2Academics();
-  if (tab === 3) return renderInstStep4Contact();
-  if (tab === 4) return renderInstStep4Certifications();
-  return renderInstStep5OwnerAndSubmit();
+  if (tab === 3) return renderInstStep3Facilities();
+  if (tab === 4) return renderInstStep4Contact();
+  if (tab === 5) return renderInstStep4Certifications();
+  if (tab === 6) return renderInstStep5OwnerAndSubmit();
+  return renderInstStep6ReviewAndSubmit();
 }
 
 function renderOnboardingLeftSidebar() {
@@ -16627,26 +18745,36 @@ const OB_VIDEO_GUIDES = {
   inst_1: {
     duration: '০:৪৫',
     stepLabel: 'মৌলিক তথ্য',
-    title: 'প্রতিষ্ঠানের মৌলিক তথ্য (পোর্টফোলিও) পূরণ',
-    caption: 'আপনার প্রতিষ্ঠানের সঠিক নাম, সংক্ষিপ্ত শিরোনাম, প্রতিষ্ঠাকাল, ধরন এবং প্রতিষ্ঠাতাদের নাম যোগ করুন।',
+    title: 'প্রতিষ্ঠানের ব্যানার, লোগো ও মৌলিক তথ্য পূরণ',
+    caption: 'আপনার প্রতিষ্ঠানের কভার ব্যানার, লোগো, পূর্ণ নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ, প্রতিষ্ঠাকাল এবং পরিচালনা ও শিক্ষার্থী ধরন যোগ করুন।',
     tips: [
-      'অফিশিয়াল সনদ অনুযায়ী প্রতিষ্ঠানের পূর্ণ নাম লিখুন — শিক্ষার্থী ও অভিভাবকরা এই নামেই খুঁজবেন।',
-      'প্রতিষ্ঠানের ধরন (সরকারি / বেসরকারি / জাতীয় / উন্মুক্ত) সঠিকভাবে নির্বাচন করুন।',
-      'একাধিক প্রতিষ্ঠাতা থাকলে "+ আরেকজন প্রতিষ্ঠাতা যোগ করুন" বাটন ব্যবহার করে সবাইকে যুক্ত করুন।'
+      'অফিশিয়াল সনদ অনুযায়ী প্রতিষ্ঠানের পূর্ণ নাম, ব্যানার ও লোগো যুক্ত করুন — শিক্ষার্থী ও অভিভাবকরা এভাবেই দেখবেন।',
+      'প্রতিষ্ঠান সম্পর্কে সংক্ষিপ্ত বিবরণ (Description) লিখলে প্রোফাইলটি আরও সমৃদ্ধ দেখাবে।',
+      'ড্রপডাউন থেকে পরিচালনা ধরন এবং শিক্ষার্থী/ক্যাম্পাস ধরন সঠিকভাবে নির্বাচন করুন।'
     ]
   },
   inst_2: {
-    duration: '১:১০',
-    stepLabel: 'একাডেমিক ও সুবিধা',
-    title: 'একাডেমিক কাঠামো ও ক্যাম্পাস সুযোগ-সুবিধা নির্ধারণ',
-    caption: 'আপনার প্রতিষ্ঠানের অনুষদ, বিভাগ, শ্রেণি বা প্রোগ্রাম এবং ক্যাম্পাসের আধুনিক সুযোগ-সুবিধাসমূহ একসাথে যুক্ত করুন।',
+    duration: '১:০০',
+    stepLabel: 'একাডেমিক কাঠামো',
+    title: 'একাডেমিক কাঠামো, অনুষদ ও শ্রেণি নির্ধারণ',
+    caption: 'আপনার প্রতিষ্ঠানের অনুষদ, বিভাগ, শ্রেণি, টেকনোলজি বা প্রোগ্রাম কাঠামো নির্ধারণ করুন।',
     tips: [
-      'তালিকায় আপনার অনুষদ, বিভাগ, টেকনোলজি বা সুবিধা না থাকলে "নতুন যোগ" বক্সে লিখে যুক্ত করতে পারবেন।',
+      'তালিকায় আপনার অনুষদ, বিভাগ, টেকনোলজি বা প্রোগ্রাম না থাকলে "নতুন যোগ" বক্সে লিখে যুক্ত করতে পারবেন।',
       'বিশ্ববিদ্যালয়ের প্রতিটি বিভাগের জন্য স্নাতক, স্নাতকোত্তর ও পিএইচডি এবং সেমিস্টার/বার্ষিক পদ্ধতি কনফিগার করুন।',
-      'নিচে এক ক্লিকেই লাইব্রেরি, ল্যাব, ওয়াই-ফাই, পরিবহন ও হোস্টেল সুবিধা নির্বাচন করুন।'
+      'পরবর্তী ধাপে ক্যাম্পাসের সুযোগ-সুবিধাসমূহ আলাদাভাবে নির্বাচন করতে পারবেন।'
     ]
   },
   inst_3: {
+    duration: '০:৪০',
+    stepLabel: 'ক্যাম্পাস সুবিধা',
+    title: 'ক্যাম্পাসের সুযোগ-সুবিধাসমূহ নির্বাচন',
+    caption: 'মাল্টিপল ড্রপডাউন থেকে আপনার ক্যাম্পাসে চালুকৃত লাইব্রেরি, ল্যাব, ওয়াই-ফাই, পরিবহন ও হোস্টেল সুবিধা নির্বাচন করুন।',
+    tips: [
+      'ড্রপডাউনে সার্চ করে একাধিক ক্যাম্পাস সুবিধা একসাথে নির্বাচন করতে পারবেন।',
+      'তালিকায় আপনার কোনো বিশেষ সুবিধা না থাকলে ড্রপডাউনের নিচে "+ নতুন সুবিধা যোগ" থেকে যোগ করুন।'
+    ]
+  },
+  inst_4: {
     duration: '০:৪০',
     stepLabel: 'যোগাযোগ (কন্টাক্ট)',
     title: 'প্রতিষ্ঠানের অফিশিয়াল ফোন নম্বর, ইমেইল ও ঠিকানা',
@@ -16656,7 +18784,7 @@ const OB_VIDEO_GUIDES = {
       'ক্যাম্পাসের পূর্ণ ঠিকানা ও বিভাগ সঠিকভাবে দিলে ডিরেক্টরি সার্চে সহজেই খুঁজে পাওয়া যাবে।'
     ]
   },
-  inst_4: {
+  inst_5: {
     duration: '১:০০',
     stepLabel: 'সনদপত্র ও যাচাইকরণ',
     title: 'সরকারি অনুমোদন সনদপত্র ও নথি আপলোড',
@@ -16667,14 +18795,24 @@ const OB_VIDEO_GUIDES = {
       'আপলোডকৃত সনদপত্রগুলো Education.bd অ্যাডমিন যাচাই করার পরই আপনার প্রতিষ্ঠান "যাচাইকৃত / অনুমোদিত" ব্যাজ পাবে।'
     ]
   },
-  inst_5: {
-    duration: '০:৫৫',
-    stepLabel: 'মালিকের তথ্য ও জমা',
-    title: 'মালিকের পরিচয় (NID) ও চূড়ান্ত জমা',
-    caption: 'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির এনআইডি ও যোগাযোগের তথ্য দিয়ে যাচাইয়ের জন্য আবেদন জমা দিন।',
+  inst_6: {
+    duration: '০:৪৫',
+    stepLabel: 'মালিকের তথ্য',
+    title: 'মালিক বা অনুমোদিত প্রতিনিধির পরিচয় (NID)',
+    caption: 'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির পূর্ণ নাম, পদবি, মোবাইল নম্বর, ইমেইল ও এনআইডি তথ্য পূরণ করুন।',
     tips: [
       'এনআইডি অনুযায়ী পূর্ণ নাম, সচল মোবাইল নম্বর, ইমেইল এবং ১০/১৩/১৭ সংখ্যার এনআইডি নম্বর দিন।',
-      'জমার আগে সারসংক্ষেপ যাচাই করে নিন — যেকোনো ধাপে "পরিবর্তন" বাটনে ক্লিক করে সংশোধন করতে পারবেন।',
+      'এনআইডি কপি বা স্পষ্ট ছবি আপলোড করলে যাচাইকরণ দ্রুত সম্পন্ন হয়।',
+      'তথ্য পূরণ শেষে পরবর্তী ধাপে সকল ডেটা একসঙ্গে দেখে চূড়ান্ত জমা দিতে পারবেন।'
+    ]
+  },
+  inst_7: {
+    duration: '০:৪০',
+    stepLabel: 'সারসংক্ষেপ ও জমা',
+    title: 'সকল তথ্যের পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা',
+    caption: 'প্রতিষ্ঠানের লোগো, নাম, একাডেমিক কাঠামো, সুবিধা, যোগাযোগ, সনদপত্র ও মালিকের তথ্য একসঙ্গে যাচাই করে জমা দিন।',
+    tips: [
+      'কোনো তথ্য পরিবর্তন করতে চাইলে সংশ্লিষ্ট কার্ডের "পরিবর্তন" বাটনে ক্লিক করে সরাসরি সেই ধাপে যেতে পারবেন।',
       'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ / অযাচাইকৃত" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।'
     ]
   },
@@ -16733,7 +18871,7 @@ let __obGuideProgress = 18;
 
 function getActiveOnboardingGuideInfo() {
   if (regDraft.onboardingPath === 'institution') {
-    const tab = Math.max(1, Math.min(5, Number(regDraft.instActiveTab) || 1));
+    const tab = Math.max(1, Math.min(7, Number(regDraft.instActiveTab) || 1));
     const key = 'inst_' + tab;
     const base = OB_VIDEO_GUIDES[key] || OB_VIDEO_GUIDES.inst_1;
     return { key, ...base };
@@ -16781,10 +18919,12 @@ function openOnboardingGuideVideoModal(guideKey) {
   const stepSwitchKeys = isInst
     ? [
         ['inst_1', 'মৌলিক তথ্য'],
-        ['inst_2', 'একাডেমিক ও সুবিধা'],
-        ['inst_3', 'যোগাযোগ'],
-        ['inst_4', '২. সনদপত্র'],
-        ['inst_5', '৩. মালিক ও জমা']
+        ['inst_2', 'একাডেমিক কাঠামো'],
+        ['inst_3', 'ক্যাম্পাস সুবিধা'],
+        ['inst_4', 'যোগাযোগ'],
+        ['inst_5', '২. সনদপত্র'],
+        ['inst_6', '৩. মালিকের তথ্য'],
+        ['inst_7', '৪. সারসংক্ষেপ ও জমা']
       ]
     : [
         ['personal_1', '১. পরিচয়'],
@@ -16977,7 +19117,7 @@ function openOnboardingFullPreviewModal() {
     </div>
 
     <div class="obPreviewInner" style="margin-bottom:14px">
-      <div class="obPreviewBanner theme-emerald" style="height:98px"></div>
+      <div class="obPreviewBanner theme-emerald" style="height:105px;${regDraft.instBannerUrl ? `background-image:url('${esc(regDraft.instBannerUrl)}');background-size:cover;background-position:center` : ''}"></div>
       <div class="obPreviewBody" style="padding:0 18px 18px">
         <div class="obPreviewAvatarRow" style="margin-top:-28px">
           <div class="obPreviewAvatar" style="width:58px;height:58px;font-size:26px">
@@ -16989,8 +19129,9 @@ function openOnboardingFullPreviewModal() {
         <h3 style="margin:6px 0 3px;font-size:18px;color:#0f2822">${esc(name)}</h3>
         <div style="font-size:12.5px;color:#087b5b;font-weight:700;margin-bottom:4px">${esc(tagline)}</div>
         <div class="muted" style="font-size:12px">
-          ${esc(instTypeBn)} · ${esc(regDraft.instGovernanceType || '')}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
+          ${esc(regDraft.instSubCategoryLabel || instTypeBn)} · ${esc(regDraft.instGovernanceType || '')}${regDraft.instGenderType ? ` · ${esc(regDraft.instGenderType)}` : ''}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
         </div>
+        ${(regDraft.instDescription || '').trim() ? `<p class="obReviewDescText" style="margin-top:10px">${esc(regDraft.instDescription.trim())}</p>` : ''}
 
         ${founders.length ? `
           <div style="margin-top:12px">
@@ -17012,8 +19153,10 @@ function openOnboardingFullPreviewModal() {
         </div>
 
         <div class="obPreviewMetaList" style="margin-top:14px;font-size:12px">
-          <div class="obMetaRow">${regIcon('phone', 14, 'obMetaIcon')}<span><b>প্রতিষ্ঠানের ফোন:</b> ${esc((regDraft.instContactPhone || regDraft.ownerPhone) ? toBnDigits(regDraft.instContactPhone || regDraft.ownerPhone) : 'এখনো যুক্ত হয়নি')}${regDraft.instContactAltPhone ? ` · বিকল্প: ${esc(toBnDigits(regDraft.instContactAltPhone))}` : ''}</span></div>
-          <div class="obMetaRow">${regIcon('mail', 14, 'obMetaIcon')}<span><b>প্রতিষ্ঠানের ইমেইল:</b> ${esc(regDraft.instContactEmail || regDraft.ownerEmail || 'এখনো যুক্ত হয়নি')}${regDraft.instWebsite ? ` · <span class="obInlineRow" style="display:inline-flex">${regIcon('globe', 12)}<span>${esc(regDraft.instWebsite)}</span></span>` : ''}</span></div>
+          <div class="obMetaRow">${regIcon('phone', 14, 'obMetaIcon')}<span><b>প্রতিষ্ঠানের ফোন:</b> ${esc((regDraft.instContactPhone || regDraft.ownerPhone) ? toBnDigits(regDraft.instContactPhone || regDraft.ownerPhone) : 'এখনো যুক্ত হয়নি')}${regDraft.instContactAltPhone ? ` · বিকল্প: ${esc(toBnDigits(regDraft.instContactAltPhone))}` : ''}${regDraft.instWhatsapp ? ` · WhatsApp: ${esc(toBnDigits(regDraft.instWhatsapp))}` : ''}</span></div>
+          <div class="obMetaRow">${regIcon('mail', 14, 'obMetaIcon')}<span><b>প্রতিষ্ঠানের ইমেইল:</b> ${esc(regDraft.instContactEmail || regDraft.ownerEmail || 'এখনো যুক্ত হয়নি')}</span></div>
+          ${getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).length ? `<div class="obMetaRow">${regIcon('globe', 14, 'obMetaIcon')}<span><b>ওয়েবসাইট লিংকসমূহ:</b> ${esc(getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).join(' · '))}</span></div>` : ''}
+          ${(regDraft.instFacebook || '').trim() ? `<div class="obMetaRow">${regIcon('facebook', 14, 'obMetaIcon')}<span><b>ফেসবুক পেজ:</b> ${esc(regDraft.instFacebook.trim())}</span></div>` : ''}
           <div class="obMetaRow">${regIcon('id-card', 14, 'obMetaIcon')}<span><b>মালিক / প্রতিনিধি:</b> ${esc(regDraft.ownerFullName || 'এখনো পূরণ হয়নি')}${regDraft.ownerDesignation ? ` (${esc(regDraft.ownerDesignation)})` : ''}</span></div>
           <div class="obMetaRow">${regIcon('award', 14, 'obMetaIcon')}<span><b>জমাকৃত সনদপত্র:</b> ${certs.length ? certs.map(c => esc(c.type === 'Custom' ? (c.customName || c.type) : c.type) + (c.number ? ` (${esc(c.number)})` : '')).join(', ') : 'এখনো সংযুক্ত হয়নি'}</span></div>
         </div>
@@ -17022,7 +19165,7 @@ function openOnboardingFullPreviewModal() {
 
     <footer>
       <button type="button" class="button ghost" onclick="closeModal()">সম্পাদনায় ফিরুন</button>
-      <button type="button" class="button" onclick="closeModal();setInstitutionTab(5)">চূড়ান্ত ধাপে যান →</button>
+      <button type="button" class="button" onclick="closeModal();setInstitutionTab(7)">সারসংক্ষেপ ও চূড়ান্ত ধাপে যান →</button>
     </footer>
   `);
 }
@@ -17039,6 +19182,11 @@ function renderLivePreviewCardHTML() {
     const emailDisplay = (regDraft.instContactEmail || regDraft.ownerEmail || '').trim();
     const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
     const hasNid = Boolean((regDraft.ownerNidNumber || '').trim());
+    const liveSites = getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean);
+    const liveSocialParts = [];
+    if (liveSites.length) liveSocialParts.push(liveSites.length > 1 ? `${liveSites[0]} (+${toBnDigits(liveSites.length - 1)})` : liveSites[0]);
+    if ((regDraft.instWhatsapp || '').trim()) liveSocialParts.push(`WhatsApp: ${toBnDigits(regDraft.instWhatsapp.trim())}`);
+    if ((regDraft.instFacebook || '').trim()) liveSocialParts.push('Facebook ✓');
 
     return `
       <div class="obPreviewBox">
@@ -17048,7 +19196,7 @@ function renderLivePreviewCardHTML() {
         </div>
 
         <div class="obPreviewInner">
-          <div class="obPreviewBanner theme-emerald"></div>
+          <div class="obPreviewBanner theme-emerald" ${regDraft.instBannerUrl ? `style="background-image:url('${esc(regDraft.instBannerUrl)}');background-size:cover;background-position:center"` : ''}></div>
           <div class="obPreviewBody">
             <div class="obPreviewAvatarRow">
               <div class="obPreviewAvatar">
@@ -17059,13 +19207,14 @@ function renderLivePreviewCardHTML() {
 
             <div id="obLivePrevName" class="obPreviewName">${esc(name)}</div>
             <div id="obLivePrevTagline" class="obPreviewSub">${esc(tagline)}</div>
-            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc(regDraft.instSubCategoryLabel || instTypeBn)}${regDraft.instGovernanceType ? ` · ${esc(regDraft.instGovernanceType)}` : ''}</div>
+            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType, regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
             <div id="obLivePrevSummary" class="obPreviewSummaryTag">${esc(getOnboardingLiveSummaryText())}</div>
 
             <div class="obPreviewMetaList">
               <div class="obMetaRow">${regIcon('map-pin', 13, 'obMetaIcon')}<span id="obLivePrevLoc">${esc(addrParts.length ? addrParts.join(', ') : 'বাংলাদেশ')}</span></div>
               <div class="obMetaRow">${regIcon('phone', 13, 'obMetaIcon')}<span id="obLivePrevPhone">${esc(phoneDisplay ? toBnDigits(phoneDisplay) : 'ফোন নম্বর এখনো যুক্ত হয়নি')}</span></div>
               <div class="obMetaRow">${regIcon('mail', 13, 'obMetaIcon')}<span id="obLivePrevEmail">${esc(emailDisplay || 'ইমেইল এখনো যুক্ত হয়নি')}</span></div>
+              <div class="obMetaRow" style="${liveSocialParts.length ? '' : 'display:none'}">${regIcon('globe', 13, 'obMetaIcon')}<span id="obLivePrevWeb">${esc(liveSocialParts.join(' · '))}</span></div>
               <div class="obMetaRow">${regIcon('award', 13, 'obMetaIcon')}<span id="obLivePrevCerts">সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'অপেক্ষমাণ'}</span></div>
             </div>
           </div>
@@ -17490,7 +19639,8 @@ function renderInstitutionSetupPage() {
               </div>
               <div class="welInstTitleBlock">
                 <div class="welInstBadges">
-                  <span class="welTypePill">${esc(bnType(createdInst.type))}${createdInst.institutionCategory ? ' · ' + esc(createdInst.institutionCategory) : ''}</span>
+                  <span class="welTypePill">${esc(createdInst.institutionSubCategory || bnType(createdInst.type))}${createdInst.institutionCategory ? ' · ' + esc(createdInst.institutionCategory) : ''}</span>
+                  ${createdInst.genderType ? `<span class="welMetaPill">${esc(createdInst.genderType)}</span>` : ''}
                   <span class="unverifiedBadge">${regIcon('clock', 12)}<span>${esc(bnStatus(createdInst.approvalStatus || 'Pending / Unverified'))}</span></span>
                   ${createdInst.established ? `<span class="welMetaPill">স্থাপিত: ${toBnDigits(createdInst.established)}</span>` : ''}
                 </div>
@@ -17530,7 +19680,7 @@ function renderInstitutionSetupPage() {
                   <span class="welActionIcon">${regIcon('plus-circle', 19)}</span>
                   <div>
                     <strong>আরেকটি প্রতিষ্ঠান নিবন্ধন করুন</strong>
-                    <small>৫টি প্রতিষ্ঠানের ধরন নির্বাচন স্ক্রিনে ফিরে যান</small>
+                    <small>৬টি মূল ক্যাটাগরি নির্বাচন স্ক্রিনে ফিরে যান</small>
                   </div>
                   <span class="welActionArrow">→</span>
                 </button>
@@ -17569,27 +19719,31 @@ function renderInstitutionSetupPage() {
         </div>
       </div>
     `;
+    if (typeof localizeDomForCurrentLanguage === 'function') localizeDomForCurrentLanguage(root);
     return;
   }
 
-  // Entry Screen: 5 Selectable Institution Type Blocks
+  // Entry Screen: 6 Selectable Institution Category Blocks
   if (!regDraft.onboardingPath || (regDraft.onboardingPath === 'institution' && !regDraft.instTypePicked)) {
     root.innerHTML = renderRoleChooser();
+    if (typeof localizeDomForCurrentLanguage === 'function') localizeDomForCurrentLanguage(root);
     return;
   }
 
-  // Standard 3-Column Workspace: Left-Side Tab Navigation + Main Step Form + Right Guide Video & Live Preview
+  // Standard 3-Column Workspace (expands to spacious 2-column full review on Step 7)
   renderOnboardingTopBar('workspace');
   if (regDraft.onboardingPath === 'institution') {
+    const isReviewStep = Number(regDraft.instActiveTab) === 7;
     root.innerHTML = `
-      <div class="obTabWorkspace">
+      <div class="obTabWorkspace ${isReviewStep ? 'isReviewFull' : ''}">
         ${renderInstitutionTabSidebar()}
         <section class="obTabMainPanel" role="tabpanel">
           ${renderInstitutionOnboardingCenter()}
         </section>
-        ${renderOnboardingRightRail()}
+        ${isReviewStep ? '' : renderOnboardingRightRail()}
       </div>
     `;
+    if (typeof localizeDomForCurrentLanguage === 'function') localizeDomForCurrentLanguage(root);
     return;
   }
 
@@ -17603,6 +19757,7 @@ function renderInstitutionSetupPage() {
       ${renderOnboardingRightRail()}
     </div>
   `;
+  if (typeof localizeDomForCurrentLanguage === 'function') localizeDomForCurrentLanguage(root);
 }
 
 function isDedicatedMultiPageDocument() {
@@ -18032,12 +20187,20 @@ openCreateInstitutionFlow = function (preselectedType) {
     regDraft.onboardingPath = 'institution';
     regDraft.instTypePicked = true;
     regDraft.onboardingActiveMainGroup = '';
+    regDraft.onboardingActiveSubGroup = '';
+    regDraft.onboardingSelectedSubId = '';
+    regDraft.onboardingUniSector = '';
+    regDraft.onboardingUniSelectedSubId = '';
     regDraft.onboardingOthersOpen = false;
     regDraft.instActiveTab = 1;
   } else {
     regDraft.onboardingPath = '';
     regDraft.instTypePicked = false;
     regDraft.onboardingActiveMainGroup = '';
+    regDraft.onboardingActiveSubGroup = '';
+    regDraft.onboardingSelectedSubId = '';
+    regDraft.onboardingUniSector = '';
+    regDraft.onboardingUniSelectedSubId = '';
     regDraft.onboardingOthersOpen = false;
   }
 

@@ -12192,6 +12192,8 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 
 .obPreviewBanner {
   height: 68px;
+  position: relative;
+  z-index: 1;
   background-size: cover;
   background-position: center;
 }
@@ -12204,6 +12206,7 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 .obPreviewBody {
   padding: 0 14px 14px;
   position: relative;
+  z-index: 2;
 }
 
 .obPreviewAvatarRow {
@@ -12213,6 +12216,8 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   gap: 8px;
   margin-top: -24px;
   margin-bottom: 8px;
+  position: relative;
+  z-index: 3;
 }
 
 .obPreviewAvatar {
@@ -12752,11 +12757,15 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   line-height: 1.5;
 }
 
-/* Radio Card Grid (Step 1 Institution Type) */
+/* Radio Card Grid (Step 1 Institution Type & Student Gender Mode) */
 .obRadioGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.obRadioGrid.cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .obRadioCard {
@@ -13549,12 +13558,20 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   margin-right: auto;
 }
 
-/* 4-Column Main Category Grid & Structured Sub-Category Grids */
+/* Main Category Grids (4-Column legacy & 6-Category 3x2) & Structured Sub-Category Grids */
 .obBlockGrid.obMainCatGrid4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.obBlockGrid.obMainCatGrid6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 18px;
 }
 
 .obSubCatSections {
@@ -13605,8 +13622,230 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   min-height: 196px;
 }
 
+/* Custom Coaching / Training Sub-Category Builder Card */
+.obCustomSubCatCard {
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1.5px dashed #9dd2ba;
+  background: linear-gradient(135deg, #f4fbf7 0%, #ffffff 65%, #eef8f3 100%);
+  box-shadow: 0 6px 20px rgba(8, 77, 60, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.obCustomSubCatTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.obCustomSubCatTop h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0e3a2f;
+}
+
+.obCustomSubCatTop p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #557067;
+  line-height: 1.55;
+}
+
+.obCustomSubCatInputRow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.obCustomSubCatInput {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  font-size: 13.5px;
+  background: #ffffff;
+  border: 1.5px solid #c3dfd1;
+}
+
+.obCustomSubCatInput:focus {
+  border-color: #087b5b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 91, 0.12);
+}
+
+.obCustomSubCatBtn {
+  height: 46px;
+  padding: 0 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.obCustomFlowModeRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.obCustomFlowModeLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3f5d53;
+}
+
+.obBlockCard.isCustomSubCard {
+  border-color: #8fd1b5;
+  background: linear-gradient(180deg, #f6fcf9 0%, #ffffff 100%);
+}
+
+.obCustomCardDel {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.obCustomCardDel:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+@media (max-width: 680px) {
+  .obCustomSubCatInputRow {
+    flex-direction: column;
+  }
+  .obCustomSubCatBtn {
+    width: 100%;
+  }
+}
+
+/* Contact Step: WhatsApp, Facebook & Repeatable Multiple Websites */
+.obLabelActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.obLabelActionRow label {
+  margin-bottom: 0 !important;
+}
+
+.obMiniFillBtn {
+  border: 0;
+  background: transparent;
+  color: #087b5b;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.obMiniFillBtn:hover {
+  text-decoration: underline;
+  transform: none;
+}
+
+.obWaIcon {
+  color: #16a34a;
+}
+
+.obSocialInputWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d5e4dc;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.obSocialInputWrap:focus-within {
+  border-color: #087b5b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 91, 0.1);
+}
+
+.obSocialPrefix {
+  width: 42px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #f4faf7;
+  border-right: 1px solid #e3efe8;
+  color: #087b5b;
+  flex-shrink: 0;
+}
+
+.obSocialPrefix.isFb {
+  color: #1877f2;
+  background: #f0f6ff;
+  border-right-color: #dce9fc;
+}
+
+.obSocialInputWrap input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 13px;
+  font-size: 13.5px;
+  color: #142c26;
+  background: transparent;
+}
+
+.obWebsiteStack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.obWebsiteRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.obAddWebsiteBtn {
+  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px dashed #9dd5bc;
+  background: #f4fbf7;
+  color: #076c50;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.obAddWebsiteBtn:hover {
+  border-style: solid;
+  border-color: #087b5b;
+  background: #e7f6ee;
+  transform: none;
+}
+
 @media (max-width: 1040px) {
-  .obBlockGrid.obMainCatGrid4 {
+  .obBlockGrid.obMainCatGrid4,
+  .obBlockGrid.obMainCatGrid6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .obBlockGrid.obSubGridAuto,
@@ -13617,8 +13856,10 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 
 @media (max-width: 640px) {
   .obBlockGrid.obMainCatGrid4,
+  .obBlockGrid.obMainCatGrid6,
   .obBlockGrid.obSubGridAuto,
-  .obBlockGrid.obSubGrid3 {
+  .obBlockGrid.obSubGrid3,
+  .obRadioGrid.cols3 {
     grid-template-columns: 1fr;
   }
 }
@@ -14588,4 +14829,837 @@ html[lang="en"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ==================== DEDICATED STEP 6: FULL REVIEW & SUMMARY PAGE ==================== */
+
+.obTabWorkspace.isReviewFull {
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+
+.obReviewHeroCard {
+  background: #ffffff;
+  border: 1px solid #d9eae2;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(8, 56, 44, 0.07);
+  margin-bottom: 20px;
+}
+
+.obReviewHeroBanner {
+  height: 114px;
+  background:
+    radial-gradient(circle at 86% 24%, rgba(255, 255, 255, 0.16) 0%, transparent 46%),
+    linear-gradient(125deg, #065f46 0%, #087b5b 52%, #14a077 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.obReviewHeroBody {
+  padding: 0 26px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.obReviewHeroTopRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: -44px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 3;
+}
+
+.obReviewHeroLogo {
+  width: 86px;
+  height: 86px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(8, 56, 44, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #087b5b;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.obReviewHeroLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obReviewHeroHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 50px;
+}
+
+.obReviewHeroCard .obSelChangeBtn,
+.obReviewSectionCard .obSelChangeBtn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #edf8f2;
+  border: 1px solid #c9e7d7;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.obReviewHeroCard .obSelChangeBtn:hover,
+.obReviewSectionCard .obSelChangeBtn:hover {
+  background: #dcf2e7;
+  border-color: #9fd8bc;
+  text-decoration: none;
+}
+
+.obReviewHeroName {
+  margin: 0 0 4px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #0e2a23;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.obReviewHeroTagline {
+  margin: 0 0 15px;
+  font-size: 13.5px;
+  color: #547067;
+  line-height: 1.5;
+}
+
+.obReviewHeroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obReviewHeroPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f3f9f6;
+  border: 1px solid #d7e9e0;
+  color: #1c3d34;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.obReviewHeroPill.primary {
+  background: #e6f7ee;
+  border-color: #b7e3ce;
+  color: #065f46;
+}
+
+.obFullReviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.obReviewSectionCard {
+  margin-bottom: 0 !important;
+  padding: 20px 22px;
+  border-radius: 16px;
+}
+
+.obReviewSectionCard .obReviewBlockHead {
+  margin-bottom: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e6f2ec;
+}
+
+.obReviewSectionCard .obReviewBlockHead strong {
+  font-size: 13.8px;
+}
+
+.obReviewSectionCard > .obReviewRow {
+  padding: 7.5px 0;
+  font-size: 12.6px;
+  border-bottom: 1px solid #f0f6f3;
+  align-items: baseline;
+}
+
+.obReviewSectionCard > .obReviewRow:last-of-type {
+  border-bottom: 0;
+}
+
+.obReviewSectionCard.isFullSpan {
+  grid-column: 1 / -1;
+}
+
+.obReviewKVGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.obReviewKVGrid .obReviewRow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f7fbf9;
+  border: 1px solid #e3efe9;
+}
+
+.obReviewKVGrid .obReviewRow b {
+  text-align: left;
+  font-size: 12.8px;
+}
+
+.obReviewSubBlock {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #ddece4;
+}
+
+.obReviewSubLabel {
+  display: block;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #4a685e;
+  margin-bottom: 7px;
+}
+
+.obReviewChipWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.obReviewChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2faf6;
+  border: 1px solid #d0e9dc;
+  color: #124336;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.obReviewChip.isFacility {
+  background: #ebf8f1;
+  border-color: #bce3cf;
+  color: #065f46;
+}
+
+.obReviewAcadStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.obReviewAcadItem {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #f8fcfa;
+  border: 1px solid #e1eee7;
+}
+
+.obReviewAcadItem strong {
+  display: block;
+  font-size: 13px;
+  color: #0b4f3d;
+  margin-bottom: 7px;
+}
+
+.obReviewAcadSub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.obReviewCertList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.obReviewCertItem {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fcfa;
+  border: 1px solid #e1eee7;
+}
+
+.obReviewCertTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #102622;
+}
+
+.obReviewCertNum {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e9f6ef;
+  color: #065f46;
+}
+
+.obReviewCertFile {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 11.8px;
+  color: #4f6b62;
+}
+
+.obReviewEmptyText {
+  margin: 0;
+  font-size: 12.2px;
+  color: #6b837b;
+}
+
+@media (max-width: 900px) {
+  .obTabWorkspace.isReviewFull {
+    grid-template-columns: 1fr;
+  }
+  .obFullReviewGrid,
+  .obReviewKVGrid {
+    grid-template-columns: 1fr;
+  }
+  .obReviewHeroHeadActions {
+    padding-top: 0;
+  }
+}
+
+/* ==================== UNIVERSITY 2-CARD SECTOR CHOOSER & DROPDOWN ==================== */
+
+.obBlockGrid.obUniSectorGrid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 22px;
+}
+
+.obBlockGrid.obSectorGrid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1060px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 20px;
+}
+
+.obCustomSubCatCard.obCustomSubCatCentered {
+  max-width: 780px;
+  margin: 22px auto 0;
+}
+
+.obUniSectorCard {
+  min-height: 220px;
+}
+
+.obUniDropStageCard {
+  max-width: 740px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1.5px solid #d7e8df;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 28px rgba(8, 56, 44, 0.06);
+}
+
+.obUniDropStageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.obUniDropTrigger {
+  min-height: 52px;
+  padding: 9px 14px;
+}
+
+.obUniTriggerSelected {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obUniTriggerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e7f7ef;
+  color: #087b5b;
+  flex-shrink: 0;
+}
+
+.obUniTriggerLabel {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0e2a23;
+}
+
+.obMultiDropList.obUniDropList {
+  max-height: 330px;
+  padding: 8px;
+  gap: 6px;
+}
+
+.obUniDropOption {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.obUniDropOption:hover {
+  background: #f3faf6;
+  border-color: #d6ebe0;
+  transform: none;
+}
+
+.obUniDropOption.selected {
+  background: #e8f7f0;
+  border-color: #087b5b;
+}
+
+.obUniDropOptIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #edf7f2;
+  color: #087b5b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.obUniDropOption.selected .obUniDropOptIcon {
+  background: #087b5b;
+  color: #ffffff;
+}
+
+.obUniDropOptBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.obUniDropOptTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obUniDropOptTop strong {
+  font-size: 13.4px;
+  font-weight: 800;
+  color: #102622;
+}
+
+.obUniDropOptBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef6f2;
+  color: #07634a;
+}
+
+.obUniDropOptBody small {
+  font-size: 12px;
+  color: #5b746c;
+  line-height: 1.45;
+}
+
+.obUniDropOptCheck {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #087b5b;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.obUniSelectedPreview {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f3faf6;
+  border: 1px solid #cce7d9;
+}
+
+.obUniSelectedPreviewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #0c352a;
+}
+
+.obUniSelectedPreview p {
+  margin: 0;
+  font-size: 12.2px;
+  color: #4f6b62;
+  line-height: 1.5;
+}
+
+.obUniDropActionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e6f0eb;
+}
+
+.obUniDropActionBar .obBtnNext.isPendingPick {
+  opacity: 0.72;
+}
+
+.obStreamCustomAddBox {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: #f7fcf9;
+  border: 1.5px dashed #b9decb;
+}
+
+.obStreamCustomAddHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12.8px;
+  color: #103229;
+}
+
+.obStreamCustomAddRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.obStreamCustomAddRow .obInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.obStreamCustomAddRow .obAddNewBtn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ==================== STEP 1 PROFILE-STYLE BANNER + LEFT LOGO + BASIC INFO CARD ==================== */
+
+.obCard.obBasicProfileCard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.obBasicBannerArea {
+  position: relative;
+  height: 158px;
+  background: linear-gradient(125deg, #0b5d47 0%, #0d7c5d 52%, #19a67d 100%);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.obBasicBannerArea.hasImage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 30, 24, 0.16) 0%, rgba(8, 30, 24, 0.36) 100%);
+  pointer-events: none;
+}
+
+.obBasicBannerHint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.obBasicBannerActions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.obBasicBannerBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  margin: 0 !important;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #0b4f3d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(6, 40, 31, 0.18);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.obBasicBannerBtn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.obBasicBannerClearBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(18, 28, 25, 0.65);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.obBasicBannerClearBtn:hover {
+  background: #d92d20;
+  border-color: #d92d20;
+}
+
+.obBasicProfileBody {
+  padding: 0 24px 24px;
+}
+
+.obBasicLogoRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: -46px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 3;
+}
+
+.obBasicLogoBoxWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.obBasicLogoBox {
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(8, 56, 44, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #087b5b;
+  overflow: hidden;
+}
+
+.obBasicLogoBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obBasicLogoUploadBtn {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #087b5b;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 !important;
+  box-shadow: 0 3px 10px rgba(8, 56, 44, 0.25);
+}
+
+.obBasicLogoUploadBtn:hover {
+  background: #066349;
+}
+
+.obBasicLogoMeta {
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.obBasicLogoBtnRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.obBasicLogoTextBtn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  margin: 0 !important;
+  border-radius: 9px;
+  background: #ebf8f1;
+  border: 1px solid #bfe4d1;
+  color: #075f47;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.obBasicLogoTextBtn:hover {
+  background: #dcf3e7;
+}
+
+.obBasicLogoMeta small {
+  font-size: 11.3px;
+  color: #627b73;
+}
+
+.obBasicNameField {
+  margin-bottom: 16px;
+}
+
+.obBasicNameInput {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 12px 14px !important;
+}
+
+.obTextarea {
+  resize: vertical;
+  min-height: 86px;
+  line-height: 1.55;
+  font-family: inherit;
+}
+
+.obReviewHeroBanner.hasImage {
+  background-size: cover;
+  background-position: center;
+}
+
+.obReviewDescText {
+  margin: 0;
+  font-size: 12.5px;
+  color: #27433b;
+  line-height: 1.58;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #f6fbf8;
+  border: 1px solid #e1eee7;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .obBasicBannerArea {
+    height: 132px;
+  }
+  .obBasicProfileBody {
+    padding: 0 16px 18px;
+  }
+  .obBasicLogoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: -42px;
+  }
+  .obBasicLogoBox {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 960px) {
+  .obBlockGrid.obSectorGrid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .obBlockGrid.obUniSectorGrid2,
+  .obBlockGrid.obSectorGrid3 {
+    grid-template-columns: 1fr;
+  }
+  .obUniDropStageCard {
+    padding: 18px 16px;
+  }
+  .obStreamCustomAddRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .obUniDropActionBar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
 }
