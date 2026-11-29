@@ -16329,6 +16329,69 @@ function updateUniDeptDegreeCount(deptKey, degreeName, val) {
 
 // ==================== STEP 2 HANDLERS (SCHOOL & KINDERGARTEN) ====================
 
+const ONBOARDING_SCHOOL_SHIFTS = [
+  'প্রভাতী (সকাল)',
+  'দিবা (দুপুর)',
+  'একক শিফট (পূর্ণ দিবস)'
+];
+
+const ONBOARDING_SCHOOL_SECTIONS = [
+  '১টি শাখা (A)',
+  '২টি শাখা (A, B)',
+  '৩টি শাখা (A, B, C)',
+  '৪টি শাখা (A, B, C, D)',
+  '৫+ শাখা'
+];
+
+function ensureSchoolClassConfig(cls) {
+  if (!regDraft.schoolClassConfigs || typeof regDraft.schoolClassConfigs !== 'object') {
+    regDraft.schoolClassConfigs = {};
+  }
+  if (!regDraft.schoolClassConfigs[cls]) {
+    // Default smart suggestion: lower grades morning, upper grades day
+    const isMorningSuggested = ['প্লে-গ্রুপ', 'নার্সারি', 'কেজি', 'কেজি-১', 'কেজি-২', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', 'ইবতেদায়ী ১ম', 'ইবতেদায়ী ২য়', 'ইবতেদায়ী ৩য়'].includes(cls);
+    regDraft.schoolClassConfigs[cls] = {
+      shift: isMorningSuggested ? 'প্রভাতী (সকাল)' : 'দিবা (দুপুর)',
+      sections: '১টি শাখা (A)'
+    };
+  }
+  return regDraft.schoolClassConfigs[cls];
+}
+
+function updateSchoolClassShift(cls, shiftVal) {
+  const item = ensureSchoolClassConfig(cls);
+  item.shift = shiftVal;
+  saveOnboardingDraft();
+}
+
+function updateSchoolClassSections(cls, secVal) {
+  const item = ensureSchoolClassConfig(cls);
+  item.sections = secVal;
+  saveOnboardingDraft();
+}
+
+function applySchoolBulkShift(shiftVal) {
+  const cfg = getOnboardingConfig(regDraft.instType);
+  const classList = cfg.classList || [];
+  const fromIdx = Math.max(0, classList.indexOf(regDraft.classRangeFrom));
+  const toIdx = Math.max(fromIdx, classList.indexOf(regDraft.classRangeTo));
+  const coveredClasses = classList.slice(fromIdx, toIdx + 1);
+
+  if (!regDraft.schoolClassConfigs || typeof regDraft.schoolClassConfigs !== 'object') {
+    regDraft.schoolClassConfigs = {};
+  }
+  coveredClasses.forEach(cls => {
+    if (!regDraft.schoolClassConfigs[cls]) {
+      regDraft.schoolClassConfigs[cls] = { shift: shiftVal, sections: '১টি শাখা (A)' };
+    } else {
+      regDraft.schoolClassConfigs[cls].shift = shiftVal;
+    }
+  });
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify(`সকল অন্তর্ভুক্ত শ্রেণির শিফট "${shiftVal}" হিসেবে নির্ধারণ করা হয়েছে।`);
+}
+
 function updateSchoolClassRange(which, val) {
   const cfg = getOnboardingConfig(regDraft.instType);
   const list = cfg.classList || [];
@@ -17511,9 +17574,7 @@ function renderInstStep1BasicInfo() {
   return `
     <div class="obStepHeader">
       <div class="obStepEyebrow">ধাপ ২ · মৌলিক তথ্য · ${esc(instTypeBn)}</div>
-      <p class="obStepSubtitle">${isUniversity
-        ? 'আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং শিক্ষার্থী / ক্যাম্পাস ধরন যুক্ত করুন।'
-        : 'আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং পরিচালনা ও শিক্ষার্থী ধরন যুক্ত করুন।'}</p>
+      <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং শিক্ষার্থী / ক্যাম্পাস ধরন যুক্ত করুন।</p>
     </div>
 
     <div class="obCard obBasicProfileCard">
@@ -17594,30 +17655,12 @@ function renderInstStep1BasicInfo() {
             oninput="syncInstBasicField('instDescription', this.value)">${esc(regDraft.instDescription || '')}</textarea>
         </div>
 
-        ${isUniversity ? `
-          <div class="obField" style="margin-bottom:0">
-            <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন <span class="obOpt">বালক / বালিকা / সহশিক্ষা</span></label>
-            <select id="obInstGenderSelect" class="obSelect" onchange="selectInstGenderType(this.value)">
-              ${ONBOARDING_GENDER_TYPES.map(gOpt => `<option value="${esc(gOpt)}" ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'selected' : ''}>${esc(gOpt)}</option>`).join('')}
-            </select>
-          </div>
-        ` : `
-          <div class="obFormGrid2" style="margin-bottom:0">
-            <div class="obField" style="margin-bottom:0">
-              <label for="obInstGovernanceSelect">${esc(cfg.governanceLabel)} <span class="obReq">*</span></label>
-              <select id="obInstGovernanceSelect" class="obSelect" onchange="selectInstGovernanceType(this.value)">
-                ${cfg.institutionTypes.map(typeOpt => `<option value="${esc(typeOpt)}" ${regDraft.instGovernanceType === typeOpt ? 'selected' : ''}>${esc(typeOpt)}</option>`).join('')}
-              </select>
-            </div>
-
-            <div class="obField" style="margin-bottom:0">
-              <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন <span class="obOpt">বালক / বালিকা / সহশিক্ষা</span></label>
-              <select id="obInstGenderSelect" class="obSelect" onchange="selectInstGenderType(this.value)">
-                ${ONBOARDING_GENDER_TYPES.map(gOpt => `<option value="${esc(gOpt)}" ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'selected' : ''}>${esc(gOpt)}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-        `}
+        <div class="obField" style="margin-bottom:0">
+          <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন <span class="obOpt">বালক / বালিকা / সহশিক্ষা</span></label>
+          <select id="obInstGenderSelect" class="obSelect" onchange="selectInstGenderType(this.value)">
+            ${ONBOARDING_GENDER_TYPES.map(gOpt => `<option value="${esc(gOpt)}" ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'selected' : ''}>${esc(gOpt)}</option>`).join('')}
+          </select>
+        </div>
       </div>
     </div>
 
@@ -17981,9 +18024,45 @@ function renderSchoolKindergartenAcademicStep() {
       </div>
 
       <div class="obClassRangePreview">
-        <span class="obRangeLabel">অন্তর্ভুক্ত শ্রেণিসমূহ:</span>
-        <div class="obRangePills">
-          ${coveredClasses.map(c => `<span class="obSelChip">${esc(c)}</span>`).join('')}
+        <div class="obClassRangeHeadRow">
+          <div>
+            <span class="obRangeLabel" style="margin-bottom:2px">শ্রেণিভিত্তিক শিফট ও শাখা বিন্যাস:</span>
+            <small class="muted" style="font-size:11.5px">প্রয়োজনে প্রতিটি শ্রেণির জন্য শিফট (সকাল/দুপুর) ও শাখার সংখ্যা নির্ধারণ করুন</small>
+          </div>
+          <div class="obBulkShiftButtons">
+            <span style="font-size:11px;color:#557065;font-weight:600">সব শ্রেণি একসাথে:</span>
+            <button type="button" class="obMiniQuickBtn" onclick="applySchoolBulkShift('প্রভাতী (সকাল)')">সব প্রভাতী</button>
+            <button type="button" class="obMiniQuickBtn" onclick="applySchoolBulkShift('দিবা (দুপুর)')">সব দিবা</button>
+            <button type="button" class="obMiniQuickBtn" onclick="applySchoolBulkShift('একক শিফট (পূর্ণ দিবস)')">একক শিফট</button>
+          </div>
+        </div>
+
+        <div class="obClassShiftGrid">
+          ${coveredClasses.map(cls => {
+            const conf = ensureSchoolClassConfig(cls);
+            return `
+              <div class="obClassShiftCard">
+                <div class="obClassShiftBadge">
+                  <span class="obClassShiftDot"></span>
+                  <strong>${esc(cls)}</strong>
+                </div>
+                <div class="obClassShiftFields">
+                  <div class="obClassShiftInputWrap">
+                    <label>শিফট</label>
+                    <select class="obSelect obSelectSm" onchange="updateSchoolClassShift('${esc(cls)}', this.value)">
+                      ${ONBOARDING_SCHOOL_SHIFTS.map(s => `<option value="${esc(s)}" ${conf.shift === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="obClassShiftInputWrap">
+                    <label>শাখা (সেকশন)</label>
+                    <select class="obSelect obSelectSm" onchange="updateSchoolClassSections('${esc(cls)}', this.value)">
+                      ${ONBOARDING_SCHOOL_SECTIONS.map(sec => `<option value="${esc(sec)}" ${conf.sections === sec ? 'selected' : ''}>${esc(sec)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
 
