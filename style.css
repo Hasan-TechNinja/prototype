@@ -10157,6 +10157,36 @@ body.hide-left-sidebar .main > :not(.top):not(.bdLeftSidebar):not(.mobPublicNav)
   color: #547166;
 }
 
+.welHeroBannerInstitution {
+  padding: clamp(20px, 5vw, 38px);
+  gap: 20px;
+  align-items: flex-start;
+  background: radial-gradient(ellipse at top left, #d1f5e3, transparent 70%), #f6fcf9;
+}
+
+.welHeroBannerInstitution .welCheckOrb {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+}
+
+.welHeroBannerInstitution .welHeroText {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.welHeroBannerInstitution h2 {
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.18;
+}
+
+.welHeroBannerInstitution .welSubmissionLead {
+  margin: 8px 0 12px;
+  font-size: clamp(16px, 2.6vw, 20px);
+  font-weight: 700;
+  color: #134738;
+}
+
 .welAccountChip {
   display: flex;
   align-items: center;
@@ -13104,6 +13134,23 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   border-radius: 12px;
   padding: 14px 15px;
   box-shadow: 0 2px 8px rgba(8, 56, 44, 0.03);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.obDeptConfigCard.isCollapsed {
+  padding: 11px 14px;
+  background: #fafdfb;
+  border-color: #dcebe3;
+}
+
+.obDeptConfigCard.isCollapsed:hover {
+  border-color: #9ac9b4;
+  background: #f3faf6;
+}
+
+.obDeptConfigCard.isExpanded {
+  border-color: #8cc5ac;
+  box-shadow: 0 4px 14px rgba(8, 123, 91, 0.08);
 }
 
 .obDeptConfigHead {
@@ -13112,6 +13159,91 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.obDeptConfigHead.isAccordionHead {
+  cursor: pointer;
+  align-items: center;
+  user-select: none;
+}
+
+.obDeptConfigCard.isCollapsed .obDeptConfigHead.isAccordionHead {
+  margin-bottom: 0;
+}
+
+.obDeptHeadMain {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.obDeptHeadTitleRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.obDeptCompactSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.obDeptMiniPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e9f6f0;
+  color: #0b5d47;
+  border: 1px solid #cbe6d9;
+}
+
+.obDeptMiniPill.isMuted {
+  background: #f3f6f5;
+  color: #647b73;
+  border-color: #dce5e1;
+}
+
+.obDeptHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.obDeptToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #cce3d8;
+  background: #f4faf7;
+  color: #0b5d47;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.obDeptToggleBtn:hover {
+  background: #e4f4ec;
+  border-color: #087b5b;
+}
+
+.obDeptToggleCaret {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.obDeptConfigBody {
+  padding-top: 2px;
 }
 
 .obDeptTag {
@@ -15996,5 +16128,275 @@ html[lang="en"] {
   .obUniDropActionBar {
     flex-direction: column-reverse;
     align-items: stretch;
+  }
+}
+
+/* ==================== STRUCTURED CAMPUS INFRASTRUCTURE (AREA & TRANSPORT) ==================== */
+.obInfraSubBox {
+  margin-top: 14px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid #dfece5;
+  background: #f8fcfa;
+}
+
+.obInfraSubHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.obInfraSubTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #14322b;
+}
+
+.obInfraSummaryBadge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #bfe3d3;
+  background: #eaf8f1;
+  color: #086b4f;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.obAreaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+  gap: 12px;
+}
+
+.obInputUnitWrap,
+.obInputSuffixWrap {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #d6e4dd;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.obInputUnitWrap:focus-within,
+.obInputSuffixWrap:focus-within {
+  border-color: #087b5b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 91, 0.1);
+}
+
+.obInputUnitWrap input,
+.obInputSuffixWrap input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  background: transparent;
+  font-size: 13.5px;
+  color: #102622;
+  font-family: inherit;
+}
+
+.obUnitSelect {
+  height: 100%;
+  min-width: 96px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid #e1ece6;
+  background: #f3f9f6;
+  color: #153c32;
+  font-size: 12.8px;
+  font-weight: 700;
+  font-family: inherit;
+  outline: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.obInputSuffix {
+  height: 100%;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  border-left: 1px solid #e1ece6;
+  background: #f3f9f6;
+  color: #3a5a50;
+  font-size: 12.2px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.obAreaConversionPill {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px dashed #c2dfd1;
+  color: #2f574b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.obInfraPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obInfraPillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #d5e5dd;
+  background: #ffffff;
+  color: #1c3a32;
+  font-size: 12.6px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+.obInfraPillBtn:hover {
+  border-color: #087b5b;
+  background: #f2fbf6;
+  transform: none;
+}
+
+.obInfraPillBtn.active {
+  border-color: #087b5b;
+  background: #e7f7ef;
+  color: #075f46;
+}
+
+.obInfraPillDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid #b8cfc4;
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.obInfraPillBtn.active .obInfraPillDot {
+  border-color: #087b5b;
+  background: #087b5b;
+}
+
+.obRouteAddBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.obRouteAddBar .obInput {
+  height: 39px;
+  font-size: 13px;
+}
+
+.obRouteAddBar .obAddNewBtn.sm {
+  height: 39px;
+  white-space: nowrap;
+}
+
+.obRouteList {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.obRouteItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid #d8e8e0;
+  background: #ffffff;
+}
+
+.obRouteItemMain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.obRouteNumBadge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e7f6ee;
+  color: #086b4f;
+  font-size: 11.2px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.obRouteName {
+  font-size: 13px;
+  font-weight: 700;
+  color: #142f28;
+  word-break: break-word;
+}
+
+.obRouteTimePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f2f7f5;
+  border: 1px solid #ddeae4;
+  color: #3b5b51;
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.obRouteEmptyHint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #5e7a71;
+}
+
+@media (max-width: 720px) {
+  .obAreaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obAreaGrid > .obField:first-child {
+    grid-column: 1 / -1;
+  }
+  .obRouteAddBar {
+    grid-template-columns: 1fr;
+  }
+  .obRouteAddBar .obAddNewBtn.sm {
+    width: 100%;
   }
 }
