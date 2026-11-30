@@ -2039,6 +2039,41 @@ const BN_TO_EN_EXACT = {
   'জমি / সম্পত্তির দলিল': 'Land / Property Deed',
   'সরকারি লাইসেন্স / অনুমোদনপত্র': 'Government License / Approval',
   'শিক্ষা বোর্ড / EIIN অনুমোদন': 'Education Board / EIIN Approval',
+  'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন': 'Education Board Recognition & Teaching Permit / EIIN',
+  'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ': 'Directorate of Primary Education (DPE) Registration',
+  'এমপিও (MPO) ভুক্তি আদেশ / সনদ': 'MPO Enlistment Order / Certificate',
+  'ইংলিশ মিডিয়াম বোর্ড নিবন্ধন / ক্যামব্রিজ-এডএক্সেল অ্যাফিলিয়েশন': 'English Medium Board Registration / CAIE-Edexcel Affiliation',
+  'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট নিবন্ধন': 'Dept. of Social Services (DSS) / NDD Trust Registration',
+  'ম্যানেজিং কমিটি / গভর্নিং বডি অনুমোদনপত্র': 'Managing Committee / Governing Body Approval',
+  'ফায়ার সার্ভিস নিরাপত্তা সনদ': 'Fire Service Safety Certificate',
+  'জমি / ভাড়া চুক্তিপত্র': 'Land Deed / Campus Rental Agreement',
+  'প্রাথমিক শিক্ষা অধিদপ্তর (DPE / MoPME)': 'Directorate of Primary Education (DPE / MoPME)',
+  'ঢাকা শিক্ষা বোর্ড (BISE Dhaka)': 'BISE Dhaka (Dhaka Education Board)',
+  'চট্টগ্রাম শিক্ষা বোর্ড (BISE Chattogram)': 'BISE Chattogram (Chattogram Education Board)',
+  'রাজশাহী শিক্ষা বোর্ড (BISE Rajshahi)': 'BISE Rajshahi (Rajshahi Education Board)',
+  'কুমিল্লা শিক্ষা বোর্ড (BISE Cumilla)': 'BISE Cumilla (Cumilla Education Board)',
+  'যশোর শিক্ষা বোর্ড (BISE Jashore)': 'BISE Jashore (Jashore Education Board)',
+  'বরিশাল শিক্ষা বোর্ড (BISE Barishal)': 'BISE Barishal (Barishal Education Board)',
+  'সিলেট শিক্ষা বোর্ড (BISE Sylhet)': 'BISE Sylhet (Sylhet Education Board)',
+  'দিনাজপুর শিক্ষা বোর্ড (BISE Dinajpur)': 'BISE Dinajpur (Dinajpur Education Board)',
+  'ময়মনসিংহ শিক্ষা বোর্ড (BISE Mymensingh)': 'BISE Mymensingh (Mymensingh Education Board)',
+  'ক্যামব্রিজ / পিয়ারসন এডএক্সেল / আইবি (আন্তর্জাতিক)': 'Cambridge / Pearson Edexcel / IB (International)',
+  'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট': 'Dept. of Social Services (DSS) / NDD Trust',
+  'অন্যান্য / স্থানীয় অনুমোদন': 'Other / Local Authority Approval',
+  'সরকারি পরিচিতি ও শিক্ষা বোর্ড তথ্য': 'Official Identity & Education Board Info',
+  'শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা': 'Education Board / Regulatory Authority',
+  'শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা নির্বাচন করুন': 'Select Education Board / Authority',
+  'EIIN নম্বর (৬ সংখ্যা)': 'EIIN Number (6 Digits)',
+  'DPE / স্কুল কোড বা EIIN': 'DPE / School Code or EIIN',
+  'এমপিও (MPO) কোড': 'MPO Code',
+  'যেমন: 108245 (৬ সংখ্যার EIIN)': 'e.g. 108245 (6-digit EIIN)',
+  'যেমন: DPE-104215 বা EIIN নম্বর': 'e.g. DPE-104215 or EIIN Number',
+  'যেমন: MPO-260412 (যদি এমপিওভুক্ত হয়)': 'e.g. MPO-260412 (if MPO-listed)',
+  'যেমন: EIIN-108245 / DPE-2024-412 / TL-882190': 'e.g. EIIN-108245 / DPE-2024-412 / TL-882190',
+  'প্রাথমিক সনদপত্র · ঐচ্ছিক': 'Primary Certificate · Optional',
+  'অতিরিক্ত সনদপত্র · ঐচ্ছিক': 'Additional Certificate · Optional',
+  'নির্বাচন করুন (ঐচ্ছিক)': 'Select (Optional)',
+  'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন। সনদপত্রের তথ্য ও ফাইল আপলোড ঐচ্ছিক।': 'Add your education board, EIIN/DPE code, and official school certificates. Certificate selection, number, and file upload are optional.',
   'বিটিইবি (BTEB) সনদপত্র': 'BTEB Certificate',
   'অন্যান্য সনদপত্র (নিজে নাম লিখুন)': 'Custom Certificate (Enter Name)',
 
@@ -7148,6 +7183,9 @@ let regDraft = {
   instWebsite: '',
   instWebsites: [''],
   // Step 5: Certifications & Verification (Repeatable)
+  schoolBoard: '',
+  schoolOfficialCode: '',
+  schoolMpoCode: '',
   instCertifications: [
     {
       id: 'CERT-1',
@@ -8389,7 +8427,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: 'প্লে-গ্রুপ',
       defaultRangeTo: '৫ম শ্রেণি',
       defaultGovernance: 'বেসরকারি (প্রাইভেট)',
-      defaultCertType: 'ট্রেড লাইসেন্স'
+      defaultCertType: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ'
     },
     {
       id: 'primary_school',
@@ -8403,7 +8441,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: '১ম শ্রেণি',
       defaultRangeTo: '৫ম শ্রেণি',
       defaultGovernance: 'সরকারি (পাবলিক)',
-      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+      defaultCertType: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ'
     },
     {
       id: 'junior_high_school',
@@ -8417,7 +8455,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: '৬ষ্ঠ শ্রেণি',
       defaultRangeTo: '৮ম শ্রেণি',
       defaultGovernance: 'এমপিওভুক্ত / বেসরকারি',
-      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+      defaultCertType: 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন'
     },
     {
       id: 'high_school',
@@ -8431,7 +8469,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: '৬ষ্ঠ শ্রেণি',
       defaultRangeTo: '১০ম শ্রেণি',
       defaultGovernance: 'এমপিওভুক্ত / বেসরকারি',
-      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+      defaultCertType: 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন'
     },
     {
       id: 'combined_school',
@@ -8445,7 +8483,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: '১ম শ্রেণি',
       defaultRangeTo: '১০ম শ্রেণি',
       defaultGovernance: 'বেসরকারি (প্রাইভেট)',
-      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+      defaultCertType: 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন'
     },
     {
       id: 'school_and_college',
@@ -8459,7 +8497,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeFrom: '১ম শ্রেণি',
       defaultRangeTo: '১২শ শ্রেণি',
       defaultGovernance: 'বেসরকারি (প্রাইভেট)',
-      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+      defaultCertType: 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন'
     },
     {
       id: 'english_medium_school',
@@ -8474,7 +8512,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeTo: '১২শ শ্রেণি',
       defaultGovernance: 'আন্তর্জাতিক / ইংলিশ মিডিয়াম',
       defaultCurriculum: 'ইংলিশ মিডিয়াম (ক্যামব্রিজ / এডএক্সেল / IB)',
-      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+      defaultCertType: 'ইংলিশ মিডিয়াম বোর্ড নিবন্ধন / ক্যামব্রিজ-এডএক্সেল অ্যাফিলিয়েশন'
     },
     {
       id: 'special_inclusive_school',
@@ -8489,7 +8527,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultRangeTo: '১০ম শ্রেণি',
       defaultGovernance: 'বেসরকারি (প্রাইভেট)',
       defaultCurriculum: 'বিশেষ শিক্ষা ও ইনক্লুসিভ পাঠ্যক্রম',
-      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+      defaultCertType: 'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট নিবন্ধন'
     }
   ],
   College: [
@@ -9031,7 +9069,7 @@ const ONBOARDING_FLOW_CONFIG = {
     shortTitlePlaceholder: 'যেমন: এনসিটিবি পাঠ্যক্রমে মানসম্মত প্রাথমিক ও মাধ্যমিক শিক্ষা',
     governanceLabel: 'পরিচালনা / মালিকানার ধরন',
     institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'এমপিওভুক্ত / বেসরকারি', 'আন্তর্জাতিক / ইংলিশ মিডিয়াম'],
-    defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন',
+    defaultCertType: 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন',
     step2TabTitle: 'শ্রেণি ও শিক্ষাবর্ষ',
     step2TabSub: 'শ্রেণি পরিসর ও সেশন শুরু',
     classList: ['প্লে-গ্রুপ', 'নার্সারি', 'কেজি', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি', '৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি', '৯ম শ্রেণি', '১০ম শ্রেণি', '১১শ শ্রেণি', '১২শ শ্রেণি'],
@@ -9047,7 +9085,7 @@ const ONBOARDING_FLOW_CONFIG = {
     shortTitlePlaceholder: 'যেমন: আনন্দঘন প্রাক-প্রাথমিক ও ভিত্তিমূলক শিক্ষা',
     governanceLabel: 'কিন্ডারগার্টেনের ধরন',
     institutionTypes: ['বেসরকারি (প্রাইভেট)', 'সরকারি (পাবলিক)', 'মন্টেসরি / আন্তর্জাতিক'],
-    defaultCertType: 'ট্রেড লাইসেন্স',
+    defaultCertType: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ',
     step2TabTitle: 'শ্রেণি পরিসর ও সেশন',
     step2TabSub: '১ম–৫ম শ্রেণি ও সেশন তথ্য',
     classList: ['প্লে-গ্রুপ', 'নার্সারি', 'কেজি-১', 'কেজি-২', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি'],
@@ -9168,8 +9206,25 @@ const ONBOARDING_FACILITIES_CATALOG = {
     'নামাজের স্থান / মসজিদ',
     'হুইলচেয়ার ও বিশেষ চাহিদা সুবিধা'
   ],
-  School: ['নিরাপদ শিশু খেলার জোন', 'চারুকলা, সংগীত ও সৃজনশীল কক্ষ', 'অভিভাবক ড্রপ-অফ ও পিকআপ জোন'],
-  Kindergarten: ['নিরাপদ শিশু খেলার জোন', 'চারুকলা, সংগীত ও সৃজনশীল কক্ষ', 'ডে-কেয়ার ও বিশ্রাম কক্ষ', 'অভিভাবক ড্রপ-অফ ও পিকআপ জোন'],
+  School: [
+    'খেলার মাঠ (Playground)',
+    'ছাত্র ও ছাত্রীদের পৃথক ওয়াশব্লক',
+    'বিশুদ্ধ খাবার পানির ফিল্টার / ব্যবস্থা',
+    'নিরাপদ শিশু খেলার জোন',
+    'বিজ্ঞান ও আইসিটি ল্যাব',
+    'চারুকলা, সংগীত ও সৃজনশীল কক্ষ',
+    'অভিভাবক ড্রপ-অফ ও পিকআপ জোন',
+    'প্রাথমিক চিকিৎসা কর্নার (First Aid)'
+  ],
+  Kindergarten: [
+    'নিরাপদ শিশু খেলার জোন',
+    'খেলার মাঠ / ইনডোর প্লে জোন',
+    'শিশুবান্ধব ওয়াশব্লক ও হাত ধোয়ার স্থান',
+    'বিশুদ্ধ খাবার পানির ফিল্টার',
+    'চারুকলা, সংগীত ও সৃজনশীল কক্ষ',
+    'ডে-কেয়ার ও বিশ্রাম কক্ষ',
+    'অভিভাবক ড্রপ-অফ ও পিকআপ জোন'
+  ],
   Polytechnic: ['ইঞ্জিনিয়ারিং ওয়ার্কশপ ও মেশিনারি ল্যাব', 'ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট ও প্লেসমেন্ট সেল'],
   College: ['বিতর্ক ও সাংস্কৃতিক ক্লাব কক্ষ', 'ক্যারিয়ার ও বিশ্ববিদ্যালয় ভর্তি পরামর্শ সেল'],
   University: ['উদ্ভাবন ও স্টার্টআপ ইনকিউবেটর', 'ক্যারিয়ার ও জব প্লেসমেন্ট সেল', 'আন্তর্জাতিক শিক্ষার্থী অফিস'],
@@ -9204,8 +9259,21 @@ const ONBOARDING_STUDENT_CLUBS_CATALOG = {
   ],
   University: ['প্রোগ্রামিং ও রোবোটিক্স ক্লাব', 'ব্যবসায় ও উদ্যোক্তা ক্লাব', 'গবেষণা ও ক্যারিয়ার ক্লাব', 'বিএনসিসি ও রোভার স্কাউট'],
   College: ['প্রোগ্রামিং ও আইসিটি ক্লাব', 'বিএনসিসি ও রোভার স্কাউট', 'রেড ক্রিসেন্ট ও স্বেচ্ছাসেবী ক্লাব'],
-  School: ['স্কাউট ও গার্ল গাইড', 'চিত্রাঙ্কন ও আর্ট ক্লাব', 'গণিত ও বিজ্ঞান অলিম্পিয়াড ক্লাব'],
-  Kindergarten: ['চিত্রাঙ্কন ও ক্রাফট ক্লাব', 'গল্প বলা ও আবৃত্তি ক্লাব', 'ছোটদের ক্রীড়া ও ছড়া ক্লাব'],
+  School: [
+    'বাংলাদেশ স্কাউটস ও গার্ল গাইড',
+    'কাব স্কাউট দল (প্রাইমারি)',
+    'রেড ক্রিসেন্ট যুব দল',
+    'বার্ষিক ক্রীড়া ও অ্যাথলেটিক্স',
+    'চিত্রাঙ্কন ও আর্ট ক্লাব',
+    'বিজ্ঞান ও গণিত অলিম্পিয়াড ক্লাব',
+    'সাংস্কৃতিক ও বিতর্ক ক্লাব'
+  ],
+  Kindergarten: [
+    'কাব স্কাউট ও ছড়া ক্লাব',
+    'চিত্রাঙ্কন ও ক্রাফট ক্লাব',
+    'গল্প বলা ও আবৃত্তি ক্লাব',
+    'ছোটদের ক্রীড়া ও ইনডোর গেমস'
+  ],
   Polytechnic: ['প্রোগ্রামিং ও রোবোটিক্স ক্লাব', 'ইঞ্জিনিয়ারিং প্রজেক্ট ক্লাব', 'রোভার স্কাউট'],
   Madrasah: ['কিরাত ও হামদ-নাত সংসদ', 'আরবি ও ইংরেজি ভাষা ক্লাব', 'ইসলামিক সাহিত্য ও কুইজ ক্লাব'],
   Coaching: ['মডেল টেস্ট ও কুইজ ফোরাম', 'সাপ্তাহিক অলিম্পিয়াড ও মেন্টরশিপ ক্লাব'],
@@ -9226,6 +9294,75 @@ const ONBOARDING_CERT_TYPES = [
   'সরকারি লাইসেন্স / অনুমোদনপত্র',
   'Custom'
 ];
+
+const ONBOARDING_SCHOOL_BOARDS = [
+  'প্রাথমিক শিক্ষা অধিদপ্তর (DPE / MoPME)',
+  'ঢাকা শিক্ষা বোর্ড (BISE Dhaka)',
+  'চট্টগ্রাম শিক্ষা বোর্ড (BISE Chattogram)',
+  'রাজশাহী শিক্ষা বোর্ড (BISE Rajshahi)',
+  'কুমিল্লা শিক্ষা বোর্ড (BISE Cumilla)',
+  'যশোর শিক্ষা বোর্ড (BISE Jashore)',
+  'বরিশাল শিক্ষা বোর্ড (BISE Barishal)',
+  'সিলেট শিক্ষা বোর্ড (BISE Sylhet)',
+  'দিনাজপুর শিক্ষা বোর্ড (BISE Dinajpur)',
+  'ময়মনসিংহ শিক্ষা বোর্ড (BISE Mymensingh)',
+  'ক্যামব্রিজ / পিয়ারসন এডএক্সেল / আইবি (আন্তর্জাতিক)',
+  'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট',
+  'অন্যান্য / স্থানীয় অনুমোদন'
+];
+
+const ONBOARDING_SCHOOL_CERT_TYPES = [
+  'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন',
+  'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ',
+  'এমপিও (MPO) ভুক্তি আদেশ / সনদ',
+  'ইংলিশ মিডিয়াম বোর্ড নিবন্ধন / ক্যামব্রিজ-এডএক্সেল অ্যাফিলিয়েশন',
+  'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট নিবন্ধন',
+  'ম্যানেজিং কমিটি / গভর্নিং বডি অনুমোদনপত্র',
+  'ট্রেড লাইসেন্স',
+  'ফায়ার সার্ভিস নিরাপত্তা সনদ',
+  'জমি / ভাড়া চুক্তিপত্র',
+  'সরকারি লাইসেন্স / অনুমোদনপত্র',
+  'Custom'
+];
+
+function isSchoolOnboardingType(instType) {
+  const t = normalizeOnboardingBlockType(instType);
+  return t === 'School' || t === 'Kindergarten';
+}
+
+function isSchoolEiinRequired(subId) {
+  return ['high_school', 'junior_high_school', 'school_and_college'].includes(subId || '');
+}
+
+function getCertTypesForInstType(instType) {
+  return isSchoolOnboardingType(instType) ? ONBOARDING_SCHOOL_CERT_TYPES : ONBOARDING_CERT_TYPES;
+}
+
+function getDefaultSchoolBoardForSubCategory(subId, instType) {
+  if (subId === 'primary_school' || subId === 'kindergarten' || normalizeOnboardingBlockType(instType) === 'Kindergarten') {
+    return 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE / MoPME)';
+  }
+  if (subId === 'english_medium_school') {
+    return 'ক্যামব্রিজ / পিয়ারসন এডএক্সেল / আইবি (আন্তর্জাতিক)';
+  }
+  if (subId === 'special_inclusive_school') {
+    return 'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট';
+  }
+  return '';
+}
+
+function getDefaultSchoolCertForSubCategory(subId, instType) {
+  if (subId === 'primary_school' || subId === 'kindergarten' || normalizeOnboardingBlockType(instType) === 'Kindergarten') {
+    return 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) নিবন্ধন সনদ';
+  }
+  if (subId === 'english_medium_school') {
+    return 'ইংলিশ মিডিয়াম বোর্ড নিবন্ধন / ক্যামব্রিজ-এডএক্সেল অ্যাফিলিয়েশন';
+  }
+  if (subId === 'special_inclusive_school') {
+    return 'সমাজসেবা অধিদপ্তর (DSS) / এনডিডি ট্রাস্ট নিবন্ধন';
+  }
+  return 'শিক্ষা বোর্ড পাঠদান ও স্বীকৃতি সনদ / EIIN অনুমোদন';
+}
 
 const ONBOARDING_MONTHS = [
   'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
@@ -9411,8 +9548,24 @@ function ensureRegOnboardingState() {
   if (typeof regDraft.instFacebook !== 'string') regDraft.instFacebook = '';
 
   // Step 4: Certifications
+  if (typeof regDraft.schoolBoard !== 'string') regDraft.schoolBoard = '';
+  if (typeof regDraft.schoolOfficialCode !== 'string') regDraft.schoolOfficialCode = '';
+  if (typeof regDraft.schoolMpoCode !== 'string') regDraft.schoolMpoCode = '';
   if (!Array.isArray(regDraft.instCertifications) || !regDraft.instCertifications.length) {
     regDraft.instCertifications = [createDefaultCertRow(regDraft.instType, 1)];
+  }
+  if (isSchoolOnboardingType(regDraft.instType)) {
+    const allowedSchoolCerts = ONBOARDING_SCHOOL_CERT_TYPES;
+    const defaultSchoolCert = getDefaultSchoolCertForSubCategory(regDraft.instSubCategoryId, regDraft.instType);
+    regDraft.instCertifications.forEach((c, i) => {
+      if (c.type && !allowedSchoolCerts.includes(c.type)) {
+        c.type = i === 0 ? defaultSchoolCert : 'ট্রেড লাইসেন্স';
+      }
+    });
+    if (!regDraft.schoolBoard) {
+      const autoBoard = getDefaultSchoolBoardForSubCategory(regDraft.instSubCategoryId, regDraft.instType);
+      if (autoBoard) regDraft.schoolBoard = autoBoard;
+    }
   }
 
   // Step 5: Owner prefill from logged-in account or Step 1 registration if empty
@@ -10250,6 +10403,15 @@ function completePersonalAccountRegistration(e) {
       return;
     }
 
+    const schoolCertErr = validateSchoolCertStep();
+    if (schoolCertErr) {
+      regDraft.instActiveTab = 5;
+      saveOnboardingDraft();
+      renderInstitutionSetupPage();
+      notify(schoolCertErr.msg);
+      return;
+    }
+
     const ownerName = (regDraft.ownerFullName || '').trim();
     const ownerPhone = (regDraft.ownerPhone || '').trim();
     const ownerEmail = (regDraft.ownerEmail || '').trim();
@@ -10380,8 +10542,11 @@ function completePersonalAccountRegistration(e) {
       coverUrl: regDraft.instBannerUrl || '',
       location: regDraft.district || regDraft.division || 'Dhaka',
       address: fullAddr,
-      eiin: primaryCert?.number || '',
-      board: instType === 'University' ? 'Pending UGC / Admin Verification' : (instType === 'Polytechnic' ? 'Pending BTEB / Admin Verification' : 'Pending Board / Admin Verification'),
+      eiin: (regDraft.schoolOfficialCode || '').trim() || primaryCert?.number || '',
+      mpoCode: (regDraft.schoolMpoCode || '').trim(),
+      board: (isSchoolOnboardingType(instType) && (regDraft.schoolBoard || '').trim())
+        ? regDraft.schoolBoard.trim()
+        : (instType === 'University' ? 'Pending UGC / Admin Verification' : (instType === 'Polytechnic' ? 'Pending BTEB / Admin Verification' : 'Pending Board / Admin Verification')),
       session: sessionLabel,
       admissionStatus: 'Pending Approval',
       phone: (regDraft.instContactPhone || '').trim() || ownerPhone || '',
@@ -15269,6 +15434,9 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.schoolCurriculums = cfg.curriculums ? [cfg.curriculums[0]] : [];
   regDraft.schoolCustomCurriculums = [];
   regDraft.schoolGroups = [];
+  regDraft.schoolBoard = '';
+  regDraft.schoolOfficialCode = '';
+  regDraft.schoolMpoCode = '';
   regDraft.collegeSelectedGroups = [];
   regDraft.collegeCustomGroups = [];
   regDraft.collegeCustomSubgroups = {};
@@ -15571,13 +15739,18 @@ function applySelectedSubCategoryToDraft(mainId, subId) {
   if (cfg.curriculums) {
     regDraft.schoolCurriculums = sub.defaultCurriculum ? [sub.defaultCurriculum] : [cfg.curriculums[0]];
   }
+  if (isSchoolOnboardingType(targetType)) {
+    regDraft.schoolBoard = getDefaultSchoolBoardForSubCategory(sub.id, targetType);
+  }
   if (
     Array.isArray(regDraft.instCertifications) &&
     regDraft.instCertifications.length === 1 &&
     !regDraft.instCertifications[0].number &&
     !regDraft.instCertifications[0].fileName
   ) {
-    regDraft.instCertifications[0].type = sub.defaultCertType || cfg.defaultCertType;
+    regDraft.instCertifications[0].type = isSchoolOnboardingType(targetType)
+      ? getDefaultSchoolCertForSubCategory(sub.id, targetType)
+      : (sub.defaultCertType || cfg.defaultCertType);
   }
 
   const acc = getCurrentAccount();
@@ -15872,13 +16045,16 @@ function syncOnboardingPhoneField(field, raw) {
 
 function proceedFromContactStepToCerts() {
   const ph = (regDraft.instContactPhone || '').trim();
+  const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
   const em = (regDraft.instContactEmail || '').trim();
+
   if (!ph) {
     notify('প্রতিষ্ঠানের অফিশিয়াল ফোন নম্বর লিখুন।');
     $('obInstContactPhone')?.focus();
     return;
   }
-  if (!em) {
+  if (!em && !isSchoolOrKindergarten) {
     notify('প্রতিষ্ঠানের অফিশিয়াল ইমেইল ঠিকানা লিখুন।');
     $('obInstContactEmail')?.focus();
     return;
@@ -16844,13 +17020,35 @@ function removeCampusPhoto(idx) {
 
 function addInstCertificationRow() {
   if (!Array.isArray(regDraft.instCertifications)) regDraft.instCertifications = [];
+  const certOptions = getCertTypesForInstType(regDraft.instType);
   const usedTypes = new Set(regDraft.instCertifications.map(c => c.type));
-  const nextDefault = ONBOARDING_CERT_TYPES.find(t => t !== 'Custom' && !usedTypes.has(t)) || 'ট্রেড লাইসেন্স';
+  const nextDefault = certOptions.find(t => t !== 'Custom' && !usedTypes.has(t)) || 'ট্রেড লাইসেন্স';
   const row = createDefaultCertRow(regDraft.instType, regDraft.instCertifications.length + 1);
   row.type = nextDefault;
   regDraft.instCertifications.push(row);
   saveOnboardingDraft();
   renderInstitutionSetupPage();
+}
+
+function validateSchoolCertStep() {
+  if (!isSchoolOnboardingType(regDraft.instType)) return null;
+  if (!(regDraft.schoolBoard || '').trim()) {
+    return { fieldId: 'obSchoolBoardSelect', msg: 'শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা নির্বাচন করুন।' };
+  }
+  if (isSchoolEiinRequired(regDraft.instSubCategoryId) && !(regDraft.schoolOfficialCode || '').trim()) {
+    return { fieldId: 'obSchoolOfficialCodeInput', msg: 'স্কুলের EIIN নম্বর (৬ সংখ্যা) লিখুন।' };
+  }
+  return null;
+}
+
+function proceedFromCertsStepToOwner() {
+  const err = validateSchoolCertStep();
+  if (err) {
+    notify(err.msg);
+    if (err.fieldId) $(err.fieldId)?.focus();
+    return;
+  }
+  setInstitutionTab(6);
 }
 
 function removeInstCertificationRow(idx) {
@@ -17032,7 +17230,9 @@ function getInstitutionStepCompletionMap() {
   const step4ContactBadge = (regDraft.instContactPhone || '').trim() && (regDraft.instContactEmail || '').trim() ? 'সম্পন্ন' : (step4ContactDone ? 'আংশিক' : '');
 
   const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName);
-  const step5CertDone = filledCerts.length > 0;
+  const step5CertDone = isSchoolOnboardingType(instType)
+    ? !validateSchoolCertStep()
+    : filledCerts.length > 0;
   const step5CertBadge = filledCerts.length ? `${toBnDigits(filledCerts.length)}টি সনদ` : '';
 
   const step6OwnerDone = Boolean(
@@ -18745,6 +18945,7 @@ function copyOfficialPhoneToWhatsapp() {
 
 function renderInstStep4Contact() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
   const rawContactPhone = String(regDraft.instContactPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
@@ -18780,12 +18981,12 @@ function renderInstStep4Contact() {
         </div>
 
         <div class="obField">
-          <label for="obInstContactEmail">অফিশিয়াল ইমেইল ঠিকানা <span class="obReq">*</span></label>
-          <input id="obInstContactEmail" class="obInput" type="email" required
+          <label for="obInstContactEmail">অফিশিয়াল ইমেইল ঠিকানা ${isSchoolOrKindergarten ? '<span class="obOpt">ঐচ্ছিক</span>' : '<span class="obReq">*</span>'}</label>
+          <input id="obInstContactEmail" class="obInput" type="email" ${isSchoolOrKindergarten ? '' : 'required'}
             value="${esc(regDraft.instContactEmail || '')}"
-            placeholder="info@institution.edu.bd"
+            placeholder="${isSchoolOrKindergarten ? 'যেমন: school@gmail.com বা info@school.edu.bd' : 'info@institution.edu.bd'}"
             oninput="syncInstBasicField('instContactEmail', this.value)">
-          <span class="obFieldHint">প্রতিষ্ঠানের অফিশিয়াল বা ভর্তি অফিসের ইমেইল</span>
+          <span class="obFieldHint">${isSchoolOrKindergarten ? 'প্রতিষ্ঠানের ইমেইল (যদি থাকে)' : 'প্রতিষ্ঠানের অফিশিয়াল বা ভর্তি অফিসের ইমেইল'}</span>
         </div>
       </div>
 
@@ -18894,6 +19095,11 @@ function renderInstStep4Contact() {
 // ==================== STEP 5: CERTIFICATIONS & VERIFICATION ====================
 
 function renderInstStep4Certifications() {
+  const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const isSchool = isSchoolOnboardingType(instType);
+  const certOptions = getCertTypesForInstType(instType);
+  const eiinRequired = isSchool && isSchoolEiinRequired(regDraft.instSubCategoryId);
+  const showMpoField = instType === 'School' && !['primary_school', 'english_medium_school', 'special_inclusive_school'].includes(regDraft.instSubCategoryId);
   const certs = Array.isArray(regDraft.instCertifications) && regDraft.instCertifications.length
     ? regDraft.instCertifications
     : [createDefaultCertRow(regDraft.instType, 1)];
@@ -18902,7 +19108,9 @@ function renderInstStep4Certifications() {
     <div class="obStepHeader">
       <div class="obStepEyebrow">ধাপ ৩ · সনদপত্র ও নথিপত্র যাচাইকরণ</div>
       <h1 class="obStepHeading">সনদপত্র ও যাচাইকরণ</h1>
-      <p class="obStepSubtitle">প্রতিষ্ঠানের সরকারি নিবন্ধন, সনদ বা লাইসেন্স আপলোড করুন। যাচাইয়ের জন্য একাধিক সনদপত্র সংযুক্ত করা যাবে।</p>
+      <p class="obStepSubtitle">${isSchool
+        ? 'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন। সনদপত্রের তথ্য ও ফাইল আপলোড ঐচ্ছিক।'
+        : 'প্রতিষ্ঠানের সরকারি নিবন্ধন, সনদ বা লাইসেন্স আপলোড করুন। যাচাইয়ের জন্য একাধিক সনদপত্র সংযুক্ত করা যাবে।'}</p>
     </div>
 
     <div class="obVerifyBanner">
@@ -18912,6 +19120,46 @@ function renderInstStep4Certifications() {
         <p>${isEn() ? 'Every newly registered institution starts as <b>Unverified</b>. Once Education.bd admins review the uploaded certificates, the <b>Verified / Approved</b> badge is activated.' : 'প্রতিটি নতুন নিবন্ধিত প্রতিষ্ঠান শুরুতে <b>অযাচাইকৃত</b> হিসেবে সংরক্ষিত হয়। আপলোডকৃত সনদপত্রগুলো Education.bd অ্যাডমিন যাচাই করার পরই <b>যাচাইকৃত / অনুমোদিত</b> ব্যাজ চালু হয়।'}</p>
       </div>
     </div>
+
+    ${isSchool ? `
+      <div class="obCard" style="margin-bottom:14px">
+        <div class="obCardSectionHead" style="margin-bottom:14px">
+          <span class="obCardSectionTitle">
+            <span class="obCardSectionIcon">${regIcon('landmark', 16)}</span>
+            সরকারি পরিচিতি ও শিক্ষা বোর্ড তথ্য
+          </span>
+          <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>
+        </div>
+
+        <div class="${showMpoField ? 'obFormGrid3' : 'obFormGrid2'}" style="margin-bottom:0">
+          <div class="obField" style="margin-bottom:0">
+            <label for="obSchoolBoardSelect">শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা <span class="obReq">*</span></label>
+            <select id="obSchoolBoardSelect" class="obSelect" required onchange="syncInstBasicField('schoolBoard', this.value)">
+              <option value="">শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা নির্বাচন করুন</option>
+              ${ONBOARDING_SCHOOL_BOARDS.map(b => `<option value="${esc(b)}" ${regDraft.schoolBoard === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="obField" style="margin-bottom:0">
+            <label for="obSchoolOfficialCodeInput">${eiinRequired ? 'EIIN নম্বর (৬ সংখ্যা) <span class="obReq">*</span>' : 'DPE / স্কুল কোড বা EIIN <span class="obOpt">ঐচ্ছিক</span>'}</label>
+            <input id="obSchoolOfficialCodeInput" class="obInput" type="text" ${eiinRequired ? 'required' : ''}
+              value="${esc(regDraft.schoolOfficialCode || '')}"
+              placeholder="${eiinRequired ? 'যেমন: 108245 (৬ সংখ্যার EIIN)' : 'যেমন: DPE-104215 বা EIIN নম্বর'}"
+              oninput="syncInstBasicField('schoolOfficialCode', this.value)">
+          </div>
+
+          ${showMpoField ? `
+            <div class="obField" style="margin-bottom:0">
+              <label for="obSchoolMpoCodeInput">এমপিও (MPO) কোড <span class="obOpt">ঐচ্ছিক</span></label>
+              <input id="obSchoolMpoCodeInput" class="obInput" type="text"
+                value="${esc(regDraft.schoolMpoCode || '')}"
+                placeholder="যেমন: MPO-260412 (যদি এমপিওভুক্ত হয়)"
+                oninput="syncInstBasicField('schoolMpoCode', this.value)">
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    ` : ''}
 
     <div class="obCertStack">
       ${certs.map((cert, idx) => {
@@ -18926,29 +19174,30 @@ function renderInstStep4Certifications() {
               </span>
               ${certs.length > 1
                 ? `<button type="button" class="obTextDangerBtn" onclick="removeInstCertificationRow(${idx})">মুছে ফেলুন</button>`
-                : `<span class="obCardSectionHint">প্রাথমিক সনদপত্র</span>`}
+                : `<span class="obCardSectionHint">${isSchool ? 'প্রাথমিক সনদপত্র · ঐচ্ছিক' : 'প্রাথমিক সনদপত্র'}</span>`}
             </div>
 
             <div class="obFormGrid2">
               <div class="obField">
-                <label>সনদপত্রের ধরন / নাম</label>
-                <select class="obSelect" onchange="updateInstCertField(${idx}, 'type', this.value, true)">
-                  ${ONBOARDING_CERT_TYPES.map(t => `<option value="${esc(t)}" ${cert.type === t ? 'selected' : ''}>${esc(t === 'Custom' ? 'অন্যান্য সনদপত্র (নিজে নাম লিখুন)' : t)}</option>`).join('')}
+                <label for="obCertType_${idx}">সনদপত্রের ধরন / নাম <span class="obOpt">ঐচ্ছিক</span></label>
+                <select id="obCertType_${idx}" class="obSelect" onchange="updateInstCertField(${idx}, 'type', this.value, true)">
+                  ${isSchool ? `<option value="" ${!cert.type ? 'selected' : ''}>নির্বাচন করুন (ঐচ্ছিক)</option>` : ''}
+                  ${certOptions.map(t => `<option value="${esc(t)}" ${cert.type === t ? 'selected' : ''}>${esc(t === 'Custom' ? 'অন্যান্য সনদপত্র (নিজে নাম লিখুন)' : t)}</option>`).join('')}
                 </select>
               </div>
               <div class="obField">
-                <label>সনদপত্র নম্বর</label>
-                <input class="obInput" type="text"
+                <label for="obCertNumber_${idx}">সনদপত্র নম্বর <span class="obOpt">ঐচ্ছিক</span></label>
+                <input id="obCertNumber_${idx}" class="obInput" type="text"
                   value="${esc(cert.number || '')}"
-                  placeholder="যেমন: UGC-2024-00412 / TL-882190"
+                  placeholder="${isSchool ? 'যেমন: EIIN-108245 / DPE-2024-412 / TL-882190' : 'যেমন: UGC-2024-00412 / TL-882190'}"
                   oninput="updateInstCertField(${idx}, 'number', this.value, false)">
               </div>
             </div>
 
             ${isCustom ? `
               <div class="obField">
-                <label>সনদপত্রের নাম লিখুন <span class="obReq">*</span></label>
-                <input class="obInput" type="text"
+                <label for="obCertCustomName_${idx}">সনদপত্রের নাম লিখুন <span class="obOpt">ঐচ্ছিক</span></label>
+                <input id="obCertCustomName_${idx}" class="obInput" type="text"
                   value="${esc(cert.customName || '')}"
                   placeholder="সনদপত্রের সঠিক নাম লিখুন"
                   oninput="updateInstCertField(${idx}, 'customName', this.value, false)">
@@ -18956,8 +19205,8 @@ function renderInstStep4Certifications() {
             ` : ''}
 
             <div class="obField" style="margin-bottom:0">
-              <label>ফাইল আপলোড (PDF / ছবি)</label>
-              <label class="regCertUploadBox ${hasFile ? 'hasFile' : ''} ${cert.error ? 'hasError' : ''}">
+              <label>ফাইল আপলোড (PDF / ছবি) <span class="obOpt">ঐচ্ছিক</span></label>
+              <label id="obCertFile_${idx}" tabindex="0" class="regCertUploadBox ${hasFile ? 'hasFile' : ''} ${cert.error ? 'hasError' : ''}">
                 <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleInstCertFileUpload(${idx}, this)">
                 <span class="regCertIcon">${hasFile ? regIcon('check', 15) : regIcon('paperclip', 15)}</span>
                 <span class="regCertUploadContent">
@@ -18984,7 +19233,7 @@ function renderInstStep4Certifications() {
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(4)">← যোগাযোগ (কন্টাক্ট)</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="setInstitutionTab(6)">পরবর্তী: মালিকের তথ্য →</button>
+        <button type="button" class="obBtnNext" onclick="proceedFromCertsStepToOwner()">পরবর্তী: মালিকের তথ্য →</button>
       </div>
     </div>
   `;
@@ -19039,8 +19288,8 @@ function renderInstStep5OwnerAndSubmit() {
             </div>
           </div>
           <div class="obField">
-            <label for="obOwnerEmailInput">ইমেইল ঠিকানা <span class="obReq">*</span></label>
-            <input id="obOwnerEmailInput" class="obInput" type="email" required
+            <label for="obOwnerEmailInput">ইমেইল ঠিকানা <span class="obOpt">ঐচ্ছিক</span></label>
+            <input id="obOwnerEmailInput" class="obInput" type="email"
               value="${esc(regDraft.ownerEmail || '')}"
               placeholder="owner@institution.edu.bd"
               oninput="syncOwnerField('ownerEmail', this.value)">
@@ -19353,6 +19602,13 @@ function renderInstStep6ReviewAndSubmit() {
             <strong class="obInlineRow">${regIcon('award', 16, 'obAccentIcon')}<span>৫. সনদপত্র ও যাচাইকরণ (${toBnDigits(filledCerts.length)}টি)</span></strong>
             <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(5)">পরিবর্তন</button>
           </div>
+          ${isSchoolOnboardingType(instType) ? `
+            <div style="margin-bottom:10px">
+              <div class="obReviewRow"><span>শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা</span><b>${esc((regDraft.schoolBoard || '').trim() || '—')}</b></div>
+              ${(regDraft.schoolOfficialCode || '').trim() ? `<div class="obReviewRow"><span>${isSchoolEiinRequired(regDraft.instSubCategoryId) ? 'EIIN নম্বর (৬ সংখ্যা)' : 'DPE / স্কুল কোড বা EIIN'}</span><b>${esc(toBnDigits(regDraft.schoolOfficialCode.trim()))}</b></div>` : ''}
+              ${(regDraft.schoolMpoCode || '').trim() ? `<div class="obReviewRow"><span>এমপিও (MPO) কোড</span><b>${esc(toBnDigits(regDraft.schoolMpoCode.trim()))}</b></div>` : ''}
+            </div>
+          ` : ''}
           ${filledCerts.length ? `
             <div class="obReviewCertList">
               ${filledCerts.map((c, i) => {
@@ -19908,6 +20164,7 @@ function openOnboardingFullPreviewModal() {
           ${getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).length ? `<div class="obMetaRow">${regIcon('globe', 14, 'obMetaIcon')}<span><b>ওয়েবসাইট লিংকসমূহ:</b> ${esc(getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).join(' · '))}</span></div>` : ''}
           ${(regDraft.instFacebook || '').trim() ? `<div class="obMetaRow">${regIcon('facebook', 14, 'obMetaIcon')}<span><b>ফেসবুক পেজ:</b> ${esc(regDraft.instFacebook.trim())}</span></div>` : ''}
           <div class="obMetaRow">${regIcon('id-card', 14, 'obMetaIcon')}<span><b>মালিক / প্রতিনিধি:</b> ${esc(regDraft.ownerFullName || 'এখনো পূরণ হয়নি')}${regDraft.ownerDesignation ? ` (${esc(regDraft.ownerDesignation)})` : ''}</span></div>
+          ${(isSchoolOnboardingType(instType) && ((regDraft.schoolBoard || '').trim() || (regDraft.schoolOfficialCode || '').trim())) ? `<div class="obMetaRow">${regIcon('landmark', 14, 'obMetaIcon')}<span><b>বোর্ড ও সরকারি কোড:</b> ${esc([regDraft.schoolBoard, regDraft.schoolOfficialCode ? `কোড: ${toBnDigits(regDraft.schoolOfficialCode)}` : '', regDraft.schoolMpoCode ? `MPO: ${toBnDigits(regDraft.schoolMpoCode)}` : ''].filter(Boolean).join(' · '))}</span></div>` : ''}
           <div class="obMetaRow">${regIcon('award', 14, 'obMetaIcon')}<span><b>জমাকৃত সনদপত্র:</b> ${certs.length ? certs.map(c => esc(c.type === 'Custom' ? (c.customName || c.type) : c.type) + (c.number ? ` (${esc(c.number)})` : '')).join(', ') : 'এখনো সংযুক্ত হয়নি'}</span></div>
         </div>
       </div>
