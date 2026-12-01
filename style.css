@@ -15885,6 +15885,75 @@ html[lang="en"] {
   box-shadow: 0 8px 22px rgba(8, 123, 91, 0.12);
 }
 
+.obTypeChoiceStack .obTypeChoicePanel {
+  padding: 18px;
+  min-width: 0;
+}
+
+.obTypeChoiceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.obTypeChoiceTile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dbe8e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #17382e;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.obTypeChoiceTile:hover,
+.obTypeChoiceTile[aria-pressed="true"] {
+  border-color: #369e7a;
+  background: #edf9f3;
+}
+
+.obTypeChoiceTile:focus-visible {
+  outline: 2px solid #087b5b;
+  outline-offset: 2px;
+}
+
+.obTypeChoiceCopy {
+  display: grid;
+  gap: 3px;
+}
+
+.obTypeChoiceCopy small {
+  color: #47675c;
+  line-height: 1.4;
+}
+
+.obTypeChoiceIndicator {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid #acc8ba;
+  border-radius: 50%;
+}
+
+.obTypeChoiceTile[aria-pressed="true"] .obTypeChoiceIndicator {
+  border-color: #087b5b;
+  background: #087b5b;
+  color: #fff;
+}
+
+.obTypeChoicePanel .obTypeChoiceLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .obUniDropStageCard.obInPanelDropStage {
   max-width: none;
   margin: 0;

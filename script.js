@@ -2403,6 +2403,14 @@ const BN_TO_EN_EXACT = {
   'একাডেমিক গ্রুপ নির্বাচন করলে সংশ্লিষ্ট শাখা ও প্রোগ্রামগুলো লোড হবে। নতুন গ্রুপ বা শাখা যোগ করে একাডেমিক সিস্টেম নির্ধারণ করুন।': 'Select academic groups to load corresponding tracks & programs. Add custom groups or tracks and configure the academic system.',
   '১. টেকনোলজি গ্রুপ নির্বাচন করুন (মূল গ্রুপ)': '1. Select Technology Groups (Main Groups)',
   '১. একাডেমিক গ্রুপ নির্বাচন করুন (মূল গ্রুপ)': '1. Select Academic Groups (Main Groups)',
+  '১. টেকনোলজি গ্রুপ নির্বাচন করুন': '1. Select Technology Groups',
+  '১. একাডেমিক গ্রুপ নির্বাচন করুন': '1. Select Academic Groups',
+  '১. প্রশিক্ষণ ট্র্যাক নির্বাচন করুন': '1. Select Training Tracks',
+  'একাডেমিক গ্রুপ নির্বাচন করুন...': 'Select academic groups...',
+  'টেকনোলজি গ্রুপ নির্বাচন করুন...': 'Select technology groups...',
+  'প্রশিক্ষণ ট্র্যাক নির্বাচন করুন...': 'Select training tracks...',
+  'গ্রুপ খুঁজুন...': 'Search groups...',
+  '+ নতুন গ্রুপ': '+ New Group',
   'নতুন টেকনোলজি গ্রুপ যোগ করুন...': 'Add new technology group...',
   'নতুন একাডেমিক গ্রুপ যোগ করুন...': 'Add new academic group...',
   '+ নতুন গ্রুপ যোগ': '+ Add Group',
@@ -2883,13 +2891,13 @@ const BN_TO_EN_EXACT = {
   'আলিয়া মাদ্রাসার তালিকা': 'Alia Madrasahs List',
   'আলিয়া মাদ্রাসা শিক্ষা ধারা (BMEB / IAU)': 'Alia Madrasah Education Stream (BMEB / IAU)',
   'আলিয়া মাদ্রাসার স্তর নির্বাচন করুন': 'Select Alia Madrasah Level',
-  'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা (Ebtedayee)': 'Independent Ebtedayee Madrasah',
+  'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা': 'Independent Ebtedayee Madrasah',
   '১ম–৫ম · প্রাথমিক সমমান': 'Class 1–5 · Primary Equivalent',
   'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) অনুমোদিত প্রাথমিক স্তরের স্বতন্ত্র ইবতেদায়ী মাদ্রাসা।': 'Primary-level independent Ebtedayee madrasah approved by Bangladesh Madrasah Education Board (BMEB).',
-  'দাখিল মাদ্রাসা (Dakhil)': 'Dakhil Madrasah',
+  'দাখিল মাদ্রাসা': 'Dakhil Madrasah',
   '১ম/৬ষ্ঠ–১০ম · SSC সমমান': 'Class 1/6–10 · SSC Equivalent',
   'BMEB অধিভুক্ত মাধ্যমিক (এসএসসি সমমান) স্তরের দাখিল মাদ্রাসা — সাধারণ, বিজ্ঞান ও মুজাব্বিদ বিভাগ।': 'BMEB-affiliated secondary (SSC equivalent) Dakhil madrasah — General, Science & Mujabbid groups.',
-  'আলিম মাদ্রাসা (Alim)': 'Alim Madrasah',
+  'আলিম মাদ্রাসা': 'Alim Madrasah',
   'দাখিল–১২শ · HSC সমমান': 'Dakhil–Class 12 · HSC Equivalent',
   'BMEB অধিভুক্ত উচ্চ মাধ্যমিক (এইচএসসি সমমান) স্তরের আলিম মাদ্রাসা।': 'BMEB-affiliated higher secondary (HSC equivalent) Alim madrasah.',
   'ফাজিল (স্নাতক) মাদ্রাসা': 'Fazil (Bachelor) Madrasah',
@@ -7183,6 +7191,7 @@ let regDraft = {
   instTypeSubStage: 'group', // 'group' (Category/Stream) | 'specific' (Exact Type Dropdown)
   // Step 1: Basic Information (Portfolio)
   createInstName: '',
+  schoolEnglishName: '',
   instShortTitle: '',
   instDescription: '',
   instEstYear: '',
@@ -8870,7 +8879,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       id: 'ebtedayee_madrasah',
       group: 'alia',
       section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
-      label: 'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা (Ebtedayee)',
+      label: 'স্বতন্ত্র ইবতেদায়ী মাদ্রাসা',
       iconName: 'mosque',
       badge: '১ম–৫ম · প্রাথমিক সমমান',
       desc: 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB) অনুমোদিত প্রাথমিক স্তরের স্বতন্ত্র ইবতেদায়ী মাদ্রাসা।',
@@ -8885,7 +8894,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       id: 'dakhil_madrasah',
       group: 'alia',
       section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
-      label: 'দাখিল মাদ্রাসা (Dakhil)',
+      label: 'দাখিল মাদ্রাসা',
       iconName: 'mosque',
       badge: '১ম/৬ষ্ঠ–১০ম · SSC সমমান',
       desc: 'BMEB অধিভুক্ত মাধ্যমিক (এসএসসি সমমান) স্তরের দাখিল মাদ্রাসা — সাধারণ, বিজ্ঞান ও মুজাব্বিদ বিভাগ।',
@@ -8900,7 +8909,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       id: 'alim_madrasah',
       group: 'alia',
       section: 'আলিয়া মাদ্রাসা ধারা (BMEB ও ইসলামী আরবি বিশ্ববিদ্যালয়)',
-      label: 'আলিম মাদ্রাসা (Alim)',
+      label: 'আলিম মাদ্রাসা',
       iconName: 'mosque',
       badge: 'দাখিল–১২শ · HSC সমমান',
       desc: 'BMEB অধিভুক্ত উচ্চ মাধ্যমিক (এইচএসসি সমমান) স্তরের আলিম মাদ্রাসা।',
@@ -9620,6 +9629,19 @@ function ensureRegOnboardingState() {
   if (!regDraft.schoolSessionStartMonth || !ONBOARDING_MONTHS.includes(regDraft.schoolSessionStartMonth)) regDraft.schoolSessionStartMonth = 'জানুয়ারি';
   if (!regDraft.schoolSessionYear) regDraft.schoolSessionYear = '2026';
   if (!Array.isArray(regDraft.schoolCurriculums)) regDraft.schoolCurriculums = cfg.curriculums ? [cfg.curriculums[0]] : [];
+  if (isSchoolOnboardingType(regDraft.instType)) {
+    const savedCurriculums = regDraft.schoolCurriculums;
+    const restoredOptions = {
+      'বাংলা ভার্সন': cfg.curriculums[0],
+      'ইংরেজি ভার্সন': 'ইংলিশ ভার্সন',
+      Cambridge: cfg.curriculums.find(value => value.startsWith('ইংলিশ মিডিয়াম')),
+      'Pearson Edexcel': cfg.curriculums.find(value => value.startsWith('ইংলিশ মিডিয়াম')),
+      IB: cfg.curriculums.find(value => value.startsWith('ইংলিশ মিডিয়াম'))
+    };
+    regDraft.schoolCurriculums = [...new Set(savedCurriculums
+      .filter(value => value !== 'জাতীয় শিক্ষাক্রম')
+      .map(value => Object.hasOwn(restoredOptions, value) ? restoredOptions[value] : value))];
+  }
   if (!Array.isArray(regDraft.schoolCustomCurriculums)) regDraft.schoolCustomCurriculums = [];
   if (!Array.isArray(regDraft.schoolGroups)) regDraft.schoolGroups = [];
 
@@ -10659,6 +10681,8 @@ function completePersonalAccountRegistration(e) {
     newInstObj = {
       id: instId,
       name: instName,
+      ...(isSchoolOnboardingType(instType) && regDraft.schoolEnglishName?.trim()
+        ? { englishName: regDraft.schoolEnglishName.trim() } : {}),
       type: instType,
       subType: regDraft.instSubCategoryLabel || govType,
       institutionCategory: govType,
@@ -15574,6 +15598,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instType = normalized;
   regDraft.instActiveTab = 0;
   regDraft.createInstName = '';
+  regDraft.schoolEnglishName = '';
   regDraft.instShortTitle = '';
   regDraft.instDescription = '';
   regDraft.instEstYear = '';
@@ -15779,7 +15804,7 @@ function openOnboardingMainCategory(mainId) {
     return;
   }
   const groups = ONBOARDING_CATEGORY_GROUPS[resolvedId] || [];
-  const firstGroupId = groups[0]?.id || '';
+  const firstGroupId = resolvedId === 'School' ? '' : (groups[0]?.id || '');
   if (regDraft.onboardingActiveMainGroup !== resolvedId) {
     regDraft.onboardingActiveMainGroup = resolvedId;
     regDraft.onboardingActiveSubGroup = '';
@@ -15959,6 +15984,10 @@ function pickOnboardingSubGroupOption(subId) {
 
 function proceedOnboardingSubGroupOption(mainId) {
   const resolvedMain = mainId || resolveOnboardingMainGroupForDraft();
+  if (resolvedMain === 'School' && !resolveOnboardingActiveSubGroup(resolvedMain)) {
+    $('obStep0GroupSelect')?.reportValidity();
+    return;
+  }
   const subId = regDraft.onboardingSelectedSubId || (resolvedMain === 'University' ? regDraft.onboardingUniSelectedSubId : '') || regDraft.instSubCategoryId;
   if (!subId) {
     obUniDropdownState.subChooserOpen = true;
@@ -16166,7 +16195,8 @@ function setInstitutionTab(tabNum) {
   if (target === 0) {
     const mainGroup = resolveOnboardingMainGroupForDraft();
     regDraft.onboardingActiveMainGroup = mainGroup;
-    const grpId = resolveOnboardingActiveSubGroup(mainGroup) || (ONBOARDING_CATEGORY_GROUPS[mainGroup]?.[0]?.id || '');
+    const grpId = resolveOnboardingActiveSubGroup(mainGroup)
+      || (mainGroup === 'School' ? '' : (ONBOARDING_CATEGORY_GROUPS[mainGroup]?.[0]?.id || ''));
     if (grpId) {
       regDraft.onboardingActiveSubGroup = grpId;
       if (mainGroup === 'University') regDraft.onboardingUniSector = grpId === 'private' ? 'private' : 'public';
@@ -16501,6 +16531,8 @@ function toggleObUniDropdown(kind, key = '') {
   } else if (kind === 'degSub') {
     const next = !obUniDropdownState.degSubOpen[key];
     obUniDropdownState.degSubOpen = next ? { [key]: true } : {};
+  } else if (kind === 'groupMain') {
+    obUniDropdownState.groupMainOpen = !obUniDropdownState.groupMainOpen;
   } else if (kind === 'facilities') {
     obUniDropdownState.facilitiesOpen = !obUniDropdownState.facilitiesOpen;
   } else if (kind === 'clubs') {
@@ -17564,7 +17596,6 @@ function clearOwnerNidUpload() {
   regDraft.ownerNidDocType = '';
   regDraft.ownerNidDocUploadedAt = '';
   regDraft.ownerNidDocError = '';
-  saveOnboardingDraft();
   renderInstitutionSetupPage();
 }
 
@@ -17589,6 +17620,7 @@ function proceedFromOwnerStepToReview(e) {
     $('obOwnerNidInput')?.focus();
     return;
   }
+  saveOnboardingDraft();
   setInstitutionTab(7);
 }
 
@@ -18064,13 +18096,14 @@ function renderInstStep0Type() {
     : [];
   const allMainSubs = [...(ONBOARDING_SUB_CATEGORIES[activeMainGroup] || []), ...customSubItems];
   const groups = ONBOARDING_CATEGORY_GROUPS[activeMainGroup] || [];
-  const activeGroupId = resolveOnboardingActiveSubGroup(activeMainGroup) || groups[0]?.id || '';
+  const isSchool = activeMainGroup === 'School';
+  const activeGroupId = resolveOnboardingActiveSubGroup(activeMainGroup) || (isSchool ? '' : (groups[0]?.id || ''));
   const activeGroup = groups.find(g => g.id === activeGroupId) || null;
 
   // Specific Institution Type Dropdown + Selected Preview + Continue to Next Step
   const grpSubs = activeGroup
     ? allMainSubs.filter(item => (item.group || item.sector) === activeGroup.id)
-    : allMainSubs;
+    : (isSchool ? [] : allMainSubs);
   const pickedId = regDraft.onboardingSelectedSubId
     || (activeMainGroup === 'University' ? regDraft.onboardingUniSelectedSubId : '')
     || regDraft.instSubCategoryId;
@@ -18095,6 +18128,7 @@ function renderInstStep0Type() {
   };
   const groupSelectLabel = groupSelectLabels[activeMainGroup] || 'প্রতিষ্ঠানের খাত';
   const specificSelectLabel = specificSelectLabels[activeMainGroup] || 'প্রতিষ্ঠানের সুনির্দিষ্ট ধরন';
+  const useChoiceCards = activeMainGroup === 'University' || activeMainGroup === 'School';
 
   return `
     <div class="obStepHeader">
@@ -18107,19 +18141,47 @@ function renderInstStep0Type() {
     </div>
 
     <div class="obUniDropStageCard obInPanelDropStage">
-      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:${selectedSub ? '14px' : '4px'}">
+      <div class="${useChoiceCards ? 'obTypeChoiceStack' : ''}" style="display:flex;flex-direction:column;gap:14px;margin-bottom:${selectedSub ? '14px' : '4px'}">
         ${groups.length ? `
+          ${useChoiceCards ? `
+          <section class="obCard obTypeChoicePanel" aria-labelledby="obStep0GroupHeading">
+            <div class="obCardSectionHead">
+              <span id="obStep0GroupHeading" class="obCardSectionTitle">
+                <span class="obCardSectionIcon">${regIcon('landmark', 16)}</span> ${esc(groupSelectLabel)}${isSchool ? ' <span class="obReq">*</span>' : ''}
+              </span>
+            </div>
+            ${isSchool ? `
+              <select id="obStep0GroupSelect" class="obSelect" aria-labelledby="obStep0GroupHeading" required
+                onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
+                <option value="" ${activeGroupId ? '' : 'selected'} disabled>${isEn() ? 'Select school stream' : 'স্কুলের ধারা বেছে নিন'}</option>
+                ${groups.map(group => `<option value="${esc(group.id)}" ${group.id === activeGroupId ? 'selected' : ''}>${esc(group.label)}</option>`).join('')}
+              </select>
+            ` : `
+            <div class="obTypeChoiceGrid">
+              ${groups.map(group => `
+                <button type="button" class="obTypeChoiceTile" aria-pressed="${group.id === activeGroupId}"
+                  onclick="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', '${esc(group.id)}')">
+                  <span class="obCardSectionIcon">${regIcon(group.iconName, 18)}</span>
+                  <span class="obTypeChoiceCopy"><strong>${esc(group.label)}</strong><small>${esc(group.footerTag)}</small></span>
+                  <span class="obTypeChoiceIndicator" aria-hidden="true">${group.id === activeGroupId ? regIcon('check', 13) : ''}</span>
+                </button>
+              `).join('')}
+            </div>
+            `}
+          </section>
+          ` : `
           <div class="obField" style="margin-bottom:0">
             <label for="obStep0GroupSelect">১. ${esc(groupSelectLabel)} <span class="obReq">*</span></label>
             <select id="obStep0GroupSelect" class="obSelect" onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
               ${groups.map(g => `<option value="${esc(g.id)}" ${activeGroup && activeGroup.id === g.id ? 'selected' : ''}>${esc(g.label)}</option>`).join('')}
             </select>
           </div>
+          `}
         ` : ''}
 
-        <div class="obField" style="margin-bottom:0">
-          <label for="obStep0SpecificSelect">${groups.length ? '২. ' : ''}${esc(specificSelectLabel)} <span class="obReq">*</span></label>
-          <select id="obStep0SpecificSelect" class="obSelect" onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
+        <div class="obField${useChoiceCards ? ' obCard obTypeChoicePanel' : ''}" style="margin-bottom:0">
+          <label for="obStep0SpecificSelect"${useChoiceCards ? ' class="obCardSectionTitle obTypeChoiceLabel"' : ''}>${useChoiceCards ? `<span class="obCardSectionIcon">${regIcon(activeMainGroup === 'University' ? 'graduation-cap' : 'school', 16)}</span>` : (groups.length ? '২. ' : '')}${esc(specificSelectLabel)} <span class="obReq">*</span></label>
+          <select id="obStep0SpecificSelect" class="obSelect" ${isSchool && !activeGroup ? 'disabled' : ''} onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
             <option value="">ধরন নির্বাচন করুন...</option>
             ${grpSubs.map(sub => `<option value="${esc(sub.id)}" ${selectedSub && selectedSub.id === sub.id ? 'selected' : ''}>${esc(sub.label)}</option>`).join('')}
           </select>
@@ -18163,6 +18225,7 @@ function renderInstStep0Type() {
 
 function renderInstStep1BasicInfo() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const schoolNames = isSchoolOnboardingType(instType);
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
   const isUniversity = instType === 'University';
@@ -18221,13 +18284,22 @@ function renderInstStep1BasicInfo() {
           </div>
         </div>
 
+        ${schoolNames ? '<div class="obFormGrid2">' : ''}
         <div class="obField obBasicNameField">
-          <label for="obInstNameInput">প্রতিষ্ঠানের নাম <span class="obReq">*</span></label>
+          <label for="obInstNameInput">${schoolNames ? (isEn() ? 'School name in Bangla (as documented)' : 'নথি অনুযায়ী স্কুলের বাংলা নাম') : 'প্রতিষ্ঠানের নাম'} <span class="obReq">*</span></label>
           <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
             value="${esc(regDraft.createInstName || '')}"
             placeholder="${esc(cfg.namePlaceholder)}"
             oninput="syncInstBasicField('createInstName', this.value)">
         </div>
+        ${schoolNames ? `
+          <div class="obField obBasicNameField">
+            <label for="obSchoolEnglishName">${isEn() ? 'School name in English (as documented)' : 'নথি অনুযায়ী স্কুলের ইংরেজি নাম'} <span class="obOpt">ঐচ্ছিক</span></label>
+            <input id="obSchoolEnglishName" class="obInput obBasicNameInput" type="text" lang="en"
+              value="${esc(regDraft.schoolEnglishName || '')}"
+              oninput="syncInstBasicField('schoolEnglishName', this.value)">
+          </div>
+        </div>` : ''}
 
         <div class="obFormGrid2">
           <div class="obField">
@@ -18724,6 +18796,8 @@ function renderGroupSubgroupAcademicStep() {
   const selectedGroups = Array.isArray(regDraft[keys.selected]) ? regDraft[keys.selected] : [];
   const configs = regDraft[keys.configs] || {};
   const totalSelectedItems = Object.keys(configs).length;
+  const grpDropOpen = Boolean(obUniDropdownState.groupMainOpen);
+  const grpPlaceholder = isPoly ? 'টেকনোলজি গ্রুপ নির্বাচন করুন...' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক নির্বাচন করুন...' : 'একাডেমিক গ্রুপ নির্বাচন করুন...');
 
   return `
     <div class="obStepHeader">
@@ -18738,28 +18812,51 @@ function renderGroupSubgroupAcademicStep() {
 
     <div class="obCard">
       <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regInstIcon(kind, 16)}</span> ১. ${isPoly ? 'টেকনোলজি গ্রুপ নির্বাচন করুন (মূল গ্রুপ)' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক নির্বাচন করুন (মূল গ্রুপ)' : 'একাডেমিক গ্রুপ নির্বাচন করুন (মূল গ্রুপ)')}</span>
+        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regInstIcon(kind, 16)}</span> ১. ${isPoly ? 'টেকনোলজি গ্রুপ নির্বাচন করুন' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক নির্বাচন করুন' : 'একাডেমিক গ্রুপ নির্বাচন করুন')}</span>
         <span class="obCardSectionHint">${toBnDigits(selectedGroups.length)}টি নির্বাচিত</span>
       </div>
 
-      <div class="obMultiGrid">
-        ${allGroups.map(grp => {
-          const isOn = selectedGroups.includes(grp);
-          const safeGrp = esc(grp).replace(/'/g, "\\'");
-          return `
-            <button type="button" class="obCheckCard ${isOn ? 'selected' : ''}" onclick="toggleGroupSubgroupMain('${kind}', '${safeGrp}')">
-              <span class="obCheckBox">${isOn ? '✓' : ''}</span>
-              <span class="obCheckLabel">${esc(grp)}</span>
-            </button>
-          `;
-        }).join('')}
-      </div>
+      <div class="obMultiDropdown ${grpDropOpen ? 'open' : ''}">
+        <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('groupMain')" aria-expanded="${grpDropOpen ? 'true' : 'false'}">
+          <span class="obMultiDropTriggerContent">
+            ${selectedGroups.length
+              ? selectedGroups.map(g => {
+                  const safeG = esc(g).replace(/'/g, "\\'");
+                  return `<span class="obDropChip">${esc(g)}<span class="obDropChipX" onclick="event.stopPropagation();toggleGroupSubgroupMain('${kind}', '${safeG}')" title="সরান">×</span></span>`;
+                }).join('')
+              : `<span class="obMultiDropPlaceholder">${grpPlaceholder}</span>`}
+          </span>
+          <span class="obMultiDropCaret">${grpDropOpen ? '▴' : '▾'}</span>
+        </button>
 
-      <div class="obAddNewRow">
-        <input id="obCustomMainGroupInput" class="obInput" type="text"
-          placeholder="${isPoly ? 'নতুন টেকনোলজি গ্রুপ যোগ করুন...' : 'নতুন একাডেমিক গ্রুপ যোগ করুন...'}"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomGroupSubgroupMain('${kind}');}">
-        <button type="button" class="obAddNewBtn" onclick="addCustomGroupSubgroupMain('${kind}')">+ নতুন গ্রুপ যোগ</button>
+        ${grpDropOpen ? `
+          <div class="obMultiDropMenu">
+            <div class="obMultiDropSearch">
+              <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+              <input type="text" placeholder="গ্রুপ খুঁজুন..." oninput="filterObDropdownList(this, 'obGroupMainDropList')">
+            </div>
+            <div id="obGroupMainDropList" class="obMultiDropList">
+              ${allGroups.map(grp => {
+                const isOn = selectedGroups.includes(grp);
+                const safeGrp = esc(grp).replace(/'/g, "\\'");
+                const itemCount = getSubItemsForGroup(kind, grp).length;
+                return `
+                  <button type="button" data-ob-opt="${esc(grp)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" onclick="toggleGroupSubgroupMain('${kind}', '${safeGrp}')">
+                    <span class="obCheckBox sm">${isOn ? '✓' : ''}</span>
+                    <span class="obMultiDropOptLabel">${esc(grp)}</span>
+                    <span class="obMultiDropOptMeta">${toBnDigits(itemCount)}টি ${isPoly ? 'টেকনোলজি' : (isTrain ? 'কোর্স' : 'শাখা')}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="obMultiDropAddFooter">
+              <input id="obCustomMainGroupInput" class="obInput" type="text"
+                placeholder="${isPoly ? 'নতুন টেকনোলজি গ্রুপ যোগ করুন...' : (isTrain ? 'নতুন প্রশিক্ষণ ট্র্যাক যোগ করুন...' : 'নতুন একাডেমিক গ্রুপ যোগ করুন...')}"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomGroupSubgroupMain('${kind}');}">
+              <button type="button" class="obAddNewBtn sm" onclick="addCustomGroupSubgroupMain('${kind}')">+ নতুন গ্রুপ</button>
+            </div>
+          </div>
+        ` : ''}
       </div>
     </div>
 
@@ -19440,8 +19537,9 @@ function renderInstStep3Facilities() {
     ${instType === 'University' ? renderInstCampusLocationsCard() : ''}
     ${renderInstCampusFacilitiesCard()}
     ${renderInstCampusInfrastructureCard()}
-    ${renderInstCampusPhotoGalleryCard()}
+    ${instType !== 'Madrasah' ? renderInstCampusPhotoGalleryCard() : ''}
     ${renderInstStudentClubsCard()}
+    ${instType === 'Madrasah' ? renderInstCampusPhotoGalleryCard() : ''}
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক কাঠামো</button>
@@ -20114,6 +20212,7 @@ function renderInstStep6ReviewAndSubmit() {
             <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">পরিবর্তন</button>
           </div>
           <div class="obReviewRow"><span>প্রতিষ্ঠানের নাম</span><b>${esc((regDraft.createInstName || '').trim() || 'পূরণ আবশ্যক')}</b></div>
+          ${isSchoolOnboardingType(instType) && regDraft.schoolEnglishName?.trim() ? `<div class="obReviewRow"><span>${isEn() ? 'School name in English' : 'স্কুলের ইংরেজি নাম'}</span><b>${esc(regDraft.schoolEnglishName.trim())}</b></div>` : ''}
           <div class="obReviewRow"><span>সংক্ষিপ্ত শিরোনাম</span><b>${esc((regDraft.instShortTitle || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>মূল ক্যাটাগরি</span><b>${esc(instTypeBn)}</b></div>
           <div class="obReviewRow"><span>প্রতিষ্ঠানের উপ-ধরন</span><b>${esc(regDraft.instSubCategoryLabel || '—')}</b></div>
