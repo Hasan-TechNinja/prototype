@@ -2378,6 +2378,8 @@ const BN_TO_EN_EXACT = {
   'বিভাগ সরান': 'Remove Department',
   'চালুকৃত ডিগ্রি:': 'Degrees Offered:',
   'সেমিস্টার ভিত্তিক': 'Semester-wise',
+  'ঘণ্টাভিত্তিক': 'Hour-based',
+  'ঘণ্টা': 'Hours',
   'বার্ষিক ভিত্তিক': 'Year-wise',
   'সেমিস্টার': 'Semesters',
   'বছর': 'Years',
@@ -2412,6 +2414,10 @@ const BN_TO_EN_EXACT = {
   'গ্রুপ খুঁজুন...': 'Search groups...',
   '+ নতুন গ্রুপ': '+ New Group',
   'নতুন টেকনোলজি গ্রুপ যোগ করুন...': 'Add new technology group...',
+  'টেকনোলজি নির্বাচন করুন...': 'Select technologies...',
+  'টেকনোলজি খুঁজুন...': 'Search technologies...',
+  'গুটিয়ে রাখুন': 'Collapse',
+  'বিস্তারিত দেখান': 'Show details',
   'নতুন একাডেমিক গ্রুপ যোগ করুন...': 'Add new academic group...',
   '+ নতুন গ্রুপ যোগ': '+ Add Group',
   '২. টেকনোলজি ও সিস্টেম কনফিগারেশন': '2. Technology & System Configuration',
@@ -10537,8 +10543,8 @@ function buildSubmittedAcademicStructure(instType) {
       .map(x => ({
         name: x.technology,
         programLevel: x.programLevel || '4-Year Diploma-in-Engineering',
-        system: x.system || 'Semester-wise',
-        count: String(x.count || '').trim()
+        system: getPolyProgramSystem(x.programLevel).system,
+        count: !x.system || x.system === getPolyProgramSystem(x.programLevel).system ? String(x.count || '').trim() : ''
       }));
     return { name: grpName, items };
   });
@@ -17093,11 +17099,25 @@ function addCustomGroupSubgroupItem(kind, grpIdx) {
   notify(`"${groupName}"-এর অধীনে "${val}" যোগ করা হয়েছে।`);
 }
 
+const POLY_PROGRAM_SYSTEMS = {
+  '৪ বছর মেয়াদি ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং': { system: 'Semester-wise', label: 'সেমিস্টার ভিত্তিক', unit: 'সেমিস্টার', example: '৮', max: 20 },
+  'এইচএসসি (ভোকেশনাল / বিএমটি)': { system: 'Year-wise', label: 'বার্ষিক ভিত্তিক', unit: 'বছর', example: '২', max: 20 },
+  'স্বল্পমেয়াদি কারিগরি ট্রেড কোর্স': { system: 'Hour-based', label: 'ঘণ্টাভিত্তিক', unit: 'ঘণ্টা', example: '৩৬০', max: 9999 }
+};
+
+function getPolyProgramSystem(level) {
+  return Object.hasOwn(POLY_PROGRAM_SYSTEMS, level) ? POLY_PROGRAM_SYSTEMS[level] : Object.values(POLY_PROGRAM_SYSTEMS)[0];
+}
+
 function updateGroupSubgroupMeta(kind, key, field, val, shouldRerender = false) {
   const keys = getGroupFlowKeys(kind);
   const obj = regDraft[keys.configs]?.[key];
   if (!obj) return;
-  obj[field] = field === 'count' ? String(val || '').replace(/[^\d]/g, '').slice(0, 2) : val;
+  const polySystem = kind === 'Polytechnic' ? getPolyProgramSystem(field === 'programLevel' ? val : obj.programLevel) : null;
+  if (polySystem && field === 'system') return;
+  if (polySystem && field === 'programLevel' && (obj.system || getPolyProgramSystem(obj.programLevel).system) !== polySystem.system) obj.count = '';
+  if (polySystem) obj.system = polySystem.system;
+  obj[field] = field === 'count' ? String(val || '').replace(/[^\d]/g, '').slice(0, polySystem?.system === 'Hour-based' ? 4 : 2) : val;
   saveOnboardingDraft();
   if (shouldRerender) renderInstitutionSetupPage();
 }
@@ -18786,6 +18806,26 @@ function renderSchoolKindergartenAcademicStep() {
   `;
 }
 
+let openPolyTechnologyGroup = '';
+const collapsedPolyTechnologyGroups = new Set();
+
+function togglePolyTechnologyGroup(trigger) {
+  const group = trigger.dataset.group;
+  if (!collapsedPolyTechnologyGroups.delete(group)) {
+    collapsedPolyTechnologyGroups.add(group);
+    if (openPolyTechnologyGroup === group) openPolyTechnologyGroup = '';
+  }
+  renderInstitutionSetupPage();
+  $(trigger.id)?.focus();
+}
+
+function togglePolyTechnologyDropdown(trigger) {
+  const group = trigger.dataset.group;
+  openPolyTechnologyGroup = openPolyTechnologyGroup === group ? '' : group;
+  renderInstitutionSetupPage();
+  $(trigger.id)?.focus();
+}
+
 function renderGroupSubgroupAcademicStep() {
   const kind = normalizeOnboardingBlockType(regDraft.instType);
   const isPoly = kind === 'Polytechnic';
@@ -18878,6 +18918,16 @@ function renderGroupSubgroupAcademicStep() {
             const selectedItems = availItems.filter(it => Boolean(configs[makeDeptKey(grpName, it)]));
             const safeGrp = esc(grpName).replace(/'/g, "\\'");
 
+            const collapsed = isPoly && collapsedPolyTechnologyGroups.has(grpName);
+            const customItemEntry = `
+                <div class="${isPoly ? 'obMultiDropAddFooter' : 'obAddNewRow compact'}">
+                  <input id="obCustomSubItemInput_${grpIdx}" class="obInput" type="text"
+                    placeholder="${isPoly ? `${esc(grpName)}-এর অধীনে নতুন টেকনোলজি যোগ করুন...` : `${esc(grpName)}-এর অধীনে নতুন শাখা যোগ করুন...`}"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomGroupSubgroupItem('${kind}', ${grpIdx});}">
+                  <button type="button" class="obAddNewBtn sm" onclick="addCustomGroupSubgroupItem('${kind}', ${grpIdx})">+ নতুন যোগ</button>
+                </div>
+            `;
+
             return `
               <div class="obFacultyPanel">
                 <div class="obFacultyPanelHead">
@@ -18885,9 +18935,55 @@ function renderGroupSubgroupAcademicStep() {
                     <strong>${esc(grpName)}</strong>
                     <small>${toBnDigits(availItems.length)}টির মধ্যে ${toBnDigits(selectedItems.length)}টি নির্বাচিত</small>
                   </div>
-                  <button type="button" class="obTextDangerBtn" onclick="toggleGroupSubgroupMain('${kind}', '${safeGrp}')">গ্রুপ সরান</button>
+                  <div class="obInlineRow">
+                    ${isPoly ? `<button id="obPolyGroupToggle_${grpIdx}" type="button" class="obSelChangeBtn"
+                      data-group="${esc(grpName)}" onclick="togglePolyTechnologyGroup(this)"
+                      aria-expanded="${!collapsed}" aria-controls="obPolyGroupBody_${grpIdx}">
+                      ${collapsed ? 'বিস্তারিত দেখান' : 'গুটিয়ে রাখুন'}
+                    </button>` : ''}
+                    <button type="button" class="obTextDangerBtn" onclick="toggleGroupSubgroupMain('${kind}', '${safeGrp}')">গ্রুপ সরান</button>
+                  </div>
                 </div>
 
+                ${isPoly ? `<div id="obPolyGroupBody_${grpIdx}" ${collapsed ? 'hidden' : ''}>` : ''}
+                ${isPoly ? `
+                  <div class="obMultiDropdown compact ${openPolyTechnologyGroup === grpName ? 'open' : ''}">
+                    <button id="obPolyTechTrigger_${grpIdx}" type="button" class="obMultiDropTrigger"
+                      data-group="${esc(grpName)}" onclick="togglePolyTechnologyDropdown(this)"
+                      aria-expanded="${openPolyTechnologyGroup === grpName}">
+                      <span class="obMultiDropTriggerContent">
+                        ${selectedItems.length
+                          ? selectedItems.map(item => `<span class="obDropChip">${esc(item)}</span>`).join('')
+                          : `<span class="obMultiDropPlaceholder">টেকনোলজি নির্বাচন করুন...</span>`}
+                      </span>
+                      <span class="obMultiDropCaret" aria-hidden="true">${openPolyTechnologyGroup === grpName ? '▴' : '▾'}</span>
+                    </button>
+                    ${openPolyTechnologyGroup === grpName ? `
+                      <div class="obMultiDropMenu">
+                        <div class="obMultiDropSearch">
+                          <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                          <input type="text" aria-label="টেকনোলজি খুঁজুন..." placeholder="টেকনোলজি খুঁজুন..."
+                            oninput="filterObDropdownList(this, 'obPolyTechList_${grpIdx}')">
+                        </div>
+                        <div id="obPolyTechList_${grpIdx}" class="obMultiDropList">
+                          ${availItems.map((item, itemIdx) => {
+                            const selected = Boolean(configs[makeDeptKey(grpName, item)]);
+                            return `
+                              <button id="obPolyTechOption_${grpIdx}_${itemIdx}" type="button"
+                                data-group="${esc(grpName)}" data-ob-opt="${esc(item)}"
+                                class="obMultiDropOption ${selected ? 'selected' : ''}" aria-pressed="${selected}"
+                                onclick="toggleGroupSubgroupItem('Polytechnic', this.dataset.group, this.dataset.obOpt); $(this.id)?.focus()">
+                                <span class="obCheckBox sm" aria-hidden="true">${selected ? '✓' : ''}</span>
+                                <span class="obMultiDropOptLabel">${esc(item)}</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${customItemEntry}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : `
                 <div class="obDeptChipGrid">
                   ${availItems.map(item => {
                     const isOn = Boolean(configs[makeDeptKey(grpName, item)]);
@@ -18900,13 +18996,8 @@ function renderGroupSubgroupAcademicStep() {
                     `;
                   }).join('')}
                 </div>
-
-                <div class="obAddNewRow compact">
-                  <input id="obCustomSubItemInput_${grpIdx}" class="obInput" type="text"
-                    placeholder="${isPoly ? `${esc(grpName)}-এর অধীনে নতুন টেকনোলজি যোগ করুন...` : `${esc(grpName)}-এর অধীনে নতুন শাখা যোগ করুন...`}"
-                    onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomGroupSubgroupItem('${kind}', ${grpIdx});}">
-                  <button type="button" class="obAddNewBtn sm" onclick="addCustomGroupSubgroupItem('${kind}', ${grpIdx})">+ নতুন যোগ</button>
-                </div>
+                ${customItemEntry}
+                `}
 
                 ${selectedItems.length ? `
                   <div class="obDeptConfigStack">
@@ -18915,6 +19006,8 @@ function renderGroupSubgroupAcademicStep() {
                       const safeKey = esc(key).replace(/'/g, "\\'");
                       const meta = configs[key];
                       const isSem = (meta.system || keys.defaultSystem) === 'Semester-wise';
+                      const polySystem = isPoly ? getPolyProgramSystem(meta.programLevel) : null;
+                      const count = polySystem && meta.system && meta.system !== polySystem.system ? '' : meta.count;
                       const safeItem = esc(item).replace(/'/g, "\\'");
                       return `
                         <div class="obDeptConfigCard compact">
@@ -18927,22 +19020,23 @@ function renderGroupSubgroupAcademicStep() {
                           </div>
                           <div class="obDegreeSysRow">
                             ${isPoly ? `
-                              <select class="obSelect obCompactSelect" onchange="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'programLevel', this.value, false)">
-                                ${['৪ বছর মেয়াদি ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং', 'এইচএসসি (ভোকেশনাল / বিএমটি)', 'স্বল্পমেয়াদি কারিগরি ট্রেড কোর্স'].map(lv =>
+                              <select class="obSelect obCompactSelect" onchange="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'programLevel', this.value, true)">
+                                ${Object.keys(POLY_PROGRAM_SYSTEMS).map(lv =>
                                   `<option value="${esc(lv)}" ${meta.programLevel === lv ? 'selected' : ''}>${esc(lv)}</option>`
                                 ).join('')}
                               </select>
                             ` : `<span class="obDegreeSysName">পদ্ধতি</span>`}
+                            ${polySystem ? `<span class="obDegreeSysName">${esc(polySystem.label)}</span>` : `
                             <div class="obSysToggleGroup">
                               <button type="button" class="obSysBtn ${isSem ? 'active' : ''}" onclick="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'system', 'Semester-wise', true)">সেমিস্টার ভিত্তিক</button>
                               <button type="button" class="obSysBtn ${!isSem ? 'active' : ''}" onclick="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'system', 'Year-wise', true)">বার্ষিক ভিত্তিক</button>
-                            </div>
+                            </div>`}
                             <div class="obSysCountWrap">
-                              <input class="obInput obCountInput" type="number" min="1" max="20"
-                                value="${esc(meta.count || '')}"
-                                placeholder="${isSem ? 'যেমন: ৮ (ঐচ্ছিক)' : 'যেমন: ২ (ঐচ্ছিক)'}"
+                              <input class="obInput obCountInput" type="number" min="1" max="${polySystem?.max || 20}"
+                                value="${esc(count || '')}"
+                                placeholder="${polySystem ? `যেমন: ${polySystem.example} (ঐচ্ছিক)` : (isSem ? 'যেমন: ৮ (ঐচ্ছিক)' : 'যেমন: ২ (ঐচ্ছিক)')}"
                                 oninput="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'count', this.value, false)">
-                              <span class="obCountUnit">${isSem ? 'সেমিস্টার' : 'বছর'}</span>
+                              <span class="obCountUnit">${polySystem?.unit || (isSem ? 'সেমিস্টার' : 'বছর')}</span>
                             </div>
                           </div>
                         </div>
@@ -18950,6 +19044,7 @@ function renderGroupSubgroupAcademicStep() {
                     }).join('')}
                   </div>
                 ` : ''}
+                ${isPoly ? '</div>' : ''}
               </div>
             `;
           }).join('')}
@@ -19524,6 +19619,7 @@ function renderInstCampusLocationsCard() {
 
 function renderInstStep3Facilities() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const galleryLast = instType === 'Madrasah' || instType === 'Polytechnic';
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
 
@@ -19537,9 +19633,9 @@ function renderInstStep3Facilities() {
     ${instType === 'University' ? renderInstCampusLocationsCard() : ''}
     ${renderInstCampusFacilitiesCard()}
     ${renderInstCampusInfrastructureCard()}
-    ${instType !== 'Madrasah' ? renderInstCampusPhotoGalleryCard() : ''}
+    ${!galleryLast ? renderInstCampusPhotoGalleryCard() : ''}
     ${renderInstStudentClubsCard()}
-    ${instType === 'Madrasah' ? renderInstCampusPhotoGalleryCard() : ''}
+    ${galleryLast ? renderInstCampusPhotoGalleryCard() : ''}
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক কাঠামো</button>
@@ -20154,7 +20250,10 @@ function renderInstStep6ReviewAndSubmit() {
                 <div class="obReviewAcadSub">
                   ${items.length ? items.map(x => {
                     const label = x.technology || x.course || x.subgroup || x.name;
-                    const meta = x.system ? ` (${bnSys(x.system)}${x.count ? ' · ' + toBnDigits(x.count) : ''})` : '';
+                    const polySystem = isPoly ? getPolyProgramSystem(x.programLevel) : null;
+                    const systemLabel = polySystem ? (isEn() ? polySystem.system : polySystem.label) : bnSys(x.system);
+                    const count = polySystem && x.system && x.system !== polySystem.system ? '' : x.count;
+                    const meta = systemLabel ? ` (${systemLabel}${count ? ' · ' + toBnDigits(count) : ''})` : '';
                     return `<span class="obReviewChip">${esc(label)}${esc(meta)}</span>`;
                   }).join('') : '<span class="muted">শাখা নির্বাচন করা হয়নি</span>'}
                 </div>
