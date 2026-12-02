@@ -13936,12 +13936,82 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 }
 
 /* Contact Step: WhatsApp, Facebook & Repeatable Multiple Websites */
-.obLabelActionRow {
+.obContactLinks {
+  border-top: 1px solid #e1ece6;
+  padding-top: 12px;
+}
+
+.obContactLinksHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+}
+
+.obContactLinksHeader h2 {
+  margin: 0;
+  color: #0b5946;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.obContactLinksHeader + :not([hidden]) {
+  margin-top: 12px;
+}
+
+.obContactLinkPicker {
+  position: relative;
+}
+
+.obContactLinkPicker > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-image: none;
+  cursor: pointer;
+}
+
+.obContactLinkPicker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.obContactLinkOptions {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) 0 auto;
+  padding: 4px;
+  border: 1px solid #d5e4dc;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(8, 56, 44, 0.12);
+}
+
+.obContactLinkChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.obContactLinkOptions > button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.obContactLinkOptions > button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #eef8f3;
+}
+
+.obContactChoiceIcon {
+  display: inline-flex;
+  color: #087b5b;
 }
 
 .obLabelActionRow label {
@@ -13995,10 +14065,26 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   flex-shrink: 0;
 }
 
-.obSocialPrefix.isFb {
+[data-ob-contact-link="facebook"] .obSocialPrefix,
+:is(.obContactChoiceIcon, .obSavedContactLinkIcon)[data-contact-icon="facebook"] {
   color: #1877f2;
   background: #f0f6ff;
   border-right-color: #dce9fc;
+}
+
+[data-ob-contact-link="linkedin"] .obSocialPrefix,
+:is(.obContactChoiceIcon, .obSavedContactLinkIcon)[data-contact-icon="linkedin"] {
+  color: #0a66c2;
+}
+
+[data-ob-contact-link="instagram"] .obSocialPrefix,
+:is(.obContactChoiceIcon, .obSavedContactLinkIcon)[data-contact-icon="instagram"] {
+  color: #c13584;
+}
+
+[data-ob-contact-link="youtube"] .obSocialPrefix,
+:is(.obContactChoiceIcon, .obSavedContactLinkIcon)[data-contact-icon="youtube"] {
+  color: #e60023;
 }
 
 .obSocialInputWrap input {
@@ -14014,41 +14100,41 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   background: transparent;
 }
 
-.obWebsiteStack {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
 .obWebsiteRow {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.obAddWebsiteBtn {
-  margin-top: 9px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.obSavedContactLinks:not(:empty) {
+  display: grid;
   gap: 6px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1.5px dashed #9dd5bc;
-  background: #f4fbf7;
-  color: #076c50;
-  font-size: 12.5px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  margin-top: 8px;
 }
 
-.obAddWebsiteBtn:hover {
-  border-style: solid;
-  border-color: #087b5b;
-  background: #e7f6ee;
-  transform: none;
+.obSavedContactLink {
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f4faf7;
+}
+
+.obSavedContactLinkIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 6px;
+  color: #087b5b;
+}
+
+.obSavedContactLink span[dir="ltr"] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.obContactLinks .obWebsiteRow button {
+  flex-shrink: 0;
 }
 
 @media (max-width: 1040px) {
@@ -14113,14 +14199,6 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 .obTreeTopHead {
   padding-bottom: 10px;
   border-bottom: 1px solid #eaf2ee;
-}
-
-.obTreeTimeHint {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #7c938a;
-  margin-bottom: 2px;
 }
 
 .obTreeMainTitle {
@@ -15527,32 +15605,6 @@ html[lang="en"] {
   margin-top: 6px;
 }
 
-.obUniSelectedPreview {
-  margin-top: 14px;
-  padding: 13px 15px;
-  border-radius: 12px;
-  background: #f3faf6;
-  border: 1px solid #cce7d9;
-}
-
-.obUniSelectedPreviewHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 5px;
-  font-size: 13px;
-  color: #0c352a;
-}
-
-.obUniSelectedPreview p {
-  margin: 0;
-  font-size: 12.2px;
-  color: #4f6b62;
-  line-height: 1.5;
-}
-
 .obUniDropActionBar {
   display: flex;
   align-items: center;
@@ -15625,22 +15677,6 @@ html[lang="en"] {
   inset: 0;
   background: linear-gradient(180deg, rgba(8, 30, 24, 0.16) 0%, rgba(8, 30, 24, 0.36) 100%);
   pointer-events: none;
-}
-
-.obBasicBannerHint {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px dashed rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 700;
-  backdrop-filter: blur(4px);
 }
 
 .obBasicBannerActions {
@@ -15735,28 +15771,6 @@ html[lang="en"] {
   object-fit: cover;
 }
 
-.obBasicLogoUploadBtn {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #087b5b;
-  color: #ffffff;
-  border: 2.5px solid #ffffff;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  margin: 0 !important;
-  box-shadow: 0 3px 10px rgba(8, 56, 44, 0.25);
-}
-
-.obBasicLogoUploadBtn:hover {
-  background: #066349;
-}
-
 .obBasicLogoMeta {
   padding-bottom: 4px;
   display: flex;
@@ -15803,6 +15817,61 @@ html[lang="en"] {
   font-size: 15px !important;
   font-weight: 700 !important;
   padding: 12px 14px !important;
+}
+
+.obBasicNameInput::placeholder {
+  color: #70837c;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.obFieldLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.obField .obFieldLabelRow label {
+  margin-bottom: 0;
+}
+
+.obFieldInfo {
+  position: relative;
+  display: inline-flex;
+}
+
+.obFieldInfoButton {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #658079;
+  border-radius: 50%;
+  background: #fff;
+  color: #315c50;
+  font: 700 12px/1 system-ui, sans-serif;
+  cursor: help;
+}
+
+.obFieldTooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  right: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #1a332d;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.obFieldInfo:hover .obFieldTooltip,
+.obFieldInfo:focus-within .obFieldTooltip {
+  visibility: visible;
 }
 
 .obTextarea {

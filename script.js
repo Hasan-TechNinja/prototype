@@ -2079,7 +2079,7 @@ const BN_TO_EN_EXACT = {
   'প্রাথমিক সনদপত্র · ঐচ্ছিক': 'Primary Certificate · Optional',
   'অতিরিক্ত সনদপত্র · ঐচ্ছিক': 'Additional Certificate · Optional',
   'নির্বাচন করুন (ঐচ্ছিক)': 'Select (Optional)',
-  'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন। সনদপত্রের তথ্য ও ফাইল আপলোড ঐচ্ছিক।': 'Add your education board, EIIN/DPE code, and official school certificates. Certificate selection, number, and file upload are optional.',
+  'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন।': 'Add your education board, EIIN/DPE code, and official school certificates.',
   'প্রতিষ্ঠানের খাত': 'Institution Sector',
   'স্কুলের ধারা': 'School Stream',
   'কলেজের ধারা': 'College Stream',
@@ -2301,6 +2301,7 @@ const BN_TO_EN_EXACT = {
   'ক্যাম্পাস সুযোগ-সুবিধা': 'Campus Facilities',
   'সুবিধাসমূহ ও নতুন যোগ': 'Facilities & custom items',
   'সনদপত্র ও যাচাইকরণ': 'Certificates & Verification',
+  'সনদপত্র যাচাইকরণ': 'Certificate Verification',
   'সনদ নম্বর ও ফাইল আপলোড': 'Certificate numbers & files',
   'মালিকের তথ্য ও জমা': 'Owner Info & Submit',
   'এনআইডি ও চূড়ান্ত জমা': 'NID & final submission',
@@ -2679,6 +2680,7 @@ const BN_TO_EN_EXACT = {
   'শিক্ষার্থী / ক্যাম্পাস ধরন': 'Student / Campus Type',
   'শিক্ষার্থী ধরন': 'Student Type',
   'বালক / বালিকা / সহশিক্ষা': 'Boys / Girls / Co-Ed',
+  'শিক্ষার্থী / ক্যাম্পাস ধরন সম্পর্কে তথ্য': 'About student / campus type',
   'সহশিক্ষা (Co-Ed)': 'Co-Education (Co-Ed)',
   'শুধু বালক (Boys)': 'Boys Only',
   'শুধু বালিকা / মহিলা (Girls / Women\'s)': 'Girls / Women\'s Only',
@@ -2703,8 +2705,8 @@ const BN_TO_EN_EXACT = {
   'যাচাইয়ের জন্য চূড়ান্ত জমা দিন ✓': 'Submit for Verification ✓',
   'মৌলিক তথ্য পরিবর্তন': 'Edit Basic Info',
   'তথ্যের সত্যতা ঘোষণা ও চূড়ান্ত জমা': 'Declaration & Final Submission',
-  'সরকারি বিশ্ববিদ্যালয় (Public)': 'Public University',
-  'বেসরকারি বিশ্ববিদ্যালয় (Private)': 'Private University',
+  'সরকারি বিশ্ববিদ্যালয়': 'Public University',
+  'বেসরকারি বিশ্ববিদ্যালয়': 'Private University',
   'সরকারি · স্বায়ত্তশাসিত': 'Public · Autonomous',
   'বেসরকারি · আন্তর্জাতিক': 'Private · International',
   'তালিকা দেখুন →': 'View List →',
@@ -2874,14 +2876,14 @@ const BN_TO_EN_EXACT = {
   'টেক্সটাইল, মেরিটাইম, এভিয়েশন, ডিজিটাল এবং অধিভুক্তিকারী/দূরশিক্ষণ বিশ্ববিদ্যালয় (জাতীয়, উন্মুক্ত ও ইসলামী আরবি)।': 'Textile, Maritime, Aviation, Digital, and affiliating/open universities (National, Open & Islamic Arabic University).',
   'NSU, AUST, বিশেষায়িত, আন্তর্জাতিক খুঁজুন...': 'Search NSU, AUST, Specialized, International...',
   'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)': 'Private & International Universities (UGC)',
-  'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয় (Private General)': 'Private General & Multi-Faculty University',
+  'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয়': 'Private General & Multi-Faculty University',
   'ইউজিসি অনুমোদিত বহু-অনুষদভিত্তিক বেসরকারি বিশ্ববিদ্যালয় — ব্যবসায়, প্রকৌশল, আইন, ফার্মেসি, বিজ্ঞান ও কলা।': 'UGC-approved multi-faculty private universities across Business, Engineering, Law, Pharmacy, Science & Arts.',
-  'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Private Engg & Tech)': 'Private Engineering & Technology University',
+  'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়': 'Private Engineering & Technology University',
   'ইউজিসি অনুমোদিত প্রকৌশল, কম্পিউটার সায়েন্স, স্থাপত্য ও প্রযুক্তি-কেন্দ্রিক বেসরকারি বিশ্ববিদ্যালয়।': 'UGC-approved engineering, computer science, architecture & tech-focused private universities.',
-  'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয় (Private Specialized)': 'Private Specialized University',
+  'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয়': 'Private Specialized University',
   'ফ্যাশন / টেক্সটাইল / কৃষি / ইসলামি': 'Fashion / Textile / Agriculture / Islamic',
   'ফ্যাশন ও টেক্সটাইল (BUFT), কৃষি, ইসলামি ও বিশেষায়িত বিষয়ভিত্তিক ইউজিসি অনুমোদিত বেসরকারি বিশ্ববিদ্যালয়।': 'UGC-approved specialized private universities in Fashion & Textile (BUFT), Agriculture, Islamic studies, and niche fields.',
-  'আন্তর্জাতিক বিশ্ববিদ্যালয় (International)': 'International University',
+  'আন্তর্জাতিক বিশ্ববিদ্যালয়': 'International University',
   'আন্তর্জাতিক সনদ ও আন্তঃরাষ্ট্রীয় ব্যবস্থাপনায় পরিচালিত উচ্চশিক্ষা বিশ্ববিদ্যালয়।': 'International charter and inter-governmental higher education universities.',
 
   // Madrasah L2/L3
@@ -3216,6 +3218,8 @@ const BN_TO_EN_EXACT = {
   '+ নতুন যোগ': '+ Add New',
   'মডিফাই': 'Modify',
   'সাব-ক্যাটাগরির নাম মডিফাই করুন': 'Modify Sub-Category Name',
+  'সাব-ক্যাটাগরির নাম পরিবর্তন করুন': 'Modify Sub-Category Name',
+  'নতুন সাব-ক্যাটাগরি লিখুন (যেমন: বি.এসসি. সান্ধ্য / অনার্স)...': 'Enter new sub-category (e.g., B.Sc. Evening / Honours)...',
   'ক্রেডিট': 'Credits',
   '✓ সংরক্ষণ করুন': '✓ Save',
   'উপরের ড্রপডাউন থেকে এক বা একাধিক বিভাগ নির্বাচন করলে স্নাতক, স্নাতকোত্তর ও পিএইচডি সাব-ক্যাটাগরি কনফিগার করতে পারবেন।': 'Select one or more departments from the dropdown above to configure Undergraduate, Postgraduate, and PhD sub-categories.',
@@ -7197,7 +7201,7 @@ let regDraft = {
   instTypeSubStage: 'group', // 'group' (Category/Stream) | 'specific' (Exact Type Dropdown)
   // Step 1: Basic Information (Portfolio)
   createInstName: '',
-  schoolEnglishName: '',
+  instEnglishName: '',
   instShortTitle: '',
   instDescription: '',
   instEstYear: '',
@@ -7276,6 +7280,7 @@ let regDraft = {
   instLinkedIn: '',
   instInstagram: '',
   instYouTube: '',
+  instSocialLinks: {},
   instWebsite: '',
   instWebsites: [''],
   // Step 5: Certifications & Verification (Repeatable)
@@ -7507,6 +7512,7 @@ function renderTopHeaderAuthAndContextBar() {
 
     if (mobActions) {
       mobActions.innerHTML = `
+        <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
         <button class="button light sm" onclick="closeMobileMenu();accountTab='Overview';openPersonalAccountDashboard()">👤 আমার অ্যাকাউন্ট হাব</button>
         <button class="button light sm" onclick="closeMobileMenu();openStudentDashboard('Overview')">🎓 শিক্ষার্থী পোর্টাল</button>
         <button class="button light sm" onclick="closeMobileMenu();openTeacherDashboard('Overview')">👩‍🏫 শিক্ষক পোর্টাল</button>
@@ -8414,7 +8420,7 @@ const ONBOARDING_CATEGORY_GROUPS = {
   University: [
     {
       id: 'public',
-      label: 'সরকারি বিশ্ববিদ্যালয় (Public)',
+      label: 'সরকারি বিশ্ববিদ্যালয়',
       iconName: 'landmark',
       footerTag: 'সরকারি · স্বায়ত্তশাসিত',
       eyebrow: 'সরকারি ও স্বায়ত্তশাসিত বিশ্ববিদ্যালয় (UGC)',
@@ -8425,7 +8431,7 @@ const ONBOARDING_CATEGORY_GROUPS = {
     },
     {
       id: 'private',
-      label: 'বেসরকারি বিশ্ববিদ্যালয় (Private)',
+      label: 'বেসরকারি বিশ্ববিদ্যালয়',
       iconName: 'building',
       footerTag: 'বেসরকারি · আন্তর্জাতিক',
       eyebrow: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
@@ -8832,7 +8838,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       group: 'private',
       sector: 'private',
       section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
-      label: 'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয় (Private General)',
+      label: 'বেসরকারি সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয়',
       iconName: 'building',
       badge: 'NSU / BRACU / IUB / DIU',
       desc: 'ইউজিসি অনুমোদিত বহু-অনুষদভিত্তিক বেসরকারি বিশ্ববিদ্যালয় — ব্যবসায়, প্রকৌশল, আইন, ফার্মেসি, বিজ্ঞান ও কলা।',
@@ -8845,7 +8851,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       group: 'private',
       sector: 'private',
       section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
-      label: 'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (Private Engg & Tech)',
+      label: 'বেসরকারি প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়',
       iconName: 'cog',
       badge: 'AUST / UIU / UAP / BUBT',
       desc: 'ইউজিসি অনুমোদিত প্রকৌশল, কম্পিউটার সায়েন্স, স্থাপত্য ও প্রযুক্তি-কেন্দ্রিক বেসরকারি বিশ্ববিদ্যালয়।',
@@ -8858,7 +8864,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       group: 'private',
       sector: 'private',
       section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
-      label: 'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয় (Private Specialized)',
+      label: 'বেসরকারি বিশেষায়িত বিশ্ববিদ্যালয়',
       iconName: 'award',
       badge: 'ফ্যাশন / টেক্সটাইল / কৃষি / ইসলামি',
       desc: 'ফ্যাশন ও টেক্সটাইল (BUFT), কৃষি, ইসলামি ও বিশেষায়িত বিষয়ভিত্তিক ইউজিসি অনুমোদিত বেসরকারি বিশ্ববিদ্যালয়।',
@@ -8871,7 +8877,7 @@ const ONBOARDING_SUB_CATEGORIES = {
       group: 'private',
       sector: 'private',
       section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
-      label: 'আন্তর্জাতিক বিশ্ববিদ্যালয় (International)',
+      label: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
       iconName: 'globe',
       badge: 'IUT / AUW / SAU',
       desc: 'আন্তর্জাতিক সনদ ও আন্তঃরাষ্ট্রীয় ব্যবস্থাপনায় পরিচালিত উচ্চশিক্ষা বিশ্ববিদ্যালয়।',
@@ -9586,6 +9592,14 @@ function resolveOnboardingActiveSubGroup(mainGroup) {
 
 function ensureRegOnboardingState() {
   regDraft.instType = normalizeOnboardingBlockType(regDraft.instType);
+  if (typeof regDraft.schoolEnglishName === 'string') {
+    regDraft.instEnglishName ||= regDraft.schoolEnglishName;
+    delete regDraft.schoolEnglishName;
+  }
+  if (regDraft.instType === 'University' && regDraft.instSubCategoryId) {
+    const sub = ONBOARDING_SUB_CATEGORIES.University.find(item => item.id === regDraft.instSubCategoryId);
+    if (sub?.sector === 'private') regDraft.instSubCategoryLabel = sub.label;
+  }
   const cfg = getOnboardingConfig(regDraft.instType);
   regDraft.instActiveTab = getNormalizedInstActiveTab();
   if (!['group', 'specific'].includes(regDraft.instTypeSubStage)) {
@@ -10107,46 +10121,18 @@ function submitRegStep1Account(e) {
   try { sessionStorage.setItem('edubd_session_v6', session); } catch (err) { }
   persist(`নতুন অ্যাকাউন্ট তৈরি হয়েছে: ${userAcc.name}`);
 
-  // Reset stale previous draft fields so the newly created user starts completely clean
-  const keepPreselected = Boolean(regDraft.preselectedInstFlow);
-  const preselectedType = regDraft.instType;
-  if (typeof clearOnboardingDraft === 'function') clearOnboardingDraft(true);
-
-  regDraft.name = fullName;
-  regDraft.email = resolvedEmail;
-  regDraft.phone = resolvedPhone;
-  regDraft.password = password;
-  regDraft.confirmPassword = confirmPassword;
+  clearOnboardingDraft(true);
   regDraft.accountStepDone = true;
   regDraft.skipInstitution = false;
   regDraft.ownerFullName = fullName;
   regDraft.ownerPhone = resolvedPhone;
   regDraft.ownerEmail = resolvedEmail;
-  regDraft.ownerNidNumber = '';
-
-  if (keepPreselected && preselectedType) {
-    const normalized = normalizeOnboardingBlockType(preselectedType);
-    const cfg = getOnboardingConfig(normalized);
-    regDraft.instType = normalized;
-    regDraft.instGovernanceType = cfg.institutionTypes[0];
-    regDraft.onboardingPath = 'institution';
-    regDraft.instTypePicked = true;
-  } else {
-    regDraft.onboardingPath = '';
-    regDraft.instTypePicked = false;
-  }
-  regDraft.preselectedInstFlow = false;
-  regDraft.instActiveTab = 1;
-  regWizardStep = 2;
-  authMode = 'register';
+  regWizardStep = 1;
   lastRegisteredUser = null;
 
-  if (typeof saveMultiPageNavState === 'function') {
-    saveMultiPageNavState({ authMode: 'register', regWizardStep: 2, regInstType: regDraft.instType, regDraft });
-  }
-  if (typeof renderTopHeaderAuthAndContextBar === 'function') renderTopHeaderAuthAndContextBar();
+  renderTopHeaderAuthAndContextBar();
+  changePage('home');
   notify(`স্বাগতম ${fullName}! আপনার অ্যাকাউন্ট তৈরি হয়েছে।`);
-  changePage('inst-setup');
 }
 
 function selectRegInstitutionType(typeName) {
@@ -10669,7 +10655,7 @@ function completePersonalAccountRegistration(e) {
       .filter(c => c.number || c.fileName || (c.type === 'Custom' && c.name !== 'Custom Certificate'));
 
     const primaryCert = certifications[0] || null;
-    const fullAddr = [regDraft.address, regDraft.district, regDraft.division].filter(Boolean).join(', ') || 'Bangladesh';
+    const fullAddr = [regDraft.address, regDraft.upazila, regDraft.district, regDraft.division].filter(Boolean).join(', ') || 'Bangladesh';
     const shortTitle = (regDraft.instShortTitle || '').trim();
     const sessionLabel = (instType === 'School' || instType === 'Kindergarten' || instType === 'Madrasah')
       ? `${regDraft.schoolSessionStartMonth || 'জানুয়ারি'} ${regDraft.schoolSessionYear || '2026'}`
@@ -10684,11 +10670,14 @@ function completePersonalAccountRegistration(e) {
       eligibility: `${govType} ${instType}`
     }));
 
+    const socialLinks = Object.fromEntries(INST_CONTACT_LINK_TYPES.filter(({ id }) => id !== 'website')
+      .map(type => [type.id, getInstitutionContactLinks(type)]));
+
     newInstObj = {
       id: instId,
       name: instName,
-      ...(isSchoolOnboardingType(instType) && regDraft.schoolEnglishName?.trim()
-        ? { englishName: regDraft.schoolEnglishName.trim() } : {}),
+      ...(regDraft.instEnglishName?.trim()
+        ? { englishName: regDraft.instEnglishName.trim() } : {}),
       type: instType,
       subType: regDraft.instSubCategoryLabel || govType,
       institutionCategory: govType,
@@ -10753,6 +10742,7 @@ function completePersonalAccountRegistration(e) {
       linkedin: (regDraft.instLinkedIn || '').trim(),
       instagram: (regDraft.instInstagram || '').trim(),
       youtube: (regDraft.instYouTube || '').trim(),
+      socialLinks,
       website: (getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean)[0] || (regDraft.instWebsite || '').trim() || ''),
       websites: getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean),
       contact: {
@@ -10764,10 +10754,12 @@ function completePersonalAccountRegistration(e) {
         linkedin: (regDraft.instLinkedIn || '').trim(),
         instagram: (regDraft.instInstagram || '').trim(),
         youtube: (regDraft.instYouTube || '').trim(),
+        socialLinks,
         website: (getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean)[0] || (regDraft.instWebsite || '').trim() || ''),
         websites: getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean),
         division: regDraft.division || 'Dhaka',
         district: regDraft.district || '',
+        upazila: regDraft.upazila || '',
         address: fullAddr
       },
       rating: 0,
@@ -15604,7 +15596,8 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instType = normalized;
   regDraft.instActiveTab = 0;
   regDraft.createInstName = '';
-  regDraft.schoolEnglishName = '';
+  regDraft.instEnglishName = '';
+  delete regDraft.schoolEnglishName;
   regDraft.instShortTitle = '';
   regDraft.instDescription = '';
   regDraft.instEstYear = '';
@@ -15617,6 +15610,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instLogoUrl = '';
   regDraft.instBannerUrl = '';
   regDraft.district = '';
+  regDraft.upazila = '';
   regDraft.address = '';
   regDraft.instContactPhone = '';
   regDraft.instContactAltPhone = '';
@@ -15626,6 +15620,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instLinkedIn = '';
   regDraft.instInstagram = '';
   regDraft.instYouTube = '';
+  regDraft.instSocialLinks = {};
   regDraft.instWebsite = '';
   regDraft.instWebsites = [''];
   regDraft.uniSelectedFaculties = [];
@@ -16470,6 +16465,55 @@ const UNI_DEGREE_SUBCATEGORY_PRESETS = {
   }
 };
 
+const UNI_DEGREE_SUBCATEGORY_BN_LABELS = {
+  'B.Sc. Engineering (Regular)': 'বি.এসসি. ইঞ্জিনিয়ারিং (নিয়মিত)',
+  'B.Sc. Engineering (Evening / Diploma)': 'বি.এসসি. ইঞ্জিনিয়ারিং (সান্ধ্য / ডিপ্লোমা)',
+  'B.Sc. (Honours) Applied Track': 'বি.এসসি. (অনার্স) ফলিত ধারা',
+  'BBA (Regular)': 'বিবিএ (নিয়মিত)',
+  'BBA (Evening)': 'বিবিএ (সান্ধ্য)',
+  'BBA in Finance / Accounting': 'বিবিএ (অর্থায়ন / হিসাববিজ্ঞান)',
+  'BBA in Marketing / HRM': 'বিবিএ (বিপণন / মানবসম্পদ ব্যবস্থাপনা)',
+  'B.Sc. (Honours)': 'বি.এসসি. (অনার্স)',
+  'B.Sc. (Pass)': 'বি.এসসি. (পাস)',
+  'B.Sc. Applied Sciences': 'বি.এসসি. (ফলিত বিজ্ঞান)',
+  'B.A. (Honours)': 'বি.এ. (অনার্স)',
+  'B.A. (Pass)': 'বি.এ. (পাস)',
+  'B.F.A. (Fine Arts)': 'বি.এফ.এ. (চারুকলা)',
+  'B.S.S. (Honours)': 'বি.এস.এস. (অনার্স)',
+  'B.S.S. (Pass)': 'বি.এস.এস. (পাস)',
+  'LL.B. (4-Year Honours)': 'এলএলবি (৪ বছর মেয়াদি অনার্স)',
+  'LL.B. (2-Year Pass)': 'এলএলবি (২ বছর মেয়াদি পাস)',
+  'B.Pharm. (Professional)': 'বি.ফার্ম. (পেশাগত)',
+  'B.Sc. (Honours) Health Science': 'বি.এসসি. (অনার্স) স্বাস্থ্যবিজ্ঞান',
+  'Bachelor (Regular / Honours)': 'স্নাতক (নিয়মিত / অনার্স)',
+  'Bachelor (Evening / Executive)': 'স্নাতক (সান্ধ্য / নির্বাহী)',
+  'Bachelor (Pass Course)': 'স্নাতক (পাস কোর্স)',
+  'B.Sc. / Honours (Regular)': 'বি.এসসি. / অনার্স (নিয়মিত)',
+  'M.Sc. in Engineering': 'এম.এসসি. ইন ইঞ্জিনিয়ারিং',
+  'M.Engg. (Professional)': 'এম.ইঞ্জি. (পেশাগত)',
+  'M.Sc. (Evening)': 'এম.এসসি. (সান্ধ্য)',
+  'MBA (Regular)': 'এমবিএ (নিয়মিত)',
+  'EMBA (Executive MBA)': 'ইএমবিএ (নির্বাহী এমবিএ)',
+  'MBM (Bank Management)': 'এমবিএম (ব্যাংক ব্যবস্থাপনা)',
+  'LL.M. (1-Year Regular)': 'এলএলএম (১ বছর মেয়াদি নিয়মিত)',
+  'LL.M. (2-Year Evening)': 'এলএলএম (২ বছর মেয়াদি সান্ধ্য)',
+  'M.Pharm.': 'এম.ফার্ম.',
+  'MPH (Master of Public Health)': 'এমপিএইচ (জনস্বাস্থ্যে স্নাতকোত্তর)',
+  'M.Sc. Research': 'এম.এসসি. (গবেষণা)',
+  'Masters (Regular)': 'স্নাতকোত্তর (নিয়মিত)',
+  'Masters (Evening / Professional)': 'স্নাতকোত্তর (সান্ধ্য / পেশাগত)',
+  'M.S. / M.Sc. (Thesis)': 'এম.এস. / এম.এসসি. (গবেষণাপত্র)',
+  'PhD (Full-Time Research)': 'পিএইচডি (পূর্ণকালীন গবেষণা)',
+  'PhD (Part-Time / Executive)': 'পিএইচডি (খণ্ডকালীন / নির্বাহী)',
+  'M.Phil. Leading to PhD': 'পিএইচডিতে উত্তরণের জন্য এম.ফিল.'
+};
+
+function uniDegreeSubCategoryLabel(name) {
+  return !isEn() && Object.hasOwn(UNI_DEGREE_SUBCATEGORY_BN_LABELS, name)
+    ? UNI_DEGREE_SUBCATEGORY_BN_LABELS[name]
+    : name;
+}
+
 let obUniDropdownState = {
   facultyOpen: false,
   deptOpen: {},
@@ -17309,27 +17353,6 @@ function getEnteredAdditionalCampuses() {
   })).filter(campus => campus.name || campus.address);
 }
 
-function addInstCampus() {
-  const index = regDraft.instAdditionalCampuses.push({ name: '', address: '' }) - 1;
-  saveOnboardingDraft();
-  renderInstitutionSetupPage();
-  $(`obAdditionalCampusName_${index}`)?.focus();
-}
-
-function updateInstCampus(index, field, value) {
-  const campus = regDraft.instAdditionalCampuses[index];
-  if (!campus || (field !== 'name' && field !== 'address')) return;
-  campus[field] = value;
-  saveOnboardingDraft();
-}
-
-function removeInstCampus(index) {
-  regDraft.instAdditionalCampuses.splice(index, 1);
-  saveOnboardingDraft();
-  renderInstitutionSetupPage();
-  ($(`obAdditionalCampusName_${index}`) || $('obAddCampusBtn'))?.focus();
-}
-
 function buildTransportSummaryText() {
   const modeId = regDraft.instTransportMode || '';
   if (!modeId) return '';
@@ -17799,10 +17822,10 @@ function updateOnboardingLiveSidebarDom() {
       const tag = (regDraft.instShortTitle || '').trim();
       prevTag.textContent = tag || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
     }
-    if (prevType) prevType.textContent = [regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType, regDraft.instGenderType].filter(Boolean).join(' · ');
+    if (prevType) prevType.textContent = [regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · ');
     if (prevSummary) prevSummary.textContent = getOnboardingLiveSummaryText();
     if (prevLoc) {
-      const addrParts = [regDraft.address, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
+      const addrParts = [regDraft.address, regDraft.upazila, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
       prevLoc.textContent = addrParts.length ? addrParts.join(', ') : 'বাংলাদেশ';
     }
     if (prevPhone) {
@@ -17953,6 +17976,11 @@ function renderRoleChooser() {
 
 // ==================== HIERARCHICAL LEFT-SIDE TAB NAVIGATION WITH SUB-CATEGORIES ====================
 
+function onboardingGovernanceLabel(value) {
+  if (isEn()) return localizeTextToEnglish(value);
+  return value?.replace(/^(সরকারি|বেসরকারি) \((?:পাবলিক|প্রাইভেট)\)$/, '$1') || '';
+}
+
 function renderInstitutionTabSidebar() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const cfg = getOnboardingConfig(instType);
@@ -17980,7 +18008,7 @@ function renderInstitutionTabSidebar() {
 
   const inIdentityGroup = [1, 2, 3, 4].includes(activeTab);
   const identityGroupDone = Boolean(statusMap[1]?.done && statusMap[2]?.done && statusMap[3]?.done && statusMap[4]?.done);
-  const basicPreview = [regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType || ''].filter(Boolean).join(' · ');
+  const basicPreview = [regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType)].filter(Boolean).join(' · ');
   const acadPreview = statusMap[2]?.badge || cfg.step2TabSub || 'অনুষদ, বিভাগ ও কাঠামো';
   const facPreview = statusMap[3]?.badge || 'সুবিধাসমূহ নির্বাচন';
   const contactPreview = (regDraft.instContactPhone || '').trim()
@@ -17997,7 +18025,6 @@ function renderInstitutionTabSidebar() {
   return `
     <aside class="obTabSidebar obTreeSidebar" aria-label="নিবন্ধনের ধাপসমূহ">
       <div class="obTreeTopHead">
-        <span class="obTreeTimeHint">~৫ মিনিট</span>
         <strong class="obTreeMainTitle">প্রতিষ্ঠান নিবন্ধন · ${esc(headerTypeLabel)}</strong>
       </div>
 
@@ -18152,16 +18179,16 @@ function renderInstStep0Type() {
 
   return `
     <div class="obStepHeader">
-      <div class="obInPanelTypeTopBar">
+      ${activeMainGroup !== 'University' ? `<div class="obInPanelTypeTopBar">
         <button type="button" class="obOthersBackBtn" onclick="closeOnboardingSubGroup()">← প্রধান ক্যাটাগরিতে ফিরুন</button>
         <span class="obEntryEyebrow">${esc(activeGroup ? activeGroup.eyebrow : meta.eyebrow)}</span>
-      </div>
+      </div>` : ''}
       <h1 class="obStepHeading">${esc(meta.title)}</h1>
       <p class="obStepSubtitle">খাত বা ধারা এবং সুনির্দিষ্ট ধরন নির্বাচন করে পরবর্তী ধাপে এগিয়ে যান।</p>
     </div>
 
     <div class="obUniDropStageCard obInPanelDropStage">
-      <div class="${useChoiceCards ? 'obTypeChoiceStack' : ''}" style="display:flex;flex-direction:column;gap:14px;margin-bottom:${selectedSub ? '14px' : '4px'}">
+      <div class="${useChoiceCards ? 'obTypeChoiceStack' : ''}" style="display:flex;flex-direction:column;gap:14px;margin-bottom:4px">
         ${groups.length ? `
           ${useChoiceCards ? `
           <section class="obCard obTypeChoicePanel" aria-labelledby="obStep0GroupHeading">
@@ -18208,16 +18235,6 @@ function renderInstStep0Type() {
         </div>
       </div>
 
-      ${selectedSub ? `
-        <div class="obUniSelectedPreview">
-          <div class="obUniSelectedPreviewHead">
-            <span class="obInlineRow">${regIcon('check-circle', 15, 'obAccentIcon')}<strong>নির্বাচিত ধরন: ${esc(selectedSub.label)}</strong></span>
-            <span class="obBlockPill">${esc(selectedSub.badge || selectedSub.defaultGovernance || '')}</span>
-          </div>
-          <p>${esc(selectedSub.desc)}</p>
-        </div>
-      ` : ''}
-
       ${activeMainGroup === 'CoachingTraining' && activeGroup ? `
         <div class="obStreamCustomAddBox">
           <div class="obStreamCustomAddHead">
@@ -18254,19 +18271,13 @@ function renderInstStep1BasicInfo() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · মৌলিক তথ্য · ${esc(instTypeBn)}</div>
+      <h1 class="obStepHeading">${isEn() ? `Basic Information · ${esc(localizeTextToEnglish(instTypeBn))}` : `মৌলিক তথ্য · ${esc(instTypeBn)}`}</h1>
       <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের ব্যানার, লোগো, নাম, সংক্ষিপ্ত শিরোনাম, বিবরণ এবং শিক্ষার্থী / ক্যাম্পাস ধরন যুক্ত করুন।</p>
     </div>
 
     <div class="obCard obBasicProfileCard">
       <!-- Banner Cover Area -->
       <div class="obBasicBannerArea ${hasBanner ? 'hasImage' : ''}" ${hasBanner ? `style="background-image:url('${esc(regDraft.instBannerUrl)}')"` : ''}>
-        ${!hasBanner ? `
-          <div class="obBasicBannerHint">
-            ${regIcon('camera', 18)}
-            <span>প্রতিষ্ঠানের কভার ব্যানার আপলোড করুন (ঐচ্ছিক)</span>
-          </div>
-        ` : ''}
         <div class="obBasicBannerActions">
           <label class="obBasicBannerBtn">
             ${regIcon('camera', 14)}
@@ -18286,10 +18297,6 @@ function renderInstStep1BasicInfo() {
                 ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">`
                 : regInstIcon(instType, 34)}
             </div>
-            <label class="obBasicLogoUploadBtn" title="লোগো আপলোড বা পরিবর্তন করুন">
-              ${regIcon('camera', 13)}
-              <input type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" style="display:none">
-            </label>
           </div>
           <div class="obBasicLogoMeta">
             <div class="obBasicLogoBtnRow">
@@ -18304,33 +18311,34 @@ function renderInstStep1BasicInfo() {
           </div>
         </div>
 
-        ${schoolNames ? '<div class="obFormGrid2">' : ''}
-        <div class="obField obBasicNameField">
-          <label for="obInstNameInput">${schoolNames ? (isEn() ? 'School name in Bangla (as documented)' : 'নথি অনুযায়ী স্কুলের বাংলা নাম') : 'প্রতিষ্ঠানের নাম'} <span class="obReq">*</span></label>
-          <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
-            value="${esc(regDraft.createInstName || '')}"
-            placeholder="${esc(cfg.namePlaceholder)}"
-            oninput="syncInstBasicField('createInstName', this.value)">
-        </div>
-        ${schoolNames ? `
+        <div class="obFormGrid2">
           <div class="obField obBasicNameField">
-            <label for="obSchoolEnglishName">${isEn() ? 'School name in English (as documented)' : 'নথি অনুযায়ী স্কুলের ইংরেজি নাম'} <span class="obOpt">ঐচ্ছিক</span></label>
-            <input id="obSchoolEnglishName" class="obInput obBasicNameInput" type="text" lang="en"
-              value="${esc(regDraft.schoolEnglishName || '')}"
-              oninput="syncInstBasicField('schoolEnglishName', this.value)">
+            <label for="obInstNameInput">${isEn() ? 'Institution name in Bangla' : 'প্রতিষ্ঠানের বাংলা নাম'} <span class="obReq">*</span></label>
+            <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
+              value="${esc(regDraft.createInstName || '')}"
+              placeholder="${esc(cfg.namePlaceholder)}"
+              oninput="syncInstBasicField('createInstName', this.value)">
           </div>
-        </div>` : ''}
+          <div class="obField obBasicNameField">
+            <label for="obInstEnglishNameInput">${schoolNames
+              ? (isEn() ? 'School name in English (as documented)' : 'নথি অনুযায়ী স্কুলের ইংরেজি নাম')
+              : (isEn() ? 'Institution name in English' : 'প্রতিষ্ঠানের ইংরেজি নাম')}</label>
+            <input id="obInstEnglishNameInput" class="obInput obBasicNameInput" type="text" lang="en"
+              value="${esc(regDraft.instEnglishName || '')}"
+              oninput="syncInstBasicField('instEnglishName', this.value)">
+          </div>
+        </div>
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obInstShortTitleInput">সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obInstShortTitleInput">সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন</label>
             <input id="obInstShortTitleInput" class="obInput" type="text"
               value="${esc(regDraft.instShortTitle || '')}"
               placeholder="${esc(cfg.shortTitlePlaceholder)}"
               oninput="syncInstBasicField('instShortTitle', this.value)">
           </div>
           <div class="obField">
-            <label for="obInstEstYearInput">প্রতিষ্ঠাকাল (স্থাপিত সাল) <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obInstEstYearInput">প্রতিষ্ঠাকাল (স্থাপিত সাল)</label>
             <input id="obInstEstYearInput" class="obInput" type="number" min="1800" max="2026"
               value="${esc(regDraft.instEstYear || '')}"
               placeholder="যেমন: ২০০৫"
@@ -18339,14 +18347,20 @@ function renderInstStep1BasicInfo() {
         </div>
 
         <div class="obField">
-          <label for="obInstDescInput">প্রতিষ্ঠান সম্পর্কে বিবরণ (Description) <span class="obOpt">ঐচ্ছিক</span></label>
+          <label for="obInstDescInput">প্রতিষ্ঠান সম্পর্কে বিবরণ</label>
           <textarea id="obInstDescInput" class="obInput obTextarea" rows="3"
             placeholder="আপনার প্রতিষ্ঠানের ইতিহাস, শিক্ষার মান, লক্ষ্য ও বিশেষত্ব সম্পর্কে সংক্ষেপে লিখুন..."
             oninput="syncInstBasicField('instDescription', this.value)">${esc(regDraft.instDescription || '')}</textarea>
         </div>
 
         <div class="obField" style="margin-bottom:0">
-          <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন <span class="obOpt">বালক / বালিকা / সহশিক্ষা</span></label>
+          <div class="obFieldLabelRow">
+            <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন</label>
+            <span class="obFieldInfo">
+              <button type="button" class="obFieldInfoButton" aria-label="শিক্ষার্থী / ক্যাম্পাস ধরন সম্পর্কে তথ্য" aria-describedby="obInstGenderHelp"><span aria-hidden="true">i</span></button>
+              <span id="obInstGenderHelp" class="obFieldTooltip" role="tooltip">বালক / বালিকা / সহশিক্ষা</span>
+            </span>
+          </div>
           <select id="obInstGenderSelect" class="obSelect" onchange="selectInstGenderType(this.value)">
             ${ONBOARDING_GENDER_TYPES.map(gOpt => `<option value="${esc(gOpt)}" ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'selected' : ''}>${esc(gOpt)}</option>`).join('')}
           </select>
@@ -18376,7 +18390,6 @@ function renderUniversityAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · একাডেমিক কাঠামো</div>
       <h1 class="obStepHeading">অনুষদ, বিভাগ ও একাডেমিক কাঠামো</h1>
       <p class="obStepSubtitle">অনুষদ ও বিভাগ নির্বাচন করুন এবং প্রতিটি বিভাগের ডিগ্রি কনফিগার করুন।</p>
     </div>
@@ -18460,7 +18473,7 @@ function renderUniversityAcademicStep() {
                     <strong>${esc(facName)}</strong>
                     <small>${toBnDigits(availDepts.length)}টির মধ্যে ${toBnDigits(selectedDeptsInFac.length)}টি বিভাগ নির্বাচিত</small>
                   </div>
-                  <button type="button" class="obTextDangerBtn" onclick="toggleUniFaculty('${safeFac}')">অনুষদ সরান</button>
+                  <button type="button" class="obRowRemoveBtn sm" onclick="toggleUniFaculty('${safeFac}')" title="অনুষদ সরান" aria-label="অনুষদ সরান">×</button>
                 </div>
 
                 <!-- Multi-Select Department Dropdown -->
@@ -18545,7 +18558,7 @@ function renderUniversityAcademicStep() {
                             </div>
                             <div class="obDeptHeadActions">
                               <button type="button" class="obDeptToggleBtn" onclick="event.stopPropagation();toggleUniDeptCardCollapse('${safeKey}')">
-                                <span>${isExpanded ? 'মিনিমাইজ' : 'সম্পাদনা'}</span>
+                                <span>${isEn() ? (isExpanded ? 'Close' : 'Edit') : (isExpanded ? 'বন্ধ করুন' : 'সম্পাদনা')}</span>
                                 <span class="obDeptToggleCaret">${isExpanded ? '▴' : '▾'}</span>
                               </button>
                               <button type="button" class="obRowRemoveBtn sm" onclick="event.stopPropagation();toggleUniDepartment('${safeFac}', '${safeDept}')" title="বিভাগ সরান">×</button>
@@ -18605,14 +18618,14 @@ function renderUniversityAcademicStep() {
                                             return `
                                               <button type="button" class="obMultiDropOption ${on ? 'selected' : ''}" onclick="toggleUniDegSubCategory('${safeKey}', '${deg}', '${safeSub}')">
                                                 <span class="obCheckBox sm">${on ? '✓' : ''}</span>
-                                                <span class="obMultiDropOptLabel">${esc(sName)}</span>
+                                                <span class="obMultiDropOptLabel">${esc(uniDegreeSubCategoryLabel(sName))}</span>
                                               </button>
                                             `;
                                           }).join('')}
                                         </div>
                                         <div class="obMultiDropAddFooter">
                                           <input id="${customInputId}" class="obInput" type="text"
-                                            placeholder="নতুন সাব-ক্যাটাগরি লিখুন (যেমন: B.Sc. Evening / Honours)..."
+                                            placeholder="নতুন সাব-ক্যাটাগরি লিখুন (যেমন: বি.এসসি. সান্ধ্য / অনার্স)..."
                                             onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomUniDegSubCategory('${safeKey}', '${deg}', '${customInputId}');}">
                                           <button type="button" class="obAddNewBtn sm" onclick="addCustomUniDegSubCategory('${safeKey}', '${deg}', '${customInputId}')">+ নতুন যোগ</button>
                                         </div>
@@ -18632,7 +18645,7 @@ function renderUniversityAcademicStep() {
                                             ${!isEditing ? `
                                               <div class="obDegSubItemView">
                                                 <div class="obDegSubItemInfo">
-                                                  <strong>${esc(sc.name)}</strong>
+                                                  <strong>${esc(uniDegreeSubCategoryLabel(sc.name))}</strong>
                                                   <div class="obDegSubItemMeta">
                                                     <span>সেমিস্টার ভিত্তিক</span>
                                                     ${sc.count ? `<span>· ${toBnDigits(sc.count)} সেমিস্টার</span>` : ''}
@@ -18640,15 +18653,15 @@ function renderUniversityAcademicStep() {
                                                   </div>
                                                 </div>
                                                 <div class="obDegSubItemActions">
-                                                  <button type="button" class="obModifySubBtn" onclick="startEditUniDegSubCategory('${editKey}')">${regIcon('pencil', 12)}<span>মডিফাই</span></button>
+                                                  <button type="button" class="obModifySubBtn" onclick="startEditUniDegSubCategory('${editKey}')">${regIcon('pencil', 12)}<span>${isEn() ? 'Modify' : 'পরিবর্তন'}</span></button>
                                                   <button type="button" class="obRowRemoveBtn sm" onclick="removeUniDegSubCategory('${safeKey}', '${deg}', ${scIdx})" title="সরান">×</button>
                                                 </div>
                                               </div>
                                             ` : `
                                               <div class="obDegSubEditForm">
                                                 <div class="obField" style="margin-bottom:8px">
-                                                  <label>সাব-ক্যাটাগরির নাম মডিফাই করুন</label>
-                                                  <input class="obInput" type="text" value="${esc(sc.name)}"
+                                                  <label>সাব-ক্যাটাগরির নাম পরিবর্তন করুন</label>
+                                                  <input class="obInput" type="text" value="${esc(uniDegreeSubCategoryLabel(sc.name))}"
                                                     oninput="updateUniDegSubField('${safeKey}', '${deg}', ${scIdx}, 'name', this.value, false)">
                                                 </div>
                                                 <div class="obDegSubEditRow">
@@ -18718,7 +18731,6 @@ function renderSchoolKindergartenAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · একাডেমিক কাঠামো · ${esc(instTypeBn)}</div>
       <h1 class="obStepHeading">${esc(cfg.step2TabTitle)}</h1>
       <p class="obStepSubtitle">আপনার ${esc(instTypeBn)}-এ চালুকৃত শ্রেণি পরিসর এবং শিক্ষাবর্ষ শুরুর প্রাথমিক তথ্য নির্ধারণ করুন।</p>
     </div>
@@ -18841,7 +18853,6 @@ function renderGroupSubgroupAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · একাডেমিক কাঠামো · ${esc(cfg.labelBn)}</div>
       <h1 class="obStepHeading">${isPoly ? 'ইঞ্জিনিয়ারিং টেকনোলজি ও ডিপ্লোমা কাঠামো' : (isTrain ? 'প্রশিক্ষণ ট্র্যাক ও কোর্স কাঠামো' : 'একাডেমিক গ্রুপ ও প্রোগ্রাম কাঠামো')}</h1>
       <p class="obStepSubtitle">${isPoly
         ? 'টেকনোলজি গ্রুপ নির্বাচন করলে সংশ্লিষ্ট ডিপ্লোমা টেকনোলজিগুলো লোড হবে। নতুন গ্রুপ বা টেকনোলজি যোগ করুন এবং সেমিস্টার/বার্ষিক সিস্টেম নির্ধারণ করুন।'
@@ -19068,7 +19079,6 @@ function renderCoachingAcademicStep() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · একাডেমিক কাঠামো · কোচিং</div>
       <h1 class="obStepHeading">প্রোগ্রাম ও ব্যাচ কাঠামো</h1>
       <p class="obStepSubtitle">আপনার কোচিং সেন্টারে কোন কোন ক্যাটাগরির ব্যাচ চালানো হয়, ক্লাস মাধ্যম এবং বিশেষ সেবাসমূহ নির্ধারণ করুন।</p>
     </div>
@@ -19230,7 +19240,7 @@ function renderInstCampusFacilitiesCard() {
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('building', 16)}</span> ক্যাম্পাসের সুযোগ-সুবিধাসমূহ</span>
         <div style="display:flex;align-items:center;gap:10px">
           <span class="obCardSectionHint">${toBnDigits(selected.length)}টি নির্বাচিত</span>
-          ${selected.length ? `<button type="button" class="obSelChangeBtn" onclick="clearInstFacilities()">সব মুছুন</button>` : ''}
+          ${selected.length ? `<button type="button" class="obTextDangerBtn" onclick="clearInstFacilities()">সব মুছুন</button>` : ''}
         </div>
       </div>
       <p class="obCardDesc">আপনার ক্যাম্পাসে চালুকৃত সুযোগ-সুবিধাগুলো নির্বাচন করুন। তালিকায় না থাকলে নিচে নতুন সুবিধা যোগ করতে পারবেন।</p>
@@ -19324,13 +19334,12 @@ function renderInstCampusInfrastructureCard() {
     <div class="obCard">
       <div class="obCardSectionHead">
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('landmark', 16)}</span> ক্যাম্পাসের অবকাঠামো ও আবাসিক তথ্য</span>
-        <span class="obCardSectionHint">ঐচ্ছিক</span>
       </div>
       <p class="obCardDesc">ক্যাম্পাসের ধরন, আবাসিক হোস্টেল সুবিধা, ক্যাম্পাসের আয়তন/ভবন এবং পরিবহন রুট সম্পর্কে সংক্ষিপ্ত তথ্য যুক্ত করুন।</p>
 
       <div class="obFormGrid2">
         <div class="obField">
-          <label for="obCampusStatusSelect">ক্যাম্পাসের ধরন <span class="obOpt">ঐচ্ছিক</span></label>
+          <label for="obCampusStatusSelect">ক্যাম্পাসের ধরন</label>
           <select id="obCampusStatusSelect" class="obSelect" onchange="syncInstBasicField('instCampusStatus', this.value);renderInstitutionSetupPage()">
             <option value="">নির্বাচন করুন</option>
             ${ONBOARDING_CAMPUS_STATUS_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instCampusStatus === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
@@ -19338,7 +19347,7 @@ function renderInstCampusInfrastructureCard() {
         </div>
 
         <div class="obField">
-          <label for="obHostelTypeSelect">হোস্টেল / আবাসিক সুবিধা <span class="obOpt">ঐচ্ছিক</span></label>
+          <label for="obHostelTypeSelect">হোস্টেল / আবাসিক সুবিধা</label>
           <select id="obHostelTypeSelect" class="obSelect" onchange="syncInstBasicField('instHostelType', this.value);renderInstitutionSetupPage()">
             <option value="">নির্বাচন করুন</option>
             ${ONBOARDING_HOSTEL_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instHostelType === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
@@ -19355,7 +19364,7 @@ function renderInstCampusInfrastructureCard() {
 
         <div class="obAreaGrid">
           <div class="obField" style="margin-bottom:0">
-            <label for="obCampusAreaValInput">জমির / ক্যাম্পাসের আয়তন <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obCampusAreaValInput">জমির / ক্যাম্পাসের আয়তন</label>
             <div class="obInputUnitWrap">
               <input id="obCampusAreaValInput" type="text" inputmode="decimal"
                 value="${esc(regDraft.instCampusAreaValue || '')}"
@@ -19369,7 +19378,7 @@ function renderInstCampusInfrastructureCard() {
           </div>
 
           <div class="obField" style="margin-bottom:0">
-            <label for="obBuildingCountInput">মোট ভবন সংখ্যা <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obBuildingCountInput">মোট ভবন সংখ্যা</label>
             <div class="obInputSuffixWrap">
               <input id="obBuildingCountInput" type="number" min="1" max="500"
                 value="${esc(regDraft.instBuildingCount || '')}"
@@ -19380,7 +19389,7 @@ function renderInstCampusInfrastructureCard() {
           </div>
 
           <div class="obField" style="margin-bottom:0">
-            <label for="obBuildingFloorsInput">সর্বোচ্চ তলা <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obBuildingFloorsInput">সর্বোচ্চ তলা</label>
             <div class="obInputSuffixWrap">
               <input id="obBuildingFloorsInput" type="number" min="1" max="60"
                 value="${esc(regDraft.instBuildingFloors || '')}"
@@ -19402,7 +19411,7 @@ function renderInstCampusInfrastructureCard() {
         </div>
 
         <div class="obField" style="margin-bottom:${transportActive ? '14px' : '0'}">
-          <label for="obTransportModeSelect">পরিবহন ব্যবস্থার ধরন <span class="obOpt">ঐচ্ছিক</span></label>
+          <label for="obTransportModeSelect">পরিবহন ব্যবস্থার ধরন</label>
           <select id="obTransportModeSelect" class="obSelect" onchange="selectInstTransportMode(this.value)">
             <option value="">নির্বাচন করুন</option>
             ${ONBOARDING_TRANSPORT_MODES.map(mode => `<option value="${esc(mode.id)}" ${transportMode === mode.id ? 'selected' : ''}>${esc(mode.label)}</option>`).join('')}
@@ -19412,7 +19421,7 @@ function renderInstCampusInfrastructureCard() {
         ${transportActive ? `
           <div class="obFormGrid2" style="margin-bottom:14px">
             <div class="obField" style="margin-bottom:0">
-              <label for="obTransportCountInput">মোট বাস / গাড়ির সংখ্যা <span class="obOpt">ঐচ্ছিক</span></label>
+              <label for="obTransportCountInput">মোট বাস / গাড়ির সংখ্যা</label>
               <div class="obInputSuffixWrap">
                 <input id="obTransportCountInput" type="number" min="1" max="500"
                   value="${esc(regDraft.instTransportCount || '')}"
@@ -19423,7 +19432,7 @@ function renderInstCampusInfrastructureCard() {
             </div>
 
             <div class="obField" style="margin-bottom:0">
-              <label for="obTransportAudienceSelect">যাতায়াত সুবিধা <span class="obOpt">ঐচ্ছিক</span></label>
+              <label for="obTransportAudienceSelect">যাতায়াত সুবিধা</label>
               <select id="obTransportAudienceSelect" class="obSelect"
                 onchange="updateInstTransportField('instTransportAudience', this.value, false)">
                 ${ONBOARDING_TRANSPORT_AUDIENCES.map(aud => `<option value="${esc(aud)}" ${(regDraft.instTransportAudience || ONBOARDING_TRANSPORT_AUDIENCES[0]) === aud ? 'selected' : ''}>${esc(aud)}</option>`).join('')}
@@ -19432,7 +19441,7 @@ function renderInstCampusInfrastructureCard() {
           </div>
 
           <div class="obField" style="margin-bottom:0">
-            <label for="obTransportRouteNameInput">বাস রুট ও স্টপেজ তালিকা <span class="obOpt">ঐচ্ছিক</span></label>
+            <label for="obTransportRouteNameInput">বাস রুট ও স্টপেজ তালিকা</label>
             <div class="obRouteAddBar">
               <input id="obTransportRouteNameInput" class="obInput" type="text"
                 placeholder="রুট বা এলাকা লিখুন (যেমন: মিরপুর ১০ – ফার্মগেট – ক্যাম্পাস)"
@@ -19534,7 +19543,7 @@ function renderInstStudentClubsCard() {
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('users', 16)}</span> স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম</span>
         <div style="display:flex;align-items:center;gap:10px">
           <span class="obCardSectionHint">${toBnDigits(selectedClubs.length)}টি নির্বাচিত</span>
-          ${selectedClubs.length ? `<button type="button" class="obSelChangeBtn" onclick="clearInstStudentClubs()">সব মুছুন</button>` : ''}
+          ${selectedClubs.length ? `<button type="button" class="obTextDangerBtn" onclick="clearInstStudentClubs()">সব মুছুন</button>` : ''}
         </div>
       </div>
       <p class="obCardDesc">আপনার প্রতিষ্ঠানে সক্রিয় স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রমগুলো নির্বাচন করুন। তালিকায় না থাকলে নিচে নতুন ক্লাব যোগ করতে পারবেন।</p>
@@ -19582,60 +19591,17 @@ function renderInstStudentClubsCard() {
   `;
 }
 
-function renderInstCampusLocationsCard() {
-  const mainAddress = [regDraft.address, regDraft.district, regDraft.division && getBnDivisionLabel(regDraft.division)]
-    .map(part => String(part || '').trim()).filter(Boolean).join(', ');
-
-  return `
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('building', 16)}</span><span>মূল ক্যাম্পাস</span></span>
-        <button type="button" id="obAddCampusBtn" class="obAddNewBtn sm" onclick="addInstCampus()">ক্যাম্পাস যোগ করুন</button>
-      </div>
-      ${mainAddress ? `<p class="obCardDesc">${esc(mainAddress)}</p>` : ''}
-      ${regDraft.instAdditionalCampuses.map((campus, index) => `
-        <div class="obInfraSubBox">
-          <div class="obInfraSubHead">
-            <span class="obInfraSubTitle">অতিরিক্ত ক্যাম্পাস</span>
-            <button type="button" class="obTextDangerBtn" onclick="removeInstCampus(${index})">ক্যাম্পাস সরান</button>
-          </div>
-          <div class="obFormGrid2" style="margin-bottom:0">
-            <div class="obField" style="margin-bottom:0">
-              <label for="obAdditionalCampusName_${index}">ক্যাম্পাসের নাম</label>
-              <input type="text" id="obAdditionalCampusName_${index}" class="obInput" value="${esc(campus?.name || '')}"
-                oninput="updateInstCampus(${index}, 'name', this.value)">
-            </div>
-            <div class="obField" style="margin-bottom:0">
-              <label for="obAdditionalCampusAddress_${index}">ক্যাম্পাসের ঠিকানা</label>
-              <input type="text" id="obAdditionalCampusAddress_${index}" class="obInput" value="${esc(campus?.address || '')}"
-                oninput="updateInstCampus(${index}, 'address', this.value)">
-            </div>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
 function renderInstStep3Facilities() {
-  const instType = normalizeOnboardingBlockType(regDraft.instType);
-  const galleryLast = instType === 'Madrasah' || instType === 'Polytechnic';
-  const cfg = getOnboardingConfig(instType);
-  const instTypeBn = cfg.labelBn || bnType(instType);
-
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · ক্যাম্পাসের সুযোগ-সুবিধা · ${esc(instTypeBn)}</div>
       <h1 class="obStepHeading">ক্যাম্পাসের সুযোগ-সুবিধাসমূহ</h1>
       <p class="obStepSubtitle">আপনার ক্যাম্পাসের সুযোগ-সুবিধা, অবকাঠামো ও আবাসিক তথ্য, ক্যাম্পাসের ছবি এবং সক্রিয় স্টুডেন্ট ক্লাবসমূহ যুক্ত করুন।</p>
     </div>
 
-    ${instType === 'University' ? renderInstCampusLocationsCard() : ''}
     ${renderInstCampusFacilitiesCard()}
     ${renderInstCampusInfrastructureCard()}
-    ${!galleryLast ? renderInstCampusPhotoGalleryCard() : ''}
     ${renderInstStudentClubsCard()}
-    ${galleryLast ? renderInstCampusPhotoGalleryCard() : ''}
+    ${renderInstCampusPhotoGalleryCard()}
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক কাঠামো</button>
@@ -19656,35 +19622,73 @@ function getNormalizedInstWebsites() {
   return regDraft.instWebsites;
 }
 
-function updateInstWebsite(idx, value) {
-  const list = getNormalizedInstWebsites();
-  list[idx] = value;
-  const filled = list.map(w => String(w || '').trim()).filter(Boolean);
-  regDraft.instWebsite = filled[0] || '';
+const INST_CONTACT_LINK_TYPES = [
+  { id: 'website', bn: 'ওয়েবসাইট', en: 'Website', field: 'instWebsite', icon: 'globe', placeholder: 'https://www.institution.edu.bd' },
+  { id: 'facebook', bn: 'ফেসবুক', en: 'Facebook', field: 'instFacebook', icon: 'facebook', placeholder: 'https://www.facebook.com/yourinstitution' },
+  { id: 'linkedin', bn: 'লিংকডইন', en: 'LinkedIn', field: 'instLinkedIn', icon: 'linkedin', placeholder: 'https://www.linkedin.com/school/yourinstitution' },
+  { id: 'instagram', bn: 'ইনস্টাগ্রাম', en: 'Instagram', field: 'instInstagram', icon: 'instagram', placeholder: 'https://www.instagram.com/yourinstitution' },
+  { id: 'youtube', bn: 'ইউটিউব', en: 'YouTube', field: 'instYouTube', icon: 'youtube', placeholder: 'https://www.youtube.com/@yourinstitution' }
+];
+
+function getInstitutionContactLinks(type) {
+  const links = type.id === 'website' ? getNormalizedInstWebsites() : regDraft.instSocialLinks?.[type.id];
+  return [...new Set([...(Array.isArray(links) ? links : []), regDraft[type.field]]
+    .map(url => String(url || '').trim()).filter(Boolean))];
+}
+
+function renderSavedInstitutionContactLinks(type) {
+  return getInstitutionContactLinks(type).map((url, idx) => `
+    <div class="obWebsiteRow obSavedContactLink">
+      <span class="obSavedContactLinkIcon" data-contact-icon="${type.id}" aria-hidden="true">${regIcon(type.icon, 16)}</span>
+      <span lang="en" dir="ltr">${esc(url)}</span>
+      <button type="button" class="obRowRemoveBtn sm" onclick="removeInstitutionContactLink('${type.id}', ${idx})"
+        title="${isEn() ? 'Remove link' : 'লিংক সরান'}" aria-label="${isEn() ? 'Remove link' : 'লিংক সরান'}">×</button>
+    </div>`).join('');
+}
+
+function saveInstitutionContactLinks(type, links) {
+  if (type.id === 'website') {
+    regDraft.instWebsites = links.length ? links : [''];
+  } else {
+    regDraft.instSocialLinks = { ...regDraft.instSocialLinks, [type.id]: links };
+  }
+  regDraft[type.field] = links[0] || '';
   saveOnboardingDraft();
   updateOnboardingLiveSidebarDom();
+  $('obInstSavedLinks_' + type.id).innerHTML = renderSavedInstitutionContactLinks(type);
 }
 
-function addInstWebsiteRow() {
-  const list = getNormalizedInstWebsites();
-  list.push('');
-  saveOnboardingDraft();
-  renderInstitutionSetupPage();
-  const newIdx = list.length - 1;
-  setTimeout(() => {
-    const el = $('obInstWebsite_' + newIdx);
-    if (el) el.focus();
-  }, 20);
+function addInstitutionContactLink(id) {
+  const type = INST_CONTACT_LINK_TYPES.find(item => item.id === id);
+  const input = $('obInstContactLink_' + id);
+  const url = input.value.trim();
+  if (!/^https?:\/\//i.test(url) || !input.checkValidity()) {
+    notify(isEn() ? 'Enter a valid link starting with https:// or http://.' : 'https:// বা http:// দিয়ে শুরু হয় এমন একটি বৈধ লিংক লিখুন।');
+    input.focus();
+    return;
+  }
+  const links = getInstitutionContactLinks(type);
+  if (links.includes(url)) {
+    notify(isEn() ? 'This link is already added.' : 'এই লিংকটি ইতিমধ্যে যোগ করা হয়েছে।');
+    input.focus();
+    return;
+  }
+  saveInstitutionContactLinks(type, [...links, url]);
+  input.value = '';
+  input.focus();
 }
 
-function removeInstWebsiteRow(idx) {
-  const list = getNormalizedInstWebsites();
-  if (list.length <= 1) list[0] = '';
-  else list.splice(idx, 1);
-  const filled = list.map(w => String(w || '').trim()).filter(Boolean);
-  regDraft.instWebsite = filled[0] || '';
-  saveOnboardingDraft();
-  renderInstitutionSetupPage();
+function removeInstitutionContactLink(id, index) {
+  const type = INST_CONTACT_LINK_TYPES.find(item => item.id === id);
+  const links = getInstitutionContactLinks(type);
+  links.splice(index, 1);
+  saveInstitutionContactLinks(type, links);
+  const picker = $('obInstContactLinkType');
+  if (picker.dataset.selected === id) {
+    $('obInstContactLink_' + id)?.focus();
+  } else {
+    picker.querySelector('summary')?.focus();
+  }
 }
 
 function copyOfficialPhoneToWhatsapp() {
@@ -19696,6 +19700,63 @@ function copyOfficialPhoneToWhatsapp() {
   notify('অফিশিয়াল ফোন নম্বর হোয়াটসঅ্যাপে বসানো হয়েছে।');
 }
 
+function matchesInstitutionLocation(location, value) {
+  const savedName = value.trim().toLowerCase();
+  return location[0] === savedName || location[1].toLowerCase() === savedName;
+}
+
+function renderInstitutionLocationOptions(locations, value, placeholder) {
+  const hasSavedOption = locations.some(location => matchesInstitutionLocation(location, value));
+  return `<option value="">${esc(placeholder)}</option>
+    ${value && !hasSavedOption ? `<option value="${esc(value)}" selected>${esc(value)}</option>` : ''}
+    ${locations.map(location => `<option value="${esc(location[0])}" ${matchesInstitutionLocation(location, value) ? 'selected' : ''}>${esc(location[isEn() ? 1 : 0])}</option>`).join('')}`;
+}
+
+function changeInstitutionContactLocation(select) {
+  if (select.id === 'obInstContactDivision') {
+    regDraft.division = select.value;
+    regDraft.district = '';
+  } else {
+    regDraft.district = select.value;
+  }
+  regDraft.upazila = '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  $(select.id)?.focus();
+}
+
+function renderInstitutionContactLinkChoice(type) {
+  return `<span class="obContactChoiceIcon" data-contact-icon="${type.id}" aria-hidden="true">${regIcon(type.icon, 16)}</span><span>${isEn() ? type.en : type.bn}</span>`;
+}
+
+function selectInstitutionContactLink(id) {
+  const picker = $('obInstContactLinkType');
+  const type = INST_CONTACT_LINK_TYPES.find(item => item.id === id);
+  picker.dataset.selected = id;
+  const choice = $('obInstContactLinkChoice');
+  choice.innerHTML = renderInstitutionContactLinkChoice(type);
+  for (const option of picker.querySelectorAll('[data-contact-option]')) {
+    option.setAttribute('aria-pressed', String(option.dataset.contactOption === id));
+  }
+  for (const field of $('obInstContactLinks').querySelectorAll('[data-ob-contact-link]')) {
+    field.hidden = field.dataset.obContactLink !== id;
+  }
+  picker.open = false;
+  choice.parentElement.focus();
+}
+
+function toggleInstitutionContactLinks(button) {
+  const content = $('obInstContactLinksContent');
+  content.hidden = !content.hidden;
+  button.setAttribute('aria-expanded', String(!content.hidden));
+  button.textContent = institutionContactLinksToggleLabel(content.hidden);
+}
+
+function institutionContactLinksToggleLabel(hidden) {
+  if (isEn()) return hidden ? 'Open' : 'Close';
+  return hidden ? 'খুলুন' : 'বন্ধ করুন';
+}
+
 function renderInstStep4Contact() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
@@ -19704,19 +19765,21 @@ function renderInstStep4Contact() {
   const rawContactPhone = String(regDraft.instContactPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
   const rawAltPhone = String(regDraft.instContactAltPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
   const rawWhatsapp = String(regDraft.instWhatsapp || '').replace(/^\+?880/, '').replace(/^0/, '');
-  const websites = getNormalizedInstWebsites();
-  const filledWebsitesCount = websites.map(w => String(w || '').trim()).filter(Boolean).length;
+  const linksHidden = $('obInstContactLinksContent')?.hidden ?? false;
+  const selectedLink = $('obInstContactLinkType')?.dataset.selected || 'website';
+  const selectedLinkType = INST_CONTACT_LINK_TYPES.find(type => type.id === selectedLink);
+  const districts = BD_DISTRICTS_BY_DIVISION[regDraft.division || 'Dhaka'] || [];
+  const selectedDistrict = districts.find(location => matchesInstitutionLocation(location, regDraft.district || ''));
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ২ · যোগাযোগ ও ঠিকানা</div>
       <h1 class="obStepHeading">প্রতিষ্ঠানের যোগাযোগ</h1>
       <p class="obStepSubtitle">শিক্ষার্থী, অভিভাবক ও ভিজিটররা যাতে সহজেই যোগাযোগ করতে পারেন সেজন্য আপনার ${esc(instTypeBn)}-এর অফিশিয়াল ফোন নম্বর, ইমেইল ও ঠিকানা যুক্ত করুন।</p>
     </div>
 
     <div class="obCard">
       <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('phone', 16)}</span> অফিশিয়াল ফোন ও ইমেইল</span>
+        <span class="obCardSectionTitle">অফিশিয়াল ফোন ও ইমেইল</span>
         <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক যোগাযোগ</span>
       </div>
 
@@ -19724,7 +19787,7 @@ function renderInstStep4Contact() {
         <div class="obField">
           <label for="obInstContactPhone">অফিশিয়াল ফোন নম্বর <span class="obReq">*</span></label>
           <div class="obPhoneWrap">
-            <span class="obPhonePrefix">${regIcon('bd-flag', 18)}<span>+880</span></span>
+            <span class="obPhonePrefix">${regIcon('phone', 18)}<span>+880</span></span>
             <input id="obInstContactPhone" type="tel" required
               value="${esc(rawContactPhone)}"
               placeholder="1711223344"
@@ -19747,7 +19810,7 @@ function renderInstStep4Contact() {
         <div class="obField">
           <label for="obInstAltPhone">বিকল্প ফোন / হেল্পলাইন <span class="obOpt">ঐচ্ছিক</span></label>
           <div class="obPhoneWrap">
-            <span class="obPhonePrefix">${regIcon('bd-flag', 18)}<span>+880</span></span>
+            <span class="obPhonePrefix">${regIcon('phone', 18)}<span>+880</span></span>
             <input id="obInstAltPhone" type="tel"
               value="${esc(rawAltPhone)}"
               placeholder="1811223344"
@@ -19761,7 +19824,7 @@ function renderInstStep4Contact() {
             ${rawContactPhone ? `<button type="button" class="obMiniFillBtn" onclick="copyOfficialPhoneToWhatsapp()">অফিশিয়াল নম্বর দিন</button>` : ''}
           </div>
           <div class="obPhoneWrap obWhatsappWrap">
-            <span class="obPhonePrefix">${regIcon('whatsapp', 15, 'obWaIcon')}${regIcon('bd-flag', 18)}<span>+880</span></span>
+            <span class="obPhonePrefix">${regIcon('whatsapp', 18, 'obWaIcon')}<span>+880</span></span>
             <input id="obInstWhatsapp" type="tel"
               value="${esc(rawWhatsapp)}"
               placeholder="1711223344"
@@ -19771,66 +19834,45 @@ function renderInstStep4Contact() {
         </div>
       </div>
 
-      <div class="obField">
-        <label for="obInstFacebook">ফেসবুক পেজ লিংক <span class="obOpt">ঐচ্ছিক</span></label>
-        <div class="obSocialInputWrap">
-          <span class="obSocialPrefix isFb" aria-hidden="true">${regIcon('facebook', 16)}</span>
-          <input id="obInstFacebook" type="url"
-            value="${esc(regDraft.instFacebook || '')}"
-            placeholder="https://www.facebook.com/yourinstitution"
-            oninput="syncInstBasicField('instFacebook', this.value)">
+      <section id="obInstContactLinks" class="obContactLinks" aria-labelledby="obInstContactLinksTitle">
+        <div class="obContactLinksHeader">
+          <h2 id="obInstContactLinksTitle">${isEn() ? 'Social media and websites' : 'সামাজিক মাধ্যম ও ওয়েবসাইট'}</h2>
+          <button type="button" class="obSelChangeBtn" aria-controls="obInstContactLinksContent"
+            aria-expanded="${!linksHidden}" onclick="toggleInstitutionContactLinks(this)">${institutionContactLinksToggleLabel(linksHidden)}</button>
         </div>
-        <span class="obFieldHint">প্রতিষ্ঠানের অফিশিয়াল ফেসবুক পেজের লিংক</span>
-      </div>
-      <div class="obField">
-        <label for="obInstLinkedIn">লিংকডইন পেজ লিংক <span class="obOpt">ঐচ্ছিক</span></label>
-        <div class="obSocialInputWrap">
-          <span class="obSocialPrefix" style="color:#0a66c2" aria-hidden="true">${regIcon('linkedin', 16)}</span>
-          <input id="obInstLinkedIn" type="url" value="${esc(regDraft.instLinkedIn || '')}"
-            placeholder="https://www.linkedin.com/school/yourinstitution" oninput="syncInstBasicField('instLinkedIn', this.value)">
-        </div>
-      </div>
-      <div class="obField">
-        <label for="obInstInstagram">ইনস্টাগ্রাম প্রোফাইল লিংক <span class="obOpt">ঐচ্ছিক</span></label>
-        <div class="obSocialInputWrap">
-          <span class="obSocialPrefix" style="color:#c13584" aria-hidden="true">${regIcon('instagram', 16)}</span>
-          <input id="obInstInstagram" type="url" value="${esc(regDraft.instInstagram || '')}"
-            placeholder="https://www.instagram.com/yourinstitution" oninput="syncInstBasicField('instInstagram', this.value)">
-        </div>
-      </div>
-      <div class="obField">
-        <label for="obInstYouTube">ইউটিউব চ্যানেল লিংক <span class="obOpt">ঐচ্ছিক</span></label>
-        <div class="obSocialInputWrap">
-          <span class="obSocialPrefix" style="color:#e60023" aria-hidden="true">${regIcon('youtube', 16)}</span>
-          <input id="obInstYouTube" type="url" value="${esc(regDraft.instYouTube || '')}"
-            placeholder="https://www.youtube.com/@yourinstitution" oninput="syncInstBasicField('instYouTube', this.value)">
-        </div>
-      </div>
-
-      <div class="obField" style="margin-bottom:0">
-        <div class="obLabelActionRow">
-          <label for="obInstWebsite_0">অফিশিয়াল ওয়েবসাইট ও অতিরিক্ত লিংকসমূহ <span class="obOpt">ঐচ্ছিক</span></label>
-          ${filledWebsitesCount > 1 ? `<span class="obCardSectionHint">${toBnDigits(filledWebsitesCount)}টি লিংক</span>` : ''}
-        </div>
-        <div class="obWebsiteStack">
-          ${websites.map((siteUrl, idx) => `
-            <div class="obWebsiteRow">
-              <div class="obSocialInputWrap">
-                <span class="obSocialPrefix isWeb" aria-hidden="true">${regIcon(idx === 0 ? 'globe' : 'link', 15)}</span>
-                <input id="obInstWebsite_${idx}" type="url"
-                  value="${esc(siteUrl || '')}"
-                  placeholder="${idx === 0 ? 'https://www.institution.edu.bd' : 'যেমন: https://admission.institution.edu.bd (ভর্তি / স্টুডেন্ট পোর্টাল)'}"
-                  oninput="updateInstWebsite(${idx}, this.value)">
+        <div id="obInstContactLinksContent" ${linksHidden ? 'hidden' : ''}>
+          <div class="obField">
+            <label id="obInstContactLinkTypeLabel">${isEn() ? 'Link type' : 'লিংকের ধরন'}</label>
+            <details id="obInstContactLinkType" class="obContactLinkPicker" data-selected="${selectedLink}"
+              onkeydown="if(event.key === 'Escape' && this.open){event.preventDefault();this.open=false;this.querySelector('summary').focus()}">
+              <summary class="obSelect" aria-labelledby="obInstContactLinkTypeLabel obInstContactLinkChoice">
+                <span id="obInstContactLinkChoice" class="obContactLinkChoice">${renderInstitutionContactLinkChoice(selectedLinkType)}</span>
+                <span aria-hidden="true">▾</span>
+              </summary>
+              <div class="obContactLinkOptions">
+                ${INST_CONTACT_LINK_TYPES.map(type => `<button type="button" data-contact-option="${type.id}"
+                  aria-pressed="${type.id === selectedLink}" onclick="selectInstitutionContactLink('${type.id}')"
+                  class="obContactLinkChoice">${renderInstitutionContactLinkChoice(type)}</button>`).join('')}
               </div>
-              ${websites.length > 1 || (siteUrl || '').trim() ? `
-                <button type="button" class="obRowRemoveBtn" onclick="removeInstWebsiteRow(${idx})" aria-label="ওয়েবসাইট সরান" title="ওয়েবসাইট সরান">×</button>
-              ` : ''}
+            </details>
+          </div>
+          ${INST_CONTACT_LINK_TYPES.map(type => `
+            <div class="obField" data-ob-contact-link="${type.id}" ${selectedLink === type.id ? '' : 'hidden'}>
+              <label for="obInstContactLink_${type.id}">${isEn() ? type.en : type.bn}</label>
+              <div class="obWebsiteRow">
+                <div class="obSocialInputWrap">
+                  <span class="obSocialPrefix" aria-hidden="true">${regIcon(type.icon, 16)}</span>
+                  <input id="obInstContactLink_${type.id}" type="url" dir="ltr" placeholder="${type.placeholder}"
+                    onkeydown="if(event.key === 'Enter'){event.preventDefault();addInstitutionContactLink('${type.id}')}">
+                </div>
+                <button type="button" class="obAddNewBtn sm" onclick="addInstitutionContactLink('${type.id}')">${isEn() ? 'Add' : 'যোগ করুন'}</button>
+              </div>
             </div>
           `).join('')}
+          ${INST_CONTACT_LINK_TYPES.map(type => `<div id="obInstSavedLinks_${type.id}" class="obSavedContactLinks"
+            aria-live="polite">${renderSavedInstitutionContactLinks(type)}</div>`).join('')}
         </div>
-        <button type="button" class="obAddWebsiteBtn" onclick="addInstWebsiteRow()">+ আরও ওয়েবসাইট যোগ করুন</button>
-        <span class="obFieldHint">প্রধান ওয়েবসাইট, ভর্তি পোর্টাল বা অনলাইন লার্নিং পোর্টালের একাধিক লিংক যোগ করতে পারবেন</span>
-      </div>
+      </section>
     </div>
 
     <div class="obCard">
@@ -19840,21 +19882,28 @@ function renderInstStep4Contact() {
 
       <div class="obFormGrid2">
         <div class="obField">
-          <label>বিভাগ</label>
-          <select class="obSelect" onchange="syncInstBasicField('division', this.value)">
-            ${OB_DIVISIONS_BN.map(([val, lbl]) => `<option value="${val}" ${regDraft.division === val ? 'selected' : ''}>${lbl}</option>`).join('')}
+          <label for="obInstContactDivision">বিভাগ</label>
+          <select id="obInstContactDivision" class="obSelect" onchange="changeInstitutionContactLocation(this)">
+            ${OB_DIVISIONS_BN.map(([val, lbl]) => `<option value="${val}" ${(regDraft.division || 'Dhaka') === val ? 'selected' : ''}>${lbl}</option>`).join('')}
           </select>
         </div>
         <div class="obField">
-          <label>জেলা / শহর</label>
-          <input class="obInput" type="text" value="${esc(regDraft.district || '')}" placeholder="যেমন: ঢাকা, চট্টগ্রাম, কুমিল্লা"
-            oninput="syncInstBasicField('district', this.value)">
+          <label for="obInstContactDistrict">জেলা / শহর</label>
+          <select id="obInstContactDistrict" class="obSelect" onchange="changeInstitutionContactLocation(this)">
+            ${renderInstitutionLocationOptions(districts, regDraft.district || '', isEn() ? 'Select a district' : 'জেলা নির্বাচন করুন')}
+          </select>
+        </div>
+        <div class="obField">
+          <label for="obInstContactUpazila">উপজেলা</label>
+          <select id="obInstContactUpazila" class="obSelect" onchange="syncInstBasicField('upazila', this.value)" ${selectedDistrict || regDraft.upazila ? '' : 'disabled'}>
+            ${renderInstitutionLocationOptions(selectedDistrict?.[2] || [], regDraft.upazila || '', isEn() ? 'Select an upazila' : 'উপজেলা নির্বাচন করুন')}
+          </select>
         </div>
       </div>
 
       <div class="obField" style="margin-bottom:0">
-        <label>ক্যাম্পাসের পূর্ণ ঠিকানা</label>
-        <input class="obInput" type="text" value="${esc(regDraft.address || '')}" placeholder="বাড়ি / প্লট, রোড, এলাকা, পোস্ট কোড"
+        <label for="obInstContactAddress">ক্যাম্পাসের পূর্ণ ঠিকানা</label>
+        <input id="obInstContactAddress" class="obInput" type="text" value="${esc(regDraft.address || '')}" placeholder="বাড়ি / প্লট, রোড, এলাকা, পোস্ট কোড"
           oninput="syncInstBasicField('address', this.value)">
       </div>
     </div>
@@ -19883,10 +19932,9 @@ function renderInstStep4Certifications() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ৩ · সনদপত্র ও নথিপত্র যাচাইকরণ</div>
-      <h1 class="obStepHeading">সনদপত্র ও যাচাইকরণ</h1>
+      <h1 class="obStepHeading">সনদপত্র যাচাইকরণ</h1>
       <p class="obStepSubtitle">${isSchool
-        ? 'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন। সনদপত্রের তথ্য ও ফাইল আপলোড ঐচ্ছিক।'
+        ? 'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন।'
         : 'প্রতিষ্ঠানের সরকারি নিবন্ধন, সনদ বা লাইসেন্স আপলোড করুন। যাচাইয়ের জন্য একাধিক সনদপত্র সংযুক্ত করা যাবে।'}</p>
     </div>
 
@@ -19910,7 +19958,7 @@ function renderInstStep4Certifications() {
           </div>
 
           <div class="obField" style="margin-bottom:0">
-            <label for="obSchoolOfficialCodeInput">${eiinRequired ? 'EIIN নম্বর (৬ সংখ্যা) <span class="obReq">*</span>' : 'DPE / স্কুল কোড বা EIIN <span class="obOpt">ঐচ্ছিক</span>'}</label>
+            <label for="obSchoolOfficialCodeInput">${eiinRequired ? 'EIIN নম্বর (৬ সংখ্যা) <span class="obReq">*</span>' : 'DPE / স্কুল কোড বা EIIN'}</label>
             <input id="obSchoolOfficialCodeInput" class="obInput" type="text" ${eiinRequired ? 'required' : ''}
               value="${esc(regDraft.schoolOfficialCode || '')}"
               placeholder="${eiinRequired ? 'যেমন: 108245 (৬ সংখ্যার EIIN)' : 'যেমন: DPE-104215 বা EIIN নম্বর'}"
@@ -19919,7 +19967,7 @@ function renderInstStep4Certifications() {
 
           ${showMpoField ? `
             <div class="obField" style="margin-bottom:0">
-              <label for="obSchoolMpoCodeInput">এমপিও (MPO) কোড <span class="obOpt">ঐচ্ছিক</span></label>
+              <label for="obSchoolMpoCodeInput">এমপিও (MPO) কোড</label>
               <input id="obSchoolMpoCodeInput" class="obInput" type="text"
                 value="${esc(regDraft.schoolMpoCode || '')}"
                 placeholder="যেমন: MPO-260412 (যদি এমপিওভুক্ত হয়)"
@@ -19943,19 +19991,19 @@ function renderInstStep4Certifications() {
               </span>
               ${certs.length > 1
                 ? `<button type="button" class="obTextDangerBtn" onclick="removeInstCertificationRow(${idx})">মুছে ফেলুন</button>`
-                : `<span class="obCardSectionHint">${isSchool ? 'প্রাথমিক সনদপত্র · ঐচ্ছিক' : 'প্রাথমিক সনদপত্র'}</span>`}
+                : '<span class="obCardSectionHint">প্রাথমিক সনদপত্র</span>'}
             </div>
 
             <div class="obFormGrid2">
               <div class="obField">
-                <label for="obCertType_${idx}">সনদপত্রের ধরন / নাম <span class="obOpt">ঐচ্ছিক</span></label>
+                <label for="obCertType_${idx}">সনদপত্রের ধরন / নাম</label>
                 <select id="obCertType_${idx}" class="obSelect" onchange="updateInstCertField(${idx}, 'type', this.value, true)">
-                  ${isSchool ? `<option value="" ${!cert.type ? 'selected' : ''}>নির্বাচন করুন (ঐচ্ছিক)</option>` : ''}
+                  ${isSchool ? `<option value="" ${!cert.type ? 'selected' : ''}>নির্বাচন করুন</option>` : ''}
                   ${certOptions.map(t => `<option value="${esc(t)}" ${cert.type === t ? 'selected' : ''}>${esc(t === 'Custom' ? 'অন্যান্য সনদপত্র (নিজে নাম লিখুন)' : t)}</option>`).join('')}
                 </select>
               </div>
               <div class="obField">
-                <label for="obCertNumber_${idx}">সনদপত্র নম্বর <span class="obOpt">ঐচ্ছিক</span></label>
+                <label for="obCertNumber_${idx}">সনদপত্র নম্বর</label>
                 <input id="obCertNumber_${idx}" class="obInput" type="text"
                   value="${esc(cert.number || '')}"
                   placeholder="${isSchool ? 'যেমন: EIIN-108245 / DPE-2024-412 / TL-882190' : 'যেমন: UGC-2024-00412 / TL-882190'}"
@@ -19965,7 +20013,7 @@ function renderInstStep4Certifications() {
 
             ${isCustom ? `
               <div class="obField">
-                <label for="obCertCustomName_${idx}">সনদপত্রের নাম লিখুন <span class="obOpt">ঐচ্ছিক</span></label>
+                <label for="obCertCustomName_${idx}">সনদপত্রের নাম লিখুন</label>
                 <input id="obCertCustomName_${idx}" class="obInput" type="text"
                   value="${esc(cert.customName || '')}"
                   placeholder="সনদপত্রের সঠিক নাম লিখুন"
@@ -19974,7 +20022,7 @@ function renderInstStep4Certifications() {
             ` : ''}
 
             <div class="obField" style="margin-bottom:0">
-              <label>ফাইল আপলোড (PDF / ছবি) <span class="obOpt">ঐচ্ছিক</span></label>
+              <label>ফাইল আপলোড (PDF / ছবি)</label>
               <label id="obCertFile_${idx}" tabindex="0" class="regCertUploadBox ${hasFile ? 'hasFile' : ''} ${cert.error ? 'hasError' : ''}">
                 <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleInstCertFileUpload(${idx}, this)">
                 <span class="regCertIcon">${hasFile ? regIcon('check', 15) : regIcon('paperclip', 15)}</span>
@@ -20034,7 +20082,6 @@ function renderInstStep5OwnerAndSubmit() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ৪ · মালিক / অনুমোদিত প্রতিনিধির তথ্য</div>
       <h1 class="obStepHeading">মালিকের তথ্য</h1>
       <p class="obStepSubtitle">প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও জাতীয় পরিচয়পত্র (NID) তথ্য পূরণ করুন। পরবর্তী ধাপে সকল তথ্য একসাথে যাচাই করে জমা দিতে পারবেন।</p>
     </div>
@@ -20148,7 +20195,7 @@ function renderInstStep6ReviewAndSubmit() {
   const certs = Array.isArray(regDraft.instCertifications) ? regDraft.instCertifications : [];
   const filledCerts = certs.filter(c => (c.number || '').trim() || c.fileName);
   const divLabel = getBnDivisionLabel(regDraft.division);
-  const fullLoc = [regDraft.address, regDraft.district, divLabel].map(x => String(x || '').trim()).filter(Boolean).join(', ');
+  const fullLoc = [regDraft.address, regDraft.upazila, regDraft.district, divLabel].map(x => String(x || '').trim()).filter(Boolean).join(', ');
   const genderLabel = regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0];
 
   // Build detailed academic overview HTML based on institution type
@@ -20167,7 +20214,7 @@ function renderInstStep6ReviewAndSubmit() {
                   ${depts.length ? depts.map(d => {
                     const degs = Object.entries(d.degrees || {}).filter(([, v]) => v && v.enabled).map(([k, v]) => {
                       const subList = Array.isArray(v.subCategories) && v.subCategories.length
-                        ? ' [' + v.subCategories.map(sc => `${sc.name}${sc.count ? ' · ' + toBnDigits(sc.count) : ''}`).join(', ') + ']'
+                        ? ' [' + v.subCategories.map(sc => `${uniDegreeSubCategoryLabel(sc.name)}${sc.count ? ' · ' + toBnDigits(sc.count) : ''}`).join(', ') + ']'
                         : ` (${bnSys(v.system)}${v.count ? ' · ' + toBnDigits(v.count) : ''})`;
                       return `${bnDegree(k)}${subList}`;
                     }).join(', ');
@@ -20294,7 +20341,7 @@ function renderInstStep6ReviewAndSubmit() {
 
           <div class="obReviewHeroBadges">
             <span class="obReviewHeroPill primary">${regInstIcon(instType, 13)}<span>${esc(regDraft.instSubCategoryLabel || instTypeBn)}</span></span>
-            ${regDraft.instGovernanceType ? `<span class="obReviewHeroPill">${regIcon('landmark', 13)}<span>${esc(regDraft.instGovernanceType)}</span></span>` : ''}
+            ${regDraft.instGovernanceType ? `<span class="obReviewHeroPill">${regIcon('landmark', 13)}<span>${esc(onboardingGovernanceLabel(regDraft.instGovernanceType))}</span></span>` : ''}
             <span class="obReviewHeroPill">${regIcon('users', 13)}<span>${esc(genderLabel)}</span></span>
             ${regDraft.instEstYear ? `<span class="obReviewHeroPill">${regIcon('calendar', 13)}<span>স্থাপিত ${esc(toBnDigits(regDraft.instEstYear))}</span></span>` : ''}
             ${fullLoc ? `<span class="obReviewHeroPill">${regIcon('map-pin', 13)}<span>${esc(fullLoc)}</span></span>` : ''}
@@ -20311,11 +20358,11 @@ function renderInstStep6ReviewAndSubmit() {
             <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">পরিবর্তন</button>
           </div>
           <div class="obReviewRow"><span>প্রতিষ্ঠানের নাম</span><b>${esc((regDraft.createInstName || '').trim() || 'পূরণ আবশ্যক')}</b></div>
-          ${isSchoolOnboardingType(instType) && regDraft.schoolEnglishName?.trim() ? `<div class="obReviewRow"><span>${isEn() ? 'School name in English' : 'স্কুলের ইংরেজি নাম'}</span><b>${esc(regDraft.schoolEnglishName.trim())}</b></div>` : ''}
+          ${regDraft.instEnglishName?.trim() ? `<div class="obReviewRow"><span>${isEn() ? 'Institution name in English' : 'প্রতিষ্ঠানের ইংরেজি নাম'}</span><b lang="en">${esc(regDraft.instEnglishName.trim())}</b></div>` : ''}
           <div class="obReviewRow"><span>সংক্ষিপ্ত শিরোনাম</span><b>${esc((regDraft.instShortTitle || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>মূল ক্যাটাগরি</span><b>${esc(instTypeBn)}</b></div>
           <div class="obReviewRow"><span>প্রতিষ্ঠানের উপ-ধরন</span><b>${esc(regDraft.instSubCategoryLabel || '—')}</b></div>
-          <div class="obReviewRow"><span>পরিচালনা / মালিকানা</span><b>${esc(regDraft.instGovernanceType || '—')}</b></div>
+          <div class="obReviewRow"><span>পরিচালনা / মালিকানা</span><b>${esc(onboardingGovernanceLabel(regDraft.instGovernanceType) || '—')}</b></div>
           <div class="obReviewRow"><span>শিক্ষার্থী / ক্যাম্পাস ধরন</span><b>${esc(genderLabel)}</b></div>
           <div class="obReviewRow"><span>প্রতিষ্ঠাকাল</span><b>${esc(regDraft.instEstYear ? toBnDigits(regDraft.instEstYear) : '—')}</b></div>
           <div class="obReviewRow"><span>লোগো ও ব্যানার</span><b>${regDraft.instLogoUrl ? 'লোগো ✓' : 'ডিফল্ট লোগো'} · ${regDraft.instBannerUrl ? 'ব্যানার ✓' : 'ডিফল্ট ব্যানার'}</b></div>
@@ -20343,13 +20390,13 @@ function renderInstStep6ReviewAndSubmit() {
           <div class="obReviewRow"><span>বিকল্প ফোন / হেল্পলাইন</span><b>${esc(regDraft.instContactAltPhone ? toBnDigits(regDraft.instContactAltPhone) : '—')}</b></div>
           <div class="obReviewRow"><span>হোয়াটসঅ্যাপ নম্বর</span><b>${esc(regDraft.instWhatsapp ? toBnDigits(regDraft.instWhatsapp) : '—')}</b></div>
           <div class="obReviewRow"><span>অফিশিয়াল ইমেইল</span><b>${esc((regDraft.instContactEmail || '').trim() || '—')}</b></div>
-          <div class="obReviewRow"><span>ফেসবুক পেজ</span><b>${esc((regDraft.instFacebook || '').trim() || '—')}</b></div>
-          ${(regDraft.instLinkedIn || '').trim() ? `<div class="obReviewRow"><span>লিংকডইন পেজ</span><b>${esc(regDraft.instLinkedIn.trim())}</b></div>` : ''}
-          ${(regDraft.instInstagram || '').trim() ? `<div class="obReviewRow"><span>ইনস্টাগ্রাম প্রোফাইল</span><b>${esc(regDraft.instInstagram.trim())}</b></div>` : ''}
-          ${(regDraft.instYouTube || '').trim() ? `<div class="obReviewRow"><span>ইউটিউব চ্যানেল</span><b>${esc(regDraft.instYouTube.trim())}</b></div>` : ''}
-          <div class="obReviewRow"><span>ওয়েবসাইট লিংকসমূহ</span><b>${esc(getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean).join(', ') || '—')}</b></div>
+          ${INST_CONTACT_LINK_TYPES.map(type => {
+            const links = getInstitutionContactLinks(type);
+            return links.length ? `<div class="obReviewRow"><span>${isEn() ? type.en : type.bn}</span><b>${esc(links.join(', '))}</b></div>` : '';
+          }).join('')}
           <div class="obReviewRow"><span>বিভাগ</span><b>${esc(divLabel || '—')}</b></div>
           <div class="obReviewRow"><span>জেলা / শহর</span><b>${esc((regDraft.district || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>${isEn() ? 'Upazila' : 'উপজেলা'}</span><b>${esc((regDraft.upazila || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>ক্যাম্পাসের পূর্ণ ঠিকানা</span><b>${esc((regDraft.address || '').trim() || '—')}</b></div>
         </div>
 
@@ -20862,7 +20909,7 @@ function openOnboardingFullPreviewModal() {
               ${depts.length ? depts.map(d => {
                 const degs = Object.entries(d.degrees || {}).filter(([, v]) => v.enabled).map(([k, v]) => {
                   const subList = Array.isArray(v.subCategories) && v.subCategories.length
-                    ? ' [' + v.subCategories.map(sc => `${sc.name}${sc.count ? ' · ' + toBnDigits(sc.count) : ''}`).join(', ') + ']'
+                    ? ' [' + v.subCategories.map(sc => `${uniDegreeSubCategoryLabel(sc.name)}${sc.count ? ' · ' + toBnDigits(sc.count) : ''}`).join(', ') + ']'
                     : ` (${bnSys(v.system)}${v.count ? ' · ' + toBnDigits(v.count) : ''})`;
                   return `${bnDegree(k)}${subList}`;
                 }).join(', ');
@@ -20926,7 +20973,7 @@ function openOnboardingFullPreviewModal() {
         <h3 style="margin:6px 0 3px;font-size:18px;color:#0f2822">${esc(name)}</h3>
         <div style="font-size:12.5px;color:#087b5b;font-weight:700;margin-bottom:4px">${esc(tagline)}</div>
         <div class="muted" style="font-size:12px">
-          ${esc(regDraft.instSubCategoryLabel || instTypeBn)} · ${esc(regDraft.instGovernanceType || '')}${regDraft.instGenderType ? ` · ${esc(regDraft.instGenderType)}` : ''}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
+          ${esc(regDraft.instSubCategoryLabel || instTypeBn)} · ${esc(onboardingGovernanceLabel(regDraft.instGovernanceType))}${regDraft.instGenderType ? ` · ${esc(regDraft.instGenderType)}` : ''}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
         </div>
         ${(regDraft.instDescription || '').trim() ? `<p class="obReviewDescText" style="margin-top:10px">${esc(regDraft.instDescription.trim())}</p>` : ''}
 
@@ -20995,7 +21042,7 @@ function renderLivePreviewCardHTML() {
     const instTypeBn = cfg.labelBn || bnType(instType);
     const name = (regDraft.createInstName || '').trim() || `আপনার ${instTypeBn}-এর নাম`;
     const tagline = (regDraft.instShortTitle || '').trim() || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
-    const addrParts = [regDraft.address, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
+    const addrParts = [regDraft.address, regDraft.upazila, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
     const phoneDisplay = (regDraft.instContactPhone || regDraft.ownerPhone || regDraft.phone || '').trim();
     const emailDisplay = (regDraft.instContactEmail || regDraft.ownerEmail || '').trim();
     const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
@@ -21025,7 +21072,7 @@ function renderLivePreviewCardHTML() {
 
             <div id="obLivePrevName" class="obPreviewName">${esc(name)}</div>
             <div id="obLivePrevTagline" class="obPreviewSub">${esc(tagline)}</div>
-            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([regDraft.instSubCategoryLabel || instTypeBn, regDraft.instGovernanceType, regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
+            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
             <div id="obLivePrevSummary" class="obPreviewSummaryTag">${esc(getOnboardingLiveSummaryText())}</div>
 
             <div class="obPreviewMetaList">
