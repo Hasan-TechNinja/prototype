@@ -2,6 +2,37 @@
 const $ = id => document.getElementById(id);
 const KEY = 'edubd_real_demo_v6';
 
+const SITE_THEME_KEY = 'edubd_theme_v1';
+const SITE_THEME_CHOICES = [
+  ['light', 'লাইট থিম', 'Light theme', 'sun'],
+  ['dark', 'ডার্ক থিম', 'Dark theme', 'moon'],
+  ['system', 'সিস্টেম থিম', 'System theme', 'monitor']
+];
+const systemDarkTheme = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+let siteTheme = 'system';
+try {
+  const storedTheme = localStorage.getItem(SITE_THEME_KEY);
+  if (SITE_THEME_CHOICES.some(([id]) => id === storedTheme)) siteTheme = storedTheme;
+} catch (e) { }
+
+function applySiteTheme() {
+  document.documentElement.dataset.siteTheme = siteTheme === 'dark' || (siteTheme === 'system' && systemDarkTheme?.matches)
+    ? 'dark' : 'light';
+}
+
+function setSiteTheme(theme) {
+  if (!SITE_THEME_CHOICES.some(([id]) => id === theme)) return;
+  siteTheme = theme;
+  try { localStorage.setItem(SITE_THEME_KEY, theme); } catch (e) { }
+  applySiteTheme();
+  document.querySelectorAll('[data-theme-choice]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+  });
+}
+
+applySiteTheme();
+systemDarkTheme?.addEventListener?.('change', applySiteTheme);
+
 // ==================== SITE LANGUAGE STATE (BANGLA <-> ENGLISH) ====================
 const SITE_LANG_KEY = 'edubd_lang_v1';
 let siteLang = (() => {
@@ -18,6 +49,9 @@ function getSiteLanguage() { return siteLang; }
 
 // ==================== VECTOR SVG ICON SYSTEM (REGISTER & ONBOARDING FLOW) ====================
 const REG_FLOW_ICON_PATHS = {
+  'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  'moon': '<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>',
+  'monitor': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/>',
   'school': '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>',
   'graduation-cap': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
   'landmark': '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
@@ -2455,6 +2489,13 @@ const BN_TO_EN_EXACT = {
   'ধাপ ৫ / ৫ · মালিকের পরিচয় ও চূড়ান্ত জমা': 'Step 5 / 5 · Owner Identity & Final Submission',
   'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির জাতীয় পরিচয়পত্র (NID) তথ্য দিয়ে অ্যাডমিন অনুমোদনের জন্য জমা দিন।': 'Provide the institution owner or authorized representative\'s NID details and submit for admin approval.',
   'মালিক / অনুমোদিত প্রতিনিধির তথ্য': 'Owner / Authorized Representative Info',
+  'মালিক বা অনুমোদিত প্রতিনিধির তথ্য': 'Owner or Authorized Representative Information',
+  'মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও পরিচয়পত্রের তথ্য দিন।': 'Enter the owner or authorized representative’s contact and identity details.',
+  'আরেকজন মালিক বা প্রতিনিধি যোগ করুন': 'Add Another Owner or Representative',
+  'আরও মালিক ও প্রতিনিধি': 'Additional Owners and Representatives',
+  'ফাইল বেছে নিন': 'Choose file',
+  'ফাইল বদলান': 'Replace file',
+  'এনআইডি ফাইল বদলান': 'Replace NID File',
   'এনআইডি অনুযায়ী পূর্ণ নাম লিখুন': 'Enter full name as per NID',
   'প্রতিষ্ঠাতা / চেয়ারম্যান': 'Founder / Chairman',
   'যেমন: প্রতিষ্ঠাতা, চেয়ারম্যান, ট্রাস্টি, অধ্যক্ষ': 'e.g. Founder, Chairman, Trustee, Principal',
@@ -6770,6 +6811,7 @@ function openInstitutionVerificationReview(instId) {
         <div><b>মোবাইল:</b> ${esc(owner.phone || inst.phone || '—')} · <b>ইমেইল:</b> ${esc(owner.email || inst.email || '—')}</div>
         <div><b>এনআইডি নম্বর:</b> ${esc(owner.nidNumber || '—')}</div>
         <div><b>এনআইডি নথি:</b> ${owner.nidDocument?.name ? `🪪 ${esc(owner.nidDocument.name)} (${esc(owner.nidDocument.size || 'আপলোডকৃত')})` : 'আপলোড করা হয়নি'}</div>
+        ${renderAdditionalInstitutionOwnerReview(Array.isArray(inst.additionalOwners) ? inst.additionalOwners : [])}
       </div>
     </div>
 
@@ -7311,6 +7353,7 @@ let regDraft = {
   ownerNidDocType: '',
   ownerNidDocUploadedAt: '',
   ownerNidDocError: '',
+  additionalOwners: [],
   declarationAccepted: false,
   // Personal onboarding legacy fields (kept for ?path=student/teacher compatibility)
   personalStep: 1,
@@ -7460,6 +7503,44 @@ function ensureBdLeftSidebarDOM() {
   return side;
 }
 
+function renderNavbarAccountDropdown(acc, mobile = false) {
+  const en = isEn();
+  const action = mobile ? "closeMobileMenu();" : "";
+  return `
+    <details class="navAccountDropdown${mobile ? ' navAccountDropdownMobile' : ''}"
+      onkeydown="if(event.key === 'Escape' && this.open){this.open=false;this.querySelector('summary').focus()}">
+      <summary class="myAccountTriggerBtn">
+        <span class="myAccountTriggerAvatar" aria-hidden="true">${esc(acc.avatar || '👤')}</span>
+        <span class="myAccountTriggerText">
+          <b>${esc(acc.name.split(' ')[0])}</b>
+          <small>${en ? 'My Account' : 'আমার অ্যাকাউন্ট'}</small>
+        </span>
+        <span aria-hidden="true">▾</span>
+      </summary>
+      <div class="navAccountPanel">
+        <button type="button" onclick="this.closest('details').open=false;${action}openUserPersonalProfile()">${regIcon('user', 16)}${en ? 'View my profile' : 'আমার প্রোফাইল দেখুন'}</button>
+        <button type="button" onclick="this.closest('details').open=false;${action}accountTab='Overview';openPersonalAccountDashboard()">${regIcon('layout-grid', 16)}${en ? 'Account dashboard' : 'অ্যাকাউন্ট ড্যাশবোর্ড'}</button>
+        <div class="navAccountTheme" role="group" aria-label="${en ? 'Theme' : 'থিম'}">
+          <span>${en ? 'Theme' : 'থিম'}</span>
+          <div class="navAccountThemeChoices">
+            ${SITE_THEME_CHOICES.map(([id, bn, english, icon]) => `
+              <button type="button" data-theme-choice="${id}" aria-pressed="${siteTheme === id}"
+                aria-label="${en ? english : bn}" title="${en ? english : bn}"
+                onclick="setSiteTheme('${id}')">${regIcon(icon, 16)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <button type="button" class="navAccountLogout" onclick="this.closest('details').open=false;${action}logout()">${en ? 'Log out' : 'লগআউট'}</button>
+      </div>
+    </details>`;
+}
+
+document.addEventListener('click', event => {
+  document.querySelectorAll('.navAccountDropdown[open]').forEach(dropdown => {
+    if (!dropdown.contains(event.target)) dropdown.open = false;
+  });
+});
+
 function renderTopHeaderAuthAndContextBar() {
   const acc = getCurrentAccount();
   const topRight = $('topRightActions');
@@ -7489,7 +7570,6 @@ function renderTopHeaderAuthAndContextBar() {
     }
   } else {
     const unreadCount = (acc.notifications || []).filter(n => !n.read).length;
-    const activeMem = getActiveMembership(acc);
 
     if (topRight) {
       topRight.innerHTML = `
@@ -7498,26 +7578,17 @@ function renderTopHeaderAuthAndContextBar() {
           🔔 ${unreadCount ? `<span class="notifBadge">${toBnDigits(unreadCount)}</span>` : ''}
         </button>
 
-        <button type="button" class="myAccountTriggerBtn" onclick="accountTab='Overview';openPersonalAccountDashboard()" title="আমার অ্যাকাউন্ট খুলুন">
-          <span class="myAccountTriggerAvatar">${esc(acc.avatar || '👤')}</span>
-          <span class="myAccountTriggerText">
-            <b>${esc(acc.name.split(' ')[0])}</b>
-            <small>${activeMem ? esc(bnRole(activeMem.role)) : 'আমার অ্যাকাউন্ট'}</small>
-          </span>
-        </button>
-
-        <button type="button" class="navSignOutBtn" onclick="logout()" title="লগআউট">লগআউট</button>
+        ${renderNavbarAccountDropdown(acc)}
       `;
     }
 
     if (mobActions) {
       mobActions.innerHTML = `
         <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
-        <button class="button light sm" onclick="closeMobileMenu();accountTab='Overview';openPersonalAccountDashboard()">👤 আমার অ্যাকাউন্ট হাব</button>
+        ${renderNavbarAccountDropdown(acc, true)}
         <button class="button light sm" onclick="closeMobileMenu();openStudentDashboard('Overview')">🎓 শিক্ষার্থী পোর্টাল</button>
         <button class="button light sm" onclick="closeMobileMenu();openTeacherDashboard('Overview')">👩‍🏫 শিক্ষক পোর্টাল</button>
         <button class="button dark sm" onclick="closeMobileMenu();showPage('demo')">👔 অ্যাডমিন ডেমো</button>
-        <button class="button ghost sm" style="grid-column:1/-1" onclick="closeMobileMenu();logout()">🚪 লগআউট</button>
       `;
     }
   }
@@ -10599,6 +10670,7 @@ function completePersonalAccountRegistration(e) {
       notify('জমা দেওয়ার আগে মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।');
       return;
     }
+    if (!validateAdditionalInstitutionOwners()) return;
     if (!regDraft.declarationAccepted) {
       notify('নিবন্ধন জমা দিতে তথ্যের সত্যতা ঘোষণা চেকবক্সে টিক দিন।');
       return;
@@ -10716,6 +10788,7 @@ function completePersonalAccountRegistration(e) {
           uploadedAt: regDraft.ownerNidDocUploadedAt || new Date().toISOString()
         } : null
       },
+      additionalOwners: getAdditionalInstitutionOwners().map(serializeAdditionalInstitutionOwner),
       // Strict verification logic: default every newly submitted institution to Unverified
       verified: false,
       verificationStatus: 'Unverified',
@@ -15614,6 +15687,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.address = '';
   regDraft.instContactPhone = '';
   regDraft.instContactAltPhone = '';
+  regDraft.instContactPhoneRegions = {};
   regDraft.instContactEmail = '';
   regDraft.instWhatsapp = '';
   regDraft.instFacebook = '';
@@ -15687,6 +15761,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.ownerNidDocType = '';
   regDraft.ownerNidDocUploadedAt = '';
   regDraft.ownerNidDocError = '';
+  regDraft.additionalOwners = [];
   regDraft.declarationAccepted = false;
 }
 
@@ -17605,40 +17680,121 @@ function clearInstCertFile(idx) {
 
 // ==================== STEP 5 HANDLERS (OWNER INFO & NID UPLOAD) ====================
 
-function syncOwnerField(field, value) {
-  regDraft[field] = value;
+function getAdditionalInstitutionOwners() {
+  return Array.isArray(regDraft.additionalOwners) ? regDraft.additionalOwners : [];
+}
+
+function getInstitutionOwnerDraft(index) {
+  return index < 0 ? regDraft : getAdditionalInstitutionOwners()[index];
+}
+
+function addAdditionalInstitutionOwner() {
+  regDraft.additionalOwners = [...getAdditionalInstitutionOwners(), {}];
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  $('obOwnerNameInput_' + (regDraft.additionalOwners.length - 1))?.focus();
+}
+
+function removeAdditionalInstitutionOwner(index) {
+  const owners = getAdditionalInstitutionOwners();
+  if (!owners[index]) return;
+  owners.splice(index, 1);
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  $('obAddInstitutionOwner')?.focus();
+}
+
+function validateAdditionalInstitutionOwners() {
+  for (const [index, owner] of getAdditionalInstitutionOwners().entries()) {
+    const email = (owner.ownerEmail || '').trim();
+    const issue = !owner.ownerFullName?.trim()
+      ? ['Name', 'যোগ করা মালিক বা প্রতিনিধির পূর্ণ নাম দিন।', 'Enter the added owner or representative’s full name.']
+      : !owner.ownerNidNumber?.trim()
+        ? ['Nid', 'যোগ করা মালিক বা প্রতিনিধির এনআইডি নম্বর দিন।', 'Enter the added owner or representative’s NID number.']
+        : email && !/^[^\s@]+@[^\s@]+$/.test(email)
+          ? ['Email', 'সঠিক ইমেইল ঠিকানা দিন।', 'Enter a valid email address.']
+          : null;
+    if (!issue) continue;
+    const [field, bangla, english] = issue;
+    if (getNormalizedInstActiveTab() !== 6) setInstitutionTab(6);
+    $('obOwner' + field + 'Input_' + index)?.focus();
+    notify(isEn() ? english : bangla);
+    return false;
+  }
+  return true;
+}
+
+function serializeAdditionalInstitutionOwner(owner) {
+  return {
+    fullName: (owner.ownerFullName || '').trim(),
+    designation: (owner.ownerDesignation || '').trim(),
+    phone: (owner.ownerPhone || '').trim(),
+    email: (owner.ownerEmail || '').trim(),
+    nidNumber: (owner.ownerNidNumber || '').trim(),
+    nidDocument: owner.ownerNidDocName ? {
+      name: owner.ownerNidDocName,
+      size: owner.ownerNidDocSize || '',
+      type: owner.ownerNidDocType || '',
+      uploadedAt: owner.ownerNidDocUploadedAt || ''
+    } : null
+  };
+}
+
+function renderAdditionalInstitutionOwnerReview(owners) {
+  if (!owners.length) return '';
+  return `<div class="obReviewSubBlock">
+    <span class="obReviewSubLabel">আরও মালিক ও প্রতিনিধি</span>
+    ${owners.map(owner => `<div class="obOwnerReviewPerson">
+      <div class="obReviewRow"><span>পূর্ণ নাম</span><b>${esc(owner.fullName || '—')}</b></div>
+      <div class="obReviewRow"><span>পদবি / ভূমিকা</span><b>${esc(owner.designation || '—')}</b></div>
+      <div class="obReviewRow"><span>মোবাইল নম্বর</span><b>${esc(owner.phone || '—')}</b></div>
+      <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${esc(owner.email || '—')}</b></div>
+      <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(owner.nidNumber || '—')}</b></div>
+      <div class="obReviewRow"><span>এনআইডি ডকুমেন্ট</span><b>${esc(owner.nidDocument?.name || '—')}</b></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function syncOwnerField(field, value, index = -1) {
+  const owner = getInstitutionOwnerDraft(index);
+  if (!owner) return;
+  owner[field] = value;
   saveOnboardingDraft();
   updateOnboardingLiveSidebarDom();
 }
 
-function handleOwnerNidUpload(input) {
+function handleOwnerNidUpload(input, index = -1) {
   const file = input?.files?.[0];
-  if (!file) return;
+  const owner = getInstitutionOwnerDraft(index);
+  if (!owner || !file) return;
   const err = validateOnboardingUploadFile(file);
   if (err) {
-    regDraft.ownerNidDocError = err;
+    owner.ownerNidDocError = err;
     input.value = '';
     saveOnboardingDraft();
     renderInstitutionSetupPage();
     notify(err);
     return;
   }
-  regDraft.ownerNidDocName = file.name;
-  regDraft.ownerNidDocSize = formatRegFileSize(file.size);
-  regDraft.ownerNidDocType = file.type || (file.name.split('.').pop() || '').toUpperCase();
-  regDraft.ownerNidDocUploadedAt = new Date().toISOString();
-  regDraft.ownerNidDocError = '';
+  owner.ownerNidDocName = file.name;
+  owner.ownerNidDocSize = formatRegFileSize(file.size);
+  owner.ownerNidDocType = file.type || (file.name.split('.').pop() || '').toUpperCase();
+  owner.ownerNidDocUploadedAt = new Date().toISOString();
+  owner.ownerNidDocError = '';
   saveOnboardingDraft();
   renderInstitutionSetupPage();
   notify(`এনআইডি নথি "${file.name}" সংযুক্ত হয়েছে।`);
 }
 
-function clearOwnerNidUpload() {
-  regDraft.ownerNidDocName = '';
-  regDraft.ownerNidDocSize = '';
-  regDraft.ownerNidDocType = '';
-  regDraft.ownerNidDocUploadedAt = '';
-  regDraft.ownerNidDocError = '';
+function clearOwnerNidUpload(index = -1) {
+  const owner = getInstitutionOwnerDraft(index);
+  if (!owner) return;
+  owner.ownerNidDocName = '';
+  owner.ownerNidDocSize = '';
+  owner.ownerNidDocType = '';
+  owner.ownerNidDocUploadedAt = '';
+  owner.ownerNidDocError = '';
+  saveOnboardingDraft();
   renderInstitutionSetupPage();
 }
 
@@ -17663,6 +17819,7 @@ function proceedFromOwnerStepToReview(e) {
     $('obOwnerNidInput')?.focus();
     return;
   }
+  if (!validateAdditionalInstitutionOwners()) return;
   saveOnboardingDraft();
   setInstitutionTab(7);
 }
@@ -17871,7 +18028,6 @@ function updateLivePreviewDom() {
 
 function renderRoleChooser() {
   renderOnboardingTopBar('chooser');
-  const draftInfo = getSavedDraftInfo();
   const activeMainGroup = regDraft.onboardingActiveMainGroup || (regDraft.onboardingOthersOpen ? 'CoachingTraining' : '');
 
   // Level 2 (Outside workspace): Category / Stream Cards (e.g., Public vs Private University)
@@ -17930,23 +18086,9 @@ function renderRoleChooser() {
   return `
     <div class="obChooserWrap obChooserWide">
       <div class="obChooserHeader">
-        <span class="obEntryEyebrow">প্রতিষ্ঠান নিবন্ধন ও অনবোর্ডিং</span>
         <h1>আপনার প্রতিষ্ঠানের মূল ক্যাটাগরি নির্বাচন করুন</h1>
         <p>${isEn() ? 'Choose a main category below to see all Bangladeshi institution types under it. Newly registered institutions remain <b>Pending / Unverified</b> until reviewed by an admin.' : 'নিচের যেকোনো একটি মূল ক্যাটাগরিতে ক্লিক করে এর অধীনস্থ প্রতিষ্ঠানের ধরন নির্বাচন করুন। নতুন নিবন্ধিত প্রতিষ্ঠান অ্যাডমিন যাচাই না হওয়া পর্যন্ত <b>অপেক্ষমাণ / অযাচাইকৃত</b> অবস্থায় থাকবে।'}</p>
       </div>
-
-      ${draftInfo ? `
-        <div class="obDraftBanner">
-          <span class="obDraftBannerLeft">
-            <span class="obDraftBannerIcon">${regIcon('rotate-ccw', 15)}</span>
-            <span>আপনার অসম্পূর্ণ খসড়া রয়েছে: <b>${esc(draftInfo.label)}</b></span>
-          </span>
-          <span class="obDraftBannerActions">
-            <button type="button" class="obDraftResumeBtn" onclick="resumeOnboardingDraft()">খসড়া চালিয়ে যান →</button>
-            <button type="button" class="obDraftClearBtn" onclick="clearOnboardingDraft()">মুছে ফেলুন</button>
-          </span>
-        </div>
-      ` : ''}
 
       <div class="obBlockGrid obMainCatGrid6" role="list" aria-label="প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ">
         ${ONBOARDING_INST_BLOCKS.map(block => `
@@ -17990,9 +18132,8 @@ function renderInstitutionTabSidebar() {
   const displayName = (regDraft.createInstName || '').trim() || `নতুন ${instTypeBn}`;
   const totalSteps = statusMap.totalSteps || 8;
   const pct = Math.round((statusMap.completedCount / totalSteps) * 100);
-  const accountName = getOnboardingAccountName();
 
-  // Step 1 (Tab 0): Specific Institution Type Dropdown (After Account, Before Institution Identity)
+  // Step 1 (Tab 0): Specific Institution Type Dropdown
   const mainGroup = resolveOnboardingMainGroupForDraft();
   const mainBlockMeta = ONBOARDING_INST_BLOCKS.find(b => b.id === mainGroup);
   const headerTypeLabel = (activeTab === 0 && !regDraft.instSubCategoryId && mainBlockMeta)
@@ -18028,16 +18169,7 @@ function renderInstitutionTabSidebar() {
         <strong class="obTreeMainTitle">প্রতিষ্ঠান নিবন্ধন · ${esc(headerTypeLabel)}</strong>
       </div>
 
-      <!-- Account completed node -->
-      <div class="obTreeNode done">
-        <span class="obTreeCircle done">✓</span>
-        <div class="obTreeNodeText">
-          <strong>অ্যাকাউন্ট</strong>
-          <small>${esc(accountName)}</small>
-        </div>
-      </div>
-
-      <!-- Main Step 1: প্রতিষ্ঠানের ধরন (After Account, Before Institution Identity) -->
+      <!-- Main Step 1: প্রতিষ্ঠানের ধরন -->
       <button type="button" role="tab" aria-selected="${inTypeStep ? 'true' : 'false'}"
         class="obTreeStepBtn ${inTypeStep ? 'active' : ''}" onclick="setInstitutionTab(0)">
         <span class="obTreeCircle ${inTypeStep ? 'active' : (typeStepDone ? 'done' : '')}">
@@ -18132,6 +18264,11 @@ function renderInstitutionTabSidebar() {
 
 // ==================== STEP 1 (TAB 0): SPECIFIC INSTITUTION TYPE DROPDOWN ====================
 
+function institutionTypeChoiceLabel(label) {
+  if (isEn()) return localizeTextToEnglish(label);
+  return label.replace(/ \([A-Za-z][A-Za-z /&-]*\)$/u, '');
+}
+
 function renderInstStep0Type() {
   const activeMainGroup = resolveOnboardingMainGroupForDraft();
   const meta = ONBOARDING_MAIN_CATEGORY_META[activeMainGroup] || ONBOARDING_MAIN_CATEGORY_META.University;
@@ -18179,9 +18316,9 @@ function renderInstStep0Type() {
 
   return `
     <div class="obStepHeader">
-      ${activeMainGroup !== 'University' ? `<div class="obInPanelTypeTopBar">
+      ${activeMainGroup === 'CoachingTraining' && activeGroup?.id === 'training_stream' ? `<div class="obInPanelTypeTopBar">
         <button type="button" class="obOthersBackBtn" onclick="closeOnboardingSubGroup()">← প্রধান ক্যাটাগরিতে ফিরুন</button>
-        <span class="obEntryEyebrow">${esc(activeGroup ? activeGroup.eyebrow : meta.eyebrow)}</span>
+        <span class="obEntryEyebrow">${esc(activeGroup.eyebrow)}</span>
       </div>` : ''}
       <h1 class="obStepHeading">${esc(meta.title)}</h1>
       <p class="obStepSubtitle">খাত বা ধারা এবং সুনির্দিষ্ট ধরন নির্বাচন করে পরবর্তী ধাপে এগিয়ে যান।</p>
@@ -18201,7 +18338,7 @@ function renderInstStep0Type() {
               <select id="obStep0GroupSelect" class="obSelect" aria-labelledby="obStep0GroupHeading" required
                 onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
                 <option value="" ${activeGroupId ? '' : 'selected'} disabled>${isEn() ? 'Select school stream' : 'স্কুলের ধারা বেছে নিন'}</option>
-                ${groups.map(group => `<option value="${esc(group.id)}" ${group.id === activeGroupId ? 'selected' : ''}>${esc(group.label)}</option>`).join('')}
+                ${groups.map(group => `<option value="${esc(group.id)}" ${group.id === activeGroupId ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(group.label))}</option>`).join('')}
               </select>
             ` : `
             <div class="obTypeChoiceGrid">
@@ -18209,7 +18346,7 @@ function renderInstStep0Type() {
                 <button type="button" class="obTypeChoiceTile" aria-pressed="${group.id === activeGroupId}"
                   onclick="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', '${esc(group.id)}')">
                   <span class="obCardSectionIcon">${regIcon(group.iconName, 18)}</span>
-                  <span class="obTypeChoiceCopy"><strong>${esc(group.label)}</strong><small>${esc(group.footerTag)}</small></span>
+                  <span class="obTypeChoiceCopy"><strong>${esc(institutionTypeChoiceLabel(group.label))}</strong><small>${esc(group.footerTag)}</small></span>
                   <span class="obTypeChoiceIndicator" aria-hidden="true">${group.id === activeGroupId ? regIcon('check', 13) : ''}</span>
                 </button>
               `).join('')}
@@ -18220,7 +18357,7 @@ function renderInstStep0Type() {
           <div class="obField" style="margin-bottom:0">
             <label for="obStep0GroupSelect">১. ${esc(groupSelectLabel)} <span class="obReq">*</span></label>
             <select id="obStep0GroupSelect" class="obSelect" onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
-              ${groups.map(g => `<option value="${esc(g.id)}" ${activeGroup && activeGroup.id === g.id ? 'selected' : ''}>${esc(g.label)}</option>`).join('')}
+              ${groups.map(g => `<option value="${esc(g.id)}" ${activeGroup && activeGroup.id === g.id ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(g.label))}</option>`).join('')}
             </select>
           </div>
           `}
@@ -18230,7 +18367,7 @@ function renderInstStep0Type() {
           <label for="obStep0SpecificSelect"${useChoiceCards ? ' class="obCardSectionTitle obTypeChoiceLabel"' : ''}>${useChoiceCards ? `<span class="obCardSectionIcon">${regIcon(activeMainGroup === 'University' ? 'graduation-cap' : 'school', 16)}</span>` : (groups.length ? '২. ' : '')}${esc(specificSelectLabel)} <span class="obReq">*</span></label>
           <select id="obStep0SpecificSelect" class="obSelect" ${isSchool && !activeGroup ? 'disabled' : ''} onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
             <option value="">ধরন নির্বাচন করুন...</option>
-            ${grpSubs.map(sub => `<option value="${esc(sub.id)}" ${selectedSub && selectedSub.id === sub.id ? 'selected' : ''}>${esc(sub.label)}</option>`).join('')}
+            ${grpSubs.map(sub => `<option value="${esc(sub.id)}" ${selectedSub && selectedSub.id === sub.id ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(sub.label))}</option>`).join('')}
           </select>
         </div>
       </div>
@@ -18279,11 +18416,11 @@ function renderInstStep1BasicInfo() {
       <!-- Banner Cover Area -->
       <div class="obBasicBannerArea ${hasBanner ? 'hasImage' : ''}" ${hasBanner ? `style="background-image:url('${esc(regDraft.instBannerUrl)}')"` : ''}>
         <div class="obBasicBannerActions">
-          <label class="obBasicBannerBtn">
-            ${regIcon('camera', 14)}
-            <span>${hasBanner ? 'ব্যানার পরিবর্তন' : 'ব্যানার আপলোড'}</span>
-            <input type="file" accept="image/*" onchange="handleInstBannerUpload(event)" style="display:none">
-          </label>
+            <button type="button" class="obBasicBannerBtn obBasicImageUploadBtn"
+              aria-label="${hasBanner ? 'ব্যানার পরিবর্তন' : 'ব্যানার আপলোড'}" onclick="$('obBasicBannerInput').click()">
+              ${regIcon('camera', 16)}
+            </button>
+            <input id="obBasicBannerInput" type="file" accept="image/*" onchange="handleInstBannerUpload(event)" hidden>
           ${hasBanner ? `<button type="button" class="obBasicBannerClearBtn" onclick="clearInstBanner()" title="ব্যানার সরান" aria-label="ব্যানার সরান">×</button>` : ''}
         </div>
       </div>
@@ -18297,14 +18434,14 @@ function renderInstStep1BasicInfo() {
                 ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">`
                 : regInstIcon(instType, 34)}
             </div>
+              <button type="button" class="obBasicBannerBtn obBasicImageUploadBtn obBasicLogoUploadBtn"
+                aria-label="${hasLogo ? 'লোগো পরিবর্তন করুন' : 'লোগো আপলোড করুন'}" onclick="$('obBasicLogoInput').click()">
+                ${regIcon('camera', 14)}
+              </button>
+              <input id="obBasicLogoInput" type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" hidden>
           </div>
           <div class="obBasicLogoMeta">
             <div class="obBasicLogoBtnRow">
-              <label class="obBasicLogoTextBtn">
-                ${regIcon('camera', 13)}
-                <span>${hasLogo ? 'লোগো পরিবর্তন করুন' : 'লোগো আপলোড করুন'}</span>
-                <input type="file" accept="image/*" onchange="handleOnboardingAvatarUpload(event, true)" style="display:none">
-              </label>
               ${hasLogo ? `<button type="button" class="obTextDangerBtn" onclick="clearInstLogo()">মুছুন</button>` : ''}
             </div>
             <small>প্রতিষ্ঠানের অফিশিয়াল লোগো (PNG, JPG বা WebP · সর্বোচ্চ ৩ মেগাবাইট)</small>
@@ -18446,7 +18583,7 @@ function renderUniversityAcademicStep() {
     </div>
 
     <!-- 2. Per-Faculty Multi-Select Department Dropdown + Degree Sub-Categories with Modify -->
-    <div class="obCard">
+    <div class="obCard obUniversityDegreeConfig">
       <div class="obCardSectionHead">
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('book-open', 16)}</span> ২. বিভাগ ও ডিগ্রি কনফিগারেশন</span>
         <span class="obCardSectionHint">${toBnDigits(totalSelectedDepts)}টি বিভাগ কনফিগার করা হয়েছে</span>
@@ -18715,6 +18852,8 @@ function renderUniversityAcademicStep() {
 
 function renderSchoolKindergartenAcademicStep() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
+  const showSchoolAcademicNotes = instType === 'Kindergarten';
+  const isMadrasah = instType === 'Madrasah';
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
   const classList = cfg.classList || [];
@@ -18737,7 +18876,7 @@ function renderSchoolKindergartenAcademicStep() {
 
     <div class="obCard">
       <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('book-open', 16)}</span> শ্রেণি পরিসর (Class Range)</span>
+        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('book-open', 16)}</span> ${isMadrasah ? 'শ্রেণি পরিসর' : 'শ্রেণি পরিসর (Class Range)'}</span>
         <span class="obCardSectionHint">মোট ${toBnDigits(coveredClasses.length)}টি শ্রেণি</span>
       </div>
 
@@ -18758,7 +18897,7 @@ function renderSchoolKindergartenAcademicStep() {
 
       ${includesSecondary ? `
         <div class="obField" style="margin-top:16px">
-          <label>${esc(secondaryGroupLabel)} <span class="obOpt">ঐচ্ছিক</span></label>
+          <label>${esc(secondaryGroupLabel)}${showSchoolAcademicNotes ? ' <span class="obOpt">ঐচ্ছিক</span>' : ''}</label>
           <div class="obPopularRow" style="margin-top:6px">
             ${(cfg.secondaryGroups || []).map(grp => {
               const on = (regDraft.schoolGroups || []).includes(grp);
@@ -18783,12 +18922,12 @@ function renderSchoolKindergartenAcademicStep() {
           </select>
         </div>
         <div class="obField">
-          <label>শিক্ষাবর্ষ (সাল)</label>
+          <label>${isMadrasah ? (isEn() ? 'Academic Year' : 'শিক্ষাবর্ষ') : 'শিক্ষাবর্ষ (সাল)'}</label>
           <input class="obInput" type="text" value="${esc(regDraft.schoolSessionYear || '2026')}" placeholder="যেমন: ২০২৬"
             oninput="syncInstBasicField('schoolSessionYear', this.value)">
         </div>
         <div class="obField">
-          <label>সাধারণ ভর্তি সময়কাল <span class="obOpt">ঐচ্ছিক</span></label>
+          <label>সাধারণ ভর্তি সময়কাল${showSchoolAcademicNotes ? ' <span class="obOpt">ঐচ্ছিক</span>' : ''}</label>
           <input class="obInput" type="text" value="${esc(regDraft.schoolAdmissionWindow || '')}" placeholder="যেমন: নভেম্বর – ডিসেম্বর"
             oninput="syncInstBasicField('schoolAdmissionWindow', this.value)">
         </div>
@@ -18810,10 +18949,10 @@ function renderSchoolKindergartenAcademicStep() {
         </div>
       </div>
 
-      <div class="obHintCallout">
+      ${showSchoolAcademicNotes ? `<div class="obHintCallout">
         <span class="obHintIcon">${regIcon('info', 16)}</span>
         <span>বিস্তারিত ভর্তির সময়সূচি, আসন সংখ্যা এবং বেতন-ফি কাঠামো অনুমোদনের পর অ্যাডমিন ড্যাশবোর্ড থেকে পরিচালনা করা যাবে।</span>
-      </div>
+      </div>` : ''}
     </div>
   `;
 }
@@ -19243,7 +19382,6 @@ function renderInstCampusFacilitiesCard() {
           ${selected.length ? `<button type="button" class="obTextDangerBtn" onclick="clearInstFacilities()">সব মুছুন</button>` : ''}
         </div>
       </div>
-      <p class="obCardDesc">আপনার ক্যাম্পাসে চালুকৃত সুযোগ-সুবিধাগুলো নির্বাচন করুন। তালিকায় না থাকলে নিচে নতুন সুবিধা যোগ করতে পারবেন।</p>
 
       <div class="obMultiDropdown ${facDropOpen ? 'open' : ''}">
         <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('facilities')" aria-expanded="${facDropOpen ? 'true' : 'false'}">
@@ -19310,6 +19448,17 @@ function renderInstStep2Academics() {
 
 // ==================== STEP 3: DEDICATED CAMPUS FACILITIES STEP ====================
 
+let campusInfrastructureCollapsed = false;
+
+function toggleCampusInfrastructure(button) {
+  const details = $(button.getAttribute('aria-controls'));
+  if (!details) return;
+  campusInfrastructureCollapsed = !campusInfrastructureCollapsed;
+  details.hidden = campusInfrastructureCollapsed;
+  button.setAttribute('aria-expanded', String(!campusInfrastructureCollapsed));
+  button.textContent = localizeTextForCurrentLang(campusInfrastructureCollapsed ? 'বিস্তারিত দেখান' : 'গুটিয়ে রাখুন');
+}
+
 function renderInstCampusInfrastructureCard() {
   const activeUnitId = regDraft.instCampusAreaUnit || getDefaultCampusAreaUnit(regDraft.instType);
   const activeUnit = ONBOARDING_CAMPUS_AREA_UNITS.find(u => u.id === activeUnitId) || ONBOARDING_CAMPUS_AREA_UNITS[0];
@@ -19334,142 +19483,147 @@ function renderInstCampusInfrastructureCard() {
     <div class="obCard">
       <div class="obCardSectionHead">
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('landmark', 16)}</span> ক্যাম্পাসের অবকাঠামো ও আবাসিক তথ্য</span>
-      </div>
-      <p class="obCardDesc">ক্যাম্পাসের ধরন, আবাসিক হোস্টেল সুবিধা, ক্যাম্পাসের আয়তন/ভবন এবং পরিবহন রুট সম্পর্কে সংক্ষিপ্ত তথ্য যুক্ত করুন।</p>
-
-      <div class="obFormGrid2">
-        <div class="obField">
-          <label for="obCampusStatusSelect">ক্যাম্পাসের ধরন</label>
-          <select id="obCampusStatusSelect" class="obSelect" onchange="syncInstBasicField('instCampusStatus', this.value);renderInstitutionSetupPage()">
-            <option value="">নির্বাচন করুন</option>
-            ${ONBOARDING_CAMPUS_STATUS_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instCampusStatus === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-          </select>
-        </div>
-
-        <div class="obField">
-          <label for="obHostelTypeSelect">হোস্টেল / আবাসিক সুবিধা</label>
-          <select id="obHostelTypeSelect" class="obSelect" onchange="syncInstBasicField('instHostelType', this.value);renderInstitutionSetupPage()">
-            <option value="">নির্বাচন করুন</option>
-            ${ONBOARDING_HOSTEL_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instHostelType === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-          </select>
-        </div>
+        <button type="button" class="obSelChangeBtn" aria-controls="obCampusInfrastructureDetails"
+          aria-expanded="${!campusInfrastructureCollapsed}" onclick="toggleCampusInfrastructure(this)">
+          ${campusInfrastructureCollapsed ? 'বিস্তারিত দেখান' : 'গুটিয়ে রাখুন'}
+        </button>
       </div>
 
-      <!-- Structured Campus Area & Building Section (Bangladesh Land Units) -->
-      <div class="obInfraSubBox">
-        <div class="obInfraSubHead">
-          <span class="obInfraSubTitle">${regIcon('ruler', 15, 'obAccentIcon')}<span>ক্যাম্পাসের আয়তন ও ভবন</span></span>
-          <span id="obCampusAreaSummaryBadge" class="obInfraSummaryBadge" style="display:${areaSummary ? 'inline-flex' : 'none'}">${esc(areaSummary)}</span>
-        </div>
-
-        <div class="obAreaGrid">
-          <div class="obField" style="margin-bottom:0">
-            <label for="obCampusAreaValInput">জমির / ক্যাম্পাসের আয়তন</label>
-            <div class="obInputUnitWrap">
-              <input id="obCampusAreaValInput" type="text" inputmode="decimal"
-                value="${esc(regDraft.instCampusAreaValue || '')}"
-                placeholder="${esc(activeUnit.placeholder)}"
-                oninput="updateInstCampusAreaField('instCampusAreaValue', this.value, false)">
-              <select id="obCampusAreaUnitSelect" class="obUnitSelect" aria-label="পরিমাপের একক"
-                onchange="updateInstCampusAreaField('instCampusAreaUnit', this.value, true)">
-                ${ONBOARDING_CAMPUS_AREA_UNITS.map(u => `<option value="${esc(u.id)}" ${activeUnit.id === u.id ? 'selected' : ''}>${esc(u.label)}</option>`).join('')}
-              </select>
-            </div>
+      <div id="obCampusInfrastructureDetails" ${campusInfrastructureCollapsed ? 'hidden' : ''}>
+        <div class="obFormGrid2">
+          <div class="obField">
+            <label for="obCampusStatusSelect">ক্যাম্পাসের ধরন</label>
+            <select id="obCampusStatusSelect" class="obSelect" onchange="syncInstBasicField('instCampusStatus', this.value);renderInstitutionSetupPage()">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_CAMPUS_STATUS_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instCampusStatus === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
           </div>
 
-          <div class="obField" style="margin-bottom:0">
-            <label for="obBuildingCountInput">মোট ভবন সংখ্যা</label>
-            <div class="obInputSuffixWrap">
-              <input id="obBuildingCountInput" type="number" min="1" max="500"
-                value="${esc(regDraft.instBuildingCount || '')}"
-                placeholder="যেমন: ৩"
-                oninput="updateInstCampusAreaField('instBuildingCount', this.value, false)">
-              <span class="obInputSuffix">টি</span>
-            </div>
-          </div>
-
-          <div class="obField" style="margin-bottom:0">
-            <label for="obBuildingFloorsInput">সর্বোচ্চ তলা</label>
-            <div class="obInputSuffixWrap">
-              <input id="obBuildingFloorsInput" type="number" min="1" max="60"
-                value="${esc(regDraft.instBuildingFloors || '')}"
-                placeholder="যেমন: ১০"
-                oninput="updateInstCampusAreaField('instBuildingFloors', this.value, false)">
-              <span class="obInputSuffix">তলা</span>
-            </div>
+          <div class="obField">
+            <label for="obHostelTypeSelect">হোস্টেল / আবাসিক সুবিধা</label>
+            <select id="obHostelTypeSelect" class="obSelect" onchange="syncInstBasicField('instHostelType', this.value);renderInstitutionSetupPage()">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_HOSTEL_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instHostelType === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
           </div>
         </div>
 
-        <div id="obCampusAreaHint" class="obAreaConversionPill" style="display:${areaHint ? 'inline-flex' : 'none'}">${esc(areaHint)}</div>
-      </div>
+        <!-- Structured Campus Area & Building Section (Bangladesh Land Units) -->
+        <div class="obInfraSubBox">
+          <div class="obInfraSubHead">
+            <span class="obInfraSubTitle">${regIcon('ruler', 15, 'obAccentIcon')}<span>ক্যাম্পাসের আয়তন ও ভবন</span></span>
+            <span id="obCampusAreaSummaryBadge" class="obInfraSummaryBadge" style="display:${areaSummary ? 'inline-flex' : 'none'}">${esc(areaSummary)}</span>
+          </div>
 
-      <!-- Structured Transport & Bus Route Builder -->
-      <div class="obInfraSubBox">
-        <div class="obInfraSubHead">
-          <span class="obInfraSubTitle">${regIcon('bus', 15, 'obAccentIcon')}<span>পরিবহন ও বাস রুট</span></span>
-          <span id="obTransportSummaryBadge" class="obInfraSummaryBadge" style="display:${transportBadgeTxt ? 'inline-flex' : 'none'}">${esc(transportBadgeTxt)}</span>
-        </div>
-
-        <div class="obField" style="margin-bottom:${transportActive ? '14px' : '0'}">
-          <label for="obTransportModeSelect">পরিবহন ব্যবস্থার ধরন</label>
-          <select id="obTransportModeSelect" class="obSelect" onchange="selectInstTransportMode(this.value)">
-            <option value="">নির্বাচন করুন</option>
-            ${ONBOARDING_TRANSPORT_MODES.map(mode => `<option value="${esc(mode.id)}" ${transportMode === mode.id ? 'selected' : ''}>${esc(mode.label)}</option>`).join('')}
-          </select>
-        </div>
-
-        ${transportActive ? `
-          <div class="obFormGrid2" style="margin-bottom:14px">
+          <div class="obAreaGrid">
             <div class="obField" style="margin-bottom:0">
-              <label for="obTransportCountInput">মোট বাস / গাড়ির সংখ্যা</label>
+              <label for="obCampusAreaValInput">জমির / ক্যাম্পাসের আয়তন</label>
+              <div class="obInputUnitWrap">
+                <input id="obCampusAreaValInput" type="text" inputmode="decimal"
+                  value="${esc(regDraft.instCampusAreaValue || '')}"
+                  placeholder="${esc(activeUnit.placeholder)}"
+                  oninput="updateInstCampusAreaField('instCampusAreaValue', this.value, false)">
+                <select id="obCampusAreaUnitSelect" class="obUnitSelect" aria-label="পরিমাপের একক"
+                  onchange="updateInstCampusAreaField('instCampusAreaUnit', this.value, true)">
+                  ${ONBOARDING_CAMPUS_AREA_UNITS.map(u => `<option value="${esc(u.id)}" ${activeUnit.id === u.id ? 'selected' : ''}>${esc(u.label)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="obField" style="margin-bottom:0">
+              <label for="obBuildingCountInput">মোট ভবন সংখ্যা</label>
               <div class="obInputSuffixWrap">
-                <input id="obTransportCountInput" type="number" min="1" max="500"
-                  value="${esc(regDraft.instTransportCount || '')}"
-                  placeholder="যেমন: ১২"
-                  oninput="updateInstTransportField('instTransportCount', this.value, false)">
+                <input id="obBuildingCountInput" type="number" min="1" max="500"
+                  value="${esc(regDraft.instBuildingCount || '')}"
+                  placeholder="যেমন: ৩"
+                  oninput="updateInstCampusAreaField('instBuildingCount', this.value, false)">
                 <span class="obInputSuffix">টি</span>
               </div>
             </div>
 
             <div class="obField" style="margin-bottom:0">
-              <label for="obTransportAudienceSelect">যাতায়াত সুবিধা</label>
-              <select id="obTransportAudienceSelect" class="obSelect"
-                onchange="updateInstTransportField('instTransportAudience', this.value, false)">
-                ${ONBOARDING_TRANSPORT_AUDIENCES.map(aud => `<option value="${esc(aud)}" ${(regDraft.instTransportAudience || ONBOARDING_TRANSPORT_AUDIENCES[0]) === aud ? 'selected' : ''}>${esc(aud)}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-
-          <div class="obField" style="margin-bottom:0">
-            <label for="obTransportRouteNameInput">বাস রুট ও স্টপেজ তালিকা</label>
-            <div class="obRouteAddBar">
-              <input id="obTransportRouteNameInput" class="obInput" type="text"
-                placeholder="রুট বা এলাকা লিখুন (যেমন: মিরপুর ১০ – ফার্মগেট – ক্যাম্পাস)"
-                onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
-              <input id="obTransportRouteTimeInput" class="obInput obRouteTimeInput" type="text"
-                placeholder="সময় (যেমন: সকাল ৭:৩০)"
-                onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
-              <button type="button" class="obAddNewBtn sm" onclick="addInstTransportRoute()">+ রুট যোগ</button>
-            </div>
-
-            ${transportRoutes.length ? `
-              <div class="obRouteList">
-                ${transportRoutes.map((rt, idx) => `
-                  <div class="obRouteItem">
-                    <div class="obRouteItemMain">
-                      <span class="obRouteNumBadge">রুট ${toBnDigits(idx + 1)}</span>
-                      <span class="obRouteName">${esc(rt.name)}</span>
-                      ${rt.time ? `<span class="obRouteTimePill">${regIcon('clock', 12)}<span>${esc(rt.time)}</span></span>` : ''}
-                    </div>
-                    <button type="button" class="obRowRemoveBtn sm" onclick="removeInstTransportRoute(${idx})" title="সরান" aria-label="রুট সরান">×</button>
-                  </div>
-                `).join('')}
+              <label for="obBuildingFloorsInput">সর্বোচ্চ তলা</label>
+              <div class="obInputSuffixWrap">
+                <input id="obBuildingFloorsInput" type="number" min="1" max="60"
+                  value="${esc(regDraft.instBuildingFloors || '')}"
+                  placeholder="যেমন: ১০"
+                  oninput="updateInstCampusAreaField('instBuildingFloors', this.value, false)">
+                <span class="obInputSuffix">তলা</span>
               </div>
-            ` : `
-              <p class="obRouteEmptyHint">এখনো কোনো বাস রুট যোগ করা হয়নি — উপরের বক্সে রুট লিখে "+ রুট যোগ" চাপুন।</p>
-            `}
+            </div>
           </div>
-        ` : ''}
+
+          <div id="obCampusAreaHint" class="obAreaConversionPill" style="display:${areaHint ? 'inline-flex' : 'none'}">${esc(areaHint)}</div>
+        </div>
+
+        <!-- Structured Transport & Bus Route Builder -->
+        <div class="obInfraSubBox">
+          <div class="obInfraSubHead">
+            <span class="obInfraSubTitle">${regIcon('bus', 15, 'obAccentIcon')}<span>পরিবহন ও বাস রুট</span></span>
+            <span id="obTransportSummaryBadge" class="obInfraSummaryBadge" style="display:${transportBadgeTxt ? 'inline-flex' : 'none'}">${esc(transportBadgeTxt)}</span>
+          </div>
+
+          <div class="obField" style="margin-bottom:${transportActive ? '14px' : '0'}">
+            <label for="obTransportModeSelect">পরিবহন ব্যবস্থার ধরন</label>
+            <select id="obTransportModeSelect" class="obSelect" onchange="selectInstTransportMode(this.value)">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_TRANSPORT_MODES.map(mode => `<option value="${esc(mode.id)}" ${transportMode === mode.id ? 'selected' : ''}>${esc(mode.label)}</option>`).join('')}
+            </select>
+          </div>
+
+          ${transportActive ? `
+            <div class="obFormGrid2" style="margin-bottom:14px">
+              <div class="obField" style="margin-bottom:0">
+                <label for="obTransportCountInput">মোট বাস / গাড়ির সংখ্যা</label>
+                <div class="obInputSuffixWrap">
+                  <input id="obTransportCountInput" type="number" min="1" max="500"
+                    value="${esc(regDraft.instTransportCount || '')}"
+                    placeholder="যেমন: ১২"
+                    oninput="updateInstTransportField('instTransportCount', this.value, false)">
+                  <span class="obInputSuffix">টি</span>
+                </div>
+              </div>
+
+              <div class="obField" style="margin-bottom:0">
+                <label for="obTransportAudienceSelect">যাতায়াত সুবিধা</label>
+                <select id="obTransportAudienceSelect" class="obSelect"
+                  onchange="updateInstTransportField('instTransportAudience', this.value, false)">
+                  ${ONBOARDING_TRANSPORT_AUDIENCES.map(aud => `<option value="${esc(aud)}" ${(regDraft.instTransportAudience || ONBOARDING_TRANSPORT_AUDIENCES[0]) === aud ? 'selected' : ''}>${esc(aud)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="obField" style="margin-bottom:0">
+              <label for="obTransportRouteNameInput">বাস রুট ও স্টপেজ তালিকা</label>
+              <div class="obRouteAddBar">
+                <input id="obTransportRouteNameInput" class="obInput" type="text"
+                  placeholder="রুট বা এলাকা লিখুন (যেমন: মিরপুর ১০ – ফার্মগেট – ক্যাম্পাস)"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
+                <input id="obTransportRouteTimeInput" class="obInput obRouteTimeInput" type="text"
+                  placeholder="সময় (যেমন: সকাল ৭:৩০)"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
+                <button type="button" class="obAddNewBtn sm" onclick="addInstTransportRoute()">+ রুট যোগ</button>
+              </div>
+
+              ${transportRoutes.length ? `
+                <div class="obRouteList">
+                  ${transportRoutes.map((rt, idx) => `
+                    <div class="obRouteItem">
+                      <div class="obRouteItemMain">
+                        <span class="obRouteNumBadge">রুট ${toBnDigits(idx + 1)}</span>
+                        <span class="obRouteName">${esc(rt.name)}</span>
+                        ${rt.time ? `<span class="obRouteTimePill">${regIcon('clock', 12)}<span>${esc(rt.time)}</span></span>` : ''}
+                      </div>
+                      <button type="button" class="obRowRemoveBtn sm" onclick="removeInstTransportRoute(${idx})" title="সরান" aria-label="রুট সরান">×</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="obRouteEmptyHint">এখনো কোনো বাস রুট যোগ করা হয়নি — উপরের বক্সে রুট লিখে "+ রুট যোগ" চাপুন।</p>
+              `}
+            </div>
+          ` : ''}
+        </div>
       </div>
     </div>
   `;
@@ -19493,7 +19647,6 @@ function renderInstCampusPhotoGalleryCard() {
           ` : ''}
         </div>
       </div>
-      <p class="obCardDesc">ক্যাম্পাস ভবন, লাইব্রেরি, ল্যাব, শ্রেণিকক্ষ ও খেলার মাঠের স্পষ্ট ছবি যুক্ত করে আপনার প্রতিষ্ঠানের প্রোফাইল আরও সমৃদ্ধ করুন।</p>
 
       ${photos.length ? `
         <div class="obCampusPhotoGrid">
@@ -19523,7 +19676,6 @@ function renderInstCampusPhotoGalleryCard() {
         <label class="obCampusPhotoDropzone">
           <span class="obCampusPhotoDropIcon">${regIcon('camera', 24)}</span>
           <strong>ছবি আপলোড করতে ক্লিক করুন</strong>
-          <small>JPG, PNG বা WebP · সর্বোচ্চ ৬টি ছবি (প্রতিটি অনূর্ধ্ব ৩ মেগাবাইট)</small>
           <input type="file" accept="image/*" multiple onchange="handleCampusPhotosUpload(event)" style="display:none">
         </label>
       `}
@@ -19546,7 +19698,6 @@ function renderInstStudentClubsCard() {
           ${selectedClubs.length ? `<button type="button" class="obTextDangerBtn" onclick="clearInstStudentClubs()">সব মুছুন</button>` : ''}
         </div>
       </div>
-      <p class="obCardDesc">আপনার প্রতিষ্ঠানে সক্রিয় স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রমগুলো নির্বাচন করুন। তালিকায় না থাকলে নিচে নতুন ক্লাব যোগ করতে পারবেন।</p>
 
       <div class="obMultiDropdown ${clubsDropOpen ? 'open' : ''}">
         <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('clubs')" aria-expanded="${clubsDropOpen ? 'true' : 'false'}">
@@ -19595,7 +19746,6 @@ function renderInstStep3Facilities() {
   return `
     <div class="obStepHeader">
       <h1 class="obStepHeading">ক্যাম্পাসের সুযোগ-সুবিধাসমূহ</h1>
-      <p class="obStepSubtitle">আপনার ক্যাম্পাসের সুযোগ-সুবিধা, অবকাঠামো ও আবাসিক তথ্য, ক্যাম্পাসের ছবি এবং সক্রিয় স্টুডেন্ট ক্লাবসমূহ যুক্ত করুন।</p>
     </div>
 
     ${renderInstCampusFacilitiesCard()}
@@ -19605,7 +19755,6 @@ function renderInstStep3Facilities() {
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(2)">← একাডেমিক কাঠামো</button>
-      <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
         <button type="button" class="obBtnNext" onclick="setInstitutionTab(4)">পরবর্তী: যোগাযোগ →</button>
       </div>
@@ -19695,6 +19844,9 @@ function copyOfficialPhoneToWhatsapp() {
   const ph = (regDraft.instContactPhone || '').trim();
   if (!ph) return;
   regDraft.instWhatsapp = ph;
+  const { region } = getInstitutionPhoneParts('instContactPhone');
+  regDraft.instContactPhoneRegions ||= {};
+  regDraft.instContactPhoneRegions.instWhatsapp = region;
   saveOnboardingDraft();
   renderInstitutionSetupPage();
   notify('অফিশিয়াল ফোন নম্বর হোয়াটসঅ্যাপে বসানো হয়েছে।');
@@ -19757,14 +19909,184 @@ function institutionContactLinksToggleLabel(hidden) {
   return hidden ? 'খুলুন' : 'বন্ধ করুন';
 }
 
+// Regional calling-code assignments from Google's libphonenumber metadata.
+const INST_DIAL_REGIONS_BY_CODE = {
+  1: 'US AG AI AS BB BM BS CA DM DO GD GU JM KN KY LC MP MS PR SX TC TT VC VG VI', 7: 'RU KZ', 20: 'EG', 27: 'ZA', 30: 'GR', 31: 'NL',
+  32: 'BE', 33: 'FR', 34: 'ES', 36: 'HU', 39: 'IT VA', 40: 'RO',
+  41: 'CH', 43: 'AT', 44: 'GB GG IM JE', 45: 'DK', 46: 'SE', 47: 'NO SJ',
+  48: 'PL', 49: 'DE', 51: 'PE', 52: 'MX', 53: 'CU', 54: 'AR',
+  55: 'BR', 56: 'CL', 57: 'CO', 58: 'VE', 60: 'MY', 61: 'AU CC CX',
+  62: 'ID', 63: 'PH', 64: 'NZ', 65: 'SG', 66: 'TH', 81: 'JP',
+  82: 'KR', 84: 'VN', 86: 'CN', 90: 'TR', 91: 'IN', 92: 'PK',
+  93: 'AF', 94: 'LK', 95: 'MM', 98: 'IR', 211: 'SS', 212: 'MA EH',
+  213: 'DZ', 216: 'TN', 218: 'LY', 220: 'GM', 221: 'SN', 222: 'MR',
+  223: 'ML', 224: 'GN', 225: 'CI', 226: 'BF', 227: 'NE', 228: 'TG',
+  229: 'BJ', 230: 'MU', 231: 'LR', 232: 'SL', 233: 'GH', 234: 'NG',
+  235: 'TD', 236: 'CF', 237: 'CM', 238: 'CV', 239: 'ST', 240: 'GQ',
+  241: 'GA', 242: 'CG', 243: 'CD', 244: 'AO', 245: 'GW', 246: 'IO',
+  247: 'AC', 248: 'SC', 249: 'SD', 250: 'RW', 251: 'ET', 252: 'SO',
+  253: 'DJ', 254: 'KE', 255: 'TZ', 256: 'UG', 257: 'BI', 258: 'MZ',
+  260: 'ZM', 261: 'MG', 262: 'RE YT', 263: 'ZW', 264: 'NA', 265: 'MW',
+  266: 'LS', 267: 'BW', 268: 'SZ', 269: 'KM', 290: 'SH TA', 291: 'ER',
+  297: 'AW', 298: 'FO', 299: 'GL', 350: 'GI', 351: 'PT', 352: 'LU',
+  353: 'IE', 354: 'IS', 355: 'AL', 356: 'MT', 357: 'CY', 358: 'FI AX',
+  359: 'BG', 370: 'LT', 371: 'LV', 372: 'EE', 373: 'MD', 374: 'AM',
+  375: 'BY', 376: 'AD', 377: 'MC', 378: 'SM', 380: 'UA', 381: 'RS',
+  382: 'ME', 383: 'XK', 385: 'HR', 386: 'SI', 387: 'BA', 389: 'MK',
+  420: 'CZ', 421: 'SK', 423: 'LI', 500: 'FK', 501: 'BZ', 502: 'GT',
+  503: 'SV', 504: 'HN', 505: 'NI', 506: 'CR', 507: 'PA', 508: 'PM',
+  509: 'HT', 590: 'GP BL MF', 591: 'BO', 592: 'GY', 593: 'EC', 594: 'GF',
+  595: 'PY', 596: 'MQ', 597: 'SR', 598: 'UY', 599: 'CW BQ', 670: 'TL',
+  672: 'NF', 673: 'BN', 674: 'NR', 675: 'PG', 676: 'TO', 677: 'SB',
+  678: 'VU', 679: 'FJ', 680: 'PW', 681: 'WF', 682: 'CK', 683: 'NU',
+  685: 'WS', 686: 'KI', 687: 'NC', 688: 'TV', 689: 'PF', 690: 'TK',
+  691: 'FM', 692: 'MH', 850: 'KP', 852: 'HK', 853: 'MO', 855: 'KH',
+  856: 'LA', 880: 'BD', 886: 'TW', 960: 'MV', 961: 'LB', 962: 'JO',
+  963: 'SY', 964: 'IQ', 965: 'KW', 966: 'SA', 967: 'YE', 968: 'OM',
+  970: 'PS', 971: 'AE', 972: 'IL', 973: 'BH', 974: 'QA', 975: 'BT',
+  976: 'MN', 977: 'NP', 992: 'TJ', 993: 'TM', 994: 'AZ', 995: 'GE',
+  996: 'KG', 998: 'UZ'
+};
+const INST_DIAL_REGIONS = Object.entries(INST_DIAL_REGIONS_BY_CODE).flatMap(([code, regions]) =>
+  regions.split(' ').map(region => [region, code]));
+const INST_DIAL_CODE_BY_REGION = new Map(INST_DIAL_REGIONS);
+
+function getInstitutionPhoneParts(field, target = regDraft) {
+  const raw = toEnDigits(String(target[field] || '')).trim();
+  const digits = raw.replace(/\D/g, '');
+  const savedRegion = field === 'ownerPhone' ? target.ownerPhoneRegion : target.instContactPhoneRegions?.[field];
+  const preferred = INST_DIAL_CODE_BY_REGION.has(savedRegion) ? savedRegion : 'BD';
+  const local = digits.startsWith('880') && digits.length > 10 ? digits.slice(3) : digits;
+  return splitInstitutionInternationalPhone(raw, preferred) || {
+    region: preferred,
+    number: preferred === 'BD' ? local.replace(/^0/, '') : digits
+  };
+}
+
+function splitInstitutionInternationalPhone(raw, preferred) {
+  const match = raw.match(/^(?:\+|00)\s*([1-9]\d{0,2})/);
+  if (!match) return null;
+  const digits = raw.replace(/\D/g, '').replace(/^00/, '');
+  const code = [1, 2, 3].map(length => digits.slice(0, length))
+    .find(prefix => INST_DIAL_REGIONS_BY_CODE[prefix]);
+  if (!code) return null;
+  const region = INST_DIAL_CODE_BY_REGION.get(preferred) === code
+    ? preferred : INST_DIAL_REGIONS_BY_CODE[code].split(' ')[0];
+  return { region, number: digits.slice(code.length) };
+}
+
+function renderInstitutionPhoneFlag(region) {
+  // Flag atlas: Flagpedia (flagpedia.net/download/icons). AC and TA use Wikimedia Commons:
+  // Flag of Ascension Island.svg (HowFalcons et al., CC BY-SA 3.0) and Flag of Tristan da Cunha.svg.
+  const x = (region.charCodeAt(0) - 65) * 20;
+  const y = (region.charCodeAt(1) - 65) * 15;
+  return `<span class="obPhoneCountryFlag" aria-hidden="true" style="background-position: -${x}px -${y}px"></span>`;
+}
+
+function renderInstitutionPhoneCode(inputId, field, region, label, ownerIndex = -1) {
+  const locale = isEn() ? 'en' : 'bn';
+  const displayCode = code => field === 'ownerPhone' && !isEn() ? toBnDigits(code) : code;
+  const names = new Intl.DisplayNames([locale], { type: 'region' });
+  const options = INST_DIAL_REGIONS.map(([id, code]) => ({ id, code, name: names.of(id) || id }));
+  options.sort((a, b) => a.id === 'BD' ? -1 : b.id === 'BD' ? 1 : a.name.localeCompare(b.name, locale));
+  const selected = options.find(option => option.id === region);
+  return `<details class="obInstitutionPhoneCode" dir="ltr" data-region="${region}"
+    data-field="${field}" data-input="${inputId}" data-label="${esc(label)}" data-owner-index="${ownerIndex}"
+    onkeydown="handleInstitutionPhonePickerKey(event)" onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget)) this.open = false">
+    <summary class="obPhonePrefix" aria-label="${esc(label)}, ${esc(selected.name)}, +${displayCode(selected.code)}">
+      <span class="obPhoneCountrySelection">${renderInstitutionPhoneFlag(region)}<span>+${displayCode(selected.code)}</span></span>
+      <span class="obPhoneCountryChevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="obPhoneCountryOptions" onclick="selectInstitutionPhoneRegion(event)">
+      ${options.map(({ id, code, name }) => `<button type="button" data-region="${id}" aria-pressed="${id === region}">
+        ${renderInstitutionPhoneFlag(id)}<span class="obPhoneCountryName">${esc(name)}</span><span class="obPhoneDialCode">+${displayCode(code)}</span>
+      </button>`).join('')}
+    </div>
+  </details>`;
+}
+
+function updateInstitutionPhonePicker(picker, region) {
+  const option = picker.querySelector(`button[data-region="${region}"]`);
+  const summary = picker.querySelector('summary');
+  const name = option.querySelector('.obPhoneCountryName').textContent;
+  const code = option.querySelector('.obPhoneDialCode').textContent;
+  picker.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+  option.setAttribute('aria-pressed', 'true');
+  summary.setAttribute('aria-label', `${picker.dataset.label}, ${name}, ${code}`);
+  summary.querySelector('.obPhoneCountrySelection').innerHTML = `${renderInstitutionPhoneFlag(region)}<span>${code}</span>`;
+  picker.dataset.region = region;
+}
+
+function selectInstitutionPhoneRegion(event) {
+  const option = event.target.closest('button[data-region]');
+  if (!option) return;
+  const picker = event.currentTarget.closest('details');
+  syncInstitutionContactPhone(picker.dataset.field, $(picker.dataset.input), picker, option.dataset.region);
+  picker.open = false;
+  picker.querySelector('summary').focus();
+}
+
+function handleInstitutionPhonePickerKey(event) {
+  const picker = event.currentTarget;
+  if (event.key === 'Escape' && picker.open) {
+    event.preventDefault();
+    picker.open = false;
+    picker.querySelector('summary').focus();
+    return;
+  }
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  picker.open = true;
+  const options = Array.from(picker.querySelectorAll('button[data-region]'));
+  const index = options.indexOf(event.target);
+  if (event.key === 'Home') options[0]?.focus();
+  else if (event.key === 'End') options.at(-1)?.focus();
+  else if (index < 0) picker.querySelector('[aria-pressed="true"]')?.focus();
+  else options[Math.max(0, Math.min(options.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+}
+
+document.addEventListener('click', event => {
+  document.querySelectorAll('.obInstitutionPhoneCode[open]').forEach(picker => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+});
+
+function syncInstitutionContactPhone(field, input, picker, selectedRegion) {
+  const isOwner = field === 'ownerPhone';
+  const target = isOwner ? getInstitutionOwnerDraft(Number(picker.dataset.ownerIndex)) : regDraft;
+  if (!target || !input) return;
+  const raw = toEnDigits(input.value).trim();
+  const currentRegion = picker.dataset.region;
+  const parsed = selectedRegion ? null : splitInstitutionInternationalPhone(raw, currentRegion);
+  const region = selectedRegion || parsed?.region || currentRegion;
+  const code = INST_DIAL_CODE_BY_REGION.get(region);
+  if (!code) return;
+  let number = parsed?.number ?? raw.replace(/\D/g, '');
+  if (region === 'BD') {
+    if (!parsed && number.startsWith('880') && number.length > 10) number = number.slice(3);
+    number = number.replace(/^0/, '');
+  }
+  number = number.slice(0, 15 - code.length);
+  if (region !== currentRegion) updateInstitutionPhonePicker(picker, region);
+  if (parsed || number !== raw.replace(/\D/g, '')) input.value = number;
+  if (isOwner) {
+    target.ownerPhoneRegion = region;
+  } else {
+    target.instContactPhoneRegions ||= {};
+    target.instContactPhoneRegions[field] = region;
+  }
+  const prefix = isOwner && region === 'BD' ? '0' : `+${code}`;
+  target[field] = number ? prefix + number : '';
+  saveOnboardingDraft();
+  updateOnboardingLiveSidebarDom();
+}
+
 function renderInstStep4Contact() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
-  const cfg = getOnboardingConfig(instType);
-  const instTypeBn = cfg.labelBn || bnType(instType);
-  const rawContactPhone = String(regDraft.instContactPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
-  const rawAltPhone = String(regDraft.instContactAltPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
-  const rawWhatsapp = String(regDraft.instWhatsapp || '').replace(/^\+?880/, '').replace(/^0/, '');
+  const contactPhone = getInstitutionPhoneParts('instContactPhone');
+  const altPhone = getInstitutionPhoneParts('instContactAltPhone');
+  const whatsapp = getInstitutionPhoneParts('instWhatsapp');
   const linksHidden = $('obInstContactLinksContent')?.hidden ?? false;
   const selectedLink = $('obInstContactLinkType')?.dataset.selected || 'website';
   const selectedLinkType = INST_CONTACT_LINK_TYPES.find(type => type.id === selectedLink);
@@ -19774,7 +20096,6 @@ function renderInstStep4Contact() {
   return `
     <div class="obStepHeader">
       <h1 class="obStepHeading">প্রতিষ্ঠানের যোগাযোগ</h1>
-      <p class="obStepSubtitle">শিক্ষার্থী, অভিভাবক ও ভিজিটররা যাতে সহজেই যোগাযোগ করতে পারেন সেজন্য আপনার ${esc(instTypeBn)}-এর অফিশিয়াল ফোন নম্বর, ইমেইল ও ঠিকানা যুক্ত করুন।</p>
     </div>
 
     <div class="obCard">
@@ -19787,50 +20108,47 @@ function renderInstStep4Contact() {
         <div class="obField">
           <label for="obInstContactPhone">অফিশিয়াল ফোন নম্বর <span class="obReq">*</span></label>
           <div class="obPhoneWrap">
-            <span class="obPhonePrefix">${regIcon('phone', 18)}<span>+880</span></span>
+            ${renderInstitutionPhoneCode('obInstContactPhone', 'instContactPhone', contactPhone.region, isEn() ? 'Official phone country code' : 'অফিশিয়াল ফোনের দেশ কোড')}
             <input id="obInstContactPhone" type="tel" required
-              value="${esc(rawContactPhone)}"
+              value="${esc(contactPhone.number)}"
               placeholder="1711223344"
-              oninput="syncOnboardingPhoneField('instContactPhone', this.value)">
+              oninput="syncInstitutionContactPhone('instContactPhone', this, this.previousElementSibling)">
           </div>
-          <span class="obFieldHint">ভর্তি ও সাধারণ অনুসন্ধানের প্রধান নম্বর</span>
         </div>
 
         <div class="obField">
-          <label for="obInstContactEmail">অফিশিয়াল ইমেইল ঠিকানা ${isSchoolOrKindergarten ? '<span class="obOpt">ঐচ্ছিক</span>' : '<span class="obReq">*</span>'}</label>
+          <label for="obInstContactEmail">অফিশিয়াল ইমেইল ঠিকানা${isSchoolOrKindergarten ? '' : ' <span class="obReq">*</span>'}</label>
           <input id="obInstContactEmail" class="obInput" type="email" ${isSchoolOrKindergarten ? '' : 'required'}
             value="${esc(regDraft.instContactEmail || '')}"
             placeholder="${isSchoolOrKindergarten ? 'যেমন: school@gmail.com বা info@school.edu.bd' : 'info@institution.edu.bd'}"
             oninput="syncInstBasicField('instContactEmail', this.value)">
-          <span class="obFieldHint">${isSchoolOrKindergarten ? 'প্রতিষ্ঠানের ইমেইল (যদি থাকে)' : 'প্রতিষ্ঠানের অফিশিয়াল বা ভর্তি অফিসের ইমেইল'}</span>
         </div>
       </div>
 
       <div class="obFormGrid2">
         <div class="obField">
-          <label for="obInstAltPhone">বিকল্প ফোন / হেল্পলাইন <span class="obOpt">ঐচ্ছিক</span></label>
+          <label for="obInstAltPhone">বিকল্প ফোন / হেল্পলাইন</label>
           <div class="obPhoneWrap">
-            <span class="obPhonePrefix">${regIcon('phone', 18)}<span>+880</span></span>
+            ${renderInstitutionPhoneCode('obInstAltPhone', 'instContactAltPhone', altPhone.region, isEn() ? 'Alternate phone country code' : 'বিকল্প ফোনের দেশ কোড')}
             <input id="obInstAltPhone" type="tel"
-              value="${esc(rawAltPhone)}"
+              value="${esc(altPhone.number)}"
               placeholder="1811223344"
-              oninput="syncOnboardingPhoneField('instContactAltPhone', this.value)">
+              oninput="syncInstitutionContactPhone('instContactAltPhone', this, this.previousElementSibling)">
           </div>
         </div>
 
         <div class="obField">
           <div class="obLabelActionRow">
-            <label for="obInstWhatsapp">হোয়াটসঅ্যাপ নম্বর <span class="obOpt">ঐচ্ছিক</span></label>
-            ${rawContactPhone ? `<button type="button" class="obMiniFillBtn" onclick="copyOfficialPhoneToWhatsapp()">অফিশিয়াল নম্বর দিন</button>` : ''}
+            <label for="obInstWhatsapp">হোয়াটসঅ্যাপ নম্বর</label>
+            ${contactPhone.number ? `<button type="button" class="obMiniFillBtn" onclick="copyOfficialPhoneToWhatsapp()">অফিশিয়াল নম্বর দিন</button>` : ''}
           </div>
           <div class="obPhoneWrap obWhatsappWrap">
-            <span class="obPhonePrefix">${regIcon('whatsapp', 18, 'obWaIcon')}<span>+880</span></span>
+            ${renderInstitutionPhoneCode('obInstWhatsapp', 'instWhatsapp', whatsapp.region, isEn() ? 'WhatsApp country code' : 'হোয়াটসঅ্যাপের দেশ কোড')}
             <input id="obInstWhatsapp" type="tel"
-              value="${esc(rawWhatsapp)}"
+              value="${esc(whatsapp.number)}"
               placeholder="1711223344"
-              oninput="syncOnboardingPhoneField('instWhatsapp', this.value)">
+              oninput="syncInstitutionContactPhone('instWhatsapp', this, this.previousElementSibling)">
           </div>
-          <span class="obFieldHint">তাৎক্ষণিক যোগাযোগ বা ভর্তি সহায়তার জন্য হোয়াটসঅ্যাপ নম্বর</span>
         </div>
       </div>
 
@@ -19899,18 +20217,16 @@ function renderInstStep4Contact() {
             ${renderInstitutionLocationOptions(selectedDistrict?.[2] || [], regDraft.upazila || '', isEn() ? 'Select an upazila' : 'উপজেলা নির্বাচন করুন')}
           </select>
         </div>
-      </div>
-
-      <div class="obField" style="margin-bottom:0">
-        <label for="obInstContactAddress">ক্যাম্পাসের পূর্ণ ঠিকানা</label>
-        <input id="obInstContactAddress" class="obInput" type="text" value="${esc(regDraft.address || '')}" placeholder="বাড়ি / প্লট, রোড, এলাকা, পোস্ট কোড"
-          oninput="syncInstBasicField('address', this.value)">
+        <div class="obField">
+          <label for="obInstContactAddress">ক্যাম্পাসের পূর্ণ ঠিকানা</label>
+          <input id="obInstContactAddress" class="obInput" type="text" value="${esc(regDraft.address || '')}" placeholder="বাড়ি / প্লট, রোড, এলাকা, পোস্ট কোড"
+            oninput="syncInstBasicField('address', this.value)">
+        </div>
       </div>
     </div>
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(3)">← ক্যাম্পাস সুবিধা</button>
-      <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
         <button type="button" class="obBtnNext" onclick="proceedFromContactStepToCerts()">পরবর্তী: সনদপত্র ও যাচাইকরণ →</button>
       </div>
@@ -19919,6 +20235,29 @@ function renderInstStep4Contact() {
 }
 
 // ==================== STEP 5: CERTIFICATIONS & VERIFICATION ====================
+
+function renderCompactOnboardingUpload({ buttonId, inputId, label, fileName, error, onChange, onClear,
+  replaceLabel = 'ফাইল বদলান', clearLabel = 'ফাইল মুছুন' }) {
+  const hasFile = Boolean(fileName);
+  return `
+    <label for="${buttonId}">${esc(label)}</label>
+    <div class="obCompactUploadRow">
+      <button id="${buttonId}" type="button" class="obCompactUploadButton regCertUploadBox ${hasFile ? 'hasFile' : ''} ${error ? 'hasError' : ''}"
+        ${hasFile ? `aria-label="${esc(localizeTextForCurrentLang(replaceLabel))} · ${esc(fileName)}"` : ''}
+        onclick="$('${inputId}').click()">
+        ${regIcon(hasFile ? 'check' : 'paperclip', 16)}
+        <span class="regCertUploadContent">
+          ${hasFile ? `<span class="regCertFileName">${esc(fileName)}</span>` : '<span>ফাইল বেছে নিন</span>'}
+        </span>
+      </button>
+      <input id="${inputId}" type="file" hidden
+        accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+        onchange="${onChange}">
+      ${hasFile ? `<button type="button" class="regCertClearBtn" onclick="${onClear}" aria-label="${esc(clearLabel)}">×</button>` : ''}
+    </div>
+    ${error ? `<div class="regCertErrorText">${esc(error)}</div>` : ''}
+  `;
+}
 
 function renderInstStep4Certifications() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
@@ -19953,7 +20292,10 @@ function renderInstStep4Certifications() {
             <label for="obSchoolBoardSelect">শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা <span class="obReq">*</span></label>
             <select id="obSchoolBoardSelect" class="obSelect" required onchange="syncInstBasicField('schoolBoard', this.value)">
               <option value="">শিক্ষা বোর্ড / নিয়ন্ত্রক সংস্থা নির্বাচন করুন</option>
-              ${ONBOARDING_SCHOOL_BOARDS.map(b => `<option value="${esc(b)}" ${regDraft.schoolBoard === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+              ${ONBOARDING_SCHOOL_BOARDS.map(board => {
+                const label = isEn() ? board : board.replace(/ \([A-Za-z][A-Za-z /]*\)/g, '');
+                return `<option value="${esc(board)}" ${regDraft.schoolBoard === board ? 'selected' : ''}>${esc(label)}</option>`;
+              }).join('')}
             </select>
           </div>
 
@@ -19981,7 +20323,6 @@ function renderInstStep4Certifications() {
     <div class="obCertStack">
       ${certs.map((cert, idx) => {
         const isCustom = cert.type === 'Custom';
-        const hasFile = Boolean(cert.fileName);
         return `
           <div class="obCard obCertCard">
             <div class="obCardSectionHead" style="margin-bottom:14px">
@@ -20022,20 +20363,15 @@ function renderInstStep4Certifications() {
             ` : ''}
 
             <div class="obField" style="margin-bottom:0">
-              <label>ফাইল আপলোড (PDF / ছবি)</label>
-              <label id="obCertFile_${idx}" tabindex="0" class="regCertUploadBox ${hasFile ? 'hasFile' : ''} ${cert.error ? 'hasError' : ''}">
-                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleInstCertFileUpload(${idx}, this)">
-                <span class="regCertIcon">${hasFile ? regIcon('check', 15) : regIcon('paperclip', 15)}</span>
-                <span class="regCertUploadContent">
-                  ${hasFile
-                    ? `<span class="regCertFileName">${esc(cert.fileName)}</span><span class="regCertFileMeta">${esc(cert.fileSize || 'সংযুক্ত')} · অ্যাডমিন যাচাইয়ের জন্য প্রস্তুত</span>`
-                    : `<span class="regCertPlaceholder">সনদপত্রের ফাইল আপলোড করতে ক্লিক করুন</span><span class="regCertFileMeta">PDF, JPG, PNG বা WebP (সর্বোচ্চ ৫ মেগাবাইট)</span>`}
-                </span>
-                ${hasFile
-                  ? `<button type="button" class="regCertClearBtn" onclick="event.preventDefault();event.stopPropagation();clearInstCertFile(${idx})" aria-label="ফাইল মুছুন" title="ফাইল মুছুন">×</button>`
-                  : `<span class="regCertBrowseTag">ব্রাউজ</span>`}
-              </label>
-              ${cert.error ? `<div class="regCertErrorText">${esc(cert.error)}</div>` : ''}
+              ${renderCompactOnboardingUpload({
+                buttonId: 'obCertFile_' + idx,
+                inputId: 'obCertFileInput_' + idx,
+                label: 'ফাইল আপলোড (PDF / ছবি)',
+                fileName: cert.fileName,
+                error: cert.error,
+                onChange: `handleInstCertFileUpload(${idx}, this)`,
+                onClear: `clearInstCertFile(${idx})`
+              })}
             </div>
           </div>
         `;
@@ -20058,8 +20394,10 @@ function renderInstStep4Certifications() {
 
 // ==================== STEP 5: OWNER / AUTHORIZED REPRESENTATIVE INFORMATION ====================
 
-function renderInstStep5OwnerAndSubmit() {
-  const ownerDesignation = regDraft.ownerDesignation || '';
+function renderInstitutionOwnerCard(owner, index = -1) {
+  const isPrimary = index < 0;
+  const suffix = isPrimary ? '' : '_' + index;
+  const ownerDesignation = owner.ownerDesignation || '';
   const designations = [
     ['প্রতিষ্ঠাতা', 'Founder'],
     ['মালিক', 'Owner'],
@@ -20077,33 +20415,26 @@ function renderInstStep5OwnerAndSubmit() {
   if (ownerDesignation && !designations.some(([value]) => value === ownerDesignation)) {
     designations.unshift([ownerDesignation, localizeTextToEnglish(ownerDesignation)]);
   }
-  const rawPhoneDigits = String(regDraft.ownerPhone || '').replace(/^\+?880/, '').replace(/^0/, '');
-  const hasNidDoc = Boolean(regDraft.ownerNidDocName);
+  const phone = getInstitutionPhoneParts('ownerPhone', owner);
 
   return `
-    <div class="obStepHeader">
-      <h1 class="obStepHeading">মালিকের তথ্য</h1>
-      <p class="obStepSubtitle">প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও জাতীয় পরিচয়পত্র (NID) তথ্য পূরণ করুন। পরবর্তী ধাপে সকল তথ্য একসাথে যাচাই করে জমা দিতে পারবেন।</p>
-    </div>
-
-    <form onsubmit="proceedFromOwnerStepToReview(event)">
-      <div class="obCard">
+      <div class="obCard obInstitutionOwnerCard">
         <div class="obCardSectionHead">
-          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('id-card', 16)}</span> মালিক / অনুমোদিত প্রতিনিধির তথ্য</span>
-          <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>
+          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('id-card', 16)}</span> ${isPrimary ? 'মালিক বা অনুমোদিত প্রতিনিধির তথ্য' : 'মালিক বা অনুমোদিত প্রতিনিধির তথ্য ' + toBnDigits(index + 2)}</span>
+          ${isPrimary ? `<span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>` : `<button type="button" class="obTextDangerBtn" onclick="removeAdditionalInstitutionOwner(${index})">মুছে ফেলুন</button>`}
         </div>
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerNameInput">পূর্ণ নাম <span class="obReq">*</span></label>
-            <input id="obOwnerNameInput" class="obInput" type="text" required
-              value="${esc(regDraft.ownerFullName || '')}"
+            <label for="obOwnerNameInput${suffix}">পূর্ণ নাম <span class="obReq">*</span></label>
+            <input id="obOwnerNameInput${suffix}" class="obInput" type="text" required
+              value="${esc(owner.ownerFullName || '')}"
               placeholder="এনআইডি অনুযায়ী পূর্ণ নাম লিখুন"
-              oninput="syncOwnerField('ownerFullName', this.value)">
+              oninput="syncOwnerField('ownerFullName', this.value, ${index})">
           </div>
           <div class="obField">
-            <label for="obOwnerRoleInput">পদবি / ভূমিকা</label>
-            <select id="obOwnerRoleInput" class="obSelect" onchange="syncOwnerField('ownerDesignation', this.value)">
+            <label for="obOwnerRoleInput${suffix}">পদবি / ভূমিকা</label>
+            <select id="obOwnerRoleInput${suffix}" class="obSelect" onchange="syncOwnerField('ownerDesignation', this.value, ${index})">
               <option value="">${isEn() ? 'Select designation' : 'পদবি বেছে নিন'}</option>
               ${designations.map(([value, englishLabel]) => `<option value="${esc(value)}" ${value === ownerDesignation ? 'selected' : ''}>${esc(isEn() ? englishLabel : value)}</option>`).join('')}
             </select>
@@ -20112,54 +20443,69 @@ function renderInstStep5OwnerAndSubmit() {
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerPhoneInput">যোগাযোগের মোবাইল নম্বর <span class="obReq">*</span></label>
+            <label for="obOwnerPhoneInput${suffix}">যোগাযোগের মোবাইল নম্বর ${isPrimary ? '<span class="obReq">*</span>' : ''}</label>
             <div class="obPhoneWrap">
-              <span class="obPhonePrefix">${regIcon('bd-flag', 18)}<span>+880</span></span>
-              <input id="obOwnerPhoneInput" type="tel" required
-                value="${esc(rawPhoneDigits)}"
+              ${renderInstitutionPhoneCode('obOwnerPhoneInput' + suffix, 'ownerPhone', phone.region, isEn() ? 'Owner or representative phone country code' : 'মালিক বা প্রতিনিধির ফোনের দেশ কোড', index)}
+              <input id="obOwnerPhoneInput${suffix}" type="tel" ${isPrimary ? 'required' : ''}
+                value="${esc(phone.number)}"
                 placeholder="1711223344"
-                oninput="syncOnboardingPhoneField('ownerPhone', this.value)">
+                oninput="syncInstitutionContactPhone('ownerPhone', this, this.previousElementSibling)">
             </div>
           </div>
           <div class="obField">
-            <label for="obOwnerEmailInput">ইমেইল ঠিকানা <span class="obOpt">ঐচ্ছিক</span></label>
-            <input id="obOwnerEmailInput" class="obInput" type="email"
-              value="${esc(regDraft.ownerEmail || '')}"
+            <label for="obOwnerEmailInput${suffix}">ইমেইল ঠিকানা</label>
+            <input id="obOwnerEmailInput${suffix}" class="obInput" type="email"
+              value="${esc(owner.ownerEmail || '')}"
               placeholder="owner@institution.edu.bd"
-              oninput="syncOwnerField('ownerEmail', this.value)">
+              oninput="syncOwnerField('ownerEmail', this.value, ${index})">
           </div>
         </div>
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerNidInput">জাতীয় পরিচয়পত্র (NID) নম্বর <span class="obReq">*</span></label>
-            <input id="obOwnerNidInput" class="obInput" type="text" required
-              value="${esc(regDraft.ownerNidNumber || '')}"
+            <label for="obOwnerNidInput${suffix}">জাতীয় পরিচয়পত্র (NID) নম্বর <span class="obReq">*</span></label>
+            <input id="obOwnerNidInput${suffix}" class="obInput" type="text" required
+              value="${esc(owner.ownerNidNumber || '')}"
               placeholder="১০, ১৩ বা ১৭ সংখ্যার এনআইডি নম্বর"
-              oninput="syncOwnerField('ownerNidNumber', this.value)">
+              oninput="syncOwnerField('ownerNidNumber', this.value, ${index})">
           </div>
           <div class="obField">
-            <label>এনআইডি ডকুমেন্ট আপলোড (PDF / ছবি)</label>
-            <label class="regCertUploadBox compact ${hasNidDoc ? 'hasFile' : ''} ${regDraft.ownerNidDocError ? 'hasError' : ''}">
-              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleOwnerNidUpload(this)">
-              <span class="regCertIcon">${hasNidDoc ? regIcon('check', 15) : regIcon('id-card', 15)}</span>
-              <span class="regCertUploadContent">
-                ${hasNidDoc
-                  ? `<span class="regCertFileName">${esc(regDraft.ownerNidDocName)}</span><span class="regCertFileMeta">${esc(regDraft.ownerNidDocSize || 'সংযুক্ত')}</span>`
-                  : `<span class="regCertPlaceholder">এনআইডি কপি / ছবি আপলোড করুন</span><span class="regCertFileMeta">PDF, JPG, PNG (সর্বোচ্চ ৫ মেগাবাইট)</span>`}
-              </span>
-              ${hasNidDoc
-                ? `<button type="button" class="regCertClearBtn" onclick="event.preventDefault();event.stopPropagation();clearOwnerNidUpload()" aria-label="এনআইডি ফাইল মুছুন">×</button>`
-                : `<span class="regCertBrowseTag">ব্রাউজ</span>`}
-            </label>
-            ${regDraft.ownerNidDocError ? `<div class="regCertErrorText">${esc(regDraft.ownerNidDocError)}</div>` : ''}
+            ${renderCompactOnboardingUpload({
+              buttonId: 'obOwnerNidBrowse' + suffix,
+              inputId: 'obOwnerNidFile' + suffix,
+              label: 'এনআইডি ডকুমেন্ট আপলোড (PDF / ছবি)',
+              fileName: owner.ownerNidDocName,
+              error: owner.ownerNidDocError,
+              onChange: `handleOwnerNidUpload(this, ${index})`,
+              onClear: `clearOwnerNidUpload(${index})`,
+              replaceLabel: 'এনআইডি ফাইল বদলান',
+              clearLabel: 'এনআইডি ফাইল মুছুন'
+            })}
           </div>
         </div>
       </div>
 
+  `;
+}
+
+function renderInstStep5OwnerAndSubmit() {
+  return `
+    <div class="obStepHeader">
+      <h1 class="obStepHeading">মালিকের তথ্য</h1>
+      <p class="obStepSubtitle">মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও পরিচয়পত্রের তথ্য দিন।</p>
+    </div>
+
+    <form onsubmit="proceedFromOwnerStepToReview(event)">
+      ${renderInstitutionOwnerCard(regDraft)}
+      ${getAdditionalInstitutionOwners().map((owner, index) => renderInstitutionOwnerCard(owner, index)).join('')}
+      <div class="obOwnerAddRow">
+        <button id="obAddInstitutionOwner" type="button" class="obAddNewBtn" onclick="addAdditionalInstitutionOwner()">
+          ${regIcon('plus-circle', 16)}<span>আরেকজন মালিক বা প্রতিনিধি যোগ করুন</span>
+        </button>
+      </div>
+
       <div class="obActionBar">
         <button type="button" class="obBtnBack" onclick="setInstitutionTab(5)">← সনদপত্র ও যাচাইকরণ</button>
-        <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
         <div class="obActionRight">
           <button type="submit" class="obBtnNext">পরবর্তী: সারসংক্ষেপ ও জমা →</button>
         </div>
@@ -20313,7 +20659,6 @@ function renderInstStep6ReviewAndSubmit() {
 
   return `
     <div class="obStepHeader">
-      <div class="obStepEyebrow">ধাপ ৫ · পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা</div>
       <h1 class="obStepHeading">জমার আগে সারসংক্ষেপ</h1>
       <p class="obStepSubtitle">আপনার প্রতিষ্ঠানের লোগো, নাম এবং পূরণকৃত সকল তথ্য নিচে একসাথে দেখানো হলো। সবকিছু ঠিক থাকলে ঘোষণা নিশ্চিত করে অ্যাডমিন যাচাইয়ের জন্য জমা দিন।</p>
     </div>
@@ -20500,21 +20845,12 @@ function renderInstStep6ReviewAndSubmit() {
           <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${esc((regDraft.ownerEmail || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(regDraft.ownerNidNumber ? toBnDigits(regDraft.ownerNidNumber) : 'পূরণ আবশ্যক')}</b></div>
           <div class="obReviewRow"><span>এনআইডি ডকুমেন্ট</span><b>${regDraft.ownerNidDocName ? `${esc(regDraft.ownerNidDocName)}${regDraft.ownerNidDocSize ? ` (${esc(regDraft.ownerNidDocSize)})` : ''}` : 'সংযুক্ত করা হয়নি'}</b></div>
+          ${renderAdditionalInstitutionOwnerReview(getAdditionalInstitutionOwners().map(serializeAdditionalInstitutionOwner))}
         </div>
       </div>
 
       <!-- Final Declaration & Submit -->
       <div class="obCard" style="margin-top:16px">
-        <div class="obCardSectionHead" style="margin-bottom:10px">
-          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('shield-check', 16)}</span> তথ্যের সত্যতা ঘোষণা ও চূড়ান্ত জমা</span>
-          <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>
-        </div>
-
-        <div class="obHintCallout">
-          <span class="obHintIcon">${regIcon('info', 16)}</span>
-          <span>${isEn() ? 'Admission schedules, detailed fee structures, and teacher-student operations can be managed from your <b>Admin Dashboard</b> after approval.' : 'ভর্তির সময়সূচি, বিস্তারিত ফি কাঠামো এবং শিক্ষক-শিক্ষার্থী ব্যবস্থাপনা অনুমোদনের পর আপনার <b>অ্যাডমিন ড্যাশবোর্ড</b> থেকে পরিচালনা করা যাবে।'}</span>
-        </div>
-
         <label class="obDeclareLabel">
           <input type="checkbox" required ${regDraft.declarationAccepted ? 'checked' : ''} onchange="regDraft.declarationAccepted=this.checked;saveOnboardingDraft()">
           <span>${isEn() ? 'I confirm that all institutional details, certificates and owner NID information provided are accurate, and that the listing will remain <b>Pending / Unverified</b> until admin approval.' : 'আমি নিশ্চিত করছি যে প্রদত্ত সকল প্রাতিষ্ঠানিক তথ্য, সনদপত্র এবং মালিকের এনআইডি তথ্য সঠিক; এবং অ্যাডমিন অনুমোদনের পূর্ব পর্যন্ত তালিকাটি <b>অপেক্ষমাণ / অযাচাইকৃত</b> থাকবে।'}</span>
