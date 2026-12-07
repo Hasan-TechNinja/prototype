@@ -2802,6 +2802,34 @@ body.admin-mode .auth-only {
   border: 1px solid #dfece5;
 }
 
+.instCardVerification {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #695334;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.instCardVerification.isVerified { color: #14614b; }
+
+#featuredInstGrid .instCardFooter .button {
+  background: #17634f;
+  border: 1px solid #17634f;
+  color: #fff;
+  box-shadow: none;
+}
+
+#featuredInstGrid .instCardFooter .button:hover { background: #104b3c; }
+
+#featuredInstGrid .instCardFooter .table-button {
+  background: transparent;
+  border: 1px solid #a6bfb5;
+  color: #174e40;
+}
+
+#featuredInstGrid .instCardFooter .table-button:hover { background: #edf6f1; }
+
 .instCardFooter {
   padding: 13px 18px;
   border-top: 1px solid var(--line);
@@ -3132,7 +3160,8 @@ body.admin-mode .auth-only {
 
 .profileQuickStats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   border-top: 1px solid var(--line);
   background: #fcfefd;
 }
@@ -3291,6 +3320,7 @@ body.admin-mode .auth-only {
 
   .profileQuickStats {
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: row;
   }
 }
 
@@ -5723,6 +5753,15 @@ body.admin-mode .auth-only {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+.profileCoverActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
 }
 
 .profileHeroDotsRow {
@@ -14547,7 +14586,33 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   z-index: 0;
 }
 
-.obCampusMapCanvas[hidden] { display: none; }
+.obCampusMapCanvas[hidden],
+.obOwnerCustomDesignation[hidden] { display: none; }
+
+.obCampusMapCanvas.leaflet-container { cursor: crosshair; }
+.obCampusAddressPin { color: #a92237; }
+.obCampusAddressPin svg { fill: #fff; filter: drop-shadow(0 1px 2px #55152255); }
+.obOwnerCustomDesignation { margin-top: 6px; }
+
+.obCampusGenderOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obField .obCampusGenderOptions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #dce8e2;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.obCampusGenderOptions input { accent-color: #087858; }
+.obCampusGenderOptions label:has(input:checked) { background: #eaf6ef; }
 
 .obCampusMapStatus {
   margin: 0;
@@ -14619,6 +14684,7 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 }
 
 .obContactLinkOptions > button,
+.noticeCategoryPicker .obCoachingTypeOptions > button,
 .obCoachingTypeOption > button:first-child {
   width: 100%;
   padding: 8px 10px;
@@ -14632,9 +14698,33 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 }
 
 .obContactLinkOptions > button:is(:hover, :focus-visible, [aria-pressed="true"]),
+.noticeCategoryPicker .obCoachingTypeOptions > button:is(:hover, :focus-visible, [aria-pressed="true"]),
 .obCoachingTypeOption > button:first-child:is(:hover, :focus-visible, [aria-pressed="true"]) {
   background: #eef8f3;
 }
+
+.field > select[hidden] { display: none; }
+
+.publicTeacherAvatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  background: #edf5f2;
+  color: #276251;
+}
+
+.publicTeacherQualifications {
+  display: grid;
+  gap: 4px;
+  padding-block: 10px;
+  color: #38594d;
+  font-size: .85rem;
+}
+
+.publicTeacherCard .proTeacherFooter { justify-content: flex-end; }
 
 .obTrainingDurationRow {
   display: grid;
@@ -15370,11 +15460,21 @@ body.ob-page-body .bdLeftSidebarBackdrop {
   font-weight: 600;
 }
 
-.obCheckBox.sm {
-  width: 18px;
+.obDropdownSelectMark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
   height: 18px;
-  font-size: 11px;
-  border-radius: 5px;
+  box-sizing: border-box;
+  border: 1px solid #73869b;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.obMultiDropOption[aria-pressed="true"] .obDropdownSelectMark {
+  border-color: #375571;
+  background: #375571;
+  color: #fff;
 }
 
 .obMultiDropAddFooter {
@@ -15625,6 +15725,27 @@ html[lang="en"] {
 }
 
 /* ==================== VECTOR SVG ICON ALIGNMENT (REGISTER & ONBOARDING FLOW) ==================== */
+.prototypeEmojiIcon {
+  display: inline-flex;
+  position: relative;
+  vertical-align: -0.12em;
+  line-height: 1;
+}
+
+.prototypeEmojiIcon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.prototypeEmojiLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .regSvgIcon {
   display: inline-block;
   vertical-align: middle;
@@ -18758,4 +18879,219 @@ body.hide-left-sidebar .top .hamb { display: none !important; }
 .stuPageBtn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Institution registration uses outlines for actions and a rail for the current step. */
+.obInstitutionWorkspace {
+  --ob-action-ink: #284561;
+  --ob-action-line: #899db6;
+  --ob-action-hover: #eef3f9;
+  --ob-selected-bg: #eaf1fa;
+  --ob-selected-line: #536e8c;
+  --ob-selected-ink: #243f5b;
+}
+
+.obInstitutionWorkspace :is(.obBtnNext, .obBtnBack, .obSelChangeBtn, .obAddNewBtn,
+  .obAddCertBlockBtn, .obContactChannelAction, .obCoachingTypeAddButton, .obFullPreviewBtn) {
+  border: 1px solid var(--ob-action-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ob-action-ink);
+  box-shadow: none;
+}
+
+.obInstitutionWorkspace .obBtnNext {
+  border-color: #087858;
+  color: #086451;
+  white-space: normal;
+  height: auto;
+  min-height: 42px;
+  padding-block: 7px;
+}
+
+.obInstitutionWorkspace :is(.obBtnNext, .obBtnBack, .obSelChangeBtn, .obAddNewBtn,
+  .obAddCertBlockBtn, .obContactChannelAction, .obCoachingTypeAddButton, .obFullPreviewBtn):hover {
+  background: var(--ob-action-hover);
+  border-color: var(--ob-selected-line);
+  color: var(--ob-action-ink);
+  transform: none;
+}
+
+.obInstitutionWorkspace .obBtnNext:hover {
+  background: #edf7f2;
+  border-color: #087858;
+  color: #086451;
+}
+
+.obInstitutionWorkspace .obPreviewStatusPill {
+  background: #fff3d9;
+  border-color: #e7cf9b;
+  color: #6e4813;
+}
+
+.obInstitutionWorkspace .obPreviewSummaryTag {
+  background: #f1f4f7;
+  border-color: #dde5ed;
+  color: #394c60;
+}
+
+.obInstitutionWorkspace .obCampusGenderOptions label:has(input:checked),
+.obInstitutionWorkspace .obContactMessagingOptions label:has(input:checked) {
+  background: var(--ob-selected-bg);
+  border-color: var(--ob-selected-line);
+  color: var(--ob-selected-ink);
+}
+
+.obInstitutionWorkspace :is(button, summary, a):focus-visible {
+  outline: 2px solid #087858;
+  outline-offset: 2px;
+}
+
+.obInstitutionWorkspace .obActionBar {
+  border-top: 1px solid #dce8e2;
+  padding-top: 14px;
+}
+
+.obInstitutionWorkspace .obTreeGroupCard.active .obTreeMainBtn {
+  background: transparent;
+  border-color: transparent;
+}
+
+.obInstitutionWorkspace :is(.obTreeFlatItem, .obTreeStepBtn)[aria-selected="true"] {
+  border-color: transparent;
+  border-inline-start: 3px solid #087858;
+  border-radius: 0 6px 6px 0;
+  background: #f0f6f3;
+  color: #134d3e;
+}
+
+.obInstitutionWorkspace .obTreeCircle.active {
+  background: transparent;
+  border: 1px solid #a4c4b8;
+  color: #086451;
+  box-shadow: none;
+}
+
+.obInstitutionWorkspace .obContactChannelTitle {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #18352d;
+  font-size: .95rem;
+}
+
+.obInstitutionWorkspace .obContactChannelTitle svg { color: #52766a; }
+
+.obInstitutionWorkspace .obContactChannelAction {
+  min-height: 32px;
+  padding-inline: 10px;
+}
+
+.obInstitutionWorkspace .obCampusMapHeader a {
+  text-underline-offset: 3px;
+}
+
+.obAcademicSelectionPanel .obFacultyPanel,
+.obRegistrationDetailPanel > .obCard,
+.obRegistrationDetailPanel > .obCertStack > .obCertCard,
+.obRegistrationDetailPanel > form > .obInstitutionOwnerCard {
+  background: #f5faf7;
+  border-color: #d5e7dd;
+}
+
+.obRegistrationDetailPanel.obCampusFacilitiesPanel > .obCard {
+  background: #fff;
+}
+
+.obCampusFacilitiesPanel #obCampusInfrastructureDetails > :is(.obCampusResidentialFields, .obInfraSubBox) {
+  background: #f5faf7;
+  border: 1px solid #d5e7dd;
+  border-radius: 12px;
+}
+
+.obCampusFacilitiesPanel .obCampusResidentialFields {
+  padding: 15px 16px;
+}
+
+.obCampusFacilitiesPanel .obCampusResidentialFields > .obField {
+  margin-bottom: 0;
+}
+
+.obRegistrationDetailPanel :is(.obContactChannel, .obContactLinkPicker > summary,
+  .obSocialInputWrap, .obInput, select.obSelect, .obMultiDropTrigger, .obCampusGenderOptions label) {
+  background-color: #fff;
+}
+
+.obInstitutionContactPanel > .obCard,
+.obInstitutionContactPanel .obCampusMap {
+  background: #fff;
+}
+
+.obInstitutionContactPanel .obContactChannels > .obContactChannel {
+  background: #f5faf7;
+}
+
+.obRegistrationDetailPanel .obContactLinkOptions > button[aria-pressed="true"] {
+  background: var(--ob-selected-bg);
+  color: var(--ob-selected-ink);
+}
+
+.obRegistrationDetailPanel .obCertUploadCenter .obCompactUploadButton:not(.hasFile, .hasError) {
+  background: #fff;
+  color: var(--ob-action-ink);
+  border-color: var(--ob-action-line);
+}
+
+.obRegistrationDetailPanel .obCertUploadCenter .obCompactUploadButton:not(.hasFile, .hasError):hover {
+  background: var(--ob-action-hover);
+  border-color: var(--ob-selected-line);
+}
+
+.obAcademicSelectionPanel :is(.obDeptConfigCard, .obDegSubBox, .obDegSubItem),
+.obAcademicSelectionPanel .obUniversityDegreeConfig .obDeptConfigCard.isCollapsed:hover {
+  background: #fff;
+  border-color: #b8d5c7;
+}
+
+.obAcademicSelectionPanel .obFacultyPanel :is(button.obDeptToggleBtn, button.obModifySubBtn,
+  button.obAddNewBtn, button.obSelChangeBtn, button.obMultiDropTrigger, button.obPopChip) {
+  background: #fff;
+  border: 1px solid var(--ob-action-line);
+  color: var(--ob-action-ink);
+  box-shadow: none;
+}
+
+.obAcademicSelectionPanel .obFacultyPanel :is(button.obDeptToggleBtn, button.obModifySubBtn,
+  button.obAddNewBtn, button.obSelChangeBtn, button.obMultiDropTrigger, button.obPopChip):hover {
+  background: var(--ob-action-hover);
+  border-color: var(--ob-selected-line);
+}
+
+.obAcademicSelectionPanel .obFacultyPanel button.obPopChip.active,
+.obInstitutionWorkspace :is(.obPopChip.active, .obDegreeCheckPill.active,
+  .obMultiDropOption.selected, .obSysBtn.active) {
+  background: var(--ob-selected-bg);
+  border-color: var(--ob-selected-line);
+  color: var(--ob-selected-ink);
+}
+
+.obInstitutionWorkspace .obMultiDropTrigger .obDropChip {
+  background: var(--ob-selected-bg);
+  border-color: #c3d2e5;
+  color: var(--ob-selected-ink);
+}
+
+.obInstitutionWorkspace .obMultiDropTrigger .obDropChipX {
+  background: transparent;
+  color: #375571;
+}
+
+.obInstitutionWorkspace .obMultiDropTrigger .obDropChipX:hover {
+  background: #d7e4f3;
+}
+
+.obAcademicSelectionPanel .obDeptConfigCard.isCollapsed .obDeptMiniPill:not(.isMuted) {
+  background: #f1ecfa;
+  border-color: #d9cdea;
+  color: #523f70;
 }
