@@ -19,30 +19,57 @@
       <header class="top">
         <div class="topInner">
           <div class="navLeftGroup">
-            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন"><svg class="regSvgIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন"><svg class="regSvgIcon"
+                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg></button>
             <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
-              <i aria-hidden="true"><svg class="regSvgIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i>Education<span>.bd</span>
+              <i aria-hidden="true"><svg class="regSvgIcon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  focusable="false">
+                  <path
+                    d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                  <path d="M22 10v6" />
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                </svg></i>Education<span>.bd</span>
             </a>
             <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
           </div>
 
           <div class="navRightGroup">
             <div class="searchbar">
-              <span class="searchIcon" aria-hidden="true"><svg class="regSvgIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <span class="searchIcon" aria-hidden="true"><svg class="regSvgIcon" width="15" height="15"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg></span>
               <input id="globalSearch" oninput="searchFeatures(this.value)"
                 placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
               <kbd class="searchKbd">/</kbd>
               <div class="searchResult hidden" id="searchResults"></div>
             </div>
             <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
-              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
-              <span class="navLangGlobe" aria-hidden="true"><svg class="regSvgIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-
+              333333333333translate="1">
+              <span class="navLangGlobe" aria-hidden="true"><svg class="regSvgIcon" width="14" height="14"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg></span>
               <span class="navLangPill active" data-lang-pill="bn">বাং</span>
               <span class="navLangPill" data-lang-pill="en">EN</span>
             </button>
             <span class="navActionDivider"></span>
             <div class="topright" id="topRightActions">
-              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ নতুন
+                প্রতিষ্ঠান</button>
               <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
             </div>
           </div>
@@ -52,7 +79,8 @@
       <div class="mobPublicNav hidden" id="mobPublicNav">
         <div class="mobPublicActions" id="mobPublicActions">
           <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
-          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন
+            প্রতিষ্ঠান</button>
         </div>
       </div>
 

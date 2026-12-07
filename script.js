@@ -49,6 +49,16 @@ function getSiteLanguage() { return siteLang; }
 
 // ==================== VECTOR SVG ICON SYSTEM (REGISTER & ONBOARDING FLOW) ====================
 const REG_FLOW_ICON_PATHS = {
+  'droplet': '<path d="M12 2C9 6 5 10 5 14a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/>',
+  'star': '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',
+  'megaphone': '<path d="M3 10v4h5l11 5V5L8 10H3Zm5 4 2 6h3l-2-5"/>',
+  'ticket': '<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Zm12 2v1m0 2v2m0 2v1"/>',
+  'pin': '<path d="m16 3 5 5-4 1-3 5v2l-2 2-6-6 2-2h2l5-3 1-4ZM9 15l-6 6"/>',
+  'briefcase': '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2"/>',
+  'bell': '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12a2 2 0 0 0 4 0"/>',
+  'printer': '<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Zm11-3h1"/>',
+  'file-plus': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M12 11v8m-4-4h8"/>',
+  'home': '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/>',
   'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   'moon': '<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>',
   'monitor': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/>',
@@ -98,6 +108,7 @@ const REG_FLOW_ICON_PATHS = {
   'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
   'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
   'whatsapp': '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  'telegram': '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
   'linkedin': '<path d="M4 9v11M9 20V9m0 5a5 5 0 0 1 10 0v6"/><circle cx="4" cy="4" r="1" fill="currentColor"/>',
   'instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
   'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="m10 9 5 3-5 3z" fill="#fff" stroke="none"/>',
@@ -302,24 +313,32 @@ const BN_SYS_MAP = {
 };
 
 const BN_STUDENT_MODULE_MAP = {
-  'Overview': 'ড্যাশবোর্ড সারসংক্ষেপ',
+  'Overview': 'ড্যাশবোর্ড',
+  'Notice Board': 'নোটিশ বোর্ড ও বিজ্ঞপ্তি',
+  'Subjects & Courses': 'বিষয় ও কোর্সসমূহ',
+  'Class Routine': 'ক্লাস রুটিন',
+  'Attendance & Leave': 'উপস্থিতি ও ছুটির আবেদন',
+  'Homework': 'হোমওয়ার্ক ও অ্যাসাইনমেন্ট',
+  'Learning Materials': 'শিক্ষা উপকরণ ও নোটস',
+  'Examinations': 'পরীক্ষা ও প্রবেশপত্র',
+  'Results': 'ফলাফল ও মার্কশিট',
+  'Certificates & Requests': 'সনদ ও অনলাইন আবেদন',
+  'Fees & Scholarships': 'ফি, পেমেন্ট ও বৃত্তি',
+  'Campus Services': 'লাইব্রেরি, পরিবহন ও হোস্টেল',
+  'Teacher Communication': 'শিক্ষক যোগাযোগ',
+  'Student Profile': 'শিক্ষার্থী প্রোফাইল ও আইডি',
+  // Legacy aliases kept for compatibility
   'My Institutions': 'আমার প্রতিষ্ঠানসমূহ',
   'Admissions': 'ভর্তি আবেদনসমূহ',
-  'My Classes': 'আমার ক্লাসসমূহ',
-  'My Courses': 'আমার কোর্সসমূহ',
-  'Class Routine': 'ক্লাস রুটিন',
-  'Attendance': 'উপস্থিতি',
-  'Homework': 'হোমওয়ার্ক ও অ্যাসাইনমেন্ট',
-  'Learning Materials': 'শিক্ষা উপকরণ',
-  'Examinations': 'পরীক্ষাসমূহ',
-  'Results': 'ফলাফল',
-  'Certificates': 'সনদপত্র',
-  'Academic History': 'একাডেমিক ইতিহাস',
+  'My Classes': 'বিষয় ও কোর্সসমূহ',
+  'My Courses': 'বিষয় ও কোর্সসমূহ',
+  'Attendance': 'উপস্থিতি ও ছুটির আবেদন',
+  'Certificates': 'সনদ ও অনলাইন আবেদন',
+  'Academic History': 'ফলাফল ও মার্কশিট',
   'Academic Calendar': 'একাডেমিক ক্যালেন্ডার',
-  'Fees and Payments': 'ফি ও পেমেন্ট',
-  'Teacher Communication': 'শিক্ষক যোগাযোগ',
-  'Notifications': 'নোটিফিকেশন',
-  'Personal Profile': 'ব্যক্তিগত প্রোফাইল'
+  'Fees and Payments': 'ফি, পেমেন্ট ও বৃত্তি',
+  'Notifications': 'নোটিশ বোর্ড ও বিজ্ঞপ্তি',
+  'Personal Profile': 'শিক্ষার্থী প্রোফাইল ও আইডি'
 };
 
 const BN_TEACHER_MODULE_MAP = {
@@ -347,8 +366,9 @@ const BN_TEACHER_MODULE_MAP = {
 const BN_SIDEBAR_GROUP_MAP = {
   'DAILY SUMMARY': 'দৈনিক সারসংক্ষেপ',
   'ACADEMICS & LEARNING': 'একাডেমিক ও শিক্ষণ',
+  'EXAMS & CREDENTIALS': 'পরীক্ষা, ফলাফল ও সনদ',
   'ASSESSMENT & RECORDS': 'মূল্যায়ন ও রেকর্ড',
-  'CAMPUS & FINANCE': 'ক্যাম্পাস ও আর্থিক',
+  'CAMPUS & FINANCE': 'ক্যাম্পাস, ফি ও প্রোফাইল',
   'ACCOUNT': 'অ্যাকাউন্ট',
   'TEACHING WORKSPACE': 'শিক্ষণ ওয়ার্কস্পেস',
   'CLASSROOM OPERATIONS': 'শ্রেণিকক্ষ কার্যক্রম',
@@ -372,6 +392,9 @@ const BN_NOTICE_CAT_MAP = {
   'Admission': 'ভর্তি',
   'Examination': 'পরীক্ষা',
   'Academic': 'একাডেমিক',
+  'Fees': 'ফি ও বৃত্তি',
+  'Event': 'ছুটি ও ইভেন্ট',
+  'Personal': 'ব্যক্তিগত',
   'Holiday': 'ছুটি',
   'General': 'সাধারণ'
 };
@@ -1913,6 +1936,9 @@ const BN_TO_EN_EXACT = {
   'কর্মচারী / শিক্ষক': 'Staff / Teacher',
   'হোমওয়ার্ক': 'Homework',
   'শাখা ও একাডেমিক সিস্টেম': 'Tracks & Academic System',
+  'কোর্স ও মেয়াদ': 'Courses & Duration',
+  'কোর্সের মেয়াদ': 'Course duration',
+  'মেয়াদের একক': 'Duration unit',
   'টেকনোলজি ও সিস্টেম কনফিগারেশন': 'Technology & System Configuration',
   'ফাইল আপলোড করা হয়নি': 'No file uploaded',
   'পর্যালোচনার অপেক্ষায়': 'Pending Review',
@@ -2115,6 +2141,12 @@ const BN_TO_EN_EXACT = {
   'নির্বাচন করুন (ঐচ্ছিক)': 'Select (Optional)',
   'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন।': 'Add your education board, EIIN/DPE code, and official school certificates.',
   'প্রতিষ্ঠানের খাত': 'Institution Sector',
+  'বিশ্ববিদ্যালয়ের ক্যাটাগরি': 'University Category',
+  'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)': 'Cross-Border Higher Education Institution (CBHE)',
+  'আন্তর্জাতিক সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয়': 'International General and Multidisciplinary University',
+  'আন্তর্জাতিক প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়': 'International Engineering and Technology University',
+  'বিদেশি বিশ্ববিদ্যালয়ের শাখা ক্যাম্পাস': 'Foreign University Branch Campus',
+  'বিদেশি বিশ্ববিদ্যালয়ের স্টাডি সেন্টার': 'Foreign University Study Centre',
   'স্কুলের ধারা': 'School Stream',
   'কলেজের ধারা': 'College Stream',
   'মাদ্রাসার ধারা': 'Madrasah Stream',
@@ -2376,6 +2408,10 @@ const BN_TO_EN_EXACT = {
   'আবশ্যক তথ্য': 'Required',
   'আবশ্যক': 'Required',
   'ঐচ্ছিক': 'Optional',
+  'মালিকের তথ্য খালি রেখেও সারসংক্ষেপে যেতে পারবেন।': 'You can continue to the summary without entering owner information.',
+  'মালিক বা অনুমোদিত প্রতিনিধির যেসব তথ্য দিতে চান, সেগুলো যোগ করুন।': 'You may provide any available owner or representative details.',
+  'মালিক বা অনুমোদিত প্রতিনিধির তথ্য (ঐচ্ছিক)': 'Owner or authorized representative (optional)',
+  'মালিক বা অনুমোদিত প্রতিনিধির তথ্য ঐচ্ছিক। এই পেজ খালি রেখেও পরবর্তী ধাপে যেতে পারবেন।': 'Owner and authorized representative details are optional. You can continue with this page empty.',
   'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন': 'Short Title / Tagline',
   'প্রতিষ্ঠাকাল (স্থাপিত সাল)': 'Established Year',
   'যেমন: ২০০৫': 'e.g. 2005',
@@ -2616,7 +2652,7 @@ const BN_TO_EN_EXACT = {
   '✦ শিক্ষক প্রোফাইল প্রস্তুত': '✦ Teacher Profile Ready',
   '✦ ব্যক্তিগত অ্যাকাউন্ট প্রস্তুত': '✦ Personal Account Ready',
   'প্রতিষ্ঠান নিবন্ধন সফলভাবে জমা হয়েছে!': 'Institution Registration Submitted Successfully!',
-  'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন আপনার সনদপত্র ও মালিকের এনআইডি যাচাই করার পর যাচাইকৃত / অনুমোদিত অবস্থা চালু করবেন।': 'Your institution has been saved as Pending / Unverified. Once Education.bd admins verify your certificates and owner NID, Verified / Approved status will be enabled.',
+  'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন জমা দেওয়া নথি পর্যালোচনা করে প্রতিষ্ঠানের অনুমোদনের সিদ্ধান্ত নেবেন।': 'Your institution has been saved as Pending / Unverified. Education.bd admins will review the documents provided and decide whether to approve the institution.',
   'আপনার Education.bd প্রোফাইল তৈরি হয়েছে। যেকোনো সময় প্রতিষ্ঠান, কোর্স ও ড্যাশবোর্ড ব্যবহার করতে পারবেন।': 'Your Education.bd profile is ready. You can explore institutions, courses and dashboards anytime.',
   'জমা দেওয়া হয়েছে': 'Submitted',
   'পরবর্তী পদক্ষেপ': 'Next Steps',
@@ -4643,6 +4679,12 @@ function formatNoticeDateParts(dateStr) {
   };
 }
 
+function renderNoticePdfButton(attachment) {
+  if (!attachment) return '';
+  return `<button type="button" class="iconbtn noticePdfButton" title="পিডিএফ সংযুক্তি" aria-label="পিডিএফ সংযুক্তি"
+    data-attachment="${esc(attachment)}" onclick="event.stopPropagation();notify('পিডিএফ সংযুক্তি: ' + this.dataset.attachment)">${regIcon('file-text', 18)}</button>`;
+}
+
 function renderInstitutionNoticeItemHTML(instId, n) {
   const dp = formatNoticeDateParts(n.date);
   return `
@@ -4654,17 +4696,17 @@ function renderInstitutionNoticeItemHTML(instId, n) {
       </div>
       <div class="noticeBodyCol">
         <div class="noticeMetaTop">
-          ${n.pinned ? '<span class="noticePinBadge">📌 পিনকৃত</span>' : ''}
+          ${n.pinned ? `<span class="noticePinBadge">${regIcon('pin', 16)} পিনকৃত</span>` : ''}
           <span class="noticeCatBadge ${esc(n.category)}">${esc(bnNoticeCat(n.category))}</span>
           <span class="muted" style="font-size:10.5px">স্মারক নং: <b>${esc(n.memoNo)}</b></span>
         </div>
         <h4 onclick="openInstitutionNoticeDetailModal('${instId}','${n.id}')">${esc(n.title)}</h4>
         <p>${esc(n.body)}</p>
-        <div class="muted" style="font-size:11px">✍️ ${esc(n.signatory)} ${n.attachment ? ` · <span style="color:var(--green);font-weight:700">📎 ${esc(n.attachment)}</span>` : ''}</div>
+        <div class="muted" style="font-size:11px">${regIcon('pencil', 16)} ${esc(n.signatory)}</div>
       </div>
       <div class="noticeActionCol">
         <button class="button sm" onclick="openInstitutionNoticeDetailModal('${instId}','${n.id}')">নোটিশ পড়ুন ↗</button>
-        ${n.attachment ? `<button class="table-button" onclick="notify('সার্কুলার ডাউনলোড হচ্ছে: ${esc(n.attachment)}')">⬇ পিডিএফ</button>` : ''}
+        ${renderNoticePdfButton(n.attachment)}
       </div>
     </div>
   `;
@@ -4845,7 +4887,7 @@ function renderHomepageDiscovery() {
   const instGrid = $('featuredInstGrid');
   if (instGrid) {
     const list = db.institutions.filter(i => homeInstFilter === 'All' || i.type === homeInstFilter).slice(0, 6);
-    instGrid.innerHTML = list.map(renderInstitutionCardHTML).join('');
+    instGrid.innerHTML = list.map(inst => renderInstitutionCardHTML(inst, true)).join('');
   }
 
   // Featured Courses mode chips on homepage
@@ -4862,37 +4904,9 @@ function renderHomepageDiscovery() {
     const list = db.courses.filter(c => homeCourseMode === 'All' || c.mode === homeCourseMode).slice(0, 6);
     crsGrid.innerHTML = list.map(renderCourseCardHTML).join('');
   }
-
-  // Education Opportunities
-  const oppGrid = $('opportunityGrid');
-  if (oppGrid) {
-    oppGrid.innerHTML = db.opportunities.map(o => `
-      <div class="oppCard">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <span class="verifiedBadge">${esc(bnStatus(o.type))}</span>
-            <span class="muted" style="font-size:11px">শেষ তারিখ: <b>${esc(toBnDigits(o.deadline))}</b></span>
-          </div>
-          <h3 style="font-size:16px;margin:0 0 7px">${esc(o.title)}</h3>
-          <div class="courseInstLink" onclick="openPublicProfile('${o.institutionId}')">${iconFor[by(db.institutions, o.institutionId)?.type] || '🏛️'} ${esc(o.institutionName)}</div>
-          <p class="muted" style="line-height:1.6;margin:6px 0 12px">${esc(o.summary)}</p>
-        </div>
-        <div>
-          <div class="instTags" style="margin-bottom:12px">
-            <span class="instTag">🎁 ${esc(o.benefit)}</span>
-            <span class="instTag">📋 ${esc(o.eligibility)}</span>
-          </div>
-          <div class="btnrow">
-            <button class="button sm" onclick="openOpportunityModal('${o.id}')">বিস্তারিত ও আবেদন →</button>
-            <button class="button ghost sm" onclick="openPublicProfile('${o.institutionId}')">প্রতিষ্ঠান প্রোফাইল</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
 }
 
-function renderInstitutionCardHTML(inst) {
+function renderInstitutionCardHTML(inst, compactStatus = false) {
   const avgRating = toBnDigits(Number(inst.rating || 4.8).toFixed(1));
   const reviewCount = toBnDigits((inst.reviews || []).length);
   const progSummary = (inst.programs || []).slice(0, 2).map(p => `<span class="instTag">${esc(p.name)}</span>`).join('');
@@ -4907,7 +4921,7 @@ function renderInstitutionCardHTML(inst) {
                 <span class="eyebrow">${esc(bnType(inst.type))}</span>
                 ${inst.verified
                   ? '<span class="verifiedBadge">✓ যাচাইকৃত</span>'
-                  : `<span class="unverifiedBadge">⏳ ${esc(bnStatus(inst.approvalStatus || inst.verificationStatus || 'Pending / Unverified'))}</span>`}
+                  : `<span class="unverifiedBadge">⏳ ${esc(bnStatus(compactStatus === true ? 'Unverified' : (inst.approvalStatus || inst.verificationStatus || 'Pending / Unverified')))}</span>`}
               </div>
               <div class="muted" style="font-size:11px;margin-top:3px">📍 ${esc(bnLocation(inst.location))}${inst.established ? ` · স্থাপিত ${toBnDigits(inst.established)}` : ''}</div>
             </div>
@@ -4942,18 +4956,18 @@ function renderCourseCardHTML(c) {
       <div>
         <div class="courseCardTop">
           <span class="modeBadge ${esc(c.mode)}">● ${esc(bnMode(c.mode))}</span>
-          <span class="ratingPill">★ ${toBnDigits(Number(c.rating || 4.8).toFixed(1))}</span>
+          <span class="ratingPill">${regIcon('star', 16)} ${toBnDigits(Number(c.rating || 4.8).toFixed(1))}</span>
         </div>
         <h3 onclick="openCourseDetailModal('${c.id}')" style="cursor:pointer">${esc(c.title)}</h3>
         <div class="courseInstLink" onclick="openPublicProfile('${c.institutionId}')">
-          ${iconFor[c.instType] || '🏛️'} ${esc(c.institutionName)}
+          ${regInstIcon(c.instType)} ${esc(c.institutionName)}
         </div>
         <p class="muted" style="line-height:1.55;margin:4px 0 8px">${esc(c.summary)}</p>
         <div class="courseMetaList">
-          <div>⏱️ <b>${esc(c.duration)}</b></div>
-          <div>👩‍🏫 <b>${esc(c.instructor)}</b></div>
-          <div>📂 <b>${esc(c.category)}</b></div>
-          <div>👥 <b>${toBnDigits(c.enrolled)} জন ভর্তি</b></div>
+          <div>${regIcon('clock', 16)} <b>${esc(c.duration)}</b></div>
+          <div>${regIcon('teacher', 16)} <b>${esc(c.instructor)}</b></div>
+          <div>${regIcon('layout-grid', 16)} <b>${esc(c.category)}</b></div>
+          <div>${regIcon('users', 16)} <b>${toBnDigits(c.enrolled)} জন ভর্তি</b></div>
         </div>
       </div>
       <div class="coursePriceRow">
@@ -5165,7 +5179,7 @@ function renderPublicAcademicStructureBlock(inst) {
         <div style="display:flex;flex-direction:column;gap:10px">
           ${s.faculties.map(fac => `
             <div style="padding:12px 14px;border-radius:11px;background:#f7fbf9;border:1px solid #dfece5">
-              <b style="font-size:12.5px;color:#0b4f3d;display:block;margin-bottom:6px">🏛️ ${esc(fac.name)}</b>
+              <b style="font-size:12.5px;color:#0b4f3d;display:block;margin-bottom:6px">${regIcon('landmark', 16)} ${esc(fac.name)}</b>
               ${(fac.departments || []).length ? `
                 <div style="display:flex;flex-direction:column;gap:6px">
                   ${fac.departments.map(dept => {
@@ -5191,10 +5205,10 @@ function renderPublicAcademicStructureBlock(inst) {
       <div style="margin-top:16px">
         <h4 style="font-size:13px;margin:0 0 8px">শ্রেণি পরিসর ও শিক্ষাবর্ষ</h4>
         <div class="instTags">
-          <span class="instTag">📚 ${esc(s.classRangeFrom || '১ম শ্রেণি')} থেকে ${esc(s.classRangeTo || '১০ম শ্রেণি')}</span>
-          ${s.sessionStartMonth ? `<span class="instTag">📅 শিক্ষাবর্ষ শুরু: ${esc(s.sessionStartMonth)} ${esc(toBnDigits(s.sessionYear || ''))}</span>` : ''}
+          <span class="instTag">${regIcon('book-open', 16)} ${esc(s.classRangeFrom || '১ম শ্রেণি')} থেকে ${esc(s.classRangeTo || '১০ম শ্রেণি')}</span>
+          ${s.sessionStartMonth ? `<span class="instTag">${regIcon('calendar', 16)} শিক্ষাবর্ষ শুরু: ${esc(s.sessionStartMonth)} ${esc(toBnDigits(s.sessionYear || ''))}</span>` : ''}
           ${(s.curriculums || []).map(c => `<span class="instTag">✓ ${esc(c)}</span>`).join('')}
-          ${(s.groups || []).map(g => `<span class="instTag">🎓 ${esc(g)}</span>`).join('')}
+          ${(s.groups || []).map(g => `<span class="instTag">${regIcon('graduation-cap', 16)} ${esc(g)}</span>`).join('')}
         </div>
       </div>
     `;
@@ -5207,7 +5221,7 @@ function renderPublicAcademicStructureBlock(inst) {
         <div style="display:flex;flex-direction:column;gap:8px">
           ${s.groups.map(grp => `
             <div style="padding:10px 13px;border-radius:10px;background:#f7fbf9;border:1px solid #dfece5">
-              <b style="font-size:12.5px;color:#0b4f3d;display:block;margin-bottom:5px">🎯 ${esc(grp.name)}</b>
+              <b style="font-size:12.5px;color:#0b4f3d;display:block;margin-bottom:5px">${regIcon('target', 16)} ${esc(grp.name)}</b>
               <div style="display:flex;flex-direction:column;gap:4px">
                 ${(grp.items || []).map(it => {
                   const modes = (it.modes || []).map(m => bnMode(m)).join(', ');
@@ -5235,7 +5249,9 @@ function renderPublicAcademicStructureBlock(inst) {
             <div style="padding:10px 13px;border-radius:10px;background:#f7fbf9;border:1px solid #dfece5">
               <b style="font-size:12.5px;color:#0b4f3d;display:block;margin-bottom:4px">${esc(grp.name)}</b>
               <div style="font-size:12px;color:#27443c">
-                ${(grp.items || []).map(it => `${esc(it.name)} (${esc(bnSys(it.system))}${it.count ? ` · ${esc(toBnDigits(it.count))}` : ''})`).join(' · ') || 'অনুমোদনের পর যুক্ত করা হবে'}
+                ${(grp.items || []).map(it => s.kind === 'training'
+                  ? `${esc(it.name)}${it.count ? ` (${esc(formatTrainingCourseDuration(it))})` : ''}`
+                  : `${esc(it.name)} (${esc(bnSys(it.system))}${it.count ? ` · ${esc(toBnDigits(it.count))}` : ''})`).join(' · ') || 'অনুমোদনের পর যুক্ত করা হবে'}
               </div>
             </div>
           `).join('')}
@@ -5264,13 +5280,13 @@ function renderPublicProfile(instId) {
     : Number(inst.rating || 4.8).toFixed(1);
 
   const tabs = [
-    ['Overview', '🏛️ প্রতিষ্ঠান পরিচিতি'],
-    ['Notices', '📢 নোটিশ বোর্ড (' + toBnDigits(instNotices.length) + ')'],
-    ['News', '📰 সংবাদ ও ইভেন্ট (' + toBnDigits(instNews.length) + ')'],
-    ['Admissions', '🎟️ ভর্তি তথ্য (' + toBnDigits((inst.programs || []).length) + ')'],
-    ['Courses', '💻 কোর্সসমূহ (' + toBnDigits(instCourses.length) + ')'],
-    ['Teachers', '👩‍🏫 শিক্ষক ও প্রশিক্ষক (' + toBnDigits((inst.teachers || []).length) + ')'],
-    ['Reviews', '★ রিভিউ ও রেটিং (' + toBnDigits(reviews.length) + ')']
+    ['Overview', `${regIcon('landmark', 16)} প্রতিষ্ঠান পরিচিতি`],
+    ['Notices', `${regIcon('megaphone', 16)} নোটিশ বোর্ড (${toBnDigits(instNotices.length)})`],
+    ['News', `${regIcon('file-text', 16)} সংবাদ ও ইভেন্ট (${toBnDigits(instNews.length)})`],
+    ['Admissions', `${regIcon('ticket', 16)} ভর্তি তথ্য (${toBnDigits((inst.programs || []).length)})`],
+    ['Courses', `${regIcon('laptop', 16)} কোর্সসমূহ (${toBnDigits(instCourses.length)})`],
+    ['Teachers', `${regIcon('teacher', 16)} শিক্ষক ও প্রশিক্ষক (${toBnDigits((inst.teachers || []).length)})`],
+    ['Reviews', `${regIcon('star', 16)} রিভিউ ও রেটিং (${toBnDigits(reviews.length)})`]
   ];
 
   let tabBody = '';
@@ -5287,7 +5303,7 @@ function renderPublicProfile(instId) {
               <div style="margin-top:14px">
                 <h4 style="font-size:13px;margin:0 0 8px">Founders</h4>
                 <div class="instTags">
-                  ${inst.founders.map(f => `<span class="instTag">👤 ${esc(f)}</span>`).join('')}
+                  ${inst.founders.map(f => `<span class="instTag">${regIcon('user', 16)} ${esc(f)}</span>`).join('')}
                 </div>
               </div>
             ` : ''}
@@ -5305,7 +5321,7 @@ function renderPublicProfile(instId) {
             <div class="panel-head" style="margin-bottom:12px">
               <div>
                 <span class="eyebrow">OFFICIAL CIRCULARS &amp; ANNOUNCEMENTS</span>
-                <h3 style="margin:3px 0 0">📢 ${esc(inst.name)} — Notice Board</h3>
+                <h3 style="margin:3px 0 0">${regIcon('megaphone', 16)} ${esc(inst.name)} — Notice Board</h3>
               </div>
               <div class="btnrow">
                 <button class="table-button" onclick="openPostInstitutionNoticeModal('${inst.id}')">+ Post Notice</button>
@@ -5340,7 +5356,7 @@ function renderPublicProfile(instId) {
             <h3>Institution Details &amp; Contact</h3>
             <div style="font-size:12px;line-height:2;color:#385349;margin-top:10px">
               <div><b>Category:</b> ${esc(inst.type)}${inst.institutionCategory || inst.subType ? ` · ${esc(inst.institutionCategory || inst.subType)}` : ''}</div>
-              <div><b>Verification Status:</b> ${inst.verified ? '<span style="color:#087b5b;font-weight:700">✓ Verified / Approved</span>' : `<span style="color:#b45309;font-weight:700">⏳ ${esc(inst.approvalStatus || 'Pending / Unverified')}</span>`}</div>
+              <div><b>Verification Status:</b> ${inst.verified ? '<span style="color:#087b5b;font-weight:700">✓ Verified / Approved</span>' : `<span style="color:#b45309;font-weight:700">${regIcon('clock', 16)} ${esc(inst.approvalStatus || 'Pending / Unverified')}</span>`}</div>
               ${inst.eiin ? `<div><b>EIIN / Code:</b> ${esc(inst.eiin)}</div>` : ''}
               ${inst.board ? `<div><b>Board / Authority:</b> ${esc(inst.board)}</div>` : ''}
               ${inst.session ? `<div><b>Academic Session:</b> ${esc(inst.session)}</div>` : ''}
@@ -5358,8 +5374,7 @@ function renderPublicProfile(instId) {
 
           <div class="panel">
             <div class="panel-head">
-              <h3>📌 Latest Pinned Circulars</h3>
-              <button class="linkbtn" onclick="switchProfileTab('Notices')">Notice Board →</button>
+              <h3>${regIcon('pin', 16)} Latest Pinned Circulars</h3>
             </div>
             <div class="notice-list">
               ${instNotices.slice(0, 3).map(n => `
@@ -5368,7 +5383,10 @@ function renderPublicProfile(instId) {
                     <span class="noticeCatBadge ${esc(n.category)}">${esc(n.category)}</span>
                     <small class="muted">${esc(n.date)}</small>
                   </div>
-                  <b style="font-size:12px;color:var(--ink)">${esc(n.title)}</b>
+                  <div class="noticeTitleRow">
+                    <b style="font-size:12px;color:var(--ink)">${esc(n.title)}</b>
+                    ${renderNoticePdfButton(n.attachment)}
+                  </div>
                 </article>
               `).join('')}
             </div>
@@ -5419,7 +5437,7 @@ function renderPublicProfile(instId) {
         <div class="panel-head">
           <div>
             <span class="eyebrow">OFFICIAL INSTITUTIONAL NOTICE BOARD</span>
-            <h3 style="margin:4px 0 3px">📢 Notices &amp; Circulars Posted by ${esc(inst.name)}</h3>
+            <h3 style="margin:4px 0 3px">${regIcon('megaphone', 16)} Notices &amp; Circulars Posted by ${esc(inst.name)}</h3>
             <p class="muted" style="margin:0">Official admission circulars, examination routines, academic schedules and holiday announcements.</p>
           </div>
           <button class="button sm" onclick="openPostInstitutionNoticeModal('${inst.id}')">+ Post New Notice</button>
@@ -5506,7 +5524,7 @@ function renderPublicProfile(instId) {
         <div class="panel-head">
           <div>
             <span class="eyebrow">ACADEMIC LEADERSHIP &amp; EDUCATORS</span>
-            <h3 style="margin:3px 0 0">👩‍🏫 Faculty, Teachers &amp; Instructors at ${esc(inst.name)}</h3>
+            <h3 style="margin:3px 0 0">${regIcon('teacher', 16)} Faculty, Teachers &amp; Instructors at ${esc(inst.name)}</h3>
             <p class="muted" style="margin:4px 0 0">Verified academic credentials, subject specializations, and previous teaching experience.</p>
           </div>
         </div>
@@ -5525,14 +5543,14 @@ function renderPublicProfile(instId) {
                     <h4>${esc(t.name)}</h4>
                     <div class="proTeacherRoleText">${esc(t.role)}</div>
                     <div class="proTeacherMetaPills">
-                      <span class="instTag" style="margin:0">🏛️ ${esc(t.dept)}</span>
-                      <span class="instTag" style="margin:0">⏳ ${esc(t.exp)} exp</span>
+                      <span class="instTag" style="margin:0">${regIcon('landmark', 16)} ${esc(t.dept)}</span>
+                      <span class="instTag" style="margin:0">${regIcon('clock', 16)} ${esc(t.exp)} exp</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="proTeacherQualBox" style="margin-top:13px">
-                  <div style="font-weight:800;color:#183a2e;margin-bottom:4px">🎓 ${esc(t.qualification)}</div>
+                  <div style="font-weight:800;color:#183a2e;margin-bottom:4px">${regIcon('graduation-cap', 16)} ${esc(t.qualification)}</div>
                   <div style="color:#49655a">${esc(t.bio)}</div>
                 </div>
 
@@ -5545,7 +5563,7 @@ function renderPublicProfile(instId) {
               </div>
 
               <div class="proTeacherFooter">
-                <span class="muted" style="font-size:11px;font-weight:700">${(t.previousExperience || []).length ? `📋 ${(t.previousExperience || []).length} Prior Role(s)` : '🌟 Current Faculty'}</span>
+                <span class="muted" style="font-size:11px;font-weight:700">${(t.previousExperience || []).length ? `${regIcon('clipboard-list', 16)} ${(t.previousExperience || []).length} Prior Role(s)` : `${regIcon('star', 16)} Current Faculty`}</span>
                 <button class="button sm" onclick="openTeacherBioModal('${inst.id}',${idx})">View Full Profile →</button>
               </div>
             </div>`;
@@ -5560,7 +5578,7 @@ function renderPublicProfile(instId) {
           <div class="panel" style="margin-top:0">
             <div class="panel-head">
               <h3>Verified Reviews (${reviews.length})</h3>
-              <span class="ratingPill" style="font-size:13px">★ ${avgRating} / 5.0</span>
+              <span class="ratingPill" style="font-size:13px">${regIcon('star', 16)} ${avgRating} / 5.0</span>
             </div>
             ${reviews.length ? reviews.map(r => `
               <div class="reviewCard">
@@ -5569,7 +5587,7 @@ function renderPublicProfile(instId) {
                     <b>${esc(r.author)}</b>
                     <span class="muted"> · ${esc(r.role)}</span>
                   </div>
-                  <span class="ratingPill">★ ${esc(r.rating)}.0</span>
+                  <span class="ratingPill">${regIcon('star', 16)} ${esc(r.rating)}.0</span>
                 </div>
                 <p style="font-size:12px;line-height:1.65;color:#365147;margin:0 0 6px">${esc(r.comment)}</p>
                 <small class="muted">Posted on ${esc(r.date)}</small>
@@ -5598,10 +5616,10 @@ function renderPublicProfile(instId) {
               <div class="field">
                 <label>Rating *</label>
                 <select name="rating" required>
-                  <option value="5">★★★★★ (5 - Excellent)</option>
-                  <option value="4">★★★★☆ (4 - Very Good)</option>
-                  <option value="3">★★★☆☆ (3 - Good)</option>
-                  <option value="2">★★☆☆☆ (2 - Fair)</option>
+                  <option value="5">(5 - Excellent)</option>
+                  <option value="4">(4 - Very Good)</option>
+                  <option value="3">(3 - Good)</option>
+                  <option value="2">(2 - Fair)</option>
                 </select>
               </div>
               <div class="field">
@@ -5648,7 +5666,7 @@ function renderPublicProfile(instId) {
 
         <div class="profileHeroTopBar">
           <div class="profileHeroSlideCaption">
-            <span>📸 ${esc(activeSlide.caption)}</span>
+            <span>${regIcon('camera', 16)} ${esc(activeSlide.caption)}</span>
             <span style="opacity:0.78">(${activeSlideIdx + 1}/${heroSlides.length})</span>
           </div>
           <div class="profileHeroCarouselControls">
@@ -5669,21 +5687,21 @@ function renderPublicProfile(instId) {
 
         <div class="profileHeroBottomContent">
           <div class="profileIdentity">
-            <div class="profileAvatar">${iconFor[inst.type] || '🏫'}</div>
+            <div class="profileAvatar">${regInstIcon(inst.type, 34)}</div>
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <span class="verifiedBadge" style="background:#ffffff24;color:#fff">✦ ${esc(bnType(inst.type))}${inst.institutionCategory ? ' · ' + esc(inst.institutionCategory) : ''}</span>
                 ${inst.verified
                   ? '<span class="verifiedBadge">✓ Education.bd যাচাইকৃত</span>'
-                  : `<span class="unverifiedBadge">⏳ ${esc(bnStatus(inst.approvalStatus || 'Pending / Unverified'))}</span>`}
-                <span class="verifiedBadge" style="background:#fff4d6;color:#8c5800">★ ${toBnDigits(avgRating)} (${toBnDigits(reviews.length)}টি রিভিউ)</span>
+                  : `<span class="unverifiedBadge">${regIcon('clock', 16)} ${esc(bnStatus(inst.approvalStatus || 'Pending / Unverified'))}</span>`}
+                <span class="verifiedBadge" style="background:#fff4d6;color:#8c5800">${regIcon('star', 16)} ${toBnDigits(avgRating)} (${toBnDigits(reviews.length)}টি রিভিউ)</span>
               </div>
               <h1>${esc(inst.name)}</h1>
               <div class="profileSubMeta">
-                <span>📍 ${esc(inst.address)}</span>
-                <span>🏛️ EIIN/কোড: ${esc(inst.eiin)}</span>
-                <span>📅 স্থাপিত: ${esc(toBnDigits(inst.established))}</span>
-                <span>🎓 ${esc(inst.board)}</span>
+                <span>${regIcon('map-pin', 16)} ${esc(inst.address)}</span>
+                <span>${regIcon('landmark', 16)} EIIN/কোড: ${esc(inst.eiin)}</span>
+                <span>${regIcon('calendar', 16)} স্থাপিত: ${esc(toBnDigits(inst.established))}</span>
+                <span>${regIcon('graduation-cap', 16)} ${esc(inst.board)}</span>
               </div>
             </div>
           </div>
@@ -5723,7 +5741,7 @@ function openPublicAdmissionModal(instId, defaultProgram = '') {
 
   modal(`
     <h2>Admission Application</h2>
-    <p class="muted">${iconFor[inst.type] || '🏫'} <b>${esc(inst.name)}</b> · Session ${esc(inst.session)}</p>
+    <p class="muted">${regInstIcon(inst.type)} <b>${esc(inst.name)}</b> · Session ${esc(inst.session)}</p>
     <form onsubmit="submitPublicAdmission(event,'${inst.id}')">
       <div class="formgrid">
         <div class="field wide">
@@ -5790,7 +5808,7 @@ function submitPublicAdmission(e, instId) {
   persist(`New admission application ${appId} submitted to ${inst.name}`);
   modal(`
     <div style="text-align:center;padding:12px 6px">
-      <div style="font-size:44px;margin-bottom:8px">✅</div>
+      <div style="font-size:44px;margin-bottom:8px">${regIcon('check-circle', 36)}</div>
       <h2>Admission Application Submitted!</h2>
       <p class="muted">Tracking ID: <b>${esc(appId)}</b> · Institution: <b>${esc(inst.name)}</b></p>
       <div class="panel" style="text-align:left">
@@ -6064,9 +6082,9 @@ function openTeacherBioModal(instId, idx) {
         <h2>${esc(t.name)}</h2>
         <div class="teacherModalRoleLine">${esc(t.role)} · <b>${esc(inst.name)}</b></div>
         <div class="teacherModalHeroBadges">
-          <span class="teacherHeroPill">🏛️ ${esc(t.dept)}</span>
-          <span class="teacherHeroPill">⏳ ${esc(t.exp)} Teaching Experience</span>
-          <span class="teacherHeroPill">✉️ ${esc(t.email)}</span>
+          <span class="teacherHeroPill">${regIcon('landmark', 16)} ${esc(t.dept)}</span>
+          <span class="teacherHeroPill">${regIcon('clock', 16)} ${esc(t.exp)} Teaching Experience</span>
+          <span class="teacherHeroPill">${regIcon('mail', 16)} ${esc(t.email)}</span>
         </div>
       </div>
     </div>
@@ -6087,7 +6105,7 @@ function openTeacherBioModal(instId, idx) {
     </div>
 
     <div class="teacherModalSection">
-      <h4>📖 Academic Biography &amp; Specializations</h4>
+      <h4>${regIcon('book-open', 16)} Academic Biography &amp; Specializations</h4>
       <p style="font-size:12.5px;line-height:1.75;color:#2c4a3e;margin:0 0 10px">${esc(t.bio)}</p>
       <div class="instTags" style="margin:0">
         ${(t.specializations || []).map(s => `<span class="instTag">✓ ${esc(s)}</span>`).join('')}
@@ -6095,14 +6113,14 @@ function openTeacherBioModal(instId, idx) {
     </div>
 
     <div class="teacherModalSection">
-      <h4>💼 Career &amp; Previous Teaching Experience</h4>
+      <h4>${regIcon('briefcase', 16)} Career &amp; Previous Teaching Experience</h4>
       <div class="teacherExpTimeline">
         <div class="teacherExpItem currentRole">
           <div class="teacherExpHeader">
             <b>${esc(t.role)} (${esc(t.dept)})</b>
             <span class="teacherExpPeriod">Present · Active Role</span>
           </div>
-          <div class="teacherExpOrg">${iconFor[inst.type] || '🏫'} ${esc(inst.name)}</div>
+          <div class="teacherExpOrg">${regInstIcon(inst.type)} ${esc(inst.name)}</div>
           <p class="teacherExpDesc">${esc(t.bio)}</p>
         </div>
 
@@ -6112,7 +6130,7 @@ function openTeacherBioModal(instId, idx) {
               <b>${esc(exp.role)}</b>
               <span class="teacherExpPeriod">${esc(exp.period)}</span>
             </div>
-            <div class="teacherExpOrg">🏛️ ${esc(exp.institution)}</div>
+            <div class="teacherExpOrg">${regIcon('landmark', 16)} ${esc(exp.institution)}</div>
             <p class="teacherExpDesc">${esc(exp.highlights)}</p>
           </div>
         `).join('') : `
@@ -6123,7 +6141,7 @@ function openTeacherBioModal(instId, idx) {
 
     ${relatedCourses.length ? `
       <div class="teacherModalSection" style="margin-bottom:0">
-        <h4>💻 Courses Taught on Education.bd (${relatedCourses.length})</h4>
+        <h4>${regIcon('laptop', 16)} Courses Taught on Education.bd (${relatedCourses.length})</h4>
         <div class="notice-list">
           ${relatedCourses.map(c => `<article style="display:flex;justify-content:space-between;align-items:center;gap:10px">
             <div>
@@ -6146,7 +6164,7 @@ function openJoinInstitutionModal(instId) {
   const inst = by(db.institutions, instId) || db.institutions[0];
   modal(`
     <h2>Request to Join Institution</h2>
-    <p class="muted">${iconFor[inst.type] || '🏫'} <b>${esc(inst.name)}</b></p>
+    <p class="muted">${regInstIcon(inst.type)} <b>${esc(inst.name)}</b></p>
     <form onsubmit="submitJoinInstitutionRequest(event,'${inst.id}')">
       <div class="formgrid">
         <div class="field">
@@ -7038,6 +7056,17 @@ const ROLE_ICONS = {
   'Education.bd Super Administrator': '🛡️'
 };
 
+const PROFILE_ROLE_ICON_NAMES = {
+  'Public Visitor': 'globe',
+  'Student': 'graduation-cap',
+  'Teacher': 'teacher',
+  'Parent / Guardian': 'users',
+  'Staff': 'briefcase',
+  'Institution Owner': 'landmark',
+  'Institution Administrator': 'briefcase',
+  'Education.bd Super Administrator': 'shield-check',
+};
+
 const ROLE_PERMISSIONS = {
   'Student': ['ক্লাস ও রুটিন দেখা', 'হোমওয়ার্ক জমা দেওয়া', 'উপস্থিতি ও ফলাফল দেখা', 'ফি পরিশোধ ও সনদ ডাউনলোড'],
   'Teacher': ['নির্ধারিত ক্লাস পরিচালনা', 'শিক্ষার্থীদের উপস্থিতি গ্রহণ', 'হোমওয়ার্ক তৈরি ও মূল্যায়ন', 'পরীক্ষার নম্বর এন্ট্রি'],
@@ -7437,6 +7466,7 @@ function syncBdSidebarToggleButtonState() {
 }
 
 function toggleBdLeftSidebar() {
+  if (page !== 'home') return;
   if (window.innerWidth && window.innerWidth <= 980) {
     document.body.classList.toggle('bd-sidebar-mobile-open');
   } else {
@@ -7510,7 +7540,7 @@ function renderNavbarAccountDropdown(acc, mobile = false) {
     <details class="navAccountDropdown${mobile ? ' navAccountDropdownMobile' : ''}"
       onkeydown="if(event.key === 'Escape' && this.open){this.open=false;this.querySelector('summary').focus()}">
       <summary class="myAccountTriggerBtn">
-        <span class="myAccountTriggerAvatar" aria-hidden="true">${esc(acc.avatar || '👤')}</span>
+        <span class="myAccountTriggerAvatar" aria-hidden="true">${['profile', 'user-profile'].includes(document.body.dataset.page) ? regIcon('user', 16) : esc(acc.avatar || '👤')}</span>
         <span class="myAccountTriggerText">
           <b>${esc(acc.name.split(' ')[0])}</b>
           <small>${en ? 'My Account' : 'আমার অ্যাকাউন্ট'}</small>
@@ -7519,7 +7549,6 @@ function renderNavbarAccountDropdown(acc, mobile = false) {
       </summary>
       <div class="navAccountPanel">
         <button type="button" onclick="this.closest('details').open=false;${action}openUserPersonalProfile()">${regIcon('user', 16)}${en ? 'View my profile' : 'আমার প্রোফাইল দেখুন'}</button>
-        <button type="button" onclick="this.closest('details').open=false;${action}accountTab='Overview';openPersonalAccountDashboard()">${regIcon('layout-grid', 16)}${en ? 'Account dashboard' : 'অ্যাকাউন্ট ড্যাশবোর্ড'}</button>
         <div class="navAccountTheme" role="group" aria-label="${en ? 'Theme' : 'থিম'}">
           <span>${en ? 'Theme' : 'থিম'}</span>
           <div class="navAccountThemeChoices">
@@ -7549,10 +7578,15 @@ function renderTopHeaderAuthAndContextBar() {
   const currentCat = $('dirTypeFilter')?.value || 'All';
 
   // Wire the top-left hamburger button to toggle the persistent left category sidebar
+  const isHomeLanding = page === 'home';
+  document.body?.classList?.toggle('hide-left-sidebar', !isHomeLanding);
+  if (!isHomeLanding) document.body?.classList?.remove('bd-sidebar-mobile-open');
   const hambBtn = document.querySelector?.('.top .hamb');
   if (hambBtn) {
-    hambBtn.onclick = () => toggleBdLeftSidebar();
-    syncBdSidebarToggleButtonState();
+    hambBtn.classList.toggle('hidden', !isHomeLanding);
+    hambBtn.style.display = isHomeLanding ? '' : 'none';
+    hambBtn.onclick = isHomeLanding ? () => toggleBdLeftSidebar() : null;
+    if (isHomeLanding) syncBdSidebarToggleButtonState();
   }
 
   if (!acc) {
@@ -7575,7 +7609,7 @@ function renderTopHeaderAuthAndContextBar() {
       topRight.innerHTML = `
         <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
         <button class="navNotifBtn" onclick="accountTab='Notifications';openPersonalAccountDashboard()" title="বিজ্ঞপ্তি">
-          🔔 ${unreadCount ? `<span class="notifBadge">${toBnDigits(unreadCount)}</span>` : ''}
+          ${regIcon('bell', 16)} ${unreadCount ? `<span class="notifBadge">${toBnDigits(unreadCount)}</span>` : ''}
         </button>
 
         ${renderNavbarAccountDropdown(acc)}
@@ -7586,26 +7620,29 @@ function renderTopHeaderAuthAndContextBar() {
       mobActions.innerHTML = `
         <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
         ${renderNavbarAccountDropdown(acc, true)}
-        <button class="button light sm" onclick="closeMobileMenu();openStudentDashboard('Overview')">🎓 শিক্ষার্থী পোর্টাল</button>
-        <button class="button light sm" onclick="closeMobileMenu();openTeacherDashboard('Overview')">👩‍🏫 শিক্ষক পোর্টাল</button>
-        <button class="button dark sm" onclick="closeMobileMenu();showPage('demo')">👔 অ্যাডমিন ডেমো</button>
+        <button class="button light sm" onclick="closeMobileMenu();openStudentDashboard('Overview')">${regIcon('graduation-cap', 16)} শিক্ষার্থী পোর্টাল</button>
+        <button class="button light sm" onclick="closeMobileMenu();openTeacherDashboard('Overview')">${regIcon('teacher', 16)} শিক্ষক পোর্টাল</button>
+        <button class="button dark sm" onclick="closeMobileMenu();showPage('demo')">${regIcon('briefcase', 16)} অ্যাডমিন ডেমো</button>
       `;
     }
   }
 
-  const leftSide = ensureBdLeftSidebarDOM();
-  if (leftSide) {
+  const leftSide = isHomeLanding ? ensureBdLeftSidebarDOM() : $('bdLeftSidebar');
+  if (leftSide && !isHomeLanding) {
+    leftSide.classList.add('hidden');
+  } else if (leftSide) {
+    leftSide.classList.remove('hidden');
     const countByType = t => (db.institutions || []).filter(i => i.type === t).length;
     const sideCategories = [
-      ['🏛️', 'বিশ্ববিদ্যালয়', 'University', '#eef6ff', countByType('University')],
-      ['🎓', 'কলেজ', 'College', '#fff8e6', countByType('College')],
-      ['🏫', 'উচ্চ বিদ্যালয়', 'High School', '#fdf2f8', countByType('High School') || 1],
-      ['📘', 'স্কুল', 'School', '#eef2ff', countByType('School')],
-      ['🎯', 'কোচিং', 'Coaching', '#fff7ed', countByType('Coaching')],
-      ['🎨', 'কিন্ডারগার্টেন', 'Kindergarten', '#fff1f2', countByType('Kindergarten')],
-      ['🕌', 'মাদ্রাসা', 'Madrasah', '#ecfdf5', countByType('Madrasah')],
-      ['⚙️', 'পলিটেকনিক', 'Polytechnic', '#f5f3ff', countByType('Polytechnic') || 1],
-      ['💻', 'প্রশিক্ষণ কেন্দ্র', 'Training Center', '#f0fdfa', countByType('Training Center')]
+      ['landmark', 'বিশ্ববিদ্যালয়', 'University', '#eef6ff', countByType('University')],
+      ['graduation-cap', 'কলেজ', 'College', '#fff8e6', countByType('College')],
+      ['school', 'উচ্চ বিদ্যালয়', 'High School', '#fdf2f8', countByType('High School') || 1],
+      ['book-open', 'স্কুল', 'School', '#eef2ff', countByType('School')],
+      ['target', 'কোচিং', 'Coaching', '#fff7ed', countByType('Coaching')],
+      ['palette', 'কিন্ডারগার্টেন', 'Kindergarten', '#fff1f2', countByType('Kindergarten')],
+      ['mosque', 'মাদ্রাসা', 'Madrasah', '#ecfdf5', countByType('Madrasah')],
+      ['cog', 'পলিটেকনিক', 'Polytechnic', '#f5f3ff', countByType('Polytechnic') || 1],
+      ['laptop', 'প্রশিক্ষণ কেন্দ্র', 'Training Center', '#f0fdfa', countByType('Training Center')]
     ];
 
     leftSide.innerHTML = `
@@ -7617,7 +7654,7 @@ function renderTopHeaderAuthAndContextBar() {
 
         <button type="button" class="bdSideItem ${page === 'home' ? 'active' : ''}" title="হোমপেজ" aria-label="হোমপেজ" onclick="document.body.classList.remove('bd-sidebar-mobile-open');showPage('home')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#e9f8f0">🏠</span>
+            <span class="bdSideIcon" style="background:#e9f8f0">${regIcon('home', 16)}</span>
             <span class="bdSideLabel">হোমপেজ</span>
           </span>
         </button>
@@ -7625,7 +7662,7 @@ function renderTopHeaderAuthAndContextBar() {
         ${sideCategories.map(([ico, label, typeKey, bg, cnt]) => `
           <button type="button" class="bdSideItem ${page === 'directory' && currentCat === typeKey ? 'active' : ''}" title="${esc(label)} (${toBnDigits(cnt)})" aria-label="${esc(label)}" onclick="document.body.classList.remove('bd-sidebar-mobile-open');filterDirectoryByType('${typeKey}')">
             <span class="bdSideItemLeft">
-              <span class="bdSideIcon" style="background:${bg}">${ico}</span>
+              <span class="bdSideIcon" style="background:${bg}">${regIcon(ico, 16)}</span>
               <span class="bdSideLabel">${esc(label)}</span>
             </span>
             <span class="bdSideBadge">${toBnDigits(cnt)}</span>
@@ -7634,23 +7671,16 @@ function renderTopHeaderAuthAndContextBar() {
 
         <button type="button" class="bdSideItem ${page === 'courses' ? 'active' : ''}" title="কোর্স ও দক্ষতা" aria-label="কোর্স ও দক্ষতা" onclick="document.body.classList.remove('bd-sidebar-mobile-open');showPage('courses')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#fff4e6">📚</span>
+            <span class="bdSideIcon" style="background:#fff4e6">${regIcon('book-open', 16)}</span>
             <span class="bdSideLabel">কোর্স ও দক্ষতা</span>
           </span>
           <span class="bdSideBadge">${toBnDigits((db.courses || []).length)}</span>
         </button>
 
-        <button type="button" class="bdSideItem" title="বৃত্তি ও সুযোগ" aria-label="বৃত্তি ও সুযোগ" onclick="document.body.classList.remove('bd-sidebar-mobile-open');showPage('home');setTimeout(()=>scrollToId('opportunities'),80)">
-          <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#fdf4ff">🎁</span>
-            <span class="bdSideLabel">বৃত্তি ও সুযোগ</span>
-          </span>
-          <span class="bdSideBadge">${toBnDigits((db.opportunities || []).length)}</span>
-        </button>
 
         <button type="button" class="bdSideItem ${page === 'directory' && currentCat === 'All' ? 'active' : ''}" title="সব প্রতিষ্ঠান" aria-label="সব প্রতিষ্ঠান" onclick="document.body.classList.remove('bd-sidebar-mobile-open');resetDirectoryFilters();showPage('directory')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#e6f6ee">⊞</span>
+            <span class="bdSideIcon" style="background:#e6f6ee">${regIcon('layout-grid', 16)}</span>
             <span class="bdSideLabel">সব প্রতিষ্ঠান</span>
           </span>
           <span class="bdSideBadge">সব</span>
@@ -7663,7 +7693,7 @@ function renderTopHeaderAuthAndContextBar() {
 
         <button type="button" class="bdSideItem ${page === 'student' ? 'active' : ''}" title="শিক্ষার্থী পোর্টাল" aria-label="শিক্ষার্থী পোর্টাল" onclick="document.body.classList.remove('bd-sidebar-mobile-open');openStudentDashboard('Overview')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#e0f2fe">🧑‍🎓</span>
+            <span class="bdSideIcon" style="background:#e0f2fe">${regIcon('graduation-cap', 16)}</span>
             <span class="bdSideLabel">শিক্ষার্থী পোর্টাল</span>
           </span>
           <span class="bdSideBadge">›</span>
@@ -7671,23 +7701,23 @@ function renderTopHeaderAuthAndContextBar() {
 
         <button type="button" class="bdSideItem ${page === 'teacher' ? 'active' : ''}" title="শিক্ষক পোর্টাল" aria-label="শিক্ষক পোর্টাল" onclick="document.body.classList.remove('bd-sidebar-mobile-open');openTeacherDashboard('Overview')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#fef9c3">👩‍🏫</span>
+            <span class="bdSideIcon" style="background:#fef9c3">${regIcon('teacher', 16)}</span>
             <span class="bdSideLabel">শিক্ষক পোর্টাল</span>
           </span>
           <span class="bdSideBadge">›</span>
         </button>
 
-        <button type="button" class="bdSideItem ${page === 'account' ? 'active' : ''}" title="আমার অ্যাকাউন্ট" aria-label="আমার অ্যাকাউন্ট" onclick="document.body.classList.remove('bd-sidebar-mobile-open');accountTab='Overview';openPersonalAccountDashboard()">
+        <button type="button" class="bdSideItem ${page === 'user-profile' ? 'active' : ''}" title="আমার প্রোফাইল" aria-label="আমার প্রোফাইল" onclick="document.body.classList.remove('bd-sidebar-mobile-open');openUserPersonalProfile()">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#dcfce7">👤</span>
-            <span class="bdSideLabel">আমার অ্যাকাউন্ট</span>
+            <span class="bdSideIcon" style="background:#dcfce7">${regIcon('user', 16)}</span>
+            <span class="bdSideLabel">আমার প্রোফাইল</span>
           </span>
           <span class="bdSideBadge">›</span>
         </button>
 
         <button type="button" class="bdSideItem ${page === 'demo' ? 'active' : ''}" title="অ্যাডমিন ইআরপি ডেমো" aria-label="অ্যাডমিন ইআরপি ডেমো" onclick="document.body.classList.remove('bd-sidebar-mobile-open');showPage('demo')">
           <span class="bdSideItemLeft">
-            <span class="bdSideIcon" style="background:#ede9fe">👔</span>
+            <span class="bdSideIcon" style="background:#ede9fe">${regIcon('shield-check', 16)}</span>
             <span class="bdSideLabel">অ্যাডমিন ইআরপি ডেমো</span>
           </span>
           <span class="bdSideBadge">›</span>
@@ -7696,11 +7726,11 @@ function renderTopHeaderAuthAndContextBar() {
 
       <div class="bdSidePromoCard" title="ক্যাম্পাস নিবন্ধন — নতুন প্রতিষ্ঠান তৈরি করুন">
         <div class="bdSidePromoText">
-          <b>🏫 ক্যাম্পাস নিবন্ধন</b>
+          <b>${regIcon('school', 14)} ক্যাম্পাস নিবন্ধন</b>
           <small>আপনার স্কুল, কলেজ, বিশ্ববিদ্যালয়, পলিটেকনিক বা কিন্ডারগার্টেন Education.bd-এ যুক্ত করুন</small>
         </div>
         <button type="button" class="bdSidePromoBtn" title="নতুন প্রতিষ্ঠান তৈরি করুন" aria-label="নতুন প্রতিষ্ঠান তৈরি করুন" onclick="document.body.classList.remove('bd-sidebar-mobile-open');openCreateInstitutionFlow()">
-          <span class="bdSidePromoIcon">🏫</span>
+          <span class="bdSidePromoIcon">${regIcon('school', 18)}</span>
           <span class="bdSidePromoBtnLabel">+ প্রতিষ্ঠান তৈরি করুন →</span>
         </button>
       </div>
@@ -7779,7 +7809,7 @@ function openPersonalAccountDashboard(tab) {
     notify('Please sign in or create a personal account first');
     return;
   }
-  changePage('account');
+  changePage('user-profile');
 }
 
 // Override changePage & refresh hooks seamlessly to support #accountPage and header switcher bar
@@ -7901,10 +7931,13 @@ function toggleAuthPasswordVisibility(inputId, btnEl) {
   }
 }
 
+let pendingAccountRegistration = null;
+
 renderAuth = function () {
   const root = $('authPage');
   if (!root) return;
   ensureStep2Data();
+  if (authMode !== 'register') pendingAccountRegistration = null;
 
   if (authMode === 'forgot') {
     root.innerHTML = `
@@ -8050,7 +8083,7 @@ renderAuth = function () {
     <div class="authSplitCard">
       ${renderEducationAuthLeftPanel('register')}
       <div class="authRightPanel">
-        <button type="button" class="authCloseBtn" onclick="changePage('home')" aria-label="বন্ধ করুন">×</button>
+        <button type="button" class="authCloseBtn" onclick="closeAccountRegistration()" aria-label="বন্ধ করুন">×</button>
         <h2 class="authWelcomeTitle">${isEn() ? 'Welcome to <span class="eduGreen">Education</span><span class="eduPink">.bd</span>' : '<span class="eduGreen">Education</span><span class="eduPink">.bd</span>-এ স্বাগতম'}</h2>
 
         <div class="authTopTabs">
@@ -8058,6 +8091,19 @@ renderAuth = function () {
           <button type="button" class="authTopTab active" onclick="openAuth('register')">নতুন অ্যাকাউন্ট</button>
         </div>
 
+        ${pendingAccountRegistration ? `
+          <form id="eduRegistrationOtpForm" onsubmit="submitRegistrationOtp(event)">
+            <h3>${isEn() ? 'OTP verification' : 'ওটিপি যাচাই'}</h3>
+            <p class="muted">${isEn() ? 'Demo only. No code is sent. Enter any non-empty code to continue.' : 'এটি ডেমো। কোনো কোড পাঠানো হয় না। চালিয়ে যেতে যেকোনো কোড লিখুন।'}</p>
+            <div class="authModernField">
+              <label for="eduRegistrationOtp">${isEn() ? 'OTP code' : 'ওটিপি কোড'}</label>
+              <input id="eduRegistrationOtp" class="authModernInput" name="otp" type="text" autocomplete="one-time-code" required>
+            </div>
+            <p id="eduRegError" class="muted" role="alert" style="display:none;color:#b42318;margin:0 0 12px"></p>
+            <button type="submit" class="authPillSubmit">${isEn() ? 'Verify and create account' : 'যাচাই করে অ্যাকাউন্ট তৈরি করুন'}</button>
+            <button type="button" class="obSelChangeBtn" onclick="editAccountRegistration()">${isEn() ? 'Edit registration details' : 'নিবন্ধনের তথ্য পরিবর্তন করুন'}</button>
+          </form>
+        ` : `
         <form id="eduRegisterForm" onsubmit="submitRegStep1Account(event)">
           <div class="authModernField">
             <label>পূর্ণ নাম</label>
@@ -8095,7 +8141,7 @@ renderAuth = function () {
           <p id="eduRegError" style="display:none;color:#b42318;background:#fff1f0;padding:10px;border-radius:8px;font-size:12px;margin:0 0 12px" role="alert"></p>
 
           <button type="submit" class="authPillSubmit">অ্যাকাউন্ট তৈরি করুন</button>
-        </form>
+        </form>`}
       </div>
     </div>
   `;
@@ -8504,12 +8550,22 @@ const ONBOARDING_CATEGORY_GROUPS = {
       id: 'private',
       label: 'বেসরকারি বিশ্ববিদ্যালয়',
       iconName: 'building',
-      footerTag: 'বেসরকারি · আন্তর্জাতিক',
-      eyebrow: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      footerTag: 'বেসরকারি',
+      eyebrow: 'বেসরকারি বিশ্ববিদ্যালয় (UGC)',
       dropTitle: 'বেসরকারি বিশ্ববিদ্যালয়ের ধরন নির্বাচন করুন',
       listLabel: 'বেসরকারি বিশ্ববিদ্যালয়ের তালিকা',
-      searchPlaceholder: 'NSU, AUST, বিশেষায়িত, আন্তর্জাতিক খুঁজুন...',
-      desc: 'ইউজিসি অনুমোদিত বেসরকারি সাধারণ ও বহু-অনুষদ, প্রকৌশল ও প্রযুক্তি, বিশেষায়িত এবং আন্তর্জাতিক বিশ্ববিদ্যালয়।'
+      searchPlaceholder: 'NSU, AUST, বিশেষায়িত খুঁজুন...',
+      desc: 'ইউজিসি অনুমোদিত বেসরকারি সাধারণ ও বহু-অনুষদ, প্রকৌশল ও প্রযুক্তি এবং বিশেষায়িত বিশ্ববিদ্যালয়।'
+    },
+    {
+      id: 'international',
+      label: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
+      iconName: 'globe'
+    },
+    {
+      id: 'cross_border',
+      label: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      iconName: 'globe'
     }
   ],
   Madrasah: [
@@ -8945,15 +9001,69 @@ const ONBOARDING_SUB_CATEGORIES = {
     },
     {
       id: 'international_uni',
-      group: 'private',
-      sector: 'private',
-      section: 'বেসরকারি ও আন্তর্জাতিক বিশ্ববিদ্যালয় (UGC)',
+      group: 'international',
+      sector: 'international',
+      section: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
       label: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
+      legacyOnly: true,
       iconName: 'globe',
-      badge: 'IUT / AUW / SAU',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তর্জাতিক',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'international_general_uni',
+      group: 'international',
+      section: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
+      label: 'আন্তর্জাতিক সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয়',
+      iconName: 'globe',
+      badge: 'AUW',
       desc: 'আন্তর্জাতিক সনদ ও আন্তঃরাষ্ট্রীয় ব্যবস্থাপনায় পরিচালিত উচ্চশিক্ষা বিশ্ববিদ্যালয়।',
       mapsToType: 'University',
       defaultGovernance: 'আন্তর্জাতিক',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'international_engineering_uni',
+      group: 'international',
+      section: 'আন্তর্জাতিক বিশ্ববিদ্যালয়',
+      label: 'আন্তর্জাতিক প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়',
+      iconName: 'cog',
+      badge: 'IUT',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তর্জাতিক',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'cross_border_uni',
+      group: 'cross_border',
+      sector: 'cross_border',
+      section: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      label: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      legacyOnly: true,
+      iconName: 'globe',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'cross_border_branch_campus',
+      group: 'cross_border',
+      section: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      label: 'বিদেশি বিশ্ববিদ্যালয়ের শাখা ক্যাম্পাস',
+      iconName: 'building',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
+    },
+    {
+      id: 'cross_border_study_centre',
+      group: 'cross_border',
+      section: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
+      label: 'বিদেশি বিশ্ববিদ্যালয়ের স্টাডি সেন্টার',
+      iconName: 'book-open',
+      mapsToType: 'University',
+      defaultGovernance: 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)',
       defaultCertType: 'ইউজিসি সনদপত্র (UGC)'
     }
   ],
@@ -9215,7 +9325,7 @@ const ONBOARDING_FLOW_CONFIG = {
     namePlaceholder: 'যেমন: বেঙ্গল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
     shortTitlePlaceholder: 'যেমন: গবেষণা, উদ্ভাবন ও উচ্চশিক্ষায় উৎকর্ষ',
     governanceLabel: 'পরিচালনা / মালিকানার ধরন',
-    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'স্বায়ত্তশাসিত / বিশেষায়িত', 'আন্তর্জাতিক'],
+    institutionTypes: ['সরকারি (পাবলিক)', 'বেসরকারি (প্রাইভেট)', 'স্বায়ত্তশাসিত / বিশেষায়িত', 'আন্তর্জাতিক', 'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)'],
     defaultCertType: 'ইউজিসি সনদপত্র (UGC)',
     step2TabTitle: 'অনুষদ ও একাডেমিক কাঠামো',
     step2TabSub: 'অনুষদ, বিভাগ ও ডিগ্রি',
@@ -9619,7 +9729,7 @@ function getNormalizedInstActiveTab() {
   const raw = regDraft.instActiveTab;
   if (raw === '' || raw === null || raw === undefined) return 1;
   const n = Number(raw);
-  return Number.isFinite(n) ? Math.max(0, Math.min(7, n)) : 1;
+  return Number.isFinite(n) ? Math.max(1, Math.min(7, n)) : 1;
 }
 
 function getDefaultInstTypeForMainGroup(mainId) {
@@ -9644,10 +9754,11 @@ function resolveOnboardingMainGroupForDraft() {
 }
 
 function resolveOnboardingActiveSubGroup(mainGroup) {
-  const groups = ONBOARDING_CATEGORY_GROUPS[mainGroup] || [];
+  const groups = getInstitutionTypeGroups(mainGroup);
   let grpId = regDraft.onboardingActiveSubGroup || (mainGroup === 'University' ? regDraft.onboardingUniSector : '');
-  if (grpId && groups.some(g => g.id === grpId)) return grpId;
   const subId = regDraft.onboardingSelectedSubId || regDraft.instSubCategoryId || (mainGroup === 'University' ? regDraft.onboardingUniSelectedSubId : '');
+  if (mainGroup === 'University' && grpId === 'private' && subId === 'international_uni') return 'international';
+  if (grpId && groups.some(g => g.id === grpId)) return grpId;
   if (subId) {
     const baseList = ONBOARDING_SUB_CATEGORIES[mainGroup] || [];
     const customList = mainGroup === 'CoachingTraining' && Array.isArray(regDraft.customCoachingTrainingOptions)
@@ -10088,104 +10199,119 @@ function refreshInstitutionSetupOrAuth() {
   }
 }
 
+function showAccountRegistrationError(message) {
+  const error = $('eduRegError');
+  if (!error) {
+    notify(message);
+    return;
+  }
+  error.textContent = message;
+  error.style.display = 'block';
+}
+
+function closeAccountRegistration() {
+  pendingAccountRegistration = null;
+  changePage('home');
+}
+
+function editAccountRegistration() {
+  const pending = pendingAccountRegistration;
+  pendingAccountRegistration = null;
+  renderAuth();
+  const form = $('eduRegisterForm');
+  if (form && pending) {
+    form.elements.name.value = pending.fullName;
+    form.elements.identifier.value = pending.identifier;
+    form.elements.password.focus();
+  }
+}
+
+function registrationPhoneNumber(raw) {
+  const digits = toEnDigits(raw).replace(/\D/g, '').replace(/^880(?=\d{10}$)/, '');
+  return digits ? (digits.startsWith('0') ? digits : '0' + digits) : '';
+}
+
 function submitRegStep1Account(e) {
   e.preventDefault();
-  ensureStep2Data();
-  const d = Object.fromEntries(new FormData(e.target).entries());
-  const fullName = String(d.name || '').trim();
-  const rawId = String(d.identifier || d.email || d.phone || '').trim();
-  const password = String(d.password || '');
-  const confirmPassword = String(d.confirmPassword || '');
+  const data = new FormData(e.target);
+  const fullName = String(data.get('name') || '').trim();
+  const identifier = String(data.get('identifier') || '').trim();
+  const password = String(data.get('password') || '');
+  const confirmPassword = String(data.get('confirmPassword') || '');
+  const email = identifier.includes('@') ? identifier : '';
+  const phone = email ? '' : registrationPhoneNumber(identifier);
 
-  const showRegErr = (msg) => {
-    const errEl = $('eduRegError');
-    if (errEl) {
-      errEl.textContent = msg;
-      errEl.style.display = 'block';
-    } else {
-      notify(msg);
-    }
-  };
+  if (!fullName) return showAccountRegistrationError('অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।');
+  if ((!email && (!phone || !/^[+\d\s()-]+$/.test(toEnDigits(identifier)))) || (email && !/^[^\s@]+@[^\s@]+$/.test(email))) {
+    return showAccountRegistrationError(isEn() ? 'Enter a valid mobile number or email.' : 'সঠিক মোবাইল নম্বর অথবা ইমেইল ঠিকানা লিখুন।');
+  }
+  if (!password || password !== confirmPassword) {
+    return showAccountRegistrationError('পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে একই পাসওয়ার্ড পুনরায় লিখুন।');
+  }
+  if (!data.has('agreeTerms')) {
+    return showAccountRegistrationError(isEn() ? 'Accept the terms to continue.' : 'এগিয়ে যেতে শর্তাবলীতে সম্মতি দিন।');
+  }
 
-  if (!fullName) {
-    showRegErr('অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।');
+  pendingAccountRegistration = { fullName, identifier, email, phone, password };
+  renderAuth();
+  $('eduRegistrationOtp')?.focus();
+}
+
+function submitRegistrationOtp(e) {
+  e.preventDefault();
+  if (authMode !== 'register' || !pendingAccountRegistration) return;
+  const code = String(new FormData(e.target).get('otp') || '').trim();
+  if (!code) {
+    showAccountRegistrationError(isEn() ? 'Enter an OTP code.' : 'ওটিপি কোড লিখুন।');
+    $('eduRegistrationOtp')?.focus();
     return;
   }
-  if (!rawId) {
-    showRegErr('অনুগ্রহ করে মোবাইল নম্বর অথবা ইমেইল ঠিকানা লিখুন।');
-    return;
-  }
-  if (password && confirmPassword && password !== confirmPassword) {
-    showRegErr('পাসওয়ার্ড দুটি মেলেনি। অনুগ্রহ করে একই পাসওয়ার্ড পুনরায় লিখুন।');
-    return;
-  }
 
-  let resolvedEmail = '';
-  let resolvedPhone = '';
-  if (rawId.includes('@')) {
-    resolvedEmail = rawId;
-    resolvedPhone = '';
-  } else {
-    let cleaned = rawId.replace(/[^\d]/g, '');
-    if (cleaned.startsWith('880') && cleaned.length > 10) cleaned = cleaned.slice(3);
-    cleaned = cleaned.slice(0, 11);
-    resolvedPhone = cleaned.startsWith('0') ? cleaned : (cleaned ? '0' + cleaned : rawId);
-    const slug = fullName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || ('user.' + Date.now().toString(36));
-    resolvedEmail = `${slug}@education.bd`;
-  }
-
-  // Create (or reuse matching) personal account immediately upon Stage 1 registration
+  const { fullName, email, phone: resolvedPhone, password } = pendingAccountRegistration;
+  pendingAccountRegistration = null;
   if (!Array.isArray(db.personalAccounts)) db.personalAccounts = [];
-  let userAcc = db.personalAccounts.find(a =>
-    (resolvedEmail && a.email && a.email.toLowerCase() === resolvedEmail.toLowerCase()) ||
-    (resolvedPhone && a.phone && a.phone.replace(/\D/g, '') === resolvedPhone.replace(/\D/g, ''))
-  );
-  if (!userAcc) {
-    userAcc = {
-      id: uid('USR'),
-      name: fullName,
-      nameEn: '',
-      onboardingPath: 'institution',
-      email: resolvedEmail,
-      phone: resolvedPhone,
-      password: password || 'demo123',
-      dob: '',
-      gender: '',
-      bloodGroup: '',
-      nid: '',
-      address: 'Dhaka, Bangladesh',
-      division: 'Dhaka',
-      district: '',
-      upazila: '',
-      emergencyContact: '',
-      avatar: '👤',
-      avatarUrl: '',
-      coverTheme: 'emerald',
-      coverUrl: '',
-      verificationStatus: 'Verified',
-      idDocName: '',
-      bio: 'Education.bd Member',
-      createdAt: today(),
-      createdInstitutionId: '',
-      settings: { emailNotif: true, smsNotif: true, inAppNotif: true, twoFactor: false },
-      activeMembershipId: '',
-      memberships: [],
-      notifications: [
-        {
-          id: uid('NTF'),
-          title: 'Education.bd অ্যাকাউন্ট তৈরি হয়েছে',
-          body: `স্বাগতম ${fullName}! এখন আপনার প্রতিষ্ঠানের তথ্য পূরণ করে নিবন্ধন সম্পন্ন করতে পারবেন।`,
-          date: today(),
-          read: false
-        }
-      ]
-    };
-    db.personalAccounts.unshift(userAcc);
-  } else {
-    userAcc.name = fullName;
-    if (resolvedPhone) userAcc.phone = resolvedPhone;
-    if (resolvedEmail) userAcc.email = resolvedEmail;
-  }
+  const id = uid('USR');
+  const resolvedEmail = email || `${id.toLowerCase()}@education.bd`;
+  const userAcc = {
+    id: uid('USR'),
+    name: fullName,
+    nameEn: '',
+    onboardingPath: 'institution',
+    email: resolvedEmail,
+    phone: resolvedPhone,
+    password,
+    dob: '',
+    gender: '',
+    bloodGroup: '',
+    nid: '',
+    address: 'Dhaka, Bangladesh',
+    division: 'Dhaka',
+    district: '',
+    upazila: '',
+    emergencyContact: '',
+    avatar: '👤',
+    avatarUrl: '',
+    coverTheme: 'emerald',
+    coverUrl: '',
+    verificationStatus: 'Unverified',
+    idDocName: '',
+    bio: 'Education.bd Member',
+    createdAt: today(),
+    createdInstitutionId: '',
+    settings: { emailNotif: true, smsNotif: true, inAppNotif: true, twoFactor: false },
+    activeMembershipId: '',
+    memberships: [],
+    notifications: [
+      {
+        id: uid('NTF'),
+        title: 'Education.bd অ্যাকাউন্ট তৈরি হয়েছে',
+        body: `স্বাগতম ${fullName}! এখন আপনার প্রতিষ্ঠানের তথ্য পূরণ করে নিবন্ধন সম্পন্ন করতে পারবেন।`,
+        date: today(),
+        read: false
+      }
+    ]
+  };
+  db.personalAccounts.unshift(userAcc);
 
   db.currentAccountId = userAcc.id;
   session = userAcc.email || userAcc.phone || userAcc.name;
@@ -10649,28 +10775,7 @@ function completePersonalAccountRegistration(e) {
     const ownerEmail = (regDraft.ownerEmail || '').trim();
     const ownerNid = (regDraft.ownerNidNumber || '').trim();
 
-    if (!ownerName) {
-      regDraft.instActiveTab = 6;
-      saveOnboardingDraft();
-      renderInstitutionSetupPage();
-      notify('জমা দেওয়ার আগে মালিকের পূর্ণ নাম লিখুন।');
-      return;
-    }
-    if (!ownerPhone && !ownerEmail) {
-      regDraft.instActiveTab = 6;
-      saveOnboardingDraft();
-      renderInstitutionSetupPage();
-      notify('মালিকের কমপক্ষে মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন।');
-      return;
-    }
-    if (!ownerNid) {
-      regDraft.instActiveTab = 6;
-      saveOnboardingDraft();
-      renderInstitutionSetupPage();
-      notify('জমা দেওয়ার আগে মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।');
-      return;
-    }
-    if (!validateAdditionalInstitutionOwners()) return;
+    if (!validateInstitutionOwnerEmails()) return;
     if (!regDraft.declarationAccepted) {
       notify('নিবন্ধন জমা দিতে তথ্যের সত্যতা ঘোষণা চেকবক্সে টিক দিন।');
       return;
@@ -10788,7 +10893,7 @@ function completePersonalAccountRegistration(e) {
           uploadedAt: regDraft.ownerNidDocUploadedAt || new Date().toISOString()
         } : null
       },
-      additionalOwners: getAdditionalInstitutionOwners().map(serializeAdditionalInstitutionOwner),
+      additionalOwners: getAdditionalInstitutionOwners().filter(hasInstitutionOwnerDetails).map(serializeAdditionalInstitutionOwner),
       // Strict verification logic: default every newly submitted institution to Unverified
       verified: false,
       verificationStatus: 'Unverified',
@@ -10819,6 +10924,8 @@ function completePersonalAccountRegistration(e) {
       website: (getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean)[0] || (regDraft.instWebsite || '').trim() || ''),
       websites: getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean),
       contact: {
+        phoneEntries: getInstitutionContactEntries('phone'),
+        emailEntries: getInstitutionContactEntries('email'),
         phone: (regDraft.instContactPhone || '').trim() || ownerPhone || '',
         altPhone: (regDraft.instContactAltPhone || '').trim() || '',
         email: (regDraft.instContactEmail || '').trim() || ownerEmail || '',
@@ -10896,7 +11003,7 @@ function completePersonalAccountRegistration(e) {
     existingAcc.notifications.unshift({
       id: uid('NTF'),
       title: `Submitted for Verification — ${newInstObj.name}`,
-      body: 'Your institution listing is saved as Pending / Unverified. Admin will review your certification documents & NID.',
+      body: 'Your institution listing is saved as Pending / Unverified. Admin will review the documents you provided.',
       date: today(),
       read: false
     });
@@ -10937,7 +11044,7 @@ function completePersonalAccountRegistration(e) {
       coverTheme: regDraft.coverTheme || 'emerald',
       coverUrl: regDraft.coverUrl || '',
       verificationStatus: isInstitutionFlow ? 'Pending Review' : 'Verified',
-      idDocName: isInstitutionFlow ? (regDraft.ownerNidDocName || 'Pending NID Document') : regDraft.idDocName,
+      idDocName: isInstitutionFlow ? (regDraft.ownerNidDocName || '') : regDraft.idDocName,
       bio: isInstitutionFlow && newInstObj
         ? `${newInstObj.owner.designation || 'Owner'} — ${newInstObj.name}`
         : (path === 'teacher' ? (regDraft.teacherDesignation || 'Educator') : (regDraft.studentRole || 'Student')),
@@ -10995,7 +11102,7 @@ function submitPersonalSignIn(e) {
   const activeMem = getActiveMembership(found);
   if (activeMem) syncActiveInstitutionToDemo(activeMem);
   accountTab = 'Overview';
-  changePage('account');
+  changePage('user-profile');
   notify(`Welcome back, ${found.name}!`);
   return false;
 }
@@ -11009,7 +11116,7 @@ function quickPersonaSignIn(accountId) {
   const activeMem = getActiveMembership(found);
   if (activeMem) syncActiveInstitutionToDemo(activeMem);
   accountTab = 'Overview';
-  changePage('account');
+  changePage('user-profile');
   notify(`Signed in as ${found.name} (${(found.memberships || []).length} institution memberships)`);
 }
 
@@ -11024,7 +11131,7 @@ function submitForgotPasswordSim(e) {
   try { sessionStorage.setItem('edubd_session_v6', session); } catch (err) { }
   persist(`Password reset completed for ${found.email}`);
   accountTab = 'Overview';
-  changePage('account');
+  changePage('user-profile');
   notify('Password reset successful — signed in to your account');
 }
 
@@ -11710,218 +11817,463 @@ submitJoinInstitutionRequest = function (e, instId) {
 
 renderTopHeaderAuthAndContextBar();
 
-// ==================== STEP 03: INDEPENDENT STUDENT DASHBOARD (18 MODULES) ====================
+// ==================== STEP 03: BANGLADESH-READY STUDENT PORTAL (14 MODULES) ====================
 
 const STUDENT_MODULES = [
-  ['📊', 'Overview', 'DAILY SUMMARY'],
-  ['🏛️', 'My Institutions', 'DAILY SUMMARY'],
-  ['🎟️', 'Admissions', 'DAILY SUMMARY'],
-  ['📚', 'My Classes', 'ACADEMICS & LEARNING'],
-  ['💻', 'My Courses', 'ACADEMICS & LEARNING'],
-  ['🗓️', 'Class Routine', 'ACADEMICS & LEARNING'],
-  ['✅', 'Attendance', 'ACADEMICS & LEARNING'],
-  ['📝', 'Homework', 'ACADEMICS & LEARNING'],
-  ['📂', 'Learning Materials', 'ACADEMICS & LEARNING'],
-  ['🧪', 'Examinations', 'ASSESSMENT & RECORDS'],
-  ['🏆', 'Results', 'ASSESSMENT & RECORDS'],
-  ['📜', 'Certificates', 'ASSESSMENT & RECORDS'],
-  ['🎓', 'Academic History', 'ASSESSMENT & RECORDS'],
-  ['📅', 'Academic Calendar', 'CAMPUS & FINANCE'],
-  ['💳', 'Fees and Payments', 'CAMPUS & FINANCE'],
-  ['💬', 'Teacher Communication', 'CAMPUS & FINANCE'],
-  ['🔔', 'Notifications', 'ACCOUNT'],
-  ['🪪', 'Personal Profile', 'ACCOUNT']
+  ['layout-grid', 'Overview', 'DAILY SUMMARY'],
+  ['info', 'Notice Board', 'DAILY SUMMARY'],
+  ['book-open', 'Subjects & Courses', 'ACADEMICS & LEARNING'],
+  ['calendar', 'Class Routine', 'ACADEMICS & LEARNING'],
+  ['check-circle', 'Attendance & Leave', 'ACADEMICS & LEARNING'],
+  ['clipboard-list', 'Homework', 'ACADEMICS & LEARNING'],
+  ['file-text', 'Learning Materials', 'ACADEMICS & LEARNING'],
+  ['clipboard-check', 'Examinations', 'EXAMS & CREDENTIALS'],
+  ['award', 'Results', 'EXAMS & CREDENTIALS'],
+  ['sparkles', 'Certificates & Requests', 'EXAMS & CREDENTIALS'],
+  ['shield-check', 'Fees & Scholarships', 'CAMPUS & FINANCE'],
+  ['bus', 'Campus Services', 'CAMPUS & FINANCE'],
+  ['mail', 'Teacher Communication', 'CAMPUS & FINANCE'],
+  ['id-card', 'Student Profile', 'CAMPUS & FINANCE']
 ];
 
+const STUDENT_MODULE_ALIAS = {
+  'My Institutions': 'Overview',
+  'Admissions': 'Student Profile',
+  'My Classes': 'Subjects & Courses',
+  'My Courses': 'Subjects & Courses',
+  'Attendance': 'Attendance & Leave',
+  'Certificates': 'Certificates & Requests',
+  'Academic History': 'Results',
+  'Academic Calendar': 'Campus Services',
+  'Fees and Payments': 'Fees & Scholarships',
+  'Notifications': 'Notice Board',
+  'Personal Profile': 'Student Profile'
+};
+
 const INITIAL_STUDENT_PORTAL_DATA = {
-  // Scoped by institutionId so switching institutions changes displayed records cleanly
   byInstitution: {
     'INST-101': {
       institutionId: 'INST-101',
       institutionName: 'Green Valley Academy',
       institutionType: 'School',
+      eiin: '108241',
+      boardName: 'মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা',
       studentId: 'STD-1001',
-      programLabel: 'Grade 8 · Section A · Roll 12',
-      session: '2026–2027',
-      advisor: 'Farhana Ahmed (Class Teacher)',
-      gpaLabel: 'GPA 4.92 / 5.00',
-      attendanceSummary: { present: 44, absent: 2, late: 1, rate: '93.6%' },
+      rollNo: '১২',
+      boardRegNo: '20261082410012',
+      shift: 'প্রভাতী (Morning)',
+      group: 'সাধারণ (NCTB)',
+      programLabel: '৮ম শ্রেণি · শাখা-ক · রোল ১২',
+      session: '২০২৬',
+      advisor: 'ফারহানা আহমেদ (শ্রেণি শিক্ষক)',
+      advisorPhone: '01712-340112',
+      gpaLabel: 'GPA 4.80 / 5.00',
+      gpaScale: '5.00',
+      meritPosition: '৩য় (শাখা-ক)',
+      guardianInfo: {
+        fatherName: 'খালেদ রহমান',
+        motherName: 'নাসরিন আক্তার',
+        guardianPhone: '01700-000001',
+        relation: 'পিতা',
+        smsAlertActive: true,
+        birthRegNo: '20122699887760012'
+      },
+      attendanceSummary: { present: 44, absent: 2, late: 1, totalClasses: 47, rate: '93.6%', numericRate: 93.6, minRequired: 75 },
+      notices: [
+        { id: 'SN-101', title: 'বার্ষিক পরীক্ষা ২০২৬-এর চূড়ান্ত রুটিন ও আসন বিন্যাস প্রকাশ', category: 'Examination', priority: 'Urgent', date: '2026-12-01', read: false, attachment: 'Annual_Exam_Routine_2026.pdf', body: 'আগামী ৫ ডিসেম্বর ২০২৬ থেকে ৮ম শ্রেণির বার্ষিক পরীক্ষা শুরু হবে। সকল শিক্ষার্থীকে পরীক্ষা শুরুর ৩০ মিনিট পূর্বে প্রবেশপত্র ও আইডি কার্ডসহ হলরুমে উপস্থিত থাকতে বলা হলো।' },
+        { id: 'SN-102', title: 'সমন্বিত উপবৃত্তি ও মেধা বৃত্তি ২০২৬-এর ২য় কিস্তি বিতরণ বিজ্ঞপ্তি', category: 'Fees', priority: 'Normal', date: '2026-11-28', read: false, attachment: 'Upabritti_List_2026.pdf', body: 'যাদের উপস্থিতি ৭৫%-এর উপরে এবং অর্ধবার্ষিক পরীক্ষায় GPA ৪.৫০+ রয়েছে, তাদের উপবৃত্তির টাকা আগামী ১০ ডিসেম্বরের মধ্যে অভিভাবকের বিকাশ/নগদ নম্বরে পাঠানো হবে।' },
+        { id: 'SN-103', title: 'মহান বিজয় দিবস (১৬ ডিসেম্বর) উপলক্ষ্যে আলোচনা সভা ও চিত্রাঙ্কন প্রতিযোগিতা', category: 'Event', priority: 'Normal', date: '2026-11-25', read: true, attachment: 'Victory_Day_Schedule.pdf', body: 'আগামী ১৬ ডিসেম্বর সকাল ৯টায় বিদ্যালয় প্রাঙ্গণে পতাকা উত্তোলন, মুক্তিযুদ্ধভিত্তিক কুইজ ও সাংস্কৃতিক অনুষ্ঠান অনুষ্ঠিত হবে।' },
+        { id: 'SN-104', title: 'ডিসেম্বর মাসের টিউশন ফি ও পরীক্ষার ফি পরিশোধের শেষ তারিখ', category: 'Fees', priority: 'Urgent', date: '2026-11-24', read: false, attachment: 'Fee_Deadline_Dec2026.pdf', body: 'প্রবেশপত্র ডাউনলোডের পূর্বে সকল বকেয়া টিউশন ও পরীক্ষার ফি বিকাশ, নগদ বা সোনালী সেবার মাধ্যমে ১০ ডিসেম্বরের মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো।' },
+        { id: 'SN-105', title: 'বিজ্ঞান ও আইসিটি ব্যবহারিক খাতা জমা দেওয়ার চূড়ান্ত সময়সূচি', category: 'Academic', priority: 'Normal', date: '2026-11-22', read: true, attachment: 'Practical_Submission_2026.pdf', body: '৮ম শ্রেণির সকল শিক্ষার্থীকে আগামী ৩ ডিসেম্বরের মধ্যে স্ব-স্ব বিষয় শিক্ষকের নিকট বিজ্ঞান ও আইসিটি ব্যবহারিক খাতা জমা দিতে হবে।' },
+        { id: 'SN-106', title: 'শীতকালীন অবকাশ ও বিদ্যালয় বন্ধের নোটিশ ২০২৬', category: 'Event', priority: 'Normal', date: '2026-11-20', read: true, attachment: 'Winter_Vacation_2026.pdf', body: 'আগামী ২৫ ডিসেম্বর ২০২৬ থেকে ২ জানুয়ারি ২০২৭ পর্যন্ত শীতকালীন অবকাশ উপলক্ষ্যে শ্রেণি কার্যক্রম বন্ধ থাকবে।' },
+        { id: 'SN-107', title: 'অভিভাবক সমাবেশ ও প্রগ্রেস রিপোর্ট পর্যালোচনা সভা', category: 'Academic', priority: 'Normal', date: '2026-11-18', read: true, attachment: 'Parent_Meeting_Nov2026.pdf', body: 'শিক্ষার্থীদের বার্ষিক পরীক্ষার প্রস্তুতি নিয়ে আলোচনা করতে আগামী শনিবার সকাল ১০টায় অভিভাবক সমাবেশ অনুষ্ঠিত হবে।' },
+        { id: 'SN-108', title: 'বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৬ — ইভেন্ট নিবন্ধন বিজ্ঞপ্তি', category: 'Event', priority: 'Normal', date: '2026-11-15', read: true, attachment: 'Annual_Sports_Events.pdf', body: 'দৌড়, দীর্ঘ লাফ, ব্যাডমিন্টন ও দাবা প্রতিযোগিতায় অংশগ্রহণে ইচ্ছুক শিক্ষার্থীদের ক্রীড়া শিক্ষকের নিকট নাম নিবন্ধন করতে বলা হলো।' },
+        { id: 'SN-109', title: 'লাইব্রেরি বই ফেরত ও ক্লিয়ারেন্স সংক্রান্ত জরুরি নির্দেশনা', category: 'Academic', priority: 'Urgent', date: '2026-11-12', read: true, attachment: 'Library_Clearance_Notice.pdf', body: 'বার্ষিক পরীক্ষার পূর্বে লাইব্রেরি থেকে ইস্যুকৃত সকল বই ফেরত দিয়ে ক্লিয়ারেন্স গ্রহণ করার জন্য অনুরোধ করা হলো।' },
+        { id: 'SN-110', title: 'স্কুল বাস রুট-০৩ সময়সূচি সাময়িক পরিবর্তন বিজ্ঞপ্তি', category: 'Event', priority: 'Normal', date: '2026-11-10', read: true, attachment: 'Bus_Route03_Update.pdf', body: 'সড়ক সংস্কারের কারণে আগামী সপ্তাহে ধানমন্ডি ২৭ স্টপেজ থেকে সকাল ০৭:৪০ মিনিটে বাস ছাড়বে।' },
+        { id: 'SN-111', title: 'ডিজিটাল স্টুডেন্ট আইডি কার্ড ও RFID উপস্থিতি ব্যবহার বাধ্যতামূলক', category: 'Academic', priority: 'Normal', date: '2026-11-06', read: true, attachment: 'RFID_ID_Guidelines.pdf', body: 'প্রতিদিন ক্যাম্পাসে প্রবেশের সময় সকল শিক্ষার্থীকে ডিজিটাল আইডি কার্ড পাঞ্চ করে উপস্থিতি নিশ্চিত করতে হবে।' },
+        { id: 'SN-112', title: 'নভেম্বর ২০২৬ মাসিক মডেল টেস্টের নম্বরপত্র প্রকাশ', category: 'Examination', priority: 'Normal', date: '2026-11-02', read: true, attachment: 'Nov_Model_Test_Marks.pdf', body: 'নভেম্বর মাসের সাপ্তাহিক মডেল টেস্টের ফলাফল শিক্ষার্থী পোর্টালে প্রকাশ করা হয়েছে।' }
+      ],
       classes: [
-        { code: 'MAT-801', name: 'General Mathematics', section: 'Section A', teacher: 'Farhana Ahmed', schedule: 'Sun, Tue, Thu · 09:00 AM', room: 'Room 302', mode: 'Offline', attendance: '96%' },
-        { code: 'ENG-802', name: 'English First & Second Paper', section: 'Section A', teacher: 'Sabrina Chowdhury', schedule: 'Sun, Mon, Wed · 10:00 AM', room: 'Room 302', mode: 'Offline', attendance: '94%' },
-        { code: 'SCI-803', name: 'General Science & Lab', section: 'Section A', teacher: 'Ashraful Alam', schedule: 'Mon, Wed · 11:15 AM', room: 'Science Lab 2', mode: 'Offline', attendance: '92%' },
-        { code: 'ICT-804', name: 'Information & Communication Technology', section: 'Section A', teacher: 'Farhana Ahmed', schedule: 'Tue, Thu · 12:15 PM', room: 'ICT Lab / Zoom', mode: 'Hybrid', attendance: '95%' },
-        { code: 'BNG-805', name: 'Bangla Literature & Grammar', section: 'Section A', teacher: 'Sabrina Chowdhury', schedule: 'Sun, Tue · 01:30 PM', room: 'Room 302', mode: 'Offline', attendance: '91%' }
+        { code: 'MAT-801', name: 'সাধারণ গণিত (General Mathematics)', section: 'শাখা-ক · ৫ পিরিয়ড/সপ্তাহ', teacher: 'ফারহানা আহমেদ', schedule: 'রবি, মঙ্গল, বৃহস্পতি · ০৯:০০ AM', room: 'কক্ষ ৩০২', mode: 'Offline', attendance: '96%', syllabusProgress: 88 },
+        { code: 'ENG-802', name: 'ইংরেজি ১ম ও ২য় পত্র (English)', section: 'শাখা-ক · ৫ পিরিয়ড/সপ্তাহ', teacher: 'সাবরিনা চৌধুরী', schedule: 'রবি, সোম, বুধ · ১০:০০ AM', room: 'কক্ষ ৩০২', mode: 'Offline', attendance: '94%', syllabusProgress: 85 },
+        { code: 'SCI-803', name: 'সাধারণ বিজ্ঞান ও ব্যবহারিক (Science)', section: 'শাখা-ক · ৪ পিরিয়ড/সপ্তাহ', teacher: 'আশরাফুল আলম', schedule: 'সোম, বুধ · ১১:১৫ AM', room: 'বিজ্ঞান ল্যাব-২', mode: 'Offline', attendance: '92%', syllabusProgress: 82 },
+        { code: 'ICT-804', name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', section: 'শাখা-ক · ৩ পিরিয়ড/সপ্তাহ', teacher: 'ফারহানা আহমেদ', schedule: 'মঙ্গল, বৃহস্পতি · ১২:১৫ PM', room: 'আইসিটি ল্যাব / জুম', mode: 'Hybrid', attendance: '95%', syllabusProgress: 92 },
+        { code: 'BNG-805', name: 'বাংলা সাহিত্য ও ব্যাকরণ (Bangla)', section: 'শাখা-ক · ৪ পিরিয়ড/সপ্তাহ', teacher: 'সাবরিনা চৌধুরী', schedule: 'রবি, মঙ্গল · ০১:৩০ PM', room: 'কক্ষ ৩০২', mode: 'Offline', attendance: '91%', syllabusProgress: 86 },
+        { code: 'BGS-806', name: 'বাংলাদেশ ও বিশ্বপরিচয় (BGS)', section: 'শাখা-ক · ৩ পিরিয়ড/সপ্তাহ', teacher: 'মোঃ কামরুল হাসান', schedule: 'শনি, বুধ · ০৯:০০ AM', room: 'কক্ষ ৩০৪', mode: 'Offline', attendance: '95%', syllabusProgress: 90 }
       ],
       routine: [
-        { day: 'Sunday', time: '09:00 AM – 09:50 AM', subject: 'General Mathematics', teacher: 'Farhana Ahmed', room: 'Room 302', mode: 'Offline' },
-        { day: 'Sunday', time: '10:00 AM – 10:50 AM', subject: 'English First Paper', teacher: 'Sabrina Chowdhury', room: 'Room 302', mode: 'Offline' },
-        { day: 'Sunday', time: '01:30 PM – 02:20 PM', subject: 'Bangla Literature', teacher: 'Sabrina Chowdhury', room: 'Room 302', mode: 'Offline' },
-        { day: 'Monday', time: '10:00 AM – 10:50 AM', subject: 'English Grammar', teacher: 'Sabrina Chowdhury', room: 'Room 302', mode: 'Offline' },
-        { day: 'Monday', time: '11:15 AM – 12:30 PM', subject: 'General Science Practical', teacher: 'Ashraful Alam', room: 'Science Lab 2', mode: 'Offline' },
-        { day: 'Tuesday', time: '09:00 AM – 09:50 AM', subject: 'General Mathematics (Geometry)', teacher: 'Farhana Ahmed', room: 'Room 302', mode: 'Offline' },
-        { day: 'Tuesday', time: '12:15 PM – 01:05 PM', subject: 'ICT & Coding Lab', teacher: 'Farhana Ahmed', room: 'ICT Lab + Live Stream', mode: 'Hybrid' },
-        { day: 'Wednesday', time: '11:15 AM – 12:05 PM', subject: 'General Science Theory', teacher: 'Ashraful Alam', room: 'Room 302', mode: 'Offline' },
-        { day: 'Thursday', time: '09:00 AM – 09:50 AM', subject: 'Mathematics Weekly Quiz', teacher: 'Farhana Ahmed', room: 'Room 302', mode: 'Offline' },
-        { day: 'Thursday', time: '12:15 PM – 01:05 PM', subject: 'ICT Digital Citizenship', teacher: 'Farhana Ahmed', room: 'Online Live Class', mode: 'Online' }
+        { day: 'Saturday', time: '09:00 AM – 09:50 AM', subject: 'বাংলাদেশ ও বিশ্বপরিচয় (BGS)', teacher: 'মোঃ কামরুল হাসান', room: 'কক্ষ ৩০৪', mode: 'Offline' },
+        { day: 'Saturday', time: '10:00 AM – 10:50 AM', subject: 'সাধারণ গণিত (মডেল টেস্ট)', teacher: 'ফারহানা আহমেদ', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Sunday', time: '09:00 AM – 09:50 AM', subject: 'সাধারণ গণিত', teacher: 'ফারহানা আহমেদ', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Sunday', time: '10:00 AM – 10:50 AM', subject: 'ইংরেজি ১ম পত্র', teacher: 'সাবরিনা চৌধুরী', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Sunday', time: '01:30 PM – 02:20 PM', subject: 'বাংলা সাহিত্য', teacher: 'সাবরিনা চৌধুরী', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Monday', time: '10:00 AM – 10:50 AM', subject: 'ইংরেজি ২য় পত্র (গ্রামার)', teacher: 'সাবরিনা চৌধুরী', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Monday', time: '11:15 AM – 12:30 PM', subject: 'সাধারণ বিজ্ঞান ব্যবহারিক', teacher: 'আশরাফুল আলম', room: 'বিজ্ঞান ল্যাব-২', mode: 'Offline' },
+        { day: 'Tuesday', time: '09:00 AM – 09:50 AM', subject: 'সাধারণ গণিত (জ্যামিতি)', teacher: 'ফারহানা আহমেদ', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Tuesday', time: '12:15 PM – 01:05 PM', subject: 'আইসিটি ও কোডিং ল্যাব', teacher: 'ফারহানা আহমেদ', room: 'আইসিটি ল্যাব + লাইভ', mode: 'Hybrid' },
+        { day: 'Wednesday', time: '11:15 AM – 12:05 PM', subject: 'সাধারণ বিজ্ঞান তত্ত্ব', teacher: 'আশরাফুল আলম', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Thursday', time: '09:00 AM – 09:50 AM', subject: 'সাপ্তাহিক গণিত কুইজ', teacher: 'ফারহানা আহমেদ', room: 'কক্ষ ৩০২', mode: 'Offline' },
+        { day: 'Thursday', time: '12:15 PM – 01:05 PM', subject: 'আইসিটি ডিজিটাল লিটারেসি', teacher: 'ফারহানা আহমেদ', room: 'অনলাইন লাইভ ক্লাস', mode: 'Online' }
       ],
       attendanceLogs: [
-        { date: '2026-11-24', subject: 'General Mathematics', status: 'Present', remark: 'On time (08:55 AM)' },
-        { date: '2026-11-23', subject: 'English First Paper', status: 'Present', remark: 'On time' },
-        { date: '2026-11-22', subject: 'General Science & Lab', status: 'Present', remark: 'Lab completed' },
-        { date: '2026-11-19', subject: 'ICT & Coding Lab', status: 'Late', remark: 'Joined 8 mins late' },
-        { date: '2026-11-18', subject: 'General Mathematics', status: 'Present', remark: 'On time' },
-        { date: '2026-11-17', subject: 'Bangla Literature', status: 'Absent', remark: 'Medical leave approved' }
+        { date: '2026-12-03', subject: 'সাধারণ গণিত', status: 'Present', remark: 'সকাল ০৮:৫৫ (RFID কার্ড)' },
+        { date: '2026-12-02', subject: 'ইংরেজি ১ম পত্র', status: 'Present', remark: 'যথাসময়ে উপস্থিত' },
+        { date: '2026-12-01', subject: 'সাধারণ বিজ্ঞান ও ল্যাব', status: 'Present', remark: 'ব্যবহারিক সম্পন্ন' },
+        { date: '2026-11-28', subject: 'আইসিটি ও কোডিং ল্যাব', status: 'Late', remark: '৮ মিনিট বিলম্বে প্রবেশ' },
+        { date: '2026-11-26', subject: 'সাধারণ গণিত', status: 'Present', remark: 'যথাসময়ে উপস্থিত' },
+        { date: '2026-11-24', subject: 'বাংলা সাহিত্য', status: 'Absent', remark: 'চিকিৎসা ছুটি অনুমোদিত · অভিভাবক SMS প্রেরিত' }
+      ],
+      leaveRequests: [
+        { id: 'LV-101', type: 'চিকিৎসা ছুটি (Sick Leave)', fromDate: '2026-11-24', toDate: '2026-11-24', days: 1, reason: 'হালকা জ্বরের কারণে ১ দিনের ছুটি প্রয়োজন।', guardianPhone: '01700-000001', status: 'Approved', appliedOn: '2026-11-23' }
       ],
       homework: [
-        { id: 'SHW-101', subject: 'General Mathematics', title: 'Chapter 8: Circle Theorems & Riders (Ex 8.2)', assignedBy: 'Farhana Ahmed', dueDate: '2026-11-28', status: 'Pending', maxMarks: 20, marksObtained: null, instructions: 'Solve questions 1 to 6 with neat geometric diagrams and upload a clear scan or text proof.', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' },
-        { id: 'SHW-102', subject: 'General Science & Lab', title: 'Lab Report: Verification of Ohm’s Law Circuit', assignedBy: 'Ashraful Alam', dueDate: '2026-11-26', status: 'Submitted', maxMarks: 25, marksObtained: null, instructions: 'Include voltage-current observation table and resistance graph.', submissionText: 'Attached observation table for 5 resistor readings.', submissionFile: 'Ayesha_OhmsLaw_LabReport.pdf', submittedAt: '2026-11-23', feedback: 'Awaiting teacher evaluation' },
-        { id: 'SHW-103', subject: 'English First Paper', title: 'Paragraph & Summary Writing: Renewable Energy in Bangladesh', assignedBy: 'Sabrina Chowdhury', dueDate: '2026-11-18', status: 'Evaluated', maxMarks: 20, marksObtained: 19, instructions: 'Write a 250-word analytical essay on solar and wind energy prospects.', submissionText: 'Submitted essay on solar home systems in rural Bangladesh.', submissionFile: 'Renewable_Energy_Essay.pdf', submittedAt: '2026-11-17', feedback: 'Excellent structure and vocabulary! (19/20)' }
+        { id: 'SHW-101', subject: 'সাধারণ গণিত', title: 'অধ্যায় ৮: বৃত্ত সম্পর্কিত উপপাদ্য ও অনুশীলনী ৮.২ (সৃজনশীল ১–৬)', assignedBy: 'ফারহানা আহমেদ', dueDate: '2026-12-07', status: 'Pending', maxMarks: 20, marksObtained: null, instructions: 'পরিষ্কার জ্যামিতিক চিত্রসহ ১ থেকে ৬ নং সৃজনশীল প্রশ্ন সমাধান করে PDF বা স্পষ্ট ছবি আপলোড করো।', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' },
+        { id: 'SHW-102', subject: 'সাধারণ বিজ্ঞান ও ল্যাব', title: 'ব্যবহারিক খাতা: ওহমের সূত্র যাচাইকরণ ল্যাব রিপোর্ট', assignedBy: 'আশরাফুল আলম', dueDate: '2026-12-04', status: 'Submitted', maxMarks: 25, marksObtained: null, instructions: '৫টি রোধকের ভোল্টেজ-কারেন্ট ছক ও লেখচিত্র (Graph) সংযুক্ত করতে হবে।', submissionText: '৫টি রিডিং ও V-I গ্রাফসহ ল্যাব রিপোর্ট জমা দেওয়া হয়েছে।', submissionFile: 'Ayesha_OhmsLaw_LabReport.pdf', submittedAt: '2026-12-02', feedback: 'শিক্ষকের মূল্যায়নের অপেক্ষায়' },
+        { id: 'SHW-103', subject: 'ইংরেজি ১ম পত্র', title: 'Paragraph & Summary: Renewable Energy in Bangladesh', assignedBy: 'সাবরিনা চৌধুরী', dueDate: '2026-11-22', status: 'Evaluated', maxMarks: 20, marksObtained: 19, instructions: 'বাংলাদেশে সৌর ও নবায়নযোগ্য শক্তির সম্ভাবনা নিয়ে ২৫০ শব্দের অনুচ্ছেদ লেখো।', submissionText: 'সোলার হোম সিস্টেম ও নবায়নযোগ্য শক্তির ওপর রচনা জমা দেওয়া হয়েছে।', submissionFile: 'Renewable_Energy_Essay.pdf', submittedAt: '2026-11-21', feedback: 'চমৎকার গঠন ও শব্দচয়ন! (১৯/২০)' }
       ],
       materials: [
-        { id: 'MAT-1', title: 'Grade 8 Geometry Theorem Formula Sheet (PDF)', subject: 'General Mathematics', type: 'PDF Note', teacher: 'Farhana Ahmed', date: '2026-11-20', size: '1.8 MB', summary: 'Complete visual summary of circle theorems, congruency rules, and algebraic identities.' },
-        { id: 'MAT-2', title: 'Chemical Reaction & Atomic Structure Lecture Slides', subject: 'General Science & Lab', type: 'Slide Deck', teacher: 'Ashraful Alam', date: '2026-11-18', size: '4.2 MB', summary: 'Illustrated slides covering valency, periodic table basics, and balancing equations.' },
-        { id: 'MAT-3', title: 'Recorded Class: Introduction to HTML & Web Tables', subject: 'Information & Communication Technology', type: 'Video Lecture', teacher: 'Farhana Ahmed', date: '2026-11-15', size: '38 mins', summary: 'Step-by-step walkthrough of creating structured HTML pages.' }
+        { id: 'MAT-1', title: '৮ম শ্রেণি জ্যামিতি উপপাদ্য ও সূত্রাবলি শিট (NCTB PDF)', subject: 'সাধারণ গণিত', type: 'PDF নোট', teacher: 'ফারহানা আহমেদ', date: '2026-11-28', size: '1.8 MB', summary: 'বৃত্তের উপপাদ্য, সর্বসমতা নিয়ম ও বীজগাণিতিক সূত্রের সম্পূর্ণ চিত্রসহ সংকলন।' },
+        { id: 'MAT-2', title: 'রাসায়নিক বিক্রিয়া ও পরমাণুর গঠন — লেকচার স্লাইড', subject: 'সাধারণ বিজ্ঞান ও ল্যাব', type: 'লেকচার স্লাইড', teacher: 'আশরাফুল আলম', date: '2026-11-25', size: '4.2 MB', summary: 'যোজনী, পর্যায় সারণি ও সমীকরণ সমতাকরণের রঙিন ডায়াগ্রামসহ স্লাইড।' },
+        { id: 'MAT-3', title: 'রেকর্ডেড ক্লাস: HTML ও ওয়েব টেবিল পরিচিতি', subject: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', type: 'ভিডিও ক্লাস', teacher: 'ফারহানা আহমেদ', date: '2026-11-20', size: '৩৮ মিনিট', summary: 'ধাপে ধাপে স্ট্রাকচার্ড HTML পেজ তৈরির ব্যবহারিক ভিডিও ক্লাস।' },
+        { id: 'MAT-4', title: 'বার্ষিক পরীক্ষা ২০২৬ — সৃজনশীল (CQ) ও বহুনির্বাচনী (MCQ) মডেল টেস্ট', subject: 'বাংলা সাহিত্য ও ব্যাকরণ (Bangla)', type: 'মডেল টেস্ট', teacher: 'সাবরিনা চৌধুরী', date: '2026-11-29', size: '2.4 MB', summary: 'বোর্ড স্ট্যান্ডার্ড প্রশ্নপদ্ধতিতে ১০০ নম্বরের চূড়ান্ত অনুশীলন সেট।' }
       ],
+      examClearance: { attendanceOk: true, feesOk: false, libraryOk: true, examCenter: 'মেইন একাডেমিক ভবন · হল রুম-খ', seatNo: 'আসন নং-১২ (সারি-২)', reportingTime: 'সকাল ০৯:৩০' },
       exams: [
-        { id: 'SEX-101', name: 'Annual Final Examination 2026', subject: 'General Mathematics', date: '2026-12-05', time: '10:00 AM – 01:00 PM', room: 'Hall Room B (Seat 12)', maxMarks: 100, status: 'Upcoming', syllabus: 'Chapters 4, 5, 7, 8, 9 & Practical Geometry' },
-        { id: 'SEX-102', name: 'Annual Final Examination 2026', subject: 'General Science', date: '2026-12-08', time: '10:00 AM – 01:00 PM', room: 'Hall Room B (Seat 12)', maxMarks: 100, status: 'Upcoming', syllabus: 'Chapters 3, 6, 8, 10 & Lab Practical' },
-        { id: 'SEX-103', name: 'Half-Yearly Examination 2026', subject: 'All Core Subjects (5 Papers)', date: '2026-07-20', time: 'Completed', room: 'Hall Room A', maxMarks: 500, status: 'Published', syllabus: 'First Term Syllabus' }
+        { id: 'SEX-101', name: 'বার্ষিক চূড়ান্ত পরীক্ষা ২০২৬', subject: 'সাধারণ গণিত (কোড ১০৯)', date: '2026-12-08', time: 'সকাল ১০:০০ – দুপুর ০১:০০', room: 'হল রুম-খ (আসন ১২)', maxMarks: 100, status: 'Upcoming', syllabus: 'অধ্যায় ৪, ৫, ৭, ৮, ৯ ও ব্যবহারিক জ্যামিতি' },
+        { id: 'SEX-102', name: 'বার্ষিক চূড়ান্ত পরীক্ষা ২০২৬', subject: 'সাধারণ বিজ্ঞান (কোড ১২৭)', date: '2026-12-10', time: 'সকাল ১০:০০ – দুপুর ০১:০০', room: 'হল রুম-খ (আসন ১২)', maxMarks: 100, status: 'Upcoming', syllabus: 'অধ্যায় ৩, ৬, ৮, ১০ ও ল্যাব ব্যবহারিক' },
+        { id: 'SEX-103', name: 'বার্ষিক চূড়ান্ত পরীক্ষা ২০২৬', subject: 'ইংরেজি ১ম ও ২য় পত্র (কোড ১০৭)', date: '2026-12-13', time: 'সকাল ১০:০০ – দুপুর ০১:০০', room: 'হল রুম-খ (আসন ১২)', maxMarks: 100, status: 'Upcoming', syllabus: 'Seen/Unseen Passage, Grammar & Composition' },
+        { id: 'SEX-104', name: 'অর্ধবার্ষিক পরীক্ষা ২০২৬', subject: 'সকল আবশ্যিক বিষয় (৫ পত্র)', date: '2026-07-20', time: 'সম্পন্ন', room: 'হল রুম-ক', maxMarks: 500, status: 'Published', syllabus: '১ম সাময়িক সিলেবাস' }
       ],
       results: [
         {
           id: 'RES-101',
-          examName: 'Half-Yearly Examination 2026',
-          term: 'Mid-Term 2026',
+          examName: 'অর্ধবার্ষিক পরীক্ষা ২০২৬ (Half-Yearly)',
+          term: '১ম সাময়িক ২০২৬',
           publishedDate: '2026-08-10',
-          gpa: '4.92',
-          grade: 'A+',
-          position: '3rd in Section A',
+          gpa: '4.80',
+          grade: 'A',
+          position: '৩য় (শাখা-ক)',
+          totalObtained: 447,
+          totalMax: 500,
+          teacherRemark: 'গণিত ও বিজ্ঞানে অসাধারণ দক্ষতা। বাংলায় আরও ২ নম্বর বাড়ালে পূর্ণ GPA 5.00 অর্জন সম্ভব।',
           Breakdown: [
-            { code: 'MAT-801', subject: 'General Mathematics', written: 76, mcq: 20, total: 96, max: 100, letter: 'A+', gp: '5.00' },
-            { code: 'ENG-802', subject: 'English First & Second Paper', written: 88, mcq: 0, total: 88, max: 100, letter: 'A+', gp: '5.00' },
-            { code: 'SCI-803', subject: 'General Science & Lab', written: 65, mcq: 26, total: 91, max: 100, letter: 'A+', gp: '5.00' },
-            { code: 'ICT-804', subject: 'Information & Communication Technology', written: 46, mcq: 48, total: 94, max: 100, letter: 'A+', gp: '5.00' },
-            { code: 'BNG-805', subject: 'Bangla Literature & Grammar', written: 56, mcq: 22, total: 78, max: 100, letter: 'A', gp: '4.60' }
+            { code: 'MAT-801', subject: 'সাধারণ গণিত', written: 68, mcq: 28, practical: 0, total: 96, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'ENG-802', subject: 'ইংরেজি ১ম ও ২য় পত্র', written: 88, mcq: 0, practical: 0, total: 88, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'SCI-803', subject: 'সাধারণ বিজ্ঞান ও ল্যাব', written: 56, mcq: 25, practical: 10, total: 91, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'ICT-804', subject: 'তথ্য ও যোগাযোগ প্রযুক্তি', written: 24, mcq: 23, practical: 47, total: 94, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'BNG-805', subject: 'বাংলা সাহিত্য ও ব্যাকরণ', written: 56, mcq: 22, practical: 0, total: 78, max: 100, letter: 'A', gp: '4.00' }
           ]
         }
       ],
+      academicHistory: [
+        { period: '২০২৬ (চলমান)', exam: 'অর্ধবার্ষিক পরীক্ষা — ৮ম শ্রেণি', board: 'অভ্যন্তরীণ (NCTB)', result: 'GPA 4.80 / 5.00', merit: '৩য় স্থান', status: 'চলমান' },
+        { period: '২০২৫', exam: 'বার্ষিক পরীক্ষা — ৭ম শ্রেণি', board: 'অভ্যন্তরীণ (NCTB)', result: 'GPA 5.00 / 5.00', merit: '১ম স্থান', status: 'উত্তীর্ণ' },
+        { period: '২০২৪', exam: 'বার্ষিক পরীক্ষা — ৬ষ্ঠ শ্রেণি', board: 'অভ্যন্তরীণ (NCTB)', result: 'GPA 4.90 / 5.00', merit: '২য় স্থান', status: 'উত্তীর্ণ' }
+      ],
       fees: [
-        { id: 'SINV-101', title: 'December 2026 Monthly Tuition & Lab Fee', category: 'Monthly Tuition', dueDate: '2026-12-10', amount: 4200, paid: 0, status: 'Unpaid', method: '', paidDate: '' },
-        { id: 'SINV-102', title: 'Annual Final Examination & Sports Fee 2026', category: 'Examination Fee', dueDate: '2026-11-30', amount: 2500, paid: 1000, status: 'Partial', method: 'bKash (demo)', paidDate: '2026-11-15' },
-        { id: 'SINV-103', title: 'November 2026 Monthly Tuition Fee', category: 'Monthly Tuition', dueDate: '2026-11-10', amount: 4200, paid: 4200, status: 'Paid', method: 'bKash (demo)', paidDate: '2026-11-06' },
-        { id: 'SINV-104', title: 'October 2026 Monthly Tuition Fee', category: 'Monthly Tuition', dueDate: '2026-10-10', amount: 4200, paid: 4200, status: 'Paid', method: 'Bank transfer', paidDate: '2026-10-08' }
+        { id: 'SINV-101', title: 'ডিসেম্বর ২০২৬ মাসিক টিউশন ও ল্যাব ফি', category: 'মাসিক বেতন', dueDate: '2026-12-10', amount: 4200, paid: 0, status: 'Unpaid', method: '', paidDate: '', trxId: '' },
+        { id: 'SINV-102', title: 'বার্ষিক চূড়ান্ত পরীক্ষা ও ক্রীড়া ফি ২০২৬', category: 'পরীক্ষার ফি', dueDate: '2026-12-06', amount: 2500, paid: 1000, status: 'Partial', method: 'বিকাশ (bKash)', paidDate: '2026-11-18', trxId: 'BKS9K42M11' },
+        { id: 'SINV-103', title: 'নভেম্বর ২০২৬ মাসিক টিউশন ফি', category: 'মাসিক বেতন', dueDate: '2026-11-10', amount: 4200, paid: 4200, status: 'Paid', method: 'বিকাশ (bKash)', paidDate: '2026-11-06', trxId: 'BKS7M19P04' },
+        { id: 'SINV-104', title: 'অক্টোবর ২০২৬ মাসিক টিউশন ফি', category: 'মাসিক বেতন', dueDate: '2026-10-10', amount: 4200, paid: 4200, status: 'Paid', method: 'নগদ (Nagad)', paidDate: '2026-10-08', trxId: 'NGD5T88Q21' }
+      ],
+      scholarships: [
+        { id: 'SCH-101', title: 'মেধা বৃত্তি ও টিউশন ওয়েভার ২০২৬', provider: 'গ্রিন ভ্যালি একাডেমি মেধা তহবিল', benefit: '২০% টিউশন ফি মওকুফ (৳ ৮৪০/মাস)', mfsAccount: '01700-000001 (বিকাশ)', status: 'Active', validUntil: 'ডিসেম্বর ২০২৬' },
+        { id: 'SCH-102', title: 'প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট (সমন্বিত উপবৃত্তি)', provider: 'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (DSHE)', benefit: '৳ ৩,০০০ / ষাণ্মাসিক', mfsAccount: '01700-000001 (নগদ)', status: 'Verified', validUntil: 'শিক্ষাবর্ষ ২০২৬' }
       ],
       certificates: [
-        { id: 'CERT-101', title: 'Academic Excellence & Merit Scholarship Certificate', type: 'Merit Award', issueDate: '2026-08-18', serialNo: 'GVA-2026-M089', description: 'Awarded for securing 96% in Mathematics and Top 3 merit position in the Half-Yearly Examination 2026.', signatory: 'Principal, Green Valley Academy' },
-        { id: 'CERT-102', title: 'Inter-House Science Fair 1st Runner-Up Certificate', type: 'Co-Curricular', issueDate: '2026-09-25', serialNo: 'GVA-2026-SF14', description: 'Awarded for the Smart Solar Irrigation Prototype exhibited at the Annual Science Fair.', signatory: 'Head of Science, Green Valley Academy' }
+        { id: 'CERT-101', title: 'একাডেমিক এক্সেলেন্স ও মেধা বৃত্তি সনদ ২০২৬', type: 'মেধা সনদ', issueDate: '2026-08-18', serialNo: 'GVA-2026-M089', description: 'অর্ধবার্ষিক পরীক্ষা ২০২৬-এ সাধারণ গণিতে ৯৬% নম্বর এবং শাখায় ৩য় স্থান অর্জনের স্বীকৃতিস্বরূপ প্রদান করা হলো।', signatory: 'অধ্যক্ষ, গ্রিন ভ্যালি একাডেমি' },
+        { id: 'CERT-102', title: 'আন্তঃহাউজ বিজ্ঞান মেলা ১ম রানার-আপ সনদ', type: 'সহশিক্ষা', issueDate: '2026-09-25', serialNo: 'GVA-2026-SF14', description: 'বার্ষিক বিজ্ঞান মেলায় স্মার্ট সোলার ইরিগেশন প্রজেক্ট প্রদর্শনের জন্য বিশেষ সম্মাননা।', signatory: 'বিজ্ঞান বিভাগীয় প্রধান, গ্রিন ভ্যালি একাডেমি' }
       ],
+      documentRequests: [
+        { id: 'DOC-101', docType: 'প্রত্যয়নপত্র (Bonafide / Studentship Certificate)', purpose: 'বিজ্ঞান অলিম্পিয়াড নিবন্ধনের জন্য', appliedDate: '2026-11-20', fee: 0, status: 'Approved', note: 'অফিস কক্ষ থেকে সংগ্রহ বা ডাউনলোডের জন্য প্রস্তুত' }
+      ],
+      library: {
+        borrowed: [
+          { id: 'LIB-11', title: 'উচ্চতর গণিত অলিম্পিয়াড সমস্যা ও সমাধান', author: 'মুনির হাসান', issueDate: '2026-11-22', dueDate: '2026-12-08', fine: 0, status: 'Borrowed' },
+          { id: 'LIB-12', title: 'বাংলাদেশের মুক্তিযুদ্ধের ইতিহাস', author: 'অধ্যাপক মুনতাসীর মামুন', issueDate: '2026-11-18', dueDate: '2026-12-06', fine: 0, status: 'Borrowed' }
+        ],
+        catalog: [
+          { id: 'CAT-1', title: 'নিউটনের মহাকর্ষ ও আধুনিক পদার্থবিজ্ঞান', author: 'মুহম্মদ জাফর ইকবাল', shelf: 'বিজ্ঞান র‍্যাক B-2', available: true },
+          { id: 'CAT-2', title: 'অক্সফোর্ড অ্যাডভান্সড ইংলিশ গ্রামার গাইড', author: 'রায়মন্ড মারফি', shelf: 'ভাষা র‍্যাক A-4', available: true },
+          { id: 'CAT-3', title: 'পাইথন প্রোগ্রামিং শুরু থেকে শেষ', author: 'তামিম শাহরিয়ার সুবিন', shelf: 'আইসিটি র‍্যাক C-1', available: true }
+        ]
+      },
+      transport: {
+        enrolled: true,
+        routeName: 'রুট-০৩: ধানমন্ডি ২৭ → সাতমসজিদ রোড → গ্রিন ভ্যালি ক্যাম্পাস',
+        busNo: 'ঢাকা মেট্রো-স ১১-৪৫৮২ (বাস-০৩)',
+        pickupPoint: 'ধানমন্ডি ২৭ (রাপা প্লাজা স্টপেজ)',
+        pickupTime: 'সকাল ০৭:৪৫',
+        dropTime: 'দুপুর ০২:৩৫',
+        driverName: 'মোঃ রফিকুল ইসলাম',
+        driverPhone: '01819-445522',
+        monthlyFee: 1500,
+        status: 'সক্রিয়'
+      },
+      hostel: {
+        enrolled: false,
+        hallName: 'আবাসিক সুবিধা প্রযোজ্য নয় (অনাবাসিক শিক্ষার্থী)',
+        roomNo: '—',
+        provostName: 'অফিস প্রশাসন',
+        provostPhone: '01711-000101',
+        messStatus: 'প্রযোজ্য নয়'
+      },
       calendar: [
-        { date: '2026-11-28', title: 'Mathematics Circle Theorem Homework Submission Deadline', type: 'Academic' },
-        { date: '2026-12-05', title: 'Annual Final Examination Commences', type: 'Examination' },
-        { date: '2026-12-10', title: 'Annual Sports Day & Prize Distribution', type: 'Event' },
-        { date: '2026-12-16', title: 'Victory Day National Holiday & Cultural Program', type: 'Holiday' }
+        { date: '2026-12-07', title: 'গণিত অধ্যায় ৮ সৃজনশীল হোমওয়ার্ক জমার শেষ তারিখ', type: 'Academic' },
+        { date: '2026-12-08', title: 'বার্ষিক চূড়ান্ত পরীক্ষা ২০২৬ শুরু', type: 'Examination' },
+        { date: '2026-12-10', title: 'ডিসেম্বর মাসের বেতন ও বকেয়া পরিশোধের শেষ দিন', type: 'Academic' },
+        { date: '2026-12-16', title: 'মহান বিজয় দিবস (জাতীয় ছুটি ও সাংস্কৃতিক অনুষ্ঠান)', type: 'Holiday' },
+        { date: '2026-12-24', title: 'বার্ষিক পরীক্ষার ফলাফল প্রকাশ ও পুরস্কার বিতরণী', type: 'Event' },
+        { date: '2026-12-25', title: 'শীতকালীন অবকাশ ও বড়দিন ছুটি শুরু', type: 'Holiday' }
       ],
       messages: [
         {
           id: 'MSG-101',
-          teacher: 'Farhana Ahmed',
-          role: 'Senior Mathematics Teacher',
-          subject: 'Question on Circle Theorem Exercise 8.2 Rider #4',
-          updatedAt: '2026-11-23 04:15 PM',
+          teacher: 'ফারহানা আহমেদ',
+          role: 'সিনিয়র গণিত শিক্ষক',
+          subject: 'অনুশীলনী ৮.২ এর ৪ নং জ্যামিতি উপপাদ্য প্রসঙ্গে',
+          updatedAt: '2026-12-02 04:15 PM',
           thread: [
-            { sender: 'student', author: 'Student', text: 'Assalamu Alaikum Madam, for Rider #4 in Ex 8.2, should we prove the cyclic quadrilateral property first?', time: '2026-11-23 03:40 PM' },
-            { sender: 'teacher', author: 'Farhana Ahmed', text: 'Wa Alaikum Assalam! Yes, prove that opposite angles sum to 180° first, then apply the chord theorem.', time: '2026-11-23 04:15 PM' }
+            { sender: 'student', author: 'শিক্ষার্থী', text: 'আসসালামু আলাইকুম ম্যাম, অনুশীলনী ৮.২-এর ৪ নং প্রশ্নে কি আগে বৃত্তস্থ চতুর্ভুজের বিপরীত কোণের সমষ্টি ১৮০° প্রমাণ করতে হবে?', time: '2026-12-02 03:40 PM' },
+            { sender: 'teacher', author: 'ফারহানা আহমেদ', text: 'ওয়া আলাইকুমুস সালাম! হ্যাঁ, আগে বৃত্তস্থ চতুর্ভুজের ধর্মটি প্রমাণ করে তারপর জ্যা-এর উপপাদ্য প্রয়োগ করবে।', time: '2026-12-02 04:15 PM' }
           ]
         },
         {
           id: 'MSG-102',
-          teacher: 'Ashraful Alam',
-          role: 'Head of Science',
-          subject: 'Ohm’s Law Lab Graph Scale',
-          updatedAt: '2026-11-22 11:20 AM',
+          teacher: 'আশরাফুল আলম',
+          role: 'বিজ্ঞান বিভাগীয় প্রধান',
+          subject: 'ওহমের সূত্র ব্যবহারিক গ্রাফ স্কেল',
+          updatedAt: '2026-12-01 11:20 AM',
           thread: [
-            { sender: 'student', author: 'Student', text: 'Sir, I have uploaded the Ohm’s Law lab report PDF. Please let me know if the V-I graph scale is alright.', time: '2026-11-22 11:20 AM' }
+            { sender: 'student', author: 'শিক্ষার্থী', text: 'স্যার, আমি ওহমের সূত্রের ল্যাব রিপোর্ট PDF আপলোড করেছি। V-I গ্রাফের স্কেল ঠিক আছে কিনা জানালে উপকৃত হবো।', time: '2026-12-01 11:20 AM' }
           ]
         }
       ]
+    },
+
+    'INST-102': {
+      institutionId: 'INST-102',
+      institutionName: 'Dhaka Imperial College',
+      institutionType: 'College',
+      eiin: '108592',
+      boardName: 'মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা',
+      studentId: 'DIC-2026-318',
+      rollNo: '৩১৮',
+      boardRegNo: '20251085920318',
+      shift: 'দিবা (Day Shift)',
+      group: 'বিজ্ঞান বিভাগ (HSC)',
+      programLabel: 'একাদশ-দ্বাদশ (HSC) · বিজ্ঞান · শাখা-খ · রোল ৩১৮',
+      session: '২০২৫–২০২৬',
+      advisor: 'অধ্যাপক মাহবুবুর রহমান (পদার্থবিজ্ঞান)',
+      advisorPhone: '01715-882210',
+      gpaLabel: 'GPA 5.00 / 5.00',
+      gpaScale: '5.00',
+      meritPosition: '৭ম (বিজ্ঞান বিভাগ)',
+      guardianInfo: {
+        fatherName: 'মোঃ সাইফুল ইসলাম',
+        motherName: 'রোকসানা বেগম',
+        guardianPhone: '01711-908877',
+        relation: 'পিতা',
+        smsAlertActive: true,
+        birthRegNo: '20082699112233445'
+      },
+      attendanceSummary: { present: 52, absent: 2, late: 1, totalClasses: 55, rate: '94.5%', numericRate: 94.5, minRequired: 75 },
+      notices: [
+        { id: 'SN-201', title: 'এইচএসসি নির্বাচনী (Test) পরীক্ষা ২০২৬-এর সময়সূচি ও ব্যবহারিক রুটিন', category: 'Examination', priority: 'Urgent', date: '2026-12-02', read: false, attachment: 'HSC_Test_Routine_2026.pdf', body: 'আগামী ১২ ডিসেম্বর থেকে এইচএসসি নির্বাচনী পরীক্ষা শুরু হবে। বোর্ড ফর্ম ফিলাপের জন্য টেস্ট পরীক্ষায় উত্তীর্ণ হওয়া ও ৭৫% উপস্থিতি বাধ্যতামূলক।' },
+        { id: 'SN-202', title: 'বোর্ড ফর্ম ফিলাপ ও ব্যবহারিক খাতা জমা দেওয়ার নির্দেশনা', category: 'Academic', priority: 'Normal', date: '2026-11-29', read: false, attachment: 'Form_Fillup_Notice.pdf', body: 'বিজ্ঞান বিভাগের শিক্ষার্থীদের পদার্থ, রসায়ন, জীববিজ্ঞান ও আইসিটি ব্যবহারিক খাতা ১০ ডিসেম্বরের মধ্যে স্ব-স্ব বিভাগে জমা দিতে হবে।' }
+      ],
+      classes: [
+        { code: 'PHY-174', name: 'পদার্থবিজ্ঞান ১ম ও ২য় পত্র (Physics)', section: 'বিজ্ঞান · শাখা-খ', teacher: 'অধ্যাপক মাহবুবুর রহমান', schedule: 'শনি, সোম, বুধ · ১০:০০ AM', room: 'বিজ্ঞান ভবন ২০১', mode: 'Offline', attendance: '96%', syllabusProgress: 90 },
+        { code: 'CHM-176', name: 'রসায়ন ১ম ও ২য় পত্র (Chemistry)', section: 'বিজ্ঞান · শাখা-খ', teacher: 'ড. শামীমা নাসরিন', schedule: 'রবি, মঙ্গল, বৃহস্পতি · ১১:০০ AM', room: 'রসায়ন ল্যাব-১', mode: 'Offline', attendance: '93%', syllabusProgress: 86 },
+        { code: 'HMT-265', name: 'উচ্চতর গণিত (Higher Mathematics)', section: 'বিজ্ঞান · শাখা-খ', teacher: 'তানভীর আহমেদ', schedule: 'শনি, সোম, বুধ · ১২:০০ PM', room: 'কক্ষ ৪০৫', mode: 'Offline', attendance: '95%', syllabusProgress: 88 },
+        { code: 'ICT-275', name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', section: 'বিজ্ঞান · শাখা-খ', teacher: 'সাদিয়া তাসনিম', schedule: 'মঙ্গল, বৃহস্পতি · ০১:০০ PM', room: 'কম্পিউটার ল্যাব', mode: 'Hybrid', attendance: '97%', syllabusProgress: 94 }
+      ],
+      routine: [
+        { day: 'Saturday', time: '10:00 AM – 10:50 AM', subject: 'পদার্থবিজ্ঞান ২য় পত্র', teacher: 'অধ্যাপক মাহবুবুর রহমান', room: 'বিজ্ঞান ভবন ২০১', mode: 'Offline' },
+        { day: 'Saturday', time: '12:00 PM – 12:50 PM', subject: 'উচ্চতর গণিত (ক্যালকুলাস)', teacher: 'তানভীর আহমেদ', room: 'কক্ষ ৪০৫', mode: 'Offline' },
+        { day: 'Sunday', time: '11:00 AM – 12:15 PM', subject: 'রসায়ন ব্যবহারিক (টাইট্রেশন)', teacher: 'ড. শামীমা নাসরিন', room: 'রসায়ন ল্যাব-১', mode: 'Offline' },
+        { day: 'Tuesday', time: '01:00 PM – 01:50 PM', subject: 'আইসিটি (C প্রোগ্রামিং ও ডাটাবেস)', teacher: 'সাদিয়া তাসনিম', room: 'কম্পিউটার ল্যাব / জুম', mode: 'Hybrid' }
+      ],
+      attendanceLogs: [
+        { date: '2026-12-03', subject: 'পদার্থবিজ্ঞান ২য় পত্র', status: 'Present', remark: 'বায়োমেট্রিক উপস্থিতি' },
+        { date: '2026-12-02', subject: 'রসায়ন ল্যাব', status: 'Present', remark: 'ব্যবহারিক সম্পন্ন' }
+      ],
+      leaveRequests: [],
+      homework: [
+        { id: 'SHW-201', subject: 'পদার্থবিজ্ঞান ২য় পত্র', title: 'অধ্যায় ৭: ভৌত আলোকবিজ্ঞান — বোর্ড সৃজনশীল প্রশ্ন সমাধান', assignedBy: 'অধ্যাপক মাহবুবুর রহমান', dueDate: '2026-12-08', status: 'Pending', maxMarks: 20, marksObtained: null, instructions: 'ঢাকা বোর্ড ২০২৩–২০২৫ সালের সৃজনশীল প্রশ্নগুলো সমাধান করে জমা দাও।', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' }
+      ],
+      materials: [
+        { id: 'MAT-201', title: 'এইচএসসি পদার্থবিজ্ঞান ২য় পত্র সূত্র ও বোর্ড সৃজনশীল গাইড', subject: 'পদার্থবিজ্ঞান ১ম ও ২য় পত্র (Physics)', type: 'PDF নোট', teacher: 'অধ্যাপক মাহবুবুর রহমান', date: '2026-11-26', size: '3.6 MB', summary: 'তাপগতিবিদ্যা, চলতড়িৎ ও আধুনিক পদার্থবিজ্ঞানের সম্পূর্ণ শর্ট নোট।' }
+      ],
+      examClearance: { attendanceOk: true, feesOk: true, libraryOk: true, examCenter: 'অ্যাকাডেমিক ব্লক-ক · কক্ষ ৩০১', seatNo: 'রোল ৩১৮ (সারি-৪)', reportingTime: 'সকাল ০৯:৩০' },
+      exams: [
+        { id: 'SEX-201', name: 'এইচএসসি নির্বাচনী (Test) পরীক্ষা ২০২৬', subject: 'পদার্থবিজ্ঞান ১ম পত্র (কোড ১৭৪)', date: '2026-12-12', time: 'সকাল ১০:০০ – দুপুর ০১:০০', room: 'অ্যাকাডেমিক ব্লক-ক · কক্ষ ৩০১', maxMarks: 100, status: 'Upcoming', syllabus: 'সম্পূর্ণ বোর্ড সিলেবাস (CQ 50 + MCQ 25 + Practical 25)' }
+      ],
+      results: [
+        {
+          id: 'RES-201',
+          examName: 'প্রাক-নির্বাচনী পরীক্ষা ২০২৬ (Pre-Test)',
+          term: 'দ্বাদশ শ্রেণি ২০২৬',
+          publishedDate: '2026-09-15',
+          gpa: '5.00',
+          grade: 'A+',
+          position: '৭ম (বিজ্ঞান)',
+          totalObtained: 364,
+          totalMax: 400,
+          teacherRemark: 'সব বিষয়ে A+ — এইচএসসি বোর্ড পরীক্ষায় বৃত্তির উজ্জ্বল সম্ভাবনা।',
+          Breakdown: [
+            { code: 'PHY-174', subject: 'পদার্থবিজ্ঞান', written: 46, mcq: 23, practical: 24, total: 93, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'CHM-176', subject: 'রসায়ন', written: 44, mcq: 22, practical: 24, total: 90, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'HMT-265', subject: 'উচ্চতর গণিত', written: 45, mcq: 21, practical: 24, total: 90, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'ICT-275', subject: 'তথ্য ও যোগাযোগ প্রযুক্তি', written: 45, mcq: 22, practical: 24, total: 91, max: 100, letter: 'A+', gp: '5.00' }
+          ]
+        }
+      ],
+      academicHistory: [
+        { period: '২০২৬', exam: 'প্রাক-নির্বাচনী — দ্বাদশ শ্রেণি (বিজ্ঞান)', board: 'ঢাকা বোর্ড', result: 'GPA 5.00 / 5.00', merit: '৭ম স্থান', status: 'চলমান' },
+        { period: '২০২৪', exam: 'এসএসসি বোর্ড পরীক্ষা (SSC)', board: 'ঢাকা শিক্ষা বোর্ড', result: 'GPA 5.00 / 5.00', merit: 'ট্যালেন্টপুল বৃত্তি', status: 'উত্তীর্ণ' }
+      ],
+      fees: [
+        { id: 'SINV-201', title: 'ডিসেম্বর ২০২৬ টিউশন ও নির্বাচনী পরীক্ষার ফি', category: 'মাসিক ও পরীক্ষার ফি', dueDate: '2026-12-10', amount: 5500, paid: 5500, status: 'Paid', method: 'সোনালী সেবা (Sonali Sheba)', paidDate: '2026-12-01', trxId: 'SNL261201884' }
+      ],
+      scholarships: [
+        { id: 'SCH-201', title: 'এসএসসি ট্যালেন্টপুল বোর্ড বৃত্তি', provider: 'মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা', benefit: '১০০% টিউশন মওকুফ + ৳ ৮২৫/মাস', mfsAccount: 'ব্যাংক / বিকাশ সংযুক্ত', status: 'Active', validUntil: 'এইচএসসি ২০২৬' }
+      ],
+      certificates: [
+        { id: 'CERT-201', title: 'বিজ্ঞান বিভাগ মেধা তালিকা প্রশংসাপত্র', type: 'মেধা সনদ', issueDate: '2026-09-20', serialNo: 'DIC-2026-318', description: 'প্রাক-নির্বাচনী পরীক্ষায় GPA 5.00 অর্জনের স্বীকৃতিস্বরূপ।', signatory: 'অধ্যক্ষ, ঢাকা ইম্পেরিয়াল কলেজ' }
+      ],
+      documentRequests: [],
+      library: { borrowed: [], catalog: [{ id: 'CAT-21', title: 'পদার্থবিজ্ঞান — ড. শাহজাহান তপন', author: 'ড. শাহজাহান তপন', shelf: 'বিজ্ঞান র‍্যাক A-1', available: true }] },
+      transport: { enrolled: true, routeName: 'রুট-০১: মিরপুর ১০ → উত্তরা সেক্টর ৭ ক্যাম্পাস', busNo: 'কলেজ বাস-০১', pickupPoint: 'মিরপুর ১০ গোলচত্বর', pickupTime: 'সকাল ০৮:১৫', dropTime: 'দুপুর ০২:৩০', driverName: 'আবুল কালাম', driverPhone: '01718-334455', monthlyFee: 1800, status: 'সক্রিয়' },
+      hostel: { enrolled: false, hallName: 'অনাবাসিক শিক্ষার্থী', roomNo: '—', provostName: '—', provostPhone: '—', messStatus: 'প্রযোজ্য নয়' },
+      calendar: [
+        { date: '2026-12-12', title: 'এইচএসসি নির্বাচনী পরীক্ষা শুরু', type: 'Examination' },
+        { date: '2026-12-16', title: 'মহান বিজয় দিবস ছুটি', type: 'Holiday' }
+      ],
+      messages: []
     },
 
     'INST-104': {
       institutionId: 'INST-104',
       institutionName: 'Bengal University of Science & Technology (BUST)',
       institutionType: 'University',
+      eiin: 'UNI-041',
+      boardName: 'বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (UGC)',
       studentId: 'STD-BUST-884',
+      rollNo: '২৬২০১৪০৮৮৪',
+      boardRegNo: 'UGC-BUST-2026-884',
+      shift: 'সান্ধ্যকালীন (Evening / Graduate)',
+      group: 'Dept. of CSE · Data Science & AI',
       programLabel: 'M.Sc. in Data Science & AI · Semester 2 (12 Credits)',
       session: 'Fall 2026 – Spring 2027',
-      advisor: 'Dr. Tareq Aziz Chowdhury (Faculty Advisor)',
-      gpaLabel: 'CGPA 3.94 / 4.00',
-      attendanceSummary: { present: 26, absent: 1, late: 0, rate: '96.3%' },
+      advisor: 'ড. তারেক আজিজ চৌধুরী (ফ্যাকাল্টি অ্যাডভাইজার)',
+      advisorPhone: '01711-556677',
+      gpaLabel: 'CGPA 3.92 / 4.00',
+      gpaScale: '4.00',
+      meritPosition: "Dean's Honor List",
+      guardianInfo: {
+        fatherName: 'মোঃ আবদুল করিম',
+        motherName: 'সালমা খাতুন',
+        guardianPhone: '01711-220099',
+        relation: 'জরুরি যোগাযোগ',
+        smsAlertActive: true,
+        birthRegNo: '19992611223344556'
+      },
+      attendanceSummary: { present: 26, absent: 1, late: 0, totalClasses: 27, rate: '96.3%', numericRate: 96.3, minRequired: 75 },
+      notices: [
+        { id: 'SN-401', title: 'Fall 2026 Semester Final Exam Schedule & Course Advising Notice', category: 'Examination', priority: 'Urgent', date: '2026-12-01', read: false, attachment: 'Fall26_Final_Schedule.pdf', body: 'Fall 2026 সেমিস্টার ফাইনাল পরীক্ষা আগামী ১৪ ডিসেম্বর শুরু হবে। ফাইনাল অ্যাডমিট কার্ডের জন্য ২য় কিস্তির ক্রেডিট ফি ১০ ডিসেম্বরের মধ্যে পরিশোধ করুন।' },
+        { id: 'SN-402', title: 'Spring 2027 Pre-Advising & Research Assistantship (RA) Call', category: 'Academic', priority: 'Normal', date: '2026-11-26', read: false, attachment: 'RA_Application_Spring27.pdf', body: 'CGPA 3.75+ প্রাপ্ত শিক্ষার্থীরা AI Lab-এ Research Assistantship ও ৫০% টিউশন ওয়েভারের জন্য আবেদন করতে পারবেন।' }
+      ],
       classes: [
-        { code: 'CSE-5101', name: 'Advanced Machine Learning & Deep Neural Networks', section: 'Sec 1 (3.0 Cr)', teacher: 'Dr. Tareq Aziz Chowdhury', schedule: 'Mon, Wed · 06:00 PM', room: 'AI Lab 402', mode: 'Hybrid', attendance: '97%' },
-        { code: 'CSE-5103', name: 'Natural Language Processing for Bangla', section: 'Sec 1 (3.0 Cr)', teacher: 'Dr. Tareq Aziz Chowdhury', schedule: 'Tue, Thu · 06:30 PM', room: 'Room 508 / Online', mode: 'Online', attendance: '96%' },
-        { code: 'BUS-5204', name: 'FinTech & Quantitative Business Analytics', section: 'Sec 2 (3.0 Cr)', teacher: 'Dr. Naila Karim', schedule: 'Sat · 03:00 PM', room: 'Lecture Theater 2', mode: 'Offline', attendance: '95%' }
+        { code: 'CSE-5101', name: 'Advanced Machine Learning & Deep Neural Networks', section: 'Sec 1 · 3.0 Credits', teacher: 'ড. তারেক আজিজ চৌধুরী', schedule: 'সোম, বুধ · ০৬:০০ PM', room: 'AI Lab 402', mode: 'Hybrid', attendance: '97%', syllabusProgress: 86 },
+        { code: 'CSE-5103', name: 'Natural Language Processing for Bangla', section: 'Sec 1 · 3.0 Credits', teacher: 'ড. তারেক আজিজ চৌধুরী', schedule: 'মঙ্গল, বৃহস্পতি · ০৬:৩০ PM', room: 'Room 508 / Online', mode: 'Online', attendance: '96%', syllabusProgress: 84 },
+        { code: 'BUS-5204', name: 'FinTech & Quantitative Business Analytics', section: 'Sec 2 · 3.0 Credits', teacher: 'ড. নায়লা করিম', schedule: 'শনি · ০৩:০০ PM', room: 'Lecture Theater 2', mode: 'Offline', attendance: '95%', syllabusProgress: 80 }
       ],
       routine: [
-        { day: 'Monday', time: '06:00 PM – 07:30 PM', subject: 'CSE-5101: Advanced Machine Learning', teacher: 'Dr. Tareq Aziz Chowdhury', room: 'AI Lab 402', mode: 'Hybrid' },
-        { day: 'Tuesday', time: '06:30 PM – 08:00 PM', subject: 'CSE-5103: Bangla NLP Seminar', teacher: 'Dr. Tareq Aziz Chowdhury', room: 'Virtual Classroom', mode: 'Online' },
-        { day: 'Wednesday', time: '06:00 PM – 07:30 PM', subject: 'CSE-5101: Deep Learning Lab', teacher: 'Dr. Tareq Aziz Chowdhury', room: 'AI Lab 402', mode: 'Hybrid' },
-        { day: 'Saturday', time: '03:00 PM – 05:30 PM', subject: 'BUS-5204: Quantitative Analytics', teacher: 'Dr. Naila Karim', room: 'Lecture Theater 2', mode: 'Offline' }
+        { day: 'Saturday', time: '03:00 PM – 05:30 PM', subject: 'BUS-5204: Quantitative Analytics', teacher: 'ড. নায়লা করিম', room: 'Lecture Theater 2', mode: 'Offline' },
+        { day: 'Monday', time: '06:00 PM – 07:30 PM', subject: 'CSE-5101: Advanced Machine Learning', teacher: 'ড. তারেক আজিজ চৌধুরী', room: 'AI Lab 402', mode: 'Hybrid' },
+        { day: 'Tuesday', time: '06:30 PM – 08:00 PM', subject: 'CSE-5103: Bangla NLP Seminar', teacher: 'ড. তারেক আজিজ চৌধুরী', room: 'Virtual Classroom', mode: 'Online' },
+        { day: 'Wednesday', time: '06:00 PM – 07:30 PM', subject: 'CSE-5101: Deep Learning Lab', teacher: 'ড. তারেক আজিজ চৌধুরী', room: 'AI Lab 402', mode: 'Hybrid' }
       ],
       attendanceLogs: [
-        { date: '2026-11-23', subject: 'CSE-5101: Advanced Machine Learning', status: 'Present', remark: 'Smart card check-in' },
-        { date: '2026-11-21', subject: 'BUS-5204: Quantitative Analytics', status: 'Present', remark: 'Lecture Theater 2' },
-        { date: '2026-11-19', subject: 'CSE-5103: Bangla NLP Seminar', status: 'Present', remark: 'Online session attended' }
+        { date: '2026-12-02', subject: 'CSE-5101: Advanced Machine Learning', status: 'Present', remark: 'স্মার্ট কার্ড পাঞ্চ' },
+        { date: '2026-11-30', subject: 'BUS-5204: Quantitative Analytics', status: 'Present', remark: 'Lecture Theater 2' },
+        { date: '2026-11-28', subject: 'CSE-5103: Bangla NLP Seminar', status: 'Present', remark: 'অনলাইন সেশন সম্পন্ন' }
       ],
+      leaveRequests: [],
       homework: [
-        { id: 'SHW-401', subject: 'CSE-5101: Advanced Machine Learning', title: 'Term Paper & PyTorch Notebook: Transformer Attention Visualization', assignedBy: 'Dr. Tareq Aziz Chowdhury', dueDate: '2026-11-30', status: 'Pending', maxMarks: 30, marksObtained: null, instructions: 'Submit Jupyter Notebook (.ipynb) and 4-page IEEE format summary PDF.', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' },
-        { id: 'SHW-402', subject: 'BUS-5204: Quantitative Analytics', title: 'Case Study: Mobile Financial Services Growth in Bangladesh', assignedBy: 'Dr. Naila Karim', dueDate: '2026-11-15', status: 'Evaluated', maxMarks: 20, marksObtained: 19.5, instructions: 'Econometric regression model on MFS adoption.', submissionText: 'Submitted panel regression model.', submissionFile: 'MFS_Econometrics_BUST.pdf', submittedAt: '2026-11-14', feedback: 'Publication-grade dataset analysis! (19.5/20)' }
+        { id: 'SHW-401', subject: 'CSE-5101: Advanced Machine Learning', title: 'Term Paper & PyTorch Notebook: Transformer Attention Visualization', assignedBy: 'ড. তারেক আজিজ চৌধুরী', dueDate: '2026-12-09', status: 'Pending', maxMarks: 30, marksObtained: null, instructions: 'Jupyter Notebook (.ipynb) এবং ৪ পৃষ্ঠার IEEE ফরম্যাট সারাংশ PDF জমা দিন।', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' },
+        { id: 'SHW-402', subject: 'BUS-5204: Quantitative Analytics', title: 'Case Study: Mobile Financial Services (bKash/Nagad) Growth in Bangladesh', assignedBy: 'ড. নায়লা করিম', dueDate: '2026-11-20', status: 'Evaluated', maxMarks: 20, marksObtained: 19.5, instructions: 'বাংলাদেশে MFS গ্রহণের ওপর ইকোনোমেট্রিক মডেল।', submissionText: 'প্যানেল রিগ্রেশন মডেল জমা দেওয়া হয়েছে।', submissionFile: 'MFS_Econometrics_BUST.pdf', submittedAt: '2026-11-19', feedback: 'পাবলিকেশন মানের ডেটাসেট বিশ্লেষণ! (১৯.৫/২০)' }
       ],
       materials: [
-        { id: 'MAT-401', title: 'Transformer Architectures & Bangla Tokenization Dataset', subject: 'CSE-5103: Bangla NLP', type: 'Dataset & PDF', teacher: 'Dr. Tareq Aziz Chowdhury', date: '2026-11-21', size: '14.5 MB', summary: 'Pre-processed Bangla corpus and lecture notes on BPE tokenization.' },
-        { id: 'MAT-402', title: 'Time-Series Forecasting in Python & R', subject: 'BUS-5204: Quantitative Analytics', type: 'Code Notebook', teacher: 'Dr. Naila Karim', date: '2026-11-16', size: '2.1 MB', summary: 'ARIMA and Prophet forecasting notebooks.' }
+        { id: 'MAT-401', title: 'Transformer Architectures & Bangla Tokenization Dataset', subject: 'CSE-5103: Natural Language Processing for Bangla', type: 'ডাটাবেস ও PDF', teacher: 'ড. তারেক আজিজ চৌধুরী', date: '2026-11-25', size: '14.5 MB', summary: 'প্রি-প্রসেসড বাংলা কর্পাস ও BPE টোকেনাইজেশন লেকচার নোট।' },
+        { id: 'MAT-402', title: 'Time-Series Forecasting in Python & R', subject: 'BUS-5204: Quantitative Analytics', type: 'কোড নোটবুক', teacher: 'ড. নায়লা করিম', date: '2026-11-20', size: '2.1 MB', summary: 'ARIMA ও Prophet ফোরকাস্টিং নোটবুক।' }
       ],
+      examClearance: { attendanceOk: true, feesOk: false, libraryOk: true, examCenter: 'একাডেমিক ব্লক-সি · কক্ষ ৪০৫', seatNo: 'ID 884 (আসন ০৯)', reportingTime: 'বিকাল ০৫:৪৫' },
       exams: [
-        { id: 'SEX-401', name: 'Fall 2026 Semester Final Examination', subject: 'CSE-5101: Advanced Machine Learning', date: '2026-12-14', time: '06:00 PM – 08:30 PM', room: 'Academic Block C · Room 405', maxMarks: 100, status: 'Upcoming', syllabus: 'CNNs, Transformers, Reinforcement Learning & Model Evaluation' }
+        { id: 'SEX-401', name: 'Fall 2026 Semester Final Examination', subject: 'CSE-5101: Advanced Machine Learning', date: '2026-12-14', time: '০৬:০০ PM – ০৮:৩০ PM', room: 'Academic Block C · Room 405', maxMarks: 100, status: 'Upcoming', syllabus: 'CNNs, Transformers, Reinforcement Learning & Model Evaluation' }
       ],
       results: [
         {
           id: 'RES-401',
-          examName: 'Spring 2026 Semester Transcript (12 Credits)',
-          term: 'Semester 1',
+          examName: 'Spring 2026 Semester Transcript (9 Credits)',
+          term: 'Semester 1 (Spring 2026)',
           publishedDate: '2026-06-30',
-          gpa: '3.94',
-          grade: 'A (Distinction)',
-          position: 'Dean’s Honor List',
+          gpa: '3.92',
+          grade: 'A+ (Distinction)',
+          position: "Dean's Honor List",
+          totalObtained: 263,
+          totalMax: 300,
+          teacherRemark: 'UGC ৪.০০ স্কেলে অসাধারণ ফলাফল। গবেষণাপত্র প্রকাশের জন্য সুপারিশকৃত।',
           Breakdown: [
-            { code: 'CSE-5001', subject: 'Statistical Foundations for Data Science (3.0 Cr)', written: 68, mcq: 26, total: 94, max: 100, letter: 'A', gp: '4.00' },
-            { code: 'CSE-5002', subject: 'Algorithms for Big Data (3.0 Cr)', written: 66, mcq: 25, total: 91, max: 100, letter: 'A', gp: '4.00' },
-            { code: 'CSE-5005', subject: 'Research Methodology & AI Ethics (3.0 Cr)', written: 62, mcq: 26, total: 88, max: 100, letter: 'A-', gp: '3.75' }
+            { code: 'CSE-5001', subject: 'Statistical Foundations for Data Science (3.0 Cr)', written: 64, mcq: 26, practical: 0, total: 90, max: 100, letter: 'A+', gp: '4.00' },
+            { code: 'CSE-5002', subject: 'Algorithms for Big Data (3.0 Cr)', written: 60, mcq: 25, practical: 0, total: 85, max: 100, letter: 'A+', gp: '4.00' },
+            { code: 'CSE-5005', subject: 'Research Methodology & AI Ethics (3.0 Cr)', written: 52, mcq: 26, practical: 0, total: 78, max: 100, letter: 'A', gp: '3.75' }
           ]
         }
       ],
+      academicHistory: [
+        { period: 'Fall 2026', exam: 'M.Sc. Semester 2 (12 Credits)', board: 'UGC Approved (BUST)', result: 'চলমান', merit: '—', status: 'চলমান' },
+        { period: 'Spring 2026', exam: 'M.Sc. Semester 1 (9 Credits)', board: 'UGC Approved (BUST)', result: 'CGPA 3.92 / 4.00', merit: "Dean's List", status: 'উত্তীর্ণ' }
+      ],
       fees: [
-        { id: 'SINV-401', title: 'Fall 2026 Semester Tuition Installment 2 (4 Credits)', category: 'Semester Credit Fee', dueDate: '2026-12-05', amount: 24000, paid: 0, status: 'Unpaid', method: '', paidDate: '' },
-        { id: 'SINV-402', title: 'Fall 2026 Semester Tuition Installment 1 & Lab Fee', category: 'Semester Credit Fee', dueDate: '2026-09-15', amount: 24000, paid: 24000, status: 'Paid', method: 'Bank transfer', paidDate: '2026-09-10' }
+        { id: 'SINV-401', title: 'Fall 2026 Semester Tuition Installment 2 (4 Credits)', category: 'সেমিস্টার ক্রেডিট ফি', dueDate: '2026-12-10', amount: 24000, paid: 0, status: 'Unpaid', method: '', paidDate: '', trxId: '' },
+        { id: 'SINV-402', title: 'Fall 2026 Semester Tuition Installment 1 & Lab Fee', category: 'সেমিস্টার ক্রেডিট ফি', dueDate: '2026-09-15', amount: 24000, paid: 24000, status: 'Paid', method: 'ব্যাংক ট্রান্সফার (EFT)', paidDate: '2026-09-10', trxId: 'EFT260910442' }
+      ],
+      scholarships: [
+        { id: 'SCH-401', title: "Dean's Merit Tuition Waiver (25%)", provider: 'BUST Graduate Fellowship', benefit: '২৫% ক্রেডিট ফি ওয়েভার (৳ ১২,০০০/সেমিস্টার)', mfsAccount: 'স্বয়ংক্রিয় টিউশন সমন্বয়', status: 'Active', validUntil: 'Spring 2027' }
       ],
       certificates: [
-        { id: 'CERT-401', title: 'Dean’s Merit Honour Certificate — Spring 2026', type: 'University Honour', issueDate: '2026-07-15', serialNo: 'BUST-DEAN-2026-884', description: 'Awarded for achieving CGPA 3.94 / 4.00 in the M.Sc. in Data Science & AI program.', signatory: 'Vice Chancellor, BUST' }
+        { id: 'CERT-401', title: "Dean's Merit Honour Certificate — Spring 2026", type: 'বিশ্ববিদ্যালয় সম্মাননা', issueDate: '2026-07-15', serialNo: 'BUST-DEAN-2026-884', description: 'M.Sc. in Data Science & AI প্রোগ্রামে CGPA 3.92 / 4.00 অর্জনের জন্য প্রদান করা হলো।', signatory: 'উপাচার্য, BUST' }
       ],
+      documentRequests: [
+        { id: 'DOC-401', docType: 'অফিশিয়াল ট্রান্সক্রিপ্ট / গ্রেড শিট', purpose: 'গবেষণা ফেলোশিপ আবেদন', appliedDate: '2026-11-25', fee: 500, status: 'Processing', note: 'পরীক্ষা নিয়ন্ত্রক দপ্তরে প্রক্রিয়াধীন' }
+      ],
+      library: {
+        borrowed: [
+          { id: 'LIB-41', title: 'Deep Learning (Ian Goodfellow)', author: 'Ian Goodfellow', issueDate: '2026-11-20', dueDate: '2026-12-15', fine: 0, status: 'Borrowed' }
+        ],
+        catalog: [
+          { id: 'CAT-41', title: 'Speech and Language Processing (3rd Ed)', author: 'Jurafsky & Martin', shelf: 'CS Stack 4B', available: true }
+        ]
+      },
+      transport: { enrolled: true, routeName: 'বাস রুট-০৭: ফার্মগেট → কুড়িল → বসুন্ধরা ক্যাম্পাস', busNo: 'BUST শাটল-০৭', pickupPoint: 'ফার্মগেট আনন্দ সিনেমা', pickupTime: 'বিকাল ০৪:৪৫', dropTime: 'রাত ০৮:৪৫', driverName: 'মোঃ জসিম উদ্দিন', driverPhone: '01722-667788', monthlyFee: 2000, status: 'সক্রিয়' },
+      hostel: { enrolled: true, hallName: 'আবাসিক হল-২ (পোস্ট-গ্রাজুয়েট ব্লক)', roomNo: 'কক্ষ ৪০৮ · সিট বি', provostName: 'ড. রফিকুল আলম (প্রভোস্ট)', provostPhone: '01711-445599', messStatus: 'নভেম্বর ২০২৬ ডাইনিং বিল পরিশোধিত' },
       calendar: [
-        { date: '2026-11-30', title: 'Graduate Term Paper Submission Deadline', type: 'Academic' },
+        { date: '2026-12-09', title: 'Graduate Term Paper Submission Deadline', type: 'Academic' },
         { date: '2026-12-14', title: 'Fall 2026 Semester Final Examinations Begin', type: 'Examination' },
-        { date: '2026-12-28', title: 'Spring 2027 Course Advising & Credit Registration', type: 'Registration' }
+        { date: '2026-12-28', title: 'Spring 2027 Course Advising & Credit Registration', type: 'Event' }
       ],
       messages: [
         {
           id: 'MSG-401',
-          teacher: 'Dr. Tareq Aziz Chowdhury',
-          role: 'Professor & Chair, Dept. of CSE',
-          subject: 'Thesis Dataset Approval for Bangla Educational NLP',
-          updatedAt: '2026-11-21 08:10 PM',
+          teacher: 'ড. তারেক আজিজ চৌধুরী',
+          role: 'অধ্যাপক ও চেয়ারম্যান, সিএসই বিভাগ',
+          subject: 'বাংলা STEM প্রশ্ন ডেটাসেট অনুমোদন প্রসঙ্গে',
+          updatedAt: '2026-11-29 08:10 PM',
           thread: [
-            { sender: 'student', author: 'Student', text: 'Dear Professor, I have prepared the 25,000-sentence Bangla STEM question dataset for our attention visualization paper.', time: '2026-11-21 07:30 PM' },
-            { sender: 'teacher', author: 'Dr. Tareq Aziz Chowdhury', text: 'Great progress! Bring the validation split metrics to Wednesday’s lab meeting.', time: '2026-11-21 08:10 PM' }
+            { sender: 'student', author: 'শিক্ষার্থী', text: 'স্যার, ২৫,০০০ বাক্যের বাংলা STEM প্রশ্ন ডেটাসেট প্রস্তুত করেছি।', time: '2026-11-29 07:30 PM' },
+            { sender: 'teacher', author: 'ড. তারেক আজিজ চৌধুরী', text: 'দারুণ অগ্রগতি! বুধবারের ল্যাব মিটিংয়ে ভ্যালিডেশন মেট্রিক্স নিয়ে এসো।', time: '2026-11-29 08:10 PM' }
           ]
         }
       ]
@@ -11931,96 +12283,260 @@ const INITIAL_STUDENT_PORTAL_DATA = {
       institutionId: 'INST-105',
       institutionName: 'NextGen Skills & IT Training Center',
       institutionType: 'Training Center',
+      eiin: 'BTEB-52091',
+      boardName: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB / NSDA)',
       studentId: 'TRN-412',
+      rollNo: '২৪-৪১২',
+      boardRegNo: 'NSDA-2026-52091-412',
+      shift: 'সান্ধ্যকালীন অনলাইন ব্যাচ',
+      group: 'UI/UX ও ওয়েব ডেভেলপমেন্ট',
       programLabel: 'UI/UX Product Design & Full-Stack Web Bootcamp · Batch 24',
       session: 'Winter 2026 Batch',
-      advisor: 'Sadia Afrin (Lead UI/UX Mentor)',
-      gpaLabel: '96% Project Score',
-      attendanceSummary: { present: 22, absent: 0, late: 1, rate: '95.7%' },
+      advisor: 'সাদিয়া আফরিন (লিড UI/UX মেন্টর)',
+      advisorPhone: '01755-123490',
+      gpaLabel: '96% প্রজেক্ট স্কোর',
+      gpaScale: '100%',
+      meritPosition: 'ব্যাচ ২৪ — শীর্ষ ৫%',
+      guardianInfo: {
+        fatherName: 'খালেদ রহমান',
+        motherName: 'নাসরিন আক্তার',
+        guardianPhone: '01700-000001',
+        relation: 'অভিভাবক',
+        smsAlertActive: true,
+        birthRegNo: '20122699887760012'
+      },
+      attendanceSummary: { present: 22, absent: 0, late: 1, totalClasses: 23, rate: '95.7%', numericRate: 95.7, minRequired: 80 },
+      notices: [
+        { id: 'SN-501', title: 'BTEB ও NextGen চূড়ান্ত পোর্টফোলিও ডিফেন্স তারিখ ঘোষণা', category: 'Examination', priority: 'Urgent', date: '2026-12-01', read: false, attachment: 'Portfolio_Rubric.pdf', body: 'আগামী ১২ ডিসেম্বর সন্ধ্যা ৭:৩০ টায় অনলাইন জুরি বোর্ডের সামনে চূড়ান্ত প্রজেক্ট প্রেজেন্টেশন অনুষ্ঠিত হবে।' }
+      ],
       classes: [
-        { code: 'UX-101', name: 'UI/UX Product Design & Figma Design Systems', section: 'Batch 24 (Online)', teacher: 'Sadia Afrin', schedule: 'Sat, Mon, Wed · 08:00 PM', room: 'Live Zoom Studio', mode: 'Online', attendance: '100%' },
-        { code: 'WEB-201', name: 'Full-Stack JavaScript & React Bootcamp', section: 'Batch 24 (Hybrid)', teacher: 'Arafat Hossain', schedule: 'Sun, Tue, Thu · 07:00 PM', room: 'Lab 2 / Online', mode: 'Hybrid', attendance: '93%' }
+        { code: 'UX-101', name: 'UI/UX Product Design & Figma Design Systems', section: 'Batch 24 (অনলাইন)', teacher: 'সাদিয়া আফরিন', schedule: 'শনি, সোম, বুধ · ০৮:০০ PM', room: 'Live Zoom Studio', mode: 'Online', attendance: '100%', syllabusProgress: 90 },
+        { code: 'WEB-201', name: 'Full-Stack JavaScript & React Bootcamp', section: 'Batch 24 (হাইব্রিড)', teacher: 'আরাফাত হোসেন', schedule: 'রবি, মঙ্গল, বৃহস্পতি · ০৭:০০ PM', room: 'ল্যাব ২ / অনলাইন', mode: 'Hybrid', attendance: '93%', syllabusProgress: 78 }
       ],
       routine: [
-        { day: 'Saturday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Figma Auto-Layout & Design Tokens', teacher: 'Sadia Afrin', room: 'Online LMS Live', mode: 'Online' },
-        { day: 'Sunday', time: '07:00 PM – 09:00 PM', subject: 'WEB-201: Modern JavaScript DOM & Fetch API', teacher: 'Arafat Hossain', room: 'Sylhet Lab 2 / Hybrid', mode: 'Hybrid' },
-        { day: 'Monday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Interactive Prototyping Critique', teacher: 'Sadia Afrin', room: 'Online LMS Live', mode: 'Online' },
-        { day: 'Wednesday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Design Handoff & Usability Testing', teacher: 'Sadia Afrin', room: 'Online LMS Live', mode: 'Online' }
+        { day: 'Saturday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Figma Auto-Layout & Design Tokens', teacher: 'সাদিয়া আফরিন', room: 'Online LMS Live', mode: 'Online' },
+        { day: 'Sunday', time: '07:00 PM – 09:00 PM', subject: 'WEB-201: Modern JavaScript DOM & Fetch API', teacher: 'আরাফাত হোসেন', room: 'সিলেট ল্যাব ২ / হাইব্রিড', mode: 'Hybrid' },
+        { day: 'Monday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Interactive Prototyping Critique', teacher: 'সাদিয়া আফরিন', room: 'Online LMS Live', mode: 'Online' },
+        { day: 'Wednesday', time: '08:00 PM – 10:00 PM', subject: 'UX-101: Design Handoff & Usability Testing', teacher: 'সাদিয়া আফরিন', room: 'Online LMS Live', mode: 'Online' }
       ],
       attendanceLogs: [
-        { date: '2026-11-23', subject: 'UX-101: Interactive Prototyping Critique', status: 'Present', remark: 'Full 120 mins attended' },
-        { date: '2026-11-22', subject: 'WEB-201: Modern JavaScript DOM', status: 'Present', remark: 'Hybrid session' }
+        { date: '2026-12-02', subject: 'UX-101: Interactive Prototyping Critique', status: 'Present', remark: 'পূর্ণ ১২০ মিনিট উপস্থিত' },
+        { date: '2026-12-01', subject: 'WEB-201: Modern JavaScript DOM', status: 'Present', remark: 'হাইব্রিড সেশন' }
       ],
+      leaveRequests: [],
       homework: [
-        { id: 'SHW-501', subject: 'UX-101: UI/UX Product Design', title: 'Capstone Assignment: Clickable EdTech Mobile App Prototype in Figma', assignedBy: 'Sadia Afrin', dueDate: '2026-11-29', status: 'Pending', maxMarks: 50, marksObtained: null, instructions: 'Design 12 responsive screens with a reusable component library and share your Figma link.', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' }
+        { id: 'SHW-501', subject: 'UX-101: UI/UX Product Design', title: 'Capstone Assignment: Clickable EdTech Mobile App Prototype in Figma', assignedBy: 'সাদিয়া আফরিন', dueDate: '2026-12-09', status: 'Pending', maxMarks: 50, marksObtained: null, instructions: '১২টি রেসপন্সিভ স্ক্রিন ও কম্পোনেন্ট লাইব্রেরিসহ Figma লিংক জমা দাও।', submissionText: '', submissionFile: '', submittedAt: '', feedback: '' }
       ],
       materials: [
-        { id: 'MAT-501', title: 'Education.bd Green & White Design Token Kit (.fig)', subject: 'UX-101: UI/UX Product Design', type: 'Figma UI Kit', teacher: 'Sadia Afrin', date: '2026-11-19', size: '6.4 MB', summary: 'Complete typography, color variables, and responsive card components.' }
+        { id: 'MAT-501', title: 'Education.bd Green & White Design Token Kit (.fig)', subject: 'UX-101: UI/UX Product Design', type: 'Figma UI Kit', teacher: 'সাদিয়া আফরিন', date: '2026-11-24', size: '6.4 MB', summary: 'টাইপোগ্রাফি, কালার ভ্যারিয়েবল ও রেসপন্সিভ কার্ড কম্পোনেন্ট কিট।' }
       ],
+      examClearance: { attendanceOk: true, feesOk: true, libraryOk: true, examCenter: 'অনলাইন জুরি প্যানেল (Zoom)', seatNo: 'স্লট নং-০৪', reportingTime: 'সন্ধ্যা ০৭:১৫' },
       exams: [
-        { id: 'SEX-501', name: 'BTEB & NextGen Portfolio Defense Assessment', subject: 'UI/UX Product Design Track', date: '2026-12-12', time: '07:30 PM – 09:30 PM', room: 'Online Jury Panel', maxMarks: 100, status: 'Upcoming', syllabus: 'Live presentation of 2 end-to-end UX case studies' }
+        { id: 'SEX-501', name: 'BTEB & NextGen Portfolio Defense Assessment', subject: 'UI/UX Product Design Track', date: '2026-12-12', time: '০৭:৩০ PM – ০৯:৩০ PM', room: 'Online Jury Panel', maxMarks: 100, status: 'Upcoming', syllabus: '২টি সম্পূর্ণ UX কেস স্টাডি লাইভ প্রেজেন্টেশন' }
       ],
       results: [
         {
           id: 'RES-501',
           examName: 'Module 1 & 2 Practical Skill Assessment',
           term: 'Batch 24 Mid-Review',
-          publishedDate: '2026-11-05',
+          publishedDate: '2026-11-12',
           gpa: '96%',
           grade: 'Competent (Distinction)',
-          position: 'Top 5% of Batch 24',
+          position: 'ব্যাচ ২৪ — শীর্ষ ৫%',
+          totalObtained: 192,
+          totalMax: 200,
+          teacherRemark: 'অসাধারণ ডিজাইন সিস্টেম ও ইউজার রিসার্চ উপস্থাপনা।',
           Breakdown: [
-            { code: 'UX-M1', subject: 'User Research & Wireframing Architecture', written: 48, mcq: 48, total: 96, max: 100, letter: 'A+', gp: '5.00' },
-            { code: 'UX-M2', subject: 'Visual Hierarchy, Accessibility & Design Systems', written: 49, mcq: 47, total: 96, max: 100, letter: 'A+', gp: '5.00' }
+            { code: 'UX-M1', subject: 'User Research & Wireframing Architecture', written: 48, mcq: 48, practical: 0, total: 96, max: 100, letter: 'A+', gp: '5.00' },
+            { code: 'UX-M2', subject: 'Visual Hierarchy, Accessibility & Design Systems', written: 49, mcq: 47, practical: 0, total: 96, max: 100, letter: 'A+', gp: '5.00' }
           ]
         }
       ],
+      academicHistory: [
+        { period: '২০২৬ (চলমান)', exam: 'UI/UX Product Design Track — Batch 24', board: 'BTEB / NSDA Aligned', result: '96% Distinction', merit: 'শীর্ষ ৫%', status: 'চলমান' }
+      ],
       fees: [
-        { id: 'SINV-501', title: 'UI/UX Product Design Professional Track Full Course Fee', category: 'Course Fee', dueDate: '2026-09-05', amount: 8500, paid: 8500, status: 'Paid', method: 'Nagad (demo)', paidDate: '2026-09-02' }
+        { id: 'SINV-501', title: 'UI/UX Product Design Professional Track Full Course Fee', category: 'কোর্স ফি', dueDate: '2026-09-05', amount: 8500, paid: 8500, status: 'Paid', method: 'নগদ (Nagad)', paidDate: '2026-09-02', trxId: 'NGD260902771' }
+      ],
+      scholarships: [
+        { id: 'SCH-501', title: 'যুব দক্ষতা উন্নয়ন স্কলারশিপ', provider: 'NextGen Career Cell', benefit: '১৫% কোর্স ফি ছাড়', mfsAccount: 'কোর্স ফিতে সমন্বিত', status: 'Active', validUntil: 'ডিসেম্বর ২০২৬' }
       ],
       certificates: [
-        { id: 'CERT-501', title: 'BTEB-Aligned UI/UX Foundation Competency Certificate', type: 'Skill Certificate', issueDate: '2026-11-08', serialNo: 'NG-UX-2026-412', description: 'Certified competent in User Research, Wireframing and Design Systems.', signatory: 'Director, NextGen Skills & IT Training Center' }
+        { id: 'CERT-501', title: 'BTEB-Aligned UI/UX Foundation Competency Certificate', type: 'দক্ষতা সনদ', issueDate: '2026-11-15', serialNo: 'NG-UX-2026-412', description: 'User Research, Wireframing এবং Design Systems-এ দক্ষতার স্বীকৃতি।', signatory: 'পরিচালক, NextGen Skills & IT Training Center' }
       ],
+      documentRequests: [],
+      library: { borrowed: [], catalog: [{ id: 'CAT-51', title: "Don't Make Me Think — Steve Krug", author: 'Steve Krug', shelf: 'ডিজিটাল লাইব্রেরি', available: true }] },
+      transport: { enrolled: false, routeName: 'অনলাইন ব্যাচ (পরিবহন প্রযোজ্য নয়)', busNo: '—', pickupPoint: '—', pickupTime: '—', dropTime: '—', driverName: '—', driverPhone: '—', monthlyFee: 0, status: 'প্রযোজ্য নয়' },
+      hostel: { enrolled: false, hallName: 'অনাবাসিক প্রশিক্ষণার্থী', roomNo: '—', provostName: '—', provostPhone: '—', messStatus: 'প্রযোজ্য নয়' },
       calendar: [
-        { date: '2026-11-29', title: 'Figma Capstone Prototype Submission', type: 'Academic' },
-        { date: '2026-12-12', title: 'Final Portfolio Defense & Freelancing Career Night', type: 'Examination' }
+        { date: '2026-12-09', title: 'Figma Capstone Prototype জমার শেষ তারিখ', type: 'Academic' },
+        { date: '2026-12-12', title: 'চূড়ান্ত পোর্টফোলিও ডিফেন্স ও ফ্রিল্যান্সিং ক্যারিয়ার সেশন', type: 'Examination' }
       ],
       messages: [
         {
           id: 'MSG-501',
-          teacher: 'Sadia Afrin',
-          role: 'Principal UI/UX Mentor',
-          subject: 'Feedback on Mobile Navigation Drawer Auto-Layout',
-          updatedAt: '2026-11-20 09:45 PM',
+          teacher: 'সাদিয়া আফরিন',
+          role: 'লিড UI/UX মেন্টর',
+          subject: 'মোবাইল নেভিগেশন ড্রয়ার অটো-লেআউট ফিডব্যাক',
+          updatedAt: '2026-11-28 09:45 PM',
           thread: [
-            { sender: 'student', author: 'Student', text: 'Apu, I shared my responsive auto-layout cards for the student dashboard.', time: '2026-11-20 09:15 PM' },
-            { sender: 'teacher', author: 'Sadia Afrin', text: 'Checked! Your spacing tokens and contrast ratios look super clean and accessible.', time: '2026-11-20 09:45 PM' }
+            { sender: 'student', author: 'শিক্ষার্থী', text: 'আপু, স্টুডেন্ট ড্যাশবোর্ডের রেসপন্সিভ অটো-লেআউট কার্ডগুলো শেয়ার করেছি।', time: '2026-11-28 09:15 PM' },
+            { sender: 'teacher', author: 'সাদিয়া আফরিন', text: 'দেখেছি! স্পেসিং টোকেন ও কনট্রাস্ট রেশিও দারুণ পরিষ্কার হয়েছে।', time: '2026-11-28 09:45 PM' }
           ]
         }
       ]
     }
   },
-  // Multi-institution academic history across the user's personal account
   academicHistory: [
-    { period: '2026 – Present', institution: 'Green Valley Academy', type: 'School', program: 'Grade 8 (Section A)', result: 'GPA 4.92 / 5.00 (Mid-Term)', status: 'Active Student' },
-    { period: '2026 – Present', institution: 'NextGen Skills & IT Training Center', type: 'Training Center', program: 'UI/UX Product Design Track (Batch 24)', result: '96% Distinction', status: 'Active Trainee' },
-    { period: '2026 – Present', institution: 'Bengal University of Science & Technology (BUST)', type: 'University', program: 'M.Sc. in Data Science & AI', result: 'CGPA 3.94 / 4.00', status: 'Active Graduate Student' },
-    { period: '2025', institution: 'Green Valley Academy', type: 'School', program: 'Grade 7 (Section A)', result: 'GPA 5.00 / 5.00 (Promoted with Merit)', status: 'Completed' },
-    { period: '2024', institution: 'Green Valley Academy', type: 'School', program: 'Grade 6 (Section A)', result: 'GPA 4.88 / 5.00', status: 'Completed' }
+    { period: '২০২৬ – বর্তমান', institution: 'Green Valley Academy', type: 'School', program: '৮ম শ্রেণি (শাখা-ক)', result: 'GPA 4.80 / 5.00 (অর্ধবার্ষিক)', status: 'নিয়মিত শিক্ষার্থী' },
+    { period: '২০২৬ – বর্তমান', institution: 'NextGen Skills & IT Training Center', type: 'Training Center', program: 'UI/UX Product Design (Batch 24)', result: '96% Distinction', status: 'সক্রিয় প্রশিক্ষণার্থী' },
+    { period: '২০২৫', institution: 'Green Valley Academy', type: 'School', program: '৭ম শ্রেণি (শাখা-ক)', result: 'GPA 5.00 / 5.00 (মেধাতালিকা ১ম)', status: 'উত্তীর্ণ' }
   ]
 };
 
 let studentModule = 'Overview';
+let profileStudentInstitutionId = '';
+let profileStudentPreview = null;
 let studentRoutineDay = 'All';
+let studentRoutineView = 'list'; // 'list' | 'grid'
 let studentMaterialFilter = 'All';
+let studentMaterialQuery = '';
+let studentNoticeCat = 'All';
+let studentNoticeQuery = '';
+let studentNoticePage = 1;
+let studentHwFilter = 'All';
+let studentSubjectTab = 'classes'; // 'classes' | 'courses'
+let studentResultTab = 'marksheet'; // 'marksheet' | 'history'
+let studentServiceTab = 'library'; // 'library' | 'transport' | 'hostel' | 'calendar'
+
+function normalizeStudentPortalRecord(rec, instObj, activeMem, acc) {
+  if (!rec) return null;
+  if (!rec.eiin) rec.eiin = instObj?.eiin || '108241';
+  if (!rec.boardName) {
+    rec.boardName = rec.institutionType === 'University'
+      ? 'বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (UGC)'
+      : rec.institutionType === 'Madrasah'
+        ? 'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড (BMEB)'
+        : rec.institutionType === 'Polytechnic' || rec.institutionType === 'Training Center'
+          ? 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB)'
+          : 'মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা';
+  }
+  if (!rec.rollNo) rec.rollNo = '০১';
+  if (!rec.boardRegNo) rec.boardRegNo = '2026' + String(rec.eiin || '108241').replace(/\D/g, '').slice(0, 6) + '0012';
+  if (!rec.shift) rec.shift = rec.institutionType === 'University' ? 'দিবা / সান্ধ্যকালীন' : 'প্রভাতী (Morning)';
+  if (!rec.group) rec.group = rec.institutionType === 'College' ? 'বিজ্ঞান বিভাগ' : (rec.institutionType === 'University' ? 'অনার্স / স্নাতক' : 'সাধারণ');
+  if (!rec.gpaScale) rec.gpaScale = rec.institutionType === 'University' ? '4.00' : '5.00';
+  if (!rec.meritPosition) rec.meritPosition = 'নিয়মিত মেধাতালিকা';
+  if (!rec.advisorPhone) rec.advisorPhone = instObj?.phone || '01711-000101';
+  if (!rec.guardianInfo) {
+    rec.guardianInfo = {
+      fatherName: 'অভিভাবক (আপডেট করুন)',
+      motherName: '—',
+      guardianPhone: acc?.emergencyContact || acc?.phone || '01700-000001',
+      relation: 'অভিভাবক',
+      smsAlertActive: true,
+      birthRegNo: acc?.nid || '—'
+    };
+  }
+  if (!rec.attendanceSummary) rec.attendanceSummary = { present: 20, absent: 1, late: 0, totalClasses: 21, rate: '95.2%', numericRate: 95.2, minRequired: 75 };
+  if (typeof rec.attendanceSummary.numericRate !== 'number') {
+    const parsed = parseFloat(String(rec.attendanceSummary.rate || '0').replace(/[^\d.]/g, ''));
+    rec.attendanceSummary.numericRate = Number.isFinite(parsed) ? parsed : 0;
+  }
+  if (!rec.attendanceSummary.minRequired) rec.attendanceSummary.minRequired = 75;
+  if (!Array.isArray(rec.notices)) rec.notices = [];
+  if (!Array.isArray(rec.classes)) rec.classes = [];
+  if (!Array.isArray(rec.routine)) rec.routine = [];
+  if (!Array.isArray(rec.attendanceLogs)) rec.attendanceLogs = [];
+  if (!Array.isArray(rec.leaveRequests)) rec.leaveRequests = [];
+  if (!Array.isArray(rec.homework)) rec.homework = [];
+  if (!Array.isArray(rec.materials)) rec.materials = [];
+  if (!Array.isArray(rec.exams)) rec.exams = [];
+  if (!Array.isArray(rec.results)) rec.results = [];
+  if (!Array.isArray(rec.academicHistory)) rec.academicHistory = [];
+  if (!Array.isArray(rec.fees)) rec.fees = [];
+  if (!Array.isArray(rec.scholarships)) rec.scholarships = [];
+  if (!Array.isArray(rec.certificates)) rec.certificates = [];
+  if (!Array.isArray(rec.documentRequests)) rec.documentRequests = [];
+  if (!rec.library) rec.library = { borrowed: [], catalog: [] };
+  if (!rec.transport) rec.transport = { enrolled: false, routeName: 'নিজস্ব পরিবহন', busNo: '—', pickupPoint: '—', pickupTime: '—', dropTime: '—', driverName: '—', driverPhone: '—', monthlyFee: 0, status: 'প্রযোজ্য নয়' };
+  if (!rec.hostel) rec.hostel = { enrolled: false, hallName: 'অনাবাসিক শিক্ষার্থী', roomNo: '—', provostName: '—', provostPhone: '—', messStatus: 'প্রযোজ্য নয়' };
+  if (!Array.isArray(rec.calendar)) rec.calendar = [];
+  if (!Array.isArray(rec.messages)) rec.messages = [];
+  if (!rec.examClearance) {
+    const dueFee = rec.fees.reduce((s, f) => s + Math.max(0, Number(f.amount || 0) - Number(f.paid || 0)), 0);
+    rec.examClearance = {
+      attendanceOk: rec.attendanceSummary.numericRate >= rec.attendanceSummary.minRequired,
+      feesOk: dueFee === 0,
+      libraryOk: !(rec.library.borrowed || []).some(b => Number(b.fine || 0) > 0),
+      examCenter: 'মেইন একাডেমিক ভবন · হল রুম-ক',
+      seatNo: 'রোল ' + rec.rollNo,
+      reportingTime: 'সকাল ০৯:৩০'
+    };
+  }
+  return rec;
+}
+
+function buildDefaultStudentPortalForInstitution(instObj, activeMem, acc) {
+  const instType = instObj?.type || activeMem?.institutionType || 'School';
+  const instName = instObj?.name || activeMem?.institutionName || 'শিক্ষা প্রতিষ্ঠান';
+  const isUni = instType === 'University';
+  const baseTemplate = clone(
+    isUni ? INITIAL_STUDENT_PORTAL_DATA.byInstitution['INST-104']
+      : instType === 'College' ? INITIAL_STUDENT_PORTAL_DATA.byInstitution['INST-102']
+        : instType === 'Training Center' ? INITIAL_STUDENT_PORTAL_DATA.byInstitution['INST-105']
+          : INITIAL_STUDENT_PORTAL_DATA.byInstitution['INST-101']
+  );
+  const firstDept = instObj?.academicStructure?.faculties?.[0]?.departments?.[0]?.name || instObj?.academicLevels?.[0];
+  const record = {
+    ...baseTemplate,
+    institutionId: instObj?.id || activeMem?.institutionId || 'INST-NEW',
+    recordScope: instObj?.id || activeMem?.institutionId || 'INST-NEW',
+    institutionName: instName,
+    institutionType: instType,
+    eiin: instObj?.eiin || baseTemplate.eiin,
+    studentId: activeMem?.referenceId || ('STD-' + String(instObj?.id || '2026').replace(/\D/g, '').slice(-4)),
+    programLabel: activeMem?.title || firstDept || baseTemplate.programLabel,
+    session: instObj?.session || baseTemplate.session,
+    certificates: (baseTemplate.certificates || []).map(c => ({ ...c, serialNo: 'EDU-' + c.id, signatory: 'প্রধান, ' + instName }))
+  };
+  return normalizeStudentPortalRecord(record, instObj, activeMem, acc);
+}
 
 function ensureStep3Data() {
   ensureStep2Data();
   if (!db.studentPortal || !db.studentPortal.byInstitution) {
     db.studentPortal = clone(INITIAL_STUDENT_PORTAL_DATA);
+  } else {
+    // Merge new Bangladesh portal fields into existing persisted records cleanly without wiping user actions
+    Object.keys(INITIAL_STUDENT_PORTAL_DATA.byInstitution).forEach(k => {
+      if (!db.studentPortal.byInstitution[k]) {
+        db.studentPortal.byInstitution[k] = clone(INITIAL_STUDENT_PORTAL_DATA.byInstitution[k]);
+      } else {
+        const cur = db.studentPortal.byInstitution[k];
+        const def = INITIAL_STUDENT_PORTAL_DATA.byInstitution[k];
+        ['eiin', 'boardName', 'rollNo', 'boardRegNo', 'shift', 'group', 'advisorPhone', 'gpaScale', 'meritPosition', 'guardianInfo', 'notices', 'leaveRequests', 'examClearance', 'academicHistory', 'scholarships', 'documentRequests', 'library', 'transport', 'hostel'].forEach(field => {
+          if (cur[field] === undefined || (Array.isArray(def[field]) && (!Array.isArray(cur[field]) || (!cur[field].length && def[field].length)))) {
+            cur[field] = clone(def[field]);
+          }
+        });
+      }
+    });
   }
-  // Ensure USR-1001 also has INST-101 & INST-105 student access or USR-1002 has multiple student memberships so switching institutions in Student Dashboard always has 2+ institutions ready
   const u2 = db.personalAccounts.find(a => a.id === 'USR-1002');
+  if (u2 && !u2.memberships.some(m => m.institutionId === 'INST-102' && m.role === 'Student')) {
+    u2.memberships.push({
+      id: 'MEM-204',
+      institutionId: 'INST-102',
+      institutionName: 'Dhaka Imperial College',
+      institutionType: 'College',
+      role: 'Student',
+      title: 'একাদশ-দ্বাদশ (HSC) · বিজ্ঞান · রোল ৩১৮',
+      referenceId: 'DIC-2026-318',
+      status: 'Approved',
+      joinedAt: '2026-03-10'
+    });
+  }
   if (u2 && !u2.memberships.some(m => m.institutionId === 'INST-104' && m.role === 'Student')) {
     u2.memberships.push({
       id: 'MEM-203',
@@ -12060,43 +12576,60 @@ function getActiveStudentContext() {
   ensureStep3Data();
   let acc = getCurrentAccount();
   if (!acc) {
-    // Auto-select the student persona Ayesha Rahman if visitor opens Student Dashboard directly
     acc = db.personalAccounts.find(a => a.id === 'USR-1002') || db.personalAccounts[0];
     db.currentAccountId = acc.id;
     session = acc.email;
     try { sessionStorage.setItem('edubd_session_v6', session); } catch (e) { }
   }
   const studentMems = getStudentMembershipsForAccount(acc);
+  const examples = INITIAL_STUDENT_PORTAL_DATA.byInstitution;
+  const selected = profileStudentInstitutionId && (acc.memberships || []).some(m => m.institutionId === profileStudentInstitutionId)
+    ? by(db.institutions, profileStudentInstitutionId) : null;
+  if (selected) {
+    const membership = studentMems.find(m => m.institutionId === selected.id);
+    const existingPortal = db.studentPortal.byInstitution[selected.id];
+    const savedPortal = membership && (examples[selected.id] || existingPortal?.recordScope === selected.id) && existingPortal;
+    if (!savedPortal && (profileStudentPreview?.institutionId !== selected.id || profileStudentPreview?.accountId !== acc.id)) {
+      profileStudentPreview = buildDefaultStudentPortalForInstitution(selected, membership, acc);
+      profileStudentPreview.accountId = acc.id;
+    }
+    const portalObj = normalizeStudentPortalRecord(savedPortal || profileStudentPreview, selected, membership, acc);
+    return {
+      account: acc, studentMemberships: studentMems, activeMembership: membership,
+      portalData: portalObj, selectedInstitution: selected,
+    };
+  }
   let activeMem = studentMems.find(m => m.id === acc.activeMembershipId);
   if (!activeMem && studentMems.length) {
     activeMem = studentMems[0];
     acc.activeMembershipId = activeMem.id;
   }
-  const instId = activeMem ? activeMem.institutionId : 'INST-101';
-  if (!db.studentPortal.byInstitution[instId]) {
-    const instObj = by(db.institutions, instId) || db.institutions[0];
-    const template = clone(INITIAL_STUDENT_PORTAL_DATA.byInstitution['INST-101']);
-    template.institutionId = instId;
-    template.institutionName = instObj.name;
-    template.institutionType = instObj.type;
-    template.programLabel = activeMem?.title || 'Enrolled Student';
-    template.studentId = activeMem?.referenceId || 'STD-1099';
-    db.studentPortal.byInstitution[instId] = template;
+  const instId = activeMem?.institutionId;
+  if (!instId) return { account: acc, studentMemberships: studentMems, activeMembership: null, portalData: null };
+  const instObj = by(db.institutions, instId);
+  if (!db.studentPortal.byInstitution[instId] || (!examples[instId] && db.studentPortal.byInstitution[instId].recordScope !== instId)) {
+    db.studentPortal.byInstitution[instId] = buildDefaultStudentPortalForInstitution(instObj, activeMem, acc);
   }
   return {
     account: acc,
     studentMemberships: studentMems,
     activeMembership: activeMem,
-    portalData: db.studentPortal.byInstitution[instId]
+    portalData: normalizeStudentPortalRecord(db.studentPortal.byInstitution[instId], instObj, activeMem, acc)
   };
 }
 
 function openStudentDashboard(modName) {
   ensureStep3Data();
-  if (modName) studentModule = modName;
+  profileStudentInstitutionId = '';
+  profileStudentPreview = null;
+  if (modName) {
+    studentModule = STUDENT_MODULE_ALIAS[modName] || modName;
+    if (modName === 'Academic History') studentResultTab = 'history';
+    if (modName === 'Academic Calendar') studentServiceTab = 'calendar';
+    if (modName === 'My Courses') studentSubjectTab = 'courses';
+  }
   let acc = getCurrentAccount();
   if (!acc) {
-    // Sign in as Student persona Ayesha Rahman so all student interactions work immediately
     const studentAcc = db.personalAccounts.find(a => a.id === 'USR-1002') || db.personalAccounts[0];
     db.currentAccountId = studentAcc.id;
     session = studentAcc.email;
@@ -12110,21 +12643,46 @@ function openStudentDashboard(modName) {
   changePage('student');
 }
 
-function switchStudentInstitution(memIdOrInstId) {
-  const ctx = getActiveStudentContext();
-  const acc = ctx.account;
-  const targetMem = ctx.studentMemberships.find(m => m.id === memIdOrInstId || m.institutionId === memIdOrInstId);
-  if (targetMem) {
-    acc.activeMembershipId = targetMem.id;
-    syncActiveInstitutionToDemo(targetMem);
-    persist(`Student switched active institution to ${targetMem.institutionName}`);
-    refresh();
-    notify(`Switched Student Dashboard to ${targetMem.institutionName}`);
-  }
+function openInstitutionStudentPortal(institutionId) {
+  const account = getCurrentAccount();
+  if (!account) return openAuth('login');
+  if (!(account.memberships || []).some(m => m.institutionId === institutionId) || !by(db.institutions, institutionId)) return;
+  profileStudentPreview = null;
+  profileStudentInstitutionId = institutionId;
+  studentModule = 'Overview';
+  saveMultiPageNavState({ studentPortalAccountId: account.id });
+  changePage('student');
 }
 
-function navigateStudentModule(modName) {
-  studentModule = modName;
+function switchStudentInstitution(memIdOrInstId) {
+  ensureStep3Data();
+  const acc = getCurrentAccount();
+  if (!acc) return;
+  const mem = getStudentMembershipsForAccount(acc).find(m => m.id === memIdOrInstId || m.institutionId === memIdOrInstId);
+  if (!mem) return;
+  profileStudentInstitutionId = '';
+  profileStudentPreview = null;
+  acc.activeMembershipId = mem.id;
+  studentRoutineDay = 'All';
+  studentMaterialFilter = 'All';
+  studentNoticeCat = 'All';
+  studentHwFilter = 'All';
+  syncActiveInstitutionToDemo(mem);
+  persist(`Switched student portal to ${mem.institutionName}`);
+  renderStudentDashboard();
+  notify(`${mem.institutionName}-এর শিক্ষার্থী পোর্টাল খোলা হয়েছে`);
+}
+
+function navigateStudentModule(modName, subTab) {
+  const mapped = STUDENT_MODULE_ALIAS[modName] || modName;
+  studentModule = mapped;
+  if (modName === 'Academic History' || subTab === 'history') studentResultTab = 'history';
+  else if (mapped === 'Results' && subTab === 'marksheet') studentResultTab = 'marksheet';
+  if (modName === 'Academic Calendar' || subTab === 'calendar') studentServiceTab = 'calendar';
+  else if (mapped === 'Campus Services' && subTab) studentServiceTab = subTab;
+  if (modName === 'My Courses' || subTab === 'courses') studentSubjectTab = 'courses';
+  else if (mapped === 'Subjects & Courses' && subTab) studentSubjectTab = subTab;
+  saveMultiPageNavState();
   renderStudentDashboard();
   window.scrollTo(0, 0);
 }
@@ -12182,7 +12740,7 @@ launchActiveRoleWorkspace = function () {
   const mem = getActiveMembership(acc);
   if (mem && mem.role === 'Student') {
     openStudentDashboard('Overview');
-    notify(`Opened Student Dashboard for ${mem.institutionName}`);
+    notify(`${mem.institutionName}-এর শিক্ষার্থী পোর্টাল খোলা হয়েছে`);
     return;
   }
   _step2LaunchWorkspace();
@@ -12194,7 +12752,7 @@ renderPortals = function () {
   if (!el) return;
   const roles = [
     ['🌐', 'সাধারণ ভিজিটর', 'যাচাইকৃত শিক্ষা প্রতিষ্ঠান, কোর্স, বৃত্তি ও পাবলিক প্রোফাইল দেখুন।', "showPage('directory')", 'ডিরেক্টরি দেখুন →'],
-    ['🎓', 'শিক্ষার্থী', 'ক্লাস, কোর্স, রুটিন, উপস্থিতি, হোমওয়ার্ক, পরীক্ষা, ফলাফল ও ফি পরিচালনা করুন।', "openStudentDashboard('Overview')", 'শিক্ষার্থী ড্যাশবোর্ড →'],
+    ['🎓', 'শিক্ষার্থী', 'রুটিন, উপস্থিতি, ছুটির আবেদন, হোমওয়ার্ক, প্রবেশপত্র, ফলাফল, বৃত্তি ও ফি পরিচালনা করুন।', "openStudentDashboard('Overview')", 'শিক্ষার্থী ড্যাশবোর্ড →'],
     ['👩‍🏫', 'শিক্ষক', 'নির্ধারিত ক্লাস, উপস্থিতি, হোমওয়ার্ক, অ্যাসাইনমেন্ট ও নম্বর এন্ট্রি করুন।', "openTeacherDashboard('Overview')", 'শিক্ষক ড্যাশবোর্ড →'],
     ['👪', 'অভিভাবক', 'সন্তানের উপস্থিতি, রুটিন, ফলাফল ও ফি পরিশোধ নজরদারি করুন।', "openAuth('login')", 'অভিভাবক অ্যাক্সেস →'],
     ['💼', 'কর্মকর্তা / স্টাফ', 'হিসাব, লাইব্রেরি, ভর্তি ও অফিসিয়াল কাজের ভূমিকাভিত্তিক ওয়ার্কস্পেস।', "openAuth('login')", 'স্টাফ অ্যাক্সেস →'],
@@ -12205,34 +12763,204 @@ renderPortals = function () {
   el.innerHTML = roles.map(p => `<div class="feature" onclick="${p[3]}"><div class="ficon">${p[0]}</div><b>${p[1]}</b><p>${p[2]}</p><a>${p[4]}</a></div>`).join('');
 };
 
-// ==================== RENDER STUDENT DASHBOARD & ALL 18 MODULES ====================
+function renderStudentQrSvg(seedText) {
+  // Deterministic decorative QR matrix for Student ID & Admit Cards
+  let h = 2166136261;
+  const s = String(seedText || 'EDUBD');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const cells = [];
+  const n = 9;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const corner = (r < 3 && c < 3) || (r < 3 && c > n - 4) || (r > n - 4 && c < 3);
+      const on = corner ? !((r === 1 && c === 1) || (r === 1 && c === n - 2) || (r === n - 2 && c === 1)) : (((h >> ((r * n + c) % 29)) ^ (r * 7 + c * 13)) & 1) === 1;
+      if (on) cells.push(`<rect x="${c * 6 + 3}" y="${r * 6 + 3}" width="5" height="5" rx="1" fill="#064d42"/>`);
+    }
+  }
+  return `<svg width="60" height="60" viewBox="0 0 60 60" aria-label="QR Code" style="background:#fff;border-radius:8px;border:1px solid #d7e8e0;flex-shrink:0">${cells.join('')}</svg>`;
+}
+
+function renderStudentDigitalIdMarkup(acc, p) {
+  return `
+    <div class="stuDigitalIdCard">
+      <div class="stuIdHeader">
+        <div>
+          <div class="stuIdInst">${esc(p.institutionName)}</div>
+          <div class="stuIdSub">EIIN: ${esc(p.eiin)} · ${esc(p.boardName)}</div>
+        </div>
+        <span class="stuIdTag">শিক্ষার্থী আইডি</span>
+      </div>
+      <div class="stuIdBody">
+        <div class="stuIdAvatar">${esc(acc.avatar || '👩‍🎓')}</div>
+        <div class="stuIdDetails">
+          <h3>${esc(acc.name)}</h3>
+          <div class="stuIdProgram">${esc(p.programLabel)}</div>
+          <div class="stuIdGrid">
+            <div><span>আইডি নং</span><b>${esc(p.studentId)}</b></div>
+            <div><span>রোল নং</span><b>${esc(p.rollNo)}</b></div>
+            <div><span>শিফট / বিভাগ</span><b>${esc(p.shift)}</b></div>
+            <div><span>রক্তের গ্রুপ</span><b style="color:#d93055">${esc(acc.bloodGroup || 'A+')}</b></div>
+            <div><span>বোর্ড রেজি.</span><b>${esc(p.boardRegNo)}</b></div>
+            <div><span>জরুরি ফোন</span><b>${esc(p.guardianInfo?.guardianPhone || acc.phone)}</b></div>
+          </div>
+        </div>
+        ${renderStudentQrSvg(p.studentId + '-' + p.boardRegNo)}
+      </div>
+      <div class="stuIdFooter">
+        <span>সেশন: <b>${esc(p.session)}</b></span>
+        <span>অভিভাবক: <b>${esc(p.guardianInfo?.fatherName || '—')}</b></span>
+        <span class="stuIdValid">✓ ভেরিফাইড · মেয়াদ: ডিসেম্বর ২০২৬</span>
+      </div>
+    </div>
+  `;
+}
+
+
+function renderStudentResultChartSvg(p) {
+  const is4Scale = p.gpaScale === '4.00';
+  const maxGpa = is4Scale ? 4.0 : 5.0;
+  const ticks = is4Scale
+    ? [[4.0, '4.0 (A+)'], [3.5, '3.5 (A-)'], [3.0, '3.0 (B)'], [2.5, '2.5 (C)'], [2.0, '2.0 (D)'], [1.0, '1.0'], [0.0, '0']]
+    : [[5.0, '5.0 (A+)'], [4.0, '4.0 (A)'], [3.5, '3.5 (A-)'], [3.0, '3.0 (B)'], [2.0, '2.0 (C)'], [1.0, '1.0 (D)'], [0.0, '0']];
+
+  const gpaToGrade = (g) => {
+    if (is4Scale) {
+      if (g >= 4.0) return 'A+';
+      if (g >= 3.75) return 'A';
+      if (g >= 3.5) return 'A-';
+      if (g >= 3.25) return 'B+';
+      if (g >= 3.0) return 'B';
+      return 'C';
+    }
+    if (g >= 5.0) return 'A+';
+    if (g >= 4.0) return 'A';
+    if (g >= 3.5) return 'A-';
+    if (g >= 3.0) return 'B';
+    if (g >= 2.0) return 'C';
+    return 'D';
+  };
+
+  let points = [];
+  if (Array.isArray(p.academicHistory) && p.academicHistory.length) {
+    points = [...p.academicHistory].reverse().map((h, i) => {
+      const m = String(h.result || '').match(/(\d+(?:\.\d+)?)/);
+      let val = m ? parseFloat(m[1]) : 0;
+      if (val > maxGpa) val = Number(((val / 100) * maxGpa).toFixed(2));
+      if (!val) val = is4Scale ? 3.85 : 4.8;
+      const rawLabel = String(h.exam || h.period || ('ক্লাস ' + (i + 1)));
+      const shortLabel = rawLabel.includes('—') ? rawLabel.split('—')[1].trim() : rawLabel.slice(0, 18);
+      return { label: shortLabel, sub: h.period || '', gpa: Math.min(maxGpa, val), grade: gpaToGrade(val) };
+    });
+  }
+  if (points.length < 3) {
+    const curVal = parseFloat(String(p.results?.[0]?.gpa || (is4Scale ? '3.92' : '4.80'))) || (is4Scale ? 3.92 : 4.8);
+    points = is4Scale
+      ? [
+          { label: 'সেমিস্টার ১', sub: 'Fall 2025', gpa: 3.75, grade: 'A' },
+          { label: 'সেমিস্টার ২', sub: 'Spring 2026', gpa: curVal, grade: gpaToGrade(curVal) },
+          { label: 'সেমিস্টার ৩', sub: 'Fall 2026', gpa: Math.min(4.0, +(curVal + 0.05).toFixed(2)), grade: gpaToGrade(Math.min(4.0, curVal + 0.05)) }
+        ]
+      : [
+          { label: '৬ষ্ঠ শ্রেণি', sub: '২০২৪', gpa: 4.90, grade: 'A' },
+          { label: '৭ম শ্রেণি', sub: '২০২৫', gpa: 5.00, grade: 'A+' },
+          { label: '৮ম শ্রেণি', sub: '২০২৬', gpa: curVal, grade: gpaToGrade(curVal) }
+        ];
+  }
+
+  const barColors = ['#ef798a', '#b6bcd6', '#f278c4', '#7ca18a', '#8cf0c5', '#82c8f0', '#d88c9a', '#5bc4a1'];
+  const W = 760, H = 290;
+  const padL = 78, padR = 24, padT = 18, padB = 48;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const yFor = (v) => padT + plotH - (Math.max(0, v) / maxGpa) * plotH;
+
+  const hGrid = ticks.map(([val, lbl]) => {
+    const y = yFor(val);
+    return `
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e6ece9" stroke-width="1"/>
+      <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="600" fill="#5b6f68">${lbl}</text>
+    `;
+  }).join('');
+
+  const stepX = plotW / Math.max(1, points.length);
+  const vGrid = points.map((_, i) => {
+    const x = padL + stepX * (i + 1);
+    return `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#eef3f0" stroke-width="1"/>`;
+  }).join('');
+
+  const barW = Math.min(46, Math.max(26, stepX * 0.34));
+  const barsSvg = points.map((pt, i) => {
+    const cx = padL + stepX * i + stepX / 2;
+    const y = yFor(pt.gpa);
+    const bh = Math.max(18, (padT + plotH) - y);
+    const midY = y + bh / 2;
+    const color = barColors[i % barColors.length];
+    return `
+      <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="7" fill="${color}"/>
+      <text x="${cx.toFixed(1)}" y="${(midY + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#233630">${pt.gpa.toFixed(2)}</text>
+      <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#064d42">${pt.grade}</text>
+      <text x="${cx.toFixed(1)}" y="${(H - 22).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d443c">${esc(pt.label)}</text>
+      <text x="${cx.toFixed(1)}" y="${(H - 7).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="500" fill="#748a82">${esc(pt.sub)}</text>
+    `;
+  }).join('');
+
+  return `
+    <div class="stuChartLegendHead">
+      <div class="stuChartLegendTitle">📊 ${is4Scale ? 'সেমিস্টার ভিত্তিক CGPA পারফরম্যান্স' : 'ক্লাস ভিত্তিক GPA পারফরম্যান্স'}</div>
+      <div class="stuChartLegendChip"><span class="stuChartLegendSwatch"></span> ${is4Scale ? 'CGPA' : 'GPA'}</div>
+    </div>
+    <svg class="stuResultSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="ক্লাস অনুযায়ী জিপিএ ও গ্রেড চার্ট">
+      <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#e2ebe6" stroke-width="1"/>
+      ${vGrid}
+      ${hGrid}
+      ${barsSvg}
+    </svg>
+  `;
+}
+
+// ==================== RENDER STUDENT DASHBOARD (14 BD-TAILORED MODULES) ====================
 
 function renderStudentDashboard() {
   const root = $('studentDashboardContainer');
   if (!root) return;
   const ctx = getActiveStudentContext();
   const acc = ctx.account;
-  const mems = ctx.studentMemberships;
-  const activeMem = ctx.activeMembership;
   const p = ctx.portalData;
+  if (!p) {
+    root.innerHTML = `<div class="panel" style="text-align:center;padding:36px"><h3>কোনো শিক্ষার্থী প্রোফাইল নির্বাচন করা হয়নি</h3><p class="muted">স্টুডেন্ট পোর্টাল দেখতে আপনার প্রোফাইল থেকে একটি প্রতিষ্ঠান নির্বাচন করুন।</p><button class="button sm" onclick="openUserPersonalProfile()">← আমার প্রোফাইল</button></div>`;
+    return;
+  }
+  if (STUDENT_MODULE_ALIAS[studentModule]) studentModule = STUDENT_MODULE_ALIAS[studentModule];
 
+  const mems = ctx.studentMemberships || [];
+  const activeMem = ctx.activeMembership;
+  const personalNotifs = (acc.notifications || []).filter(n => !n.institutionId || n.institutionId === p.institutionId);
+  const allNotices = [
+    ...(p.notices || []).map(n => ({ ...n, source: 'campus' })),
+    ...personalNotifs.map(n => ({ id: n.id, title: n.title, category: 'Personal', priority: 'Normal', date: n.date, read: Boolean(n.read), body: n.body, attachment: '', source: 'personal' }))
+  ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  const unreadNoticeCount = allNotices.filter(n => !n.read).length;
   const pendingHwCount = (p.homework || []).filter(h => h.status === 'Pending').length;
-  const unpaidFees = (p.fees || []).reduce((sum, f) => sum + Math.max(0, Number(f.amount) - Number(f.paid)), 0);
-  const unreadNotifs = (acc.notifications || []).filter(n => !n.read).length;
+  const unpaidFees = (p.fees || []).reduce((sum, f) => sum + Math.max(0, Number(f.amount || 0) - Number(f.paid || 0)), 0);
+  const upcomingExams = (p.exams || []).filter(x => x.status === 'Upcoming');
+  const attRateNum = Number(p.attendanceSummary?.numericRate || 0);
+  const attMinReq = Number(p.attendanceSummary?.minRequired || 75);
+  const attEligible = attRateNum >= attMinReq;
 
-  // Build grouped sidebar items
-  const groups = ['DAILY SUMMARY', 'ACADEMICS & LEARNING', 'ASSESSMENT & RECORDS', 'CAMPUS & FINANCE', 'ACCOUNT'];
+  const groups = ['DAILY SUMMARY', 'ACADEMICS & LEARNING', 'EXAMS & CREDENTIALS', 'CAMPUS & FINANCE'];
   const sidebarHTML = groups.map(grp => {
     const items = STUDENT_MODULES.filter(m => m[2] === grp);
-    return `<small>${esc(bnSidebarGroup(grp))}</small>` + items.map(([ico, label]) => {
+    return `<small>${esc(bnSidebarGroup(grp))}</small>` + items.map(([icoName, label]) => {
       let badge = '';
-      if (label === 'My Institutions') badge = toBnDigits(mems.length);
-      if (label === 'Homework' && pendingHwCount) badge = toBnDigits(pendingHwCount);
-      if (label === 'Notifications' && unreadNotifs) badge = toBnDigits(unreadNotifs);
+      let badgeCls = '';
+      if (label === 'Notice Board' && unreadNoticeCount) { badge = toBnDigits(unreadNoticeCount); badgeCls = 'stuBadgeGreen'; }
+      if (label === 'Homework' && pendingHwCount) { badge = toBnDigits(pendingHwCount); badgeCls = 'stuBadgeAmber'; }
+      if (label === 'Fees & Scholarships' && unpaidFees > 0) { badge = 'বকেয়া'; badgeCls = 'stuBadgeRed'; }
       return `
-        <button class="studentNavBtn ${studentModule === label ? 'active' : ''}" onclick="navigateStudentModule('${label}')">
-          <span style="display:flex;align-items:center"><span class="sico">${ico}</span>${esc(bnStudentModule(label))}</span>
-          ${badge !== '' ? `<span class="pill ${label === 'Homework' ? 'Pending' : ''}">${esc(badge)}</span>` : ''}
+        <button type="button" class="studentNavBtn ${studentModule === label ? 'active' : ''}" onclick="navigateStudentModule('${label}')">
+          <span class="stuNavLabel"><span class="sico">${regIcon(icoName, 15)}</span><span>${esc(bnStudentModule(label))}</span></span>
+          ${badge ? `<span class="stuNavBadge ${badgeCls}">${esc(badge)}</span>` : ''}
         </button>
       `;
     }).join('');
@@ -12241,416 +12969,594 @@ function renderStudentDashboard() {
   let modContent = '';
 
   if (studentModule === 'Overview') {
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const todayDayName = dayNames[new Date().getDay()] || 'Sunday';
+    const todayClasses = (p.routine || []).filter(r => r.day === todayDayName);
+    const displayRoutine = todayClasses.length ? todayClasses : (p.routine || []).slice(0, 4);
+    const genderBn = acc.gender === 'Female' ? 'নারী (Female)' : acc.gender === 'Male' ? 'পুরুষ (Male)' : (acc.gender || '—');
+    const progParts = String(p.programLabel || '').split('·').map(s => s.trim()).filter(Boolean);
+    const classLabel = progParts[0] || p.programLabel || '—';
+    const sectionLabel = progParts[1] || p.group || '—';
+
     modContent = `
-      <div class="stats-grid">
-        ${stat('Attendance Rate', p.attendanceSummary.rate, `${p.attendanceSummary.present} Present · ${p.attendanceSummary.absent} Absent`)}
-        ${stat('Enrolled Subjects', (p.classes || []).length, p.programLabel)}
-        ${stat('Pending Homework', pendingHwCount, `${(p.homework || []).length} total assignments`)}
-        ${stat('Outstanding Fees', money(unpaidFees), unpaidFees === 0 ? 'All cleared' : 'Payable online')}
-      </div>
-
-      <div class="two-col" style="margin-top:14px">
-        <div class="panel" style="margin:0">
-          <div class="panel-head">
-            <h3>🗓️ Upcoming Classes &amp; Routine</h3>
-            <button class="linkbtn" onclick="navigateStudentModule('Class Routine')">Full routine →</button>
-          </div>
-          ${table(
-      ['Day & Time', 'Subject / Course', 'Mode', 'Action'],
-      (p.routine || []).slice(0, 4).map(r => `<tr>
-              <td><b>${esc(r.day)}</b><div class="muted">${esc(r.time)}</div></td>
-              <td><b>${esc(r.subject)}</b><div class="muted">${esc(r.teacher)} · ${esc(r.room)}</div></td>
-              <td><span class="modeBadge ${esc(r.mode)}">${esc(r.mode)}</span></td>
-              <td>${r.mode !== 'Offline' ? `<button class="table-button" onclick="openLiveClassSimModal('${esc(r.subject)}','${esc(r.teacher)}','${esc(r.mode)}')">Join Live</button>` : `<span class="muted">On Campus</span>`}</td>
-            </tr>`)
-    )}
+      <!-- ১. রেফারেন্স-স্টাইল স্টুডেন্ট প্রোফাইল ব্যানার কার্ড -->
+      <section class="stuRefBanner">
+        <div class="stuRefAvatarCol">
+          <div class="stuRefPhotoCircle">${esc(acc.avatar || '👩‍🎓')}</div>
+          <span class="stuRefActivePill">✓ সক্রিয় (Active)</span>
         </div>
 
-        <div class="panel" style="margin:0">
-          <div class="panel-head">
-            <h3>📝 Pending &amp; Recent Homework</h3>
-            <button class="linkbtn" onclick="navigateStudentModule('Homework')">All homework →</button>
-          </div>
-          ${table(
-      ['Subject', 'Assignment', 'Due', 'Status', 'Action'],
-      (p.homework || []).slice(0, 4).map(h => `<tr>
-              <td><b>${esc(h.subject)}</b></td>
-              <td>${esc(h.title)}</td>
-              <td>${esc(h.dueDate)}</td>
-              <td>${status(h.status)}</td>
-              <td><button class="table-button" onclick="openStudentHomeworkModal('${h.id}')">${h.status === 'Pending' ? 'Submit' : 'View'}</button></td>
-            </tr>`)
-    )}
-        </div>
-      </div>
-
-      <div class="two-col" style="margin-top:14px">
-        <div class="panel" style="margin:0">
-          <div class="panel-head">
-            <h3>🏆 Academic Performance (${esc(p.gpaLabel)})</h3>
-            <button class="linkbtn" onclick="navigateStudentModule('Results')">View transcript →</button>
-          </div>
-          ${(p.results || []).length ? `
-            <div style="font-size:12px;line-height:1.8">
-              <div><b>Latest Term:</b> ${esc(p.results[0].examName)}</div>
-              <div><b>GPA / Score:</b> <span class="pill">${esc(p.results[0].gpa)} (${esc(p.results[0].grade)})</span> · <b>Standing:</b> ${esc(p.results[0].position)}</div>
+        <div class="stuRefDetailsCol">
+          <div class="stuRefNameRow">
+            <div>
+              <h2>${esc(acc.name)}</h2>
+              <p class="stuRefProgram">${esc(p.programLabel)} · ${esc(p.institutionName)}</p>
             </div>
-            <div class="btnrow" style="margin-top:12px">
-              <button class="button sm" onclick="openStudentReportCardModal('${p.results[0].id}')">Preview Report Card ↗</button>
-              <button class="button ghost sm" onclick="navigateStudentModule('Certificates')">My Certificates (${(p.certificates || []).length})</button>
-            </div>
-          ` : '<p class="muted">No published results yet.</p>'}
-        </div>
+            <button type="button" class="button ghost sm" onclick="openStudentDigitalIdModal()">🪪 ডিজিটাল আইডি</button>
+          </div>
 
-        <div class="panel" style="margin:0">
-          <div class="panel-head">
-            <h3>⚡ Quick Student Actions</h3>
+          <div class="stuRefInfoGrid">
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('id-card', 15)}</span><span>${esc(p.studentId)}</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('mail', 15)}</span><span>${esc(acc.email || '—')}</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('calendar', 15)}</span><span>${esc(acc.dob || '—')}</span></div>
+
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('book-open', 15)}</span><span>${esc(classLabel)} · ${esc(sectionLabel)}</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('phone', 15)}</span><span>${esc(acc.phone || '—')}</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('user', 15)}</span><span>${esc(genderBn)}</span></div>
+
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('users', 15)}</span><span>রোল: ${esc(p.rollNo)} · সেশন ${esc(p.session)}</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco">${regIcon('map-pin', 15)}</span><span>${esc(bnLocation(acc.division || 'Dhaka'))} ক্যাম্পাস</span></div>
+            <div class="stuRefInfoItem"><span class="stuRefIco" style="color:#d93055">🩸</span><b style="color:#c82348">${esc(acc.bloodGroup || 'A+')}</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ২. আজকের দিনের রুটিন -->
+      <section class="stuPanel" style="margin-top:18px">
+        <div class="stuPanelHead">
+          <div>
+            <h3>আজকের দিনের রুটিন (${esc(bnDay(todayDayName))})</h3>
+            <p class="muted">${todayClasses.length ? `আজ মোট ${toBnDigits(todayClasses.length)}টি ক্লাস নির্ধারিত আছে · ${esc(p.shift)}` : `${todayDayName === 'Friday' ? 'শুক্রবার সাপ্তাহিক ছুটি · ' : ''}আসন্ন ক্লাসসমূহ নিচে দেখানো হলো`}</p>
+          </div>
+          <button type="button" class="linkbtn" onclick="navigateStudentModule('Class Routine')">পূর্ণ রুটিন →</button>
+        </div>
+        <div class="stuTodayRoutineGrid">
+          ${displayRoutine.map(r => `
+            <div class="stuRoutineRow">
+              <div class="stuRoutineTime">
+                <b>${esc(r.time)}</b>
+                <span>${esc(bnDay(r.day))}</span>
+              </div>
+              <div class="stuRoutineInfo">
+                <b>${esc(r.subject)}</b>
+                <span>${esc(r.teacher)} · ${esc(r.room)}</span>
+              </div>
+              <div class="stuRoutineAct">
+                <span class="modeBadge ${esc(r.mode)}">${esc(bnMode(r.mode))}</span>
+                ${r.mode !== 'Offline' ? `<button type="button" class="table-button" onclick="openLiveClassSimModal('${esc(r.subject).replace(/'/g, "\\'")}','${esc(r.teacher).replace(/'/g, "\\'")}','${esc(r.mode)}')">যোগ দিন</button>` : ''}
+              </div>
+            </div>
+          `).join('') || '<p class="muted">কোনো রুটিন যুক্ত নেই।</p>'}
+        </div>
+      </section>
+
+      <!-- ৩. রেফারেন্স-স্টাইল ক্লাস/সেমিস্টার ভিত্তিক রেজাল্ট চার্ট -->
+      <section class="stuPanel stuResultChartCard" style="margin-top:18px">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px;margin-bottom:8px">
+          <div>
+            <h3 style="font-size:18px">${p.gpaScale === '4.00' ? 'সেমিস্টার ভিত্তিক ফলাফল (Semester Wise Result)' : 'ক্লাস ভিত্তিক ফলাফল (Class Wise Result)'}</h3>
           </div>
           <div class="btnrow">
-            <button class="button sm" onclick="navigateStudentModule('Homework')">📤 Submit Homework</button>
-            <button class="button ghost sm" onclick="navigateStudentModule('Learning Materials')">📂 Study Materials</button>
-            <button class="button ghost sm" onclick="navigateStudentModule('Fees and Payments')">💳 Pay Due Fees</button>
-            <button class="button ghost sm" onclick="navigateStudentModule('Teacher Communication')">💬 Message Teacher</button>
-            <button class="button ghost sm" onclick="navigateStudentModule('My Institutions')">🏛️ Switch Institution</button>
+            <span class="ratingPill" style="font-size:12.5px">বর্তমান: ${esc(p.gpaLabel)}</span>
+            <button type="button" class="button ghost sm" onclick="navigateStudentModule('Results')">পূর্ণ মার্কশিট →</button>
           </div>
         </div>
+        <div class="stuChartWrap">
+          ${renderStudentResultChartSvg(p)}
+        </div>
+      </section>
+    `;
+  } else if (studentModule === 'Notice Board') {
+    const cats = [['All', 'সব নোটিশ'], ['Examination', 'পরীক্ষা'], ['Academic', 'একাডেমিক'], ['Fees', 'ফি ও বৃত্তি'], ['Event', 'ছুটি ও ইভেন্ট'], ['Personal', 'ব্যক্তিগত']];
+    const q = (studentNoticeQuery || '').trim().toLowerCase();
+    const filtered = allNotices.filter(n => {
+      const mCat = studentNoticeCat === 'All' || n.category === studentNoticeCat;
+      const mText = !q || (n.title + ' ' + (n.body || '')).toLowerCase().includes(q);
+      return mCat && mText;
+    });
+    const perPage = 10;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (studentNoticePage > totalPages) studentNoticePage = totalPages;
+    if (studentNoticePage < 1) studentNoticePage = 1;
+    const startIdx = (studentNoticePage - 1) * perPage;
+    const pageItems = filtered.slice(startIdx, startIdx + perPage);
+
+    const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
+
+    modContent = `
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px;align-items:center">
+          <p class="muted" style="margin:0">${esc(p.institutionName)}-এর অফিশিয়াল সার্কুলার, পরীক্ষার নোটিশ, বৃত্তি ও ব্যক্তিগত বার্তা।</p>
+          <div class="btnrow">
+            <input class="stuSearchInput" placeholder="নোটিশ খুঁজুন..." value="${esc(studentNoticeQuery)}" oninput="studentNoticeQuery=this.value;studentNoticePage=1;renderStudentDashboard()">
+            ${unreadNoticeCount ? `<button type="button" class="button ghost sm" onclick="markAllStudentNoticesRead()">সব পঠিত করুন ✓</button>` : ''}
+          </div>
+        </div>
+        <div class="routineDayTabs">
+          ${cats.map(([k, lbl]) => `<button type="button" class="chip ${studentNoticeCat === k ? 'active' : ''}" onclick="studentNoticeCat='${k}';studentNoticePage=1;renderStudentDashboard()">${lbl}</button>`).join('')}
+        </div>
+        <div class="stuNoticeList">
+          ${pageItems.length ? pageItems.map(n => `
+            <article class="stuNoticeItem ${n.read ? '' : 'unread'}" onclick="openStudentNoticeModal('${esc(n.id)}')">
+              <div class="stuNoticeBodyCol">
+                <div class="stuNoticeItemTop">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    ${n.read ? '' : '<span class="stuUnreadDot"></span>'}
+                    <span class="stuNoticeCat ${n.priority === 'Urgent' ? 'urgent' : ''}">${n.priority === 'Urgent' ? 'জরুরি বিজ্ঞপ্তি' : esc(bnNoticeCat(n.category))}</span>
+                    <b>${esc(n.title)}</b>
+                  </div>
+                  <small class="muted">${esc(n.date)}</small>
+                </div>
+                <p class="muted" style="margin:6px 0 0;font-size:12.5px;line-height:1.6">${esc(n.body)}</p>
+              </div>
+              ${n.attachment ? `
+                <button type="button" class="stuNoticePdfBtn" title="${esc(n.attachment)} — পিডিএফ দেখুন" aria-label="পিডিএফ খুলুন: ${esc(n.attachment)}" onclick="event.stopPropagation();openStudentNoticePdfModal('${esc(n.id)}')">
+                  <span class="stuPdfIconBox">${regIcon('file-text', 20)}</span>
+                  <span class="stuPdfTag">PDF</span>
+                </button>
+              ` : ''}
+            </article>
+          `).join('') : '<div class="empty-state">এই ক্যাটাগরিতে কোনো নোটিশ পাওয়া যায়নি।</div>'}
+        </div>
+
+        ${filtered.length ? `
+          <div class="stuPaginationBar" aria-label="নোটিশ পেজিনেশন">
+            <span class="muted" style="font-size:12px">পৃষ্ঠা <b>${toBnDigits(studentNoticePage)}</b> / ${toBnDigits(totalPages)} · মোট ${toBnDigits(filtered.length)}টি নোটিশ</span>
+            <div class="stuPaginationBtns">
+              <button type="button" class="stuPageBtn" ${studentNoticePage <= 1 ? 'disabled' : ''} onclick="studentNoticePage=${Math.max(1, studentNoticePage - 1)};renderStudentDashboard()">‹ পূর্ববর্তী</button>
+              ${pageNumbers.map(num => `
+                <button type="button" class="stuPageBtn ${num === studentNoticePage ? 'active' : ''}" onclick="studentNoticePage=${num};renderStudentDashboard()">${toBnDigits(num)}</button>
+              `).join('')}
+              <button type="button" class="stuPageBtn" ${studentNoticePage >= totalPages ? 'disabled' : ''} onclick="studentNoticePage=${Math.min(totalPages, studentNoticePage + 1)};renderStudentDashboard()">পরবর্তী ›</button>
+            </div>
+          </div>
+        ` : ''}
       </div>
     `;
-  } else if (studentModule === 'My Institutions') {
+  } else if (studentModule === 'Subjects & Courses') {
+    const instCourses = (db.courses || []).filter(c => c.institutionId === p.institutionId);
+    const enrolledList = (db.courseEnrollments || []).filter(e => e.institutionId === p.institutionId && e.email?.toLowerCase() === acc.email?.toLowerCase());
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>My Enrolled Institutions (${mems.length})</h3>
-            <p class="muted" style="margin:4px 0 0">Switch between the schools, colleges, madrasahs, universities and training centers where you study under one personal account.</p>
+            <h3>বিষয় ও কোর্সসমূহ — ${esc(p.institutionName)}</h3>
+            <p class="muted">${esc(p.programLabel)} · সেশন ${esc(p.session)} · অ্যাডভাইজার: ${esc(p.advisor)}</p>
           </div>
-          <div class="btnrow">
-            <button class="button sm" onclick="showPage('directory')">+ Apply to Another Institution</button>
-            <button class="button ghost sm" onclick="accountTab='Join';openPersonalAccountDashboard()">+ Join with Student ID</button>
+          <div class="stuSegTabs">
+            <button type="button" class="${studentSubjectTab === 'classes' ? 'active' : ''}" onclick="studentSubjectTab='classes';renderStudentDashboard()">একাডেমিক বিষয় (${toBnDigits((p.classes || []).length)})</button>
+            <button type="button" class="${studentSubjectTab === 'courses' ? 'active' : ''}" onclick="studentSubjectTab='courses';renderStudentDashboard()">স্কিল ও অতিরিক্ত কোর্স (${toBnDigits(instCourses.length)})</button>
           </div>
         </div>
-        <div class="membershipGrid">
-          ${mems.map(m => {
-      const isCurrent = activeMem && activeMem.id === m.id;
-      const instPortal = db.studentPortal.byInstitution[m.institutionId];
-      return `
-              <div class="membershipCard ${isCurrent ? 'activeContext' : ''}">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                    <span class="eyebrow">${iconFor[m.institutionType] || '🏫'} ${esc(m.institutionType.toUpperCase())}</span>
-                    ${isCurrent ? '<span class="verifiedBadge">● Active Student Context</span>' : '<span class="pill">Approved</span>'}
+
+        ${studentSubjectTab === 'classes' ? `
+          <div class="stuSubjectGrid">
+            ${(p.classes || []).map(c => {
+              const prog = Number(c.syllabusProgress || 82);
+              const safeSub = esc(c.name).replace(/'/g, "\\'");
+              return `
+                <article class="stuSubjectCard">
+                  <div class="stuSubjectCardTop">
+                    <span class="stuCodePill">${esc(c.code)}</span>
+                    <span class="modeBadge ${esc(c.mode)}">${esc(bnMode(c.mode))}</span>
                   </div>
-                  <h3 style="font-size:16px;margin:0 0 5px">${esc(m.institutionName)}</h3>
-                  <div class="muted" style="font-size:12px;margin-bottom:8px">${esc(m.title)} · Student ID: <b>${esc(m.referenceId)}</b></div>
-                  ${instPortal ? `
-                    <div class="instTags">
-                      <span class="instTag">📚 ${(instPortal.classes || []).length} Classes</span>
-                      <span class="instTag">✅ ${esc(instPortal.attendanceSummary.rate)} Attendance</span>
-                      <span class="instTag">🏆 ${esc(instPortal.gpaLabel)}</span>
+                  <h4>${esc(c.name)}</h4>
+                  <div class="stuSubjectMeta">
+                    <span>👩‍🏫 ${esc(c.teacher)}</span>
+                    <span>🗓️ ${esc(c.schedule)}</span>
+                    <span>📍 ${esc(c.room)} · ${esc(c.section)}</span>
+                  </div>
+                  <div class="stuSubjectProgress">
+                    <div><span>সিলেবাস অগ্রগতি</span><b>${toBnDigits(prog)}%</b></div>
+                    <div class="stuMiniProgress"><div style="width:${prog}%"></div></div>
+                  </div>
+                  <div class="stuSubjectFoot">
+                    <span class="pill">উপস্থিতি: ${esc(toBnDigits(c.attendance))}</span>
+                    <div class="btnrow" style="gap:6px">
+                      <button type="button" class="table-button" onclick="studentMaterialFilter='${safeSub}';navigateStudentModule('Learning Materials')">📂 নোটস</button>
+                      ${c.mode !== 'Offline' ? `<button type="button" class="button sm" onclick="openLiveClassSimModal('${safeSub}','${esc(c.teacher).replace(/'/g, "\\'")}','${esc(c.mode)}')">লাইভ</button>` : ''}
                     </div>
-                  ` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('') || '<div class="empty-state">কোনো একাডেমিক বিষয় যুক্ত নেই।</div>'}
+          </div>
+        ` : `
+          <div class="courseGrid">
+            ${instCourses.map(c => `
+              <div class="courseCard">
+                <div>
+                  <div class="courseCardTop">
+                    <span class="modeBadge ${esc(c.mode)}">● ${esc(bnMode(c.mode))}</span>
+                    <span class="pill">সক্রিয় ব্যাচ</span>
+                  </div>
+                  <h3>${esc(c.title)}</h3>
+                  <div class="muted" style="font-size:11.5px;margin-bottom:8px">👩‍🏫 ${esc(c.instructor)} · 🗓️ ${esc(c.schedule)}</div>
+                  <div style="font-size:11.5px;font-weight:700;color:var(--deep)">কোর্স অগ্রগতি: ৭৫%</div>
+                  <div class="progressTrack"><div class="progressFill" style="width:75%"></div></div>
+                  <p class="muted" style="font-size:11.5px;margin:8px 0">${esc(c.summary)}</p>
                 </div>
                 <div class="btnrow" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
-                  ${!isCurrent
-          ? `<button class="button sm" onclick="switchStudentInstitution('${m.id}')">Switch to ${esc(m.institutionName)} →</button>`
-          : `<button class="button sm" onclick="navigateStudentModule('Overview')">Viewing Dashboard ✓</button>`}
-                  <button class="table-button" onclick="openPublicProfile('${m.institutionId}')">Public Profile</button>
+                  <button type="button" class="button sm" onclick="openLiveClassSimModal('${esc(c.title).replace(/'/g, "\\'")}','${esc(c.instructor).replace(/'/g, "\\'")}','${esc(c.mode)}')">▶ ক্লাস চালু করুন</button>
+                  <button type="button" class="button ghost sm" onclick="openCourseDetailModal('${c.id}')">সিলেবাস</button>
                 </div>
               </div>
-            `;
-    }).join('')}
-        </div>
-      </div>
-    `;
-  } else if (studentModule === 'Admissions') {
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>My Admission Applications (${db.admissions.length})</h3>
-            <p class="muted" style="margin:4px 0 0">Track online admission applications submitted across institutions on Education.bd.</p>
+            `).join('') || '<div class="empty-state">এই প্রতিষ্ঠানে কোনো অতিরিক্ত স্কিল কোর্স নেই।</div>'}
           </div>
-          <button class="button sm" onclick="openPublicAdmissionModal('${p.institutionId}')">+ Submit New Admission Application</button>
-        </div>
-        ${table(
-      ['Application ID', 'Applicant Name', 'Institution', 'Program / Class', 'Status', 'Action'],
-      db.admissions.map(a => `<tr>
-            <td><b>${esc(a.id)}</b></td>
-            <td>${esc(a.name)}</td>
-            <td>${esc(a.institutionName || p.institutionName)}</td>
-            <td>${esc(a.class)}</td>
-            <td>${status(a.status)}</td>
-            <td><button class="table-button" onclick="openStudentAdmissionTrackModal('${a.id}')">Track Status</button></td>
-          </tr>`)
-    )}
-      </div>
-    `;
-  } else if (studentModule === 'My Classes') {
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>Enrolled Academic Classes &amp; Subjects — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">${esc(p.programLabel)} · Session ${esc(p.session)} · Advisor: ${esc(p.advisor)}</p>
-          </div>
-          <button class="button ghost sm" onclick="navigateStudentModule('Class Routine')">View Class Routine →</button>
-        </div>
-        ${table(
-      ['Code', 'Subject / Course Title', 'Section / Credits', 'Instructor', 'Schedule & Room', 'Mode', 'Attendance'],
-      (p.classes || []).map(c => `<tr>
-            <td><b>${esc(c.code)}</b></td>
-            <td><b>${esc(c.name)}</b></td>
-            <td>${esc(c.section)}</td>
-            <td>${esc(c.teacher)}</td>
-            <td>${esc(c.schedule)}<div class="muted">${esc(c.room)}</div></td>
-            <td><span class="modeBadge ${esc(c.mode)}">${esc(c.mode)}</span></td>
-            <td><span class="pill">${esc(c.attendance)}</span></td>
-          </tr>`)
-    )}
-      </div>
-    `;
-  } else if (studentModule === 'My Courses') {
-    const instCourses = db.courses.filter(c => c.institutionId === p.institutionId);
-    const enrolledList = db.courseEnrollments;
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>My Skill &amp; Special Courses</h3>
-            <p class="muted" style="margin:4px 0 0">Online, Offline, and Hybrid courses offered by ${esc(p.institutionName)} or enrolled via Course Discovery.</p>
-          </div>
-          <button class="button sm" onclick="showPage('courses')">+ Discover More Courses</button>
-        </div>
-        <div class="courseGrid">
-          ${instCourses.map(c => `
-            <div class="courseCard">
-              <div>
-                <div class="courseCardTop">
-                  <span class="modeBadge ${esc(c.mode)}">● ${esc(c.mode)}</span>
-                  <span class="pill">Active Track</span>
-                </div>
-                <h3>${esc(c.title)}</h3>
-                <div class="muted" style="font-size:11px;margin-bottom:8px">👩‍🏫 ${esc(c.instructor)} · 🗓️ ${esc(c.schedule)}</div>
-                <div style="font-size:11px;font-weight:700;color:var(--deep)">Course Progress: 75%</div>
-                <div class="progressTrack"><div class="progressFill" style="width:75%"></div></div>
-                <p class="muted" style="font-size:11px;margin:8px 0">${esc(c.summary)}</p>
-              </div>
-              <div class="btnrow" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
-                <button class="button sm" onclick="openLiveClassSimModal('${esc(c.title)}','${esc(c.instructor)}','${esc(c.mode)}')">▶ Launch Lesson</button>
-                <button class="button ghost sm" onclick="openCourseDetailModal('${c.id}')">Syllabus</button>
-              </div>
+          ${enrolledList.length ? `
+            <div style="margin-top:16px">
+              <h4>সাম্প্রতিক এনরোলকৃত কোর্স (${toBnDigits(enrolledList.length)})</h4>
+              ${table(['আইডি', 'কোর্সের নাম', 'মাধ্যম', 'তারিখ'], enrolledList.map(e => `<tr><td><b>${esc(e.id)}</b></td><td><b>${esc(e.courseTitle)}</b></td><td><span class="modeBadge ${esc(e.mode)}">${esc(bnMode(e.mode))}</span></td><td>${esc(e.date)}</td></tr>`))}
             </div>
-          `).join('')}
-        </div>
+          ` : ''}
+        `}
       </div>
-
-      ${enrolledList.length ? `
-        <div class="panel">
-          <h3>Recently Enrolled Courses (${enrolledList.length})</h3>
-          ${table(
-      ['Enrollment ID', 'Course Title', 'Institution', 'Mode', 'Enrolled Date'],
-      enrolledList.map(e => `<tr>
-              <td><b>${esc(e.id)}</b></td>
-              <td><b>${esc(e.courseTitle)}</b></td>
-              <td>${esc(e.institutionName)}</td>
-              <td><span class="modeBadge ${esc(e.mode)}">${esc(e.mode)}</span></td>
-              <td>${esc(e.date)}</td>
-            </tr>`)
-    )}
-        </div>
-      ` : ''}
     `;
   } else if (studentModule === 'Class Routine') {
     const days = ['All', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
     const filteredRoutine = (p.routine || []).filter(r => studentRoutineDay === 'All' || r.day === studentRoutineDay);
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>Weekly Class Routine — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">${esc(p.programLabel)} · Filter by day or join online/hybrid sessions directly.</p>
+            <h3>সাপ্তাহিক ক্লাস রুটিন — ${esc(p.institutionName)}</h3>
+            <p class="muted">${esc(p.shift)} · ${esc(p.programLabel)} · সাপ্তাহিক ছুটি: শুক্রবার</p>
+          </div>
+          <div class="btnrow">
+            <div class="stuSegTabs">
+              <button type="button" class="${studentRoutineView === 'list' ? 'active' : ''}" onclick="studentRoutineView='list';renderStudentDashboard()">তালিকা</button>
+              <button type="button" class="${studentRoutineView === 'grid' ? 'active' : ''}" onclick="studentRoutineView='grid';renderStudentDashboard()">সাপ্তাহিক বোর্ড</button>
+            </div>
+            <button type="button" class="button ghost sm" onclick="window.print()">🖨️ প্রিন্ট</button>
           </div>
         </div>
-        <div class="routineDayTabs">
-          ${days.map(d => `<button class="chip ${studentRoutineDay === d ? 'active' : ''}" onclick="studentRoutineDay='${d}';renderStudentDashboard()">${d}</button>`).join('')}
-        </div>
-        ${table(
-      ['Day', 'Time Slot', 'Subject / Course', 'Teacher / Instructor', 'Room / Venue', 'Mode', 'Action'],
-      filteredRoutine.map(r => `<tr>
-            <td><b>${esc(r.day)}</b></td>
-            <td>${esc(r.time)}</td>
-            <td><b>${esc(r.subject)}</b></td>
-            <td>${esc(r.teacher)}</td>
-            <td>${esc(r.room)}</td>
-            <td><span class="modeBadge ${esc(r.mode)}">${esc(r.mode)}</span></td>
-            <td>${r.mode !== 'Offline'
-          ? `<button class="button sm" onclick="openLiveClassSimModal('${esc(r.subject)}','${esc(r.teacher)}','${esc(r.mode)}')">Join Class ↗</button>`
-          : `<span class="pill">In-Person</span>`}</td>
-          </tr>`)
-    )}
+
+        ${studentRoutineView === 'list' ? `
+          <div class="routineDayTabs">
+            ${days.map(d => `<button type="button" class="chip ${studentRoutineDay === d ? 'active' : ''}" onclick="studentRoutineDay='${d}';renderStudentDashboard()">${d === 'All' ? 'সব দিন' : esc(bnDay(d))}</button>`).join('')}
+          </div>
+          ${table(
+            ['বার', 'সময়সূচি', 'বিষয় / কোর্স', 'শিক্ষক', 'কক্ষ / মাধ্যম', 'অ্যাকশন'],
+            filteredRoutine.map(r => `<tr>
+              <td><b>${esc(bnDay(r.day))}</b></td>
+              <td>${esc(r.time)}</td>
+              <td><b>${esc(r.subject)}</b></td>
+              <td>${esc(r.teacher)}</td>
+              <td>${esc(r.room)} <div style="margin-top:3px"><span class="modeBadge ${esc(r.mode)}">${esc(bnMode(r.mode))}</span></div></td>
+              <td>${r.mode !== 'Offline'
+                ? `<button type="button" class="button sm" onclick="openLiveClassSimModal('${esc(r.subject).replace(/'/g, "\\'")}','${esc(r.teacher).replace(/'/g, "\\'")}','${esc(r.mode)}')">লাইভ ক্লাস ↗</button>`
+                : `<span class="pill">ক্যাম্পাস</span>`}</td>
+            </tr>`)
+          )}
+        ` : `
+          <div class="stuWeekGrid">
+            ${days.slice(1).map(day => {
+              const items = (p.routine || []).filter(r => r.day === day);
+              return `
+                <div class="stuWeekCol">
+                  <div class="stuWeekColHead">${esc(bnDay(day))} <span>${toBnDigits(items.length)}টি ক্লাস</span></div>
+                  ${items.length ? items.map(r => `
+                    <div class="stuWeekSlot">
+                      <small>${esc(r.time)}</small>
+                      <b>${esc(r.subject)}</b>
+                      <span>${esc(r.teacher)} · ${esc(r.room)}</span>
+                    </div>
+                  `).join('') : '<div class="muted" style="font-size:11.5px;padding:10px;text-align:center">কোনো ক্লাস নেই</div>'}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
       </div>
     `;
-  } else if (studentModule === 'Attendance') {
+  } else if (studentModule === 'Attendance & Leave') {
     const a = p.attendanceSummary;
     modContent = `
-      <div class="stats-grid">
-        ${stat('Overall Attendance', a.rate, p.institutionName)}
-        ${stat('Days Present', a.present, 'Verified attendance')}
-        ${stat('Days Absent', a.absent, 'Excused / medical')}
-        ${stat('Late Arrivals', a.late, 'Recorded check-ins')}
+      <div class="stuKpiGrid">
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon green">${regIcon('check-circle', 18)}</span><span class="stuKpiPill ${attEligible ? 'ok' : 'warn'}">${attEligible ? 'পরীক্ষার যোগ্য' : 'সতর্কতা'}</span></div>
+          <div class="stuKpiValue">${esc(toBnDigits(a.rate))}</div>
+          <div class="stuKpiLabel">সামগ্রিক উপস্থিতি (ন্যূনতম ${toBnDigits(attMinReq)}% আবশ্যক)</div>
+          <div class="stuMiniProgress"><div style="width:${Math.min(100, attRateNum)}%"></div></div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon blue">${regIcon('calendar', 18)}</span></div>
+          <div class="stuKpiValue">${toBnDigits(a.present)} দিন</div>
+          <div class="stuKpiLabel">মোট উপস্থিতি (${toBnDigits(a.totalClasses || (a.present + a.absent + a.late))} কার্যদিবস)</div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon rose">${regIcon('info', 18)}</span></div>
+          <div class="stuKpiValue">${toBnDigits(a.absent)} দিন</div>
+          <div class="stuKpiLabel">অনুপস্থিতি · বিলম্ব ${toBnDigits(a.late)} দিন</div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon gold">${regIcon('phone', 18)}</span><span class="stuKpiPill ok">${p.guardianInfo?.smsAlertActive ? 'সক্রিয়' : 'বন্ধ'}</span></div>
+          <div class="stuKpiValue" style="font-size:15px">${esc(p.guardianInfo?.guardianPhone || acc.phone)}</div>
+          <div class="stuKpiLabel">অভিভাবক অটো-SMS এলার্ট নম্বর</div>
+        </div>
       </div>
-      <div class="panel">
-        <h3>Subject-wise Attendance Summary</h3>
-        ${table(
-      ['Code', 'Subject / Course', 'Instructor', 'Mode', 'Attendance %'],
-      (p.classes || []).map(c => `<tr>
-            <td><b>${esc(c.code)}</b></td>
-            <td><b>${esc(c.name)}</b></td>
-            <td>${esc(c.teacher)}</td>
-            <td><span class="modeBadge ${esc(c.mode)}">${esc(c.mode)}</span></td>
-            <td><span class="pill">${esc(c.attendance)}</span></td>
+
+      <div class="stuPanel" style="margin-top:16px">
+        <div class="stuPanelHead">
+          <div>
+            <h3>ছুটির আবেদন ও অনুমোদন ইতিহাস (${toBnDigits((p.leaveRequests || []).length)})</h3>
+            <p class="muted">চিকিৎসা বা পারিবারিক প্রয়োজনে শ্রেণি শিক্ষকের নিকট অনলাইন ছুটির আবেদন করুন।</p>
+          </div>
+          <button type="button" class="button sm" onclick="openStudentLeaveModal()">+ নতুন ছুটির আবেদন</button>
+        </div>
+        ${(p.leaveRequests || []).length ? table(
+          ['আবেদন আইডি', 'ছুটির ধরন', 'তারিখ', 'দিন', 'কারণ', 'অভিভাবক ফোন', 'অবস্থা'],
+          p.leaveRequests.map(lv => `<tr>
+            <td><b>${esc(lv.id)}</b></td>
+            <td><b>${esc(lv.type)}</b></td>
+            <td>${esc(lv.fromDate)} → ${esc(lv.toDate)}</td>
+            <td>${toBnDigits(lv.days)} দিন</td>
+            <td class="muted">${esc(lv.reason)}</td>
+            <td>${esc(lv.guardianPhone)}</td>
+            <td>${status(lv.status)}</td>
           </tr>`)
-    )}
+        ) : '<p class="muted" style="margin:6px 0 0">এখনো কোনো ছুটির আবেদন জমা দেওয়া হয়নি।</p>'}
       </div>
-      <div class="panel">
-        <h3>Recent Daily Attendance Log</h3>
-        ${table(
-      ['Date', 'Subject / Session', 'Status', 'Remarks'],
-      (p.attendanceLogs || []).map(l => `<tr>
-            <td><b>${esc(l.date)}</b></td>
-            <td>${esc(l.subject)}</td>
-            <td>${status(l.status)}</td>
-            <td class="muted">${esc(l.remark)}</td>
-          </tr>`)
-    )}
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="stuPanel">
+          <div class="stuPanelHead"><h3>বিষয়ভিত্তিক উপস্থিতির হার</h3></div>
+          <div class="stuCompactList">
+            ${(p.classes || []).map(c => {
+              const pct = parseFloat(String(c.attendance || '0')) || 0;
+              return `
+                <div class="stuAttSubRow">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">
+                    <b>${esc(c.name)} <small class="muted">(${esc(c.code)})</small></b>
+                    <b style="color:${pct >= 75 ? 'var(--green)' : '#c93434'}">${esc(toBnDigits(c.attendance))}</b>
+                  </div>
+                  <div class="stuMiniProgress"><div style="width:${Math.min(100, pct)}%;background:${pct >= 75 ? 'var(--green)' : '#d94141'}"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="stuPanel">
+          <div class="stuPanelHead"><h3>সাম্প্রতিক দৈনিক উপস্থিতি লগ</h3></div>
+          ${table(
+            ['তারিখ', 'বিষয়', 'অবস্থা', 'মন্তব্য'],
+            (p.attendanceLogs || []).map(l => `<tr>
+              <td><b>${esc(l.date)}</b></td>
+              <td>${esc(l.subject)}</td>
+              <td>${status(l.status)}</td>
+              <td class="muted">${esc(l.remark)}</td>
+            </tr>`)
+          )}
+        </div>
       </div>
     `;
   } else if (studentModule === 'Homework') {
+    const hwList = (p.homework || []).filter(h => studentHwFilter === 'All' || h.status === studentHwFilter);
+    const filters = [
+      ['All', `সব (${toBnDigits((p.homework || []).length)})`],
+      ['Pending', `বাকি আছে (${toBnDigits((p.homework || []).filter(h => h.status === 'Pending').length)})`],
+      ['Submitted', `জমা দেওয়া (${toBnDigits((p.homework || []).filter(h => h.status === 'Submitted').length)})`],
+      ['Evaluated', `মূল্যায়িত (${toBnDigits((p.homework || []).filter(h => h.status === 'Evaluated').length)})`]
+    ];
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>Homework &amp; Assignments — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">View teacher instructions, submit your homework files/answers, and check evaluation feedback.</p>
+            <h3>হোমওয়ার্ক ও অ্যাসাইনমেন্ট — ${esc(p.institutionName)}</h3>
+            <p class="muted">শিক্ষকের নির্দেশনা দেখে সমাধান আপলোড করুন এবং নম্বর ও ফিডব্যাক দেখুন।</p>
+          </div>
+          <div class="routineDayTabs" style="margin:0">
+            ${filters.map(([k, lbl]) => `<button type="button" class="chip ${studentHwFilter === k ? 'active' : ''}" onclick="studentHwFilter='${k}';renderStudentDashboard()">${lbl}</button>`).join('')}
           </div>
         </div>
         ${table(
-      ['Subject', 'Assignment Title', 'Assigned By', 'Due Date', 'Status', 'Score / Max', 'Action'],
-      (p.homework || []).map(h => `<tr>
+          ['বিষয়', 'অ্যাসাইনমেন্ট ও নির্দেশনা', 'শিক্ষক', 'শেষ তারিখ', 'অবস্থা', 'নম্বর', 'অ্যাকশন'],
+          hwList.map(h => `<tr>
             <td><b>${esc(h.subject)}</b></td>
             <td>
               <b>${esc(h.title)}</b>
               <div class="muted">${esc(h.instructions)}</div>
-              ${h.feedback ? `<div style="font-size:11px;color:var(--green);margin-top:3px">💬 <b>Teacher Feedback:</b> ${esc(h.feedback)}</div>` : ''}
+              ${h.feedback ? `<div style="font-size:11.5px;color:var(--green);margin-top:4px">💬 <b>শিক্ষকের মন্তব্য:</b> ${esc(h.feedback)}</div>` : ''}
             </td>
             <td>${esc(h.assignedBy)}</td>
-            <td>${esc(h.dueDate)}</td>
+            <td><b>${esc(h.dueDate)}</b></td>
             <td>${status(h.status)}</td>
-            <td><b>${h.marksObtained !== null ? `${h.marksObtained} / ${h.maxMarks}` : `— / ${h.maxMarks}`}</b></td>
+            <td><b>${h.marksObtained !== null ? `${toBnDigits(h.marksObtained)} / ${toBnDigits(h.maxMarks)}` : `— / ${toBnDigits(h.maxMarks)}`}</b></td>
             <td>
-              <button class="${h.status === 'Pending' ? 'button sm' : 'table-button'}" onclick="openStudentHomeworkModal('${h.id}')">
-                ${h.status === 'Pending' ? '📤 Submit Now' : 'View / Update'}
+              <button type="button" class="${h.status === 'Pending' ? 'button sm' : 'table-button'}" onclick="openStudentHomeworkModal('${h.id}')">
+                ${h.status === 'Pending' ? '📤 জমা দিন' : 'দেখুন / আপডেট'}
               </button>
             </td>
           </tr>`)
-    )}
+        )}
       </div>
     `;
   } else if (studentModule === 'Learning Materials') {
     const subjects = ['All', ...new Set((p.materials || []).map(m => m.subject))];
-    const list = (p.materials || []).filter(m => studentMaterialFilter === 'All' || m.subject === studentMaterialFilter);
+    const q = (studentMaterialQuery || '').trim().toLowerCase();
+    const list = (p.materials || []).filter(m => {
+      const mSub = studentMaterialFilter === 'All' || m.subject === studentMaterialFilter;
+      const mTxt = !q || (m.title + ' ' + m.subject + ' ' + m.summary).toLowerCase().includes(q);
+      return mSub && mTxt;
+    });
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>Learning Materials &amp; Resources — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Lecture notes, PDFs, slides, datasets and recorded video lessons shared by your teachers.</p>
+            <h3>শিক্ষা উপকরণ, নোটস ও মডেল টেস্ট</h3>
+            <p class="muted">শিক্ষকদের শেয়ার করা NCTB/বোর্ড নোটস, লেকচার স্লাইড, ব্যবহারিক গাইড ও ভিডিও ক্লাস।</p>
           </div>
+          <input class="stuSearchInput" placeholder="নোটস বা অধ্যায় খুঁজুন..." value="${esc(studentMaterialQuery)}" oninput="studentMaterialQuery=this.value;renderStudentDashboard()">
         </div>
-        <div class="chips" style="margin:0 0 16px">
-          ${subjects.map(s => `<button class="chip ${studentMaterialFilter === s ? 'active' : ''}" onclick="studentMaterialFilter='${s}';renderStudentDashboard()">${esc(s)}</button>`).join('')}
+        <div class="routineDayTabs">
+          ${subjects.map(s => `<button type="button" class="chip ${studentMaterialFilter === s ? 'active' : ''}" onclick="studentMaterialFilter='${esc(s).replace(/'/g, "\\'")}';renderStudentDashboard()">${s === 'All' ? 'সব বিষয়' : esc(s)}</button>`).join('')}
         </div>
-        ${table(
-      ['Title', 'Subject', 'Format', 'Shared By', 'Date & Size', 'Action'],
-      list.map(m => `<tr>
-            <td><b>${esc(m.title)}</b><div class="muted">${esc(m.summary)}</div></td>
-            <td>${esc(m.subject)}</td>
-            <td><span class="verifiedBadge">${esc(m.type)}</span></td>
-            <td>${esc(m.teacher)}</td>
-            <td>${esc(m.date)} · ${esc(m.size)}</td>
-            <td><button class="button sm" onclick="openMaterialPreviewModal('${m.id}')">Preview / Download</button></td>
-          </tr>`)
-    )}
+        <div class="stuMaterialGrid">
+          ${list.length ? list.map(m => `
+            <article class="stuMaterialCard">
+              <div class="stuSubjectCardTop">
+                <span class="verifiedBadge">${esc(m.type)}</span>
+                <small class="muted">${esc(m.size)}</small>
+              </div>
+              <h4>${esc(m.title)}</h4>
+              <p class="muted" style="font-size:12px;line-height:1.55;margin:0 0 10px">${esc(m.summary)}</p>
+              <div class="stuMaterialFoot">
+                <span class="muted" style="font-size:11px">📚 ${esc(m.subject)} · ${esc(m.teacher)}</span>
+                <button type="button" class="button sm" onclick="openMaterialPreviewModal('${m.id}')">প্রিভিউ / ডাউনলোড</button>
+              </div>
+            </article>
+          `).join('') : '<div class="empty-state" style="grid-column:1/-1">কোনো শিক্ষা উপকরণ পাওয়া যায়নি।</div>'}
+        </div>
       </div>
     `;
   } else if (studentModule === 'Examinations') {
+    const clr = p.examClearance || {};
+    const feesClear = unpaidFees === 0;
+    const allClear = attEligible && feesClear && clr.libraryOk !== false;
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>Examinations &amp; Admit Cards — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Upcoming examination routine, exam hall allocation, syllabus and digital admit card.</p>
+      <div class="stuClearanceBanner ${allClear ? 'ok' : 'warn'}">
+        <div class="stuClearanceLeft">
+          <h3>প্রবেশপত্র ক্লিয়ারেন্স ও আসন বিন্যাস</h3>
+          <p class="muted" style="margin:3px 0 10px">পরীক্ষা কেন্দ্র: <b>${esc(clr.examCenter || 'মেইন ভবন')}</b> · আসন: <b>${esc(clr.seatNo || p.rollNo)}</b> · রিপোর্টিং: <b>${esc(clr.reportingTime || 'সকাল ০৯:৩০')}</b></p>
+          <div class="stuClearanceChecks">
+            <span class="stuCheckPill ${attEligible ? 'ok' : 'bad'}">${attEligible ? '✓' : '✕'} উপস্থিতি (${esc(toBnDigits(p.attendanceSummary.rate))})</span>
+            <span class="stuCheckPill ${feesClear ? 'ok' : 'bad'}">${feesClear ? '✓' : '⚠'} বকেয়া ফি (${feesClear ? 'পরিশোধিত' : money(unpaidFees) + ' বাকি'})</span>
+            <span class="stuCheckPill ${clr.libraryOk !== false ? 'ok' : 'bad'}">${clr.libraryOk !== false ? '✓' : '⚠'} লাইব্রেরি ক্লিয়ারেন্স</span>
           </div>
-          <button class="button sm" onclick="openStudentAdmitCardModal()">🪪 Preview &amp; Print Admit Card</button>
+        </div>
+        <div class="btnrow">
+          ${!feesClear ? `<button type="button" class="button light sm" onclick="navigateStudentModule('Fees & Scholarships')">বকেয়া পরিশোধ করুন</button>` : ''}
+          <button type="button" class="button sm" onclick="openStudentAdmitCardModal()">🪪 প্রবেশপত্র প্রিভিউ ও প্রিন্ট</button>
+        </div>
+      </div>
+
+      <div class="stuPanel" style="margin-top:16px">
+        <div class="stuPanelHead">
+          <div>
+            <h3>পরীক্ষার রুটিন ও সিলেবাস — ${esc(p.institutionName)}</h3>
+            <p class="muted">আসন্ন এবং সম্পন্ন সকল পরীক্ষার সময়সূচি, হলরুম ও মানবণ্টন।</p>
+          </div>
         </div>
         ${table(
-      ['Examination', 'Subject / Course', 'Date & Time', 'Venue / Seat', 'Syllabus', 'Max Marks', 'Status'],
-      (p.exams || []).map(x => `<tr>
+          ['পরীক্ষার নাম', 'বিষয় ও কোড', 'তারিখ ও সময়', 'হলরুম ও আসন', 'সিলেবাস', 'পূর্ণমান', 'অবস্থা'],
+          (p.exams || []).map(x => `<tr>
             <td><b>${esc(x.name)}</b></td>
             <td><b>${esc(x.subject)}</b></td>
             <td>${esc(x.date)}<div class="muted">${esc(x.time)}</div></td>
             <td>${esc(x.room)}</td>
             <td class="muted">${esc(x.syllabus)}</td>
-            <td>${esc(x.maxMarks)}</td>
+            <td><b>${toBnDigits(x.maxMarks)}</b></td>
             <td>${status(x.status)}</td>
           </tr>`)
-    )}
+        )}
       </div>
     `;
   } else if (studentModule === 'Results') {
+    const is4Scale = p.gpaScale === '4.00';
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>Published Academic Results &amp; Transcripts — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Cumulative Standing: <b>${esc(p.gpaLabel)}</b> · View subject-wise marks and print official report cards.</p>
+            <h3>ফলাফল, মার্কশিট ও একাডেমিক ইতিহাস</h3>
+            <p class="muted">বর্তমান অবস্থান: <b>${esc(p.gpaLabel)}</b> · ${esc(p.meritPosition)} · বোর্ড: ${esc(p.boardName)}</p>
+          </div>
+          <div class="stuSegTabs">
+            <button type="button" class="${studentResultTab === 'marksheet' ? 'active' : ''}" onclick="studentResultTab='marksheet';renderStudentDashboard()">টার্ম মার্কশিট (${toBnDigits((p.results || []).length)})</button>
+            <button type="button" class="${studentResultTab === 'history' ? 'active' : ''}" onclick="studentResultTab='history';renderStudentDashboard()">একাডেমিক ও বোর্ড ইতিহাস</button>
           </div>
         </div>
-        ${(p.results || []).map(res => `
-          <div class="panel" style="background:#f9fdfb">
-            <div class="panel-head">
-              <div>
-                <h4>🏆 ${esc(res.examName)} (${esc(res.term)})</h4>
-                <div class="muted">Published: ${esc(res.publishedDate)} · Merit Position: <b>${esc(res.position)}</b></div>
+
+        ${studentResultTab === 'marksheet' ? `
+          ${(p.results || []).map(res => `
+            <div class="stuMarksheetBox">
+              <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
+                <div>
+                  <h4 style="margin:0;font-size:16px">🏆 ${esc(res.examName)} (${esc(res.term)})</h4>
+                  <div class="muted" style="margin-top:3px">প্রকাশের তারিখ: ${esc(res.publishedDate)} · মেধাক্রম: <b>${esc(res.position)}</b>${res.totalObtained ? ` · মোট নম্বর: <b>${toBnDigits(res.totalObtained)} / ${toBnDigits(res.totalMax)}</b>` : ''}</div>
+                </div>
+                <div class="btnrow">
+                  <span class="ratingPill" style="font-size:13px">${is4Scale ? 'CGPA' : 'GPA'}: ${esc(res.gpa)} (${esc(res.grade)})</span>
+                  <button type="button" class="button sm" onclick="openStudentReportCardModal('${res.id}')">🖨️ মার্কশিট প্রিন্ট করুন</button>
+                </div>
               </div>
-              <div class="btnrow">
-                <span class="ratingPill" style="font-size:13px">GPA / Score: ${esc(res.gpa)} (${esc(res.grade)})</span>
-                <button class="button sm" onclick="openStudentReportCardModal('${res.id}')">🖨️ View &amp; Print Report Card</button>
-              </div>
+              ${table(
+                ['কোড', 'বিষয়', is4Scale ? 'মিড / কুইজ' : 'সৃজনশীল (CQ)', is4Scale ? 'ফাইনাল' : 'বহুনির্বাচনী (MCQ)', 'ব্যবহারিক', 'মোট নম্বর', 'গ্রেড', 'GP'],
+                (res.Breakdown || []).map(b => `<tr>
+                  <td><b>${esc(b.code)}</b></td>
+                  <td><b>${esc(b.subject)}</b></td>
+                  <td>${toBnDigits(b.written)}</td>
+                  <td>${toBnDigits(b.mcq)}</td>
+                  <td>${b.practical ? toBnDigits(b.practical) : '—'}</td>
+                  <td><b>${toBnDigits(b.total)} / ${toBnDigits(b.max)}</b></td>
+                  <td><span class="pill">${esc(b.letter)}</span></td>
+                  <td><b>${esc(b.gp)}</b></td>
+                </tr>`)
+              )}
+              ${res.teacherRemark ? `<div class="stuTeacherRemark">💬 <b>শ্রেণি শিক্ষক / অ্যাডভাইজারের মন্তব্য:</b> ${esc(res.teacherRemark)}</div>` : ''}
             </div>
-            ${table(
-      ['Code', 'Subject / Course', 'Written / Theory', 'MCQ / Lab', 'Total Marks', 'Grade', 'Grade Point'],
-      (res.Breakdown || []).map(b => `<tr>
-                <td><b>${esc(b.code)}</b></td>
-                <td><b>${esc(b.subject)}</b></td>
-                <td>${esc(b.written)}</td>
-                <td>${esc(b.mcq)}</td>
-                <td><b>${esc(b.total)} / ${esc(b.max)}</b></td>
-                <td><span class="pill">${esc(b.letter)}</span></td>
-                <td><b>${esc(b.gp)}</b></td>
-              </tr>`)
-    )}
+          `).join('') || '<div class="empty-state">এখনো কোনো ফলাফল প্রকাশিত হয়নি।</div>'}
+
+          <div class="stuGradeLegend">
+            <b>${is4Scale ? 'বাংলাদেশ UGC গ্রেডিং স্কেল (৪.০০):' : 'বাংলাদেশ NCTB / শিক্ষা বোর্ড গ্রেডিং স্কেল (৫.০০):'}</b>
+            ${is4Scale
+              ? '<span>A+ (৮০–১০০%) = ৪.০০</span><span>A (৭৫–৭৯%) = ৩.৭৫</span><span>A- (৭০–৭৪%) = ৩.৫০</span><span>B+ (৬৫–৬৯%) = ৩.২৫</span><span>B (৬০–৬৪%) = ৩.০০</span><span>C (৫০–৫৯%) = ২.৫০</span>'
+              : '<span>A+ (৮০–১০০) = ৫.০০</span><span>A (৭০–৭৯) = ৪.০০</span><span>A- (৬০–৬৯) = ৩.৫০</span><span>B (৫০–৫৯) = ৩.০০</span><span>C (৪০–৪৯) = ২.০০</span><span>D (৩৩–৩৯) = ১.০০</span><span>F (০–৩২) = ০.০০</span>'}
           </div>
-        `).join('')}
+        ` : `
+          ${table(
+            ['শিক্ষাবর্ষ / সময়কাল', 'পরীক্ষা ও শ্রেণি / সেমিস্টার', 'বোর্ড / কর্তৃপক্ষ', 'ফলাফল (GPA/CGPA)', 'মেধাক্রম', 'অবস্থা'],
+            (p.academicHistory || []).map(h => `<tr>
+              <td><b>${esc(h.period)}</b></td>
+              <td><b>${esc(h.exam)}</b></td>
+              <td>${esc(h.board)}</td>
+              <td><b>${esc(h.result)}</b></td>
+              <td>${esc(h.merit || '—')}</td>
+              <td><span class="pill">${esc(h.status)}</span></td>
+            </tr>`)
+          )}
+        `}
       </div>
     `;
-  } else if (studentModule === 'Certificates') {
+  } else if (studentModule === 'Certificates & Requests') {
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
           <div>
-            <h3>Issued Certificates &amp; Achievements — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Digital verifiable certificates issued to your personal academic record.</p>
+            <h3>অনলাইন প্রশংসাপত্র, প্রত্যয়নপত্র ও TC আবেদন</h3>
+            <p class="muted">প্রশংসাপত্র (Testimonial), প্রত্যয়নপত্র (Bonafide), ছাড়পত্র (TC) ও অফিশিয়াল ট্রান্সক্রিপ্টের জন্য অনলাইনে আবেদন করুন।</p>
+          </div>
+          <button type="button" class="button sm" onclick="openStudentDocRequestModal()">+ নতুন সনদের আবেদন</button>
+        </div>
+        ${(p.documentRequests || []).length ? table(
+          ['আবেদন আইডি', 'ডকুমেন্টের ধরন', 'উদ্দেশ্য', 'আবেদনের তারিখ', 'ফি', 'অবস্থা', 'মন্তব্য'],
+          p.documentRequests.map(dr => `<tr>
+            <td><b>${esc(dr.id)}</b></td>
+            <td><b>${esc(dr.docType)}</b></td>
+            <td>${esc(dr.purpose)}</td>
+            <td>${esc(dr.appliedDate)}</td>
+            <td>${dr.fee ? money(dr.fee) : '<span class="pill">বিনামূল্যে</span>'}</td>
+            <td>${status(dr.status)}</td>
+            <td class="muted">${esc(dr.note || 'অফিসে প্রক্রিয়াধীন')}</td>
+          </tr>`)
+        ) : '<p class="muted" style="margin:6px 0 0">কোনো অনলাইন সনদ আবেদন নেই। উপরের বাটনে ক্লিক করে আবেদন করুন।</p>'}
+      </div>
+
+      <div class="stuPanel" style="margin-top:16px">
+        <div class="stuPanelHead">
+          <div>
+            <h3>অর্জিত ডিজিটাল সনদপত্র ও সম্মাননা (${toBnDigits((p.certificates || []).length)})</h3>
+            <p class="muted">যাচাইযোগ্য সিরিয়াল নম্বরসহ আপনার অর্জিত সকল সনদ।</p>
           </div>
         </div>
         <div class="membershipGrid">
@@ -12659,234 +13565,339 @@ function renderStudentDashboard() {
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                   <span class="verifiedBadge">📜 ${esc(c.type)}</span>
-                  <small class="muted">Serial: <b>${esc(c.serialNo)}</b></small>
+                  <small class="muted">সিরিয়াল: <b>${esc(c.serialNo)}</b></small>
                 </div>
-                <h3 style="font-size:16px;margin:0 0 6px">${esc(c.title)}</h3>
+                <h3 style="font-size:15.5px;margin:0 0 6px">${esc(c.title)}</h3>
                 <p class="muted" style="line-height:1.6;margin:0 0 8px">${esc(c.description)}</p>
-                <div class="muted" style="font-size:11px">Issued: <b>${esc(c.issueDate)}</b> · Signed by: <b>${esc(c.signatory)}</b></div>
+                <div class="muted" style="font-size:11.5px">ইস্যু: <b>${esc(c.issueDate)}</b> · স্বাক্ষরকারী: <b>${esc(c.signatory)}</b></div>
               </div>
               <div class="btnrow">
-                <button class="button sm" onclick="openCertificatePreviewModal('${c.id}')">Preview &amp; Download Certificate ↗</button>
+                <button type="button" class="button sm" onclick="openCertificatePreviewModal('${c.id}')">প্রিভিউ ও ডাউনলোড ↗</button>
               </div>
             </div>
-          `).join('')}
+          `).join('') || '<p class="muted">এখনো কোনো সনদ ইস্যু হয়নি।</p>'}
         </div>
       </div>
     `;
-  } else if (studentModule === 'Academic History') {
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>Multi-Institution Academic History</h3>
-            <p class="muted" style="margin:4px 0 0">Complete lifelong academic timeline linked to your Unified Personal Account (${esc(acc.name)}).</p>
-          </div>
-        </div>
-        ${table(
-      ['Academic Period', 'Institution Name', 'Category', 'Class / Degree / Program', 'GPA / Result', 'Status'],
-      (db.studentPortal.academicHistory || []).map(h => `<tr>
-            <td><b>${esc(h.period)}</b></td>
-            <td><b>${esc(h.institution)}</b></td>
-            <td><span class="verifiedBadge">${iconFor[h.type] || '🏫'} ${esc(h.type)}</span></td>
-            <td>${esc(h.program)}</td>
-            <td><b>${esc(h.result)}</b></td>
-            <td><span class="pill">${esc(h.status)}</span></td>
-          </tr>`)
-    )}
-      </div>
-    `;
-  } else if (studentModule === 'Academic Calendar') {
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3>Academic Calendar &amp; Institutional Events — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Upcoming examination dates, assignment deadlines, holidays and campus events.</p>
-          </div>
-        </div>
-        ${table(
-      ['Date', 'Event / Milestone Title', 'Category'],
-      (p.calendar || []).map(ev => `<tr>
-            <td><b>${esc(ev.date)}</b></td>
-            <td><b>${esc(ev.title)}</b></td>
-            <td><span class="pill">${esc(ev.type)}</span></td>
-          </tr>`)
-    )}
-      </div>
-    `;
-  } else if (studentModule === 'Fees and Payments') {
-    const totalBilled = (p.fees || []).reduce((s, f) => s + Number(f.amount), 0);
-    const totalPaid = (p.fees || []).reduce((s, f) => s + Number(f.paid), 0);
+  } else if (studentModule === 'Fees & Scholarships') {
+    const totalBilled = (p.fees || []).reduce((s, f) => s + Number(f.amount || 0), 0);
+    const totalPaid = (p.fees || []).reduce((s, f) => s + Number(f.paid || 0), 0);
     const totalDue = Math.max(0, totalBilled - totalPaid);
-
     modContent = `
-      <div class="stats-grid">
-        ${stat('Total Assigned Fees', money(totalBilled), p.institutionName)}
-        ${stat('Total Paid', money(totalPaid), 'Verified receipts')}
-        ${stat('Current Due Balance', money(totalDue), totalDue ? 'Action required' : 'No dues')}
-        ${stat('Invoices', (p.fees || []).length, 'Academic session ' + p.session)}
+      <div class="stuKpiGrid">
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon blue">${regIcon('file-text', 18)}</span></div>
+          <div class="stuKpiValue">${money(totalBilled)}</div>
+          <div class="stuKpiLabel">মোট ধার্য ফি (সেশন ${esc(p.session)})</div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon green">${regIcon('check-circle', 18)}</span></div>
+          <div class="stuKpiValue">${money(totalPaid)}</div>
+          <div class="stuKpiLabel">মোট পরিশোধিত (রসিদ সংরক্ষিত)</div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon ${totalDue > 0 ? 'rose' : 'green'}">${regIcon('shield-check', 18)}</span><span class="stuKpiPill ${totalDue > 0 ? 'danger' : 'ok'}">${totalDue > 0 ? 'পরিশোধযোগ্য' : 'কোনো বকেয়া নেই'}</span></div>
+          <div class="stuKpiValue">${money(totalDue)}</div>
+          <div class="stuKpiLabel">বর্তমান বকেয়া পরিমাণ</div>
+        </div>
+        <div class="stuKpiCard">
+          <div class="stuKpiTop"><span class="stuKpiIcon gold">${regIcon('sparkles', 18)}</span></div>
+          <div class="stuKpiValue">${toBnDigits((p.scholarships || []).length)}টি</div>
+          <div class="stuKpiLabel">সক্রিয় বৃত্তি / উপবৃত্তি / ওয়েভার</div>
+        </div>
       </div>
-      <div class="panel">
-        <div class="panel-head">
-          <h3>Student Fee Invoices &amp; Payment History</h3>
+
+      ${(p.scholarships || []).length ? `
+        <div class="stuPanel" style="margin-top:16px">
+          <div class="stuPanelHead">
+            <div>
+              <h3>বৃত্তি, উপবৃত্তি ও টিউশন ওয়েভার</h3>
+              <p class="muted">সরকারি সমন্বিত উপবৃত্তি ও প্রতিষ্ঠানের মেধা বৃত্তির তথ্য।</p>
+            </div>
+          </div>
+          <div class="stuScholarGrid">
+            ${p.scholarships.map(sc => `
+              <div class="stuScholarCard">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                  <span class="verifiedBadge">🎓 ${esc(sc.status)}</span>
+                  <small class="muted">মেয়াদ: ${esc(sc.validUntil)}</small>
+                </div>
+                <b style="font-size:14.5px;color:var(--deep);display:block">${esc(sc.title)}</b>
+                <div class="muted" style="font-size:12px;margin:3px 0 8px">${esc(sc.provider)}</div>
+                <div class="stuScholarMeta">
+                  <span><b>সুবিধা:</b> ${esc(sc.benefit)}</span>
+                  <span><b>অ্যাকাউন্ট:</b> ${esc(sc.mfsAccount)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="stuPanel" style="margin-top:16px">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:8px">
+          <div>
+            <h3>ফি ইনভয়েস ও অনলাইন পেমেন্ট (বিকাশ / নগদ / রকেট / সোনালী সেবা)</h3>
+            <p class="muted">অনলাইনে ফি পরিশোধের সাথে সাথেই ডিজিটাল টাকা জমার রসিদ ডাউনলোড করা যাবে।</p>
+          </div>
         </div>
         ${table(
-      ['Invoice ID', 'Fee Description', 'Category', 'Due Date', 'Total', 'Paid', 'Due', 'Status', 'Action'],
-      (p.fees || []).map(f => {
-        const due = Math.max(0, Number(f.amount) - Number(f.paid));
-        return `<tr>
+          ['ইনভয়েস', 'ফির বিবরণ', 'ক্যাটাগরি', 'শেষ তারিখ', 'মোট', 'পরিশোধ', 'বকেয়া', 'অবস্থা', 'অ্যাকশন'],
+          (p.fees || []).map(f => {
+            const due = Math.max(0, Number(f.amount || 0) - Number(f.paid || 0));
+            return `<tr>
               <td><b>${esc(f.id)}</b></td>
-              <td><b>${esc(f.title)}</b>${f.paidDate ? `<div class="muted">Paid via ${esc(f.method)} on ${esc(f.paidDate)}</div>` : ''}</td>
+              <td>
+                <b>${esc(f.title)}</b>
+                ${f.paidDate ? `<div class="muted">${esc(f.method)} · ${esc(f.paidDate)}${f.trxId ? ` · TrxID: <b>${esc(f.trxId)}</b>` : ''}</div>` : ''}
+              </td>
               <td>${esc(f.category)}</td>
               <td>${esc(f.dueDate)}</td>
               <td>${money(f.amount)}</td>
               <td>${money(f.paid)}</td>
-              <td><b>${money(due)}</b></td>
+              <td><b style="color:${due > 0 ? '#c93434' : 'var(--green)'}">${money(due)}</b></td>
               <td>${status(f.status)}</td>
               <td>
                 ${due > 0
-            ? `<button class="button sm" onclick="openStudentFeePayModal('${f.id}')">Pay ${money(due)}</button>`
-            : `<button class="table-button" onclick="openStudentFeeReceiptModal('${f.id}')">Receipt</button>`}
+                  ? `<button type="button" class="button sm" onclick="openStudentFeePayModal('${f.id}')">পে করুন ${money(due)}</button>`
+                  : `<button type="button" class="table-button" onclick="openStudentFeeReceiptModal('${f.id}')">🧾 রসিদ</button>`}
               </td>
             </tr>`;
-      })
-    )}
+          })
+        )}
+      </div>
+    `;
+  } else if (studentModule === 'Campus Services') {
+    const lib = p.library || { borrowed: [], catalog: [] };
+    const tr = p.transport || {};
+    const hs = p.hostel || {};
+    modContent = `
+      <div class="stuPanel">
+        <div class="stuPanelHead" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <h3>ক্যাম্পাস সেবা — লাইব্রেরি, পরিবহন, হোস্টেল ও ক্যালেন্ডার</h3>
+            <p class="muted">${esc(p.institutionName)}-এর সকল ক্যাম্পাস সুবিধা এক জায়গা থেকে পরিচালনা করুন।</p>
+          </div>
+          <div class="stuSegTabs">
+            <button type="button" class="${studentServiceTab === 'library' ? 'active' : ''}" onclick="studentServiceTab='library';renderStudentDashboard()">📚 লাইব্রেরি</button>
+            <button type="button" class="${studentServiceTab === 'transport' ? 'active' : ''}" onclick="studentServiceTab='transport';renderStudentDashboard()">🚌 পরিবহন</button>
+            <button type="button" class="${studentServiceTab === 'hostel' ? 'active' : ''}" onclick="studentServiceTab='hostel';renderStudentDashboard()">🏢 হোস্টেল</button>
+            <button type="button" class="${studentServiceTab === 'calendar' ? 'active' : ''}" onclick="studentServiceTab='calendar';renderStudentDashboard()">📅 ক্যালেন্ডার</button>
+          </div>
+        </div>
+
+        ${studentServiceTab === 'library' ? `
+          <h4 style="margin:6px 0 10px">আমার ইস্যুকৃত বইসমূহ (${toBnDigits((lib.borrowed || []).length)})</h4>
+          ${(lib.borrowed || []).length ? table(
+            ['বই আইডি', 'বইয়ের নাম ও লেখক', 'ইস্যু তারিখ', 'ফেরতের শেষ তারিখ', 'জরিমানা', 'অবস্থা'],
+            lib.borrowed.map(b => `<tr>
+              <td><b>${esc(b.id)}</b></td>
+              <td><b>${esc(b.title)}</b><div class="muted">${esc(b.author)}</div></td>
+              <td>${esc(b.issueDate)}</td>
+              <td><b>${esc(b.dueDate)}</b></td>
+              <td>${b.fine ? money(b.fine) : '<span class="pill">০ টাকা</span>'}</td>
+              <td><span class="verifiedBadge">${esc(b.status)}</span></td>
+            </tr>`)
+          ) : '<p class="muted">আপনার নামে কোনো বই বর্তমানে ইস্যু করা নেই।</p>'}
+
+          <h4 style="margin:18px 0 10px">লাইব্রেরি বই ক্যাটালগ (অনলাইন রিজার্ভ)</h4>
+          <div class="stuMaterialGrid">
+            ${(lib.catalog || []).map(c => `
+              <div class="stuMaterialCard">
+                <div class="stuSubjectCardTop">
+                  <span class="stuCodePill">${esc(c.shelf)}</span>
+                  <span class="pill">${c.available ? 'উপলব্ধ' : 'রিজার্ভড'}</span>
+                </div>
+                <h4>${esc(c.title)}</h4>
+                <p class="muted" style="font-size:12px;margin:0 0 10px">লেখক: ${esc(c.author)}</p>
+                <button type="button" class="${c.available ? 'button sm' : 'table-button'}" ${c.available ? `onclick="reserveLibraryBook('${c.id}')"` : 'disabled'}>
+                  ${c.available ? '📚 বই রিজার্ভ করুন' : '✓ রিজার্ভ করা হয়েছে'}
+                </button>
+              </div>
+            `).join('') || '<p class="muted">ক্যাটালগে কোনো বই নেই।</p>'}
+          </div>
+        ` : studentServiceTab === 'transport' ? `
+          <div class="stuServiceDetailCard">
+            <div class="stuServiceIconBig">${regIcon('bus', 28)}</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h4 style="margin:0;font-size:16px">${esc(tr.routeName || 'ক্যাম্পাস বাস সার্ভিস')}</h4>
+                <span class="verifiedBadge">${esc(tr.status || 'তথ্য নেই')}</span>
+              </div>
+              <div class="stuServiceGrid">
+                <div><span>বাস নম্বর</span><b>${esc(tr.busNo || '—')}</b></div>
+                <div><span>পিকআপ স্টপেজ</span><b>${esc(tr.pickupPoint || '—')}</b></div>
+                <div><span>সকালে ছাড়ার সময়</span><b>${esc(tr.pickupTime || '—')}</b></div>
+                <div><span>ছুটির পর ছাড়ার সময়</span><b>${esc(tr.dropTime || '—')}</b></div>
+                <div><span>চালকের নাম</span><b>${esc(tr.driverName || '—')}</b></div>
+                <div><span>চালকের মোবাইল</span><b>${esc(tr.driverPhone || '—')}</b></div>
+                <div><span>মাসিক পরিবহন ফি</span><b>${tr.monthlyFee ? money(tr.monthlyFee) : 'প্রযোজ্য নয়'}</b></div>
+              </div>
+            </div>
+          </div>
+        ` : studentServiceTab === 'hostel' ? `
+          <div class="stuServiceDetailCard">
+            <div class="stuServiceIconBig">${regIcon('building', 28)}</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h4 style="margin:0;font-size:16px">${esc(hs.hallName || 'আবাসিক হল')}</h4>
+                <span class="verifiedBadge">${hs.enrolled ? 'আবাসিক শিক্ষার্থী' : 'অনাবাসিক'}</span>
+              </div>
+              <div class="stuServiceGrid">
+                <div><span>কক্ষ ও সিট নম্বর</span><b>${esc(hs.roomNo || '—')}</b></div>
+                <div><span>হল প্রভোস্ট / সুপার</span><b>${esc(hs.provostName || '—')}</b></div>
+                <div><span>জরুরি যোগাযোগ</span><b>${esc(hs.provostPhone || '—')}</b></div>
+                <div><span>ডাইনিং / মেস বিল</span><b>${esc(hs.messStatus || '—')}</b></div>
+              </div>
+            </div>
+          </div>
+        ` : `
+          ${table(
+            ['তারিখ', 'ইভেন্ট / একাডেমিক কার্যক্রম', 'ক্যাটাগরি'],
+            (p.calendar || []).map(ev => `<tr>
+              <td><b>${esc(ev.date)}</b></td>
+              <td><b>${esc(ev.title)}</b></td>
+              <td><span class="pill">${esc(bnNoticeCat(ev.type))}</span></td>
+            </tr>`)
+          )}
+        `}
       </div>
     `;
   } else if (studentModule === 'Teacher Communication') {
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel">
+        <div class="stuPanelHead">
           <div>
-            <h3>Teacher &amp; Instructor Communication — ${esc(p.institutionName)}</h3>
-            <p class="muted" style="margin:4px 0 0">Ask academic questions, clarify homework instructions, or message your course teachers directly.</p>
+            <h3>শিক্ষক যোগাযোগ — ${esc(p.institutionName)}</h3>
+            <p class="muted">পড়াশোনা, অ্যাসাইনমেন্ট বা ল্যাব বিষয়ে সরাসরি বিষয়ভিত্তিক শিক্ষকদের সাথে কথা বলুন।</p>
           </div>
-          <button class="button sm" onclick="openNewTeacherMessageModal()">+ New Message to Teacher</button>
+          <button type="button" class="button sm" onclick="openNewTeacherMessageModal()">+ শিক্ষককে নতুন মেসেজ</button>
         </div>
-        ${(p.messages || []).map(m => `
+        ${(p.messages || []).length ? (p.messages || []).map(m => `
           <div class="msgThreadBox">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <div>
-                <b style="font-size:14px">${esc(m.subject)}</b>
-                <div class="muted">With <b>${esc(m.teacher)}</b> (${esc(m.role)})</div>
+                <b style="font-size:14.5px;color:var(--deep)">${esc(m.subject)}</b>
+                <div class="muted">শিক্ষক: <b>${esc(m.teacher)}</b> (${esc(m.role)})</div>
               </div>
-              <small class="muted">Updated: ${esc(m.updatedAt)}</small>
+              <small class="muted">আপডেট: ${esc(m.updatedAt)}</small>
             </div>
             <div>
               ${(m.thread || []).map(t => `
                 <div class="msgBubble ${t.sender === 'student' ? 'student' : 'teacher'}">
                   <b>${esc(t.author)}:</b> ${esc(t.text)}
-                  <div class="muted" style="font-size:10px;margin-top:3px">${esc(t.time)}</div>
+                  <div class="muted" style="font-size:10.5px;margin-top:3px">${esc(t.time)}</div>
                 </div>
               `).join('')}
             </div>
             <form onsubmit="submitStudentMessageReply(event,'${m.id}')" style="display:flex;gap:8px;margin-top:10px">
-              <input name="replyText" required placeholder="Write a reply to ${esc(m.teacher)}..." style="flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:12px">
-              <button class="button sm" type="submit">Send Reply</button>
+              <input name="replyText" required placeholder="${esc(m.teacher)}-কে উত্তর লিখুন..." style="flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px">
+              <button class="button sm" type="submit">পাঠান →</button>
             </form>
           </div>
-        `).join('')}
+        `).join('') : '<div class="empty-state">কোনো মেসেজ থ্রেড নেই। শিক্ষককে নতুন মেসেজ পাঠান।</div>'}
       </div>
     `;
-  } else if (studentModule === 'Notifications') {
-    const list = acc.notifications || [];
+  } else if (studentModule === 'Student Profile') {
+    const avatars = ['👩‍🎓', '👨‍🎓', '🎓', '🧑‍💻', '📚', '🏅', '🌟', '🏛️'];
+    const g = p.guardianInfo || {};
     modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <h3>Student Notifications (${list.length})</h3>
-          <button class="button ghost sm" onclick="markAllPersonalNotifsRead()">Mark all as read ✓</button>
-        </div>
-        <div class="notice-list">
-          ${list.map(n => `
-            <article style="background:${n.read ? '#fff' : '#f2fbf6'}">
-              <div style="display:flex;justify-content:space-between">
-                <b>${n.read ? '' : '🟢 '}${esc(n.title)}</b>
-                <small class="muted">${esc(n.date)}</small>
-              </div>
-              <p>${esc(n.body)}</p>
-            </article>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  } else if (studentModule === 'Personal Profile') {
-    const avatars = ['🎓', '👩‍🎓', '👨‍🎓', '👨‍🏫', '👩‍🏫', '👪', '💼', '🏛️'];
-    modContent = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
+      <div class="stuPanel" style="margin-bottom:16px">
+        <div class="stuPanelHead">
           <div>
-            <h3>Student Personal &amp; Academic Profile</h3>
-            <p class="muted" style="margin:4px 0 0">Connected to your Unified Personal Account (${esc(acc.id)}). Changes saved here update your personal account across Education.bd.</p>
+            <h3>ডিজিটাল স্টুডেন্ট আইডি কার্ড</h3>
+            <p class="muted">ক্যাম্পাস প্রবেশ, লাইব্রেরি ও পরীক্ষায় তাৎক্ষণিক যাচাইয়ের জন্য অফিশিয়াল আইডি কার্ড।</p>
           </div>
-          <button class="button ghost sm" onclick="accountTab='Profile';openPersonalAccountDashboard()">Open Personal Account Hub ↗</button>
+          <button type="button" class="button sm" onclick="openStudentDigitalIdModal()">🖨️ আইডি কার্ড প্রিন্ট</button>
         </div>
-        <div class="two-col">
-          <div class="panel" style="margin:0">
-            <h4>Edit Personal Identity &amp; Contact</h4>
-            <form onsubmit="savePersonalProfileUpdate(event)">
-              <div class="field">
-                <label>Avatar</label>
-                <div class="avatarPickerGrid">
-                  ${avatars.map(av => `<button type="button" class="avatarOption ${acc.avatar === av ? 'selected' : ''}" onclick="updateAccountAvatar('${av}')">${av}</button>`).join('')}
-                </div>
-              </div>
-              <div class="formgrid">
-                <div class="field"><label>Full Name *</label><input name="name" required value="${esc(acc.name)}"></div>
-                <div class="field"><label>Date of Birth *</label><input name="dob" type="date" required value="${esc(acc.dob)}"></div>
-                <div class="field"><label>Email *</label><input name="email" type="email" required value="${esc(acc.email)}"></div>
-                <div class="field"><label>Mobile Phone *</label><input name="phone" required value="${esc(acc.phone)}"></div>
-                <div class="field"><label>Blood Group</label><input name="bloodGroup" value="${esc(acc.bloodGroup || 'A+')}"></div>
-                <div class="field"><label>Guardian / Emergency Contact</label><input name="emergencyContact" value="${esc(acc.emergencyContact || '')}"></div>
-                <div class="field wide"><label>Present Address</label><input name="address" value="${esc(acc.address)}"></div>
-              </div>
-              <button class="button sm" type="submit">Save Profile Changes ✓</button>
-            </form>
+        ${renderStudentDigitalIdMarkup(acc, p)}
+      </div>
+
+      <div class="two-col">
+        <div class="stuPanel">
+          <div class="stuPanelHead">
+            <div>
+              <h3>ব্যক্তিগত ও যোগাযোগের তথ্য</h3>
+              <p class="muted">ইউনিফাইড অ্যাকাউন্ট (${esc(acc.id)})-এর সাথে সংযুক্ত</p>
+            </div>
           </div>
-          <div class="panel" style="margin:0">
-            <h4>Current Institution Academic Profile</h4>
-            <div style="font-size:12px;line-height:2.1">
-              <div><b>Active Institution:</b> ${esc(p.institutionName)} (${esc(p.institutionType)})</div>
-              <div><b>Student ID:</b> ${esc(p.studentId)}</div>
-              <div><b>Program / Class:</b> ${esc(p.programLabel)}</div>
-              <div><b>Academic Session:</b> ${esc(p.session)}</div>
-              <div><b>Advisor / Class Teacher:</b> ${esc(p.advisor)}</div>
-              <div><b>Current Standing:</b> <span class="pill">${esc(p.gpaLabel)}</span></div>
-              <div><b>Identity Verification:</b> <span class="verifiedBadge">✓ ${esc(acc.verificationStatus)}</span></div>
-              <div><b>Total Enrolled Institutions:</b> ${mems.length} campuses</div>
+          <form onsubmit="savePersonalProfileUpdate(event)">
+            <div class="field">
+              <label>প্রোফাইল অ্যাভাটার</label>
+              <div class="avatarPickerGrid">
+                ${avatars.map(av => `<button type="button" class="avatarOption ${acc.avatar === av ? 'selected' : ''}" onclick="updateAccountAvatar('${av}')">${av}</button>`).join('')}
+              </div>
             </div>
-            <div class="btnrow" style="margin-top:14px">
-              <button class="button ghost sm" onclick="navigateStudentModule('Academic History')">View Academic History</button>
-              <button class="button ghost sm" onclick="navigateStudentModule('Certificates')">View Certificates</button>
+            <div class="formgrid">
+              <div class="field"><label>পূর্ণ নাম *</label><input name="name" required value="${esc(acc.name)}"></div>
+              <div class="field"><label>জন্ম তারিখ *</label><input name="dob" type="date" required value="${esc(acc.dob)}"></div>
+              <div class="field"><label>ইমেইল *</label><input name="email" type="email" required value="${esc(acc.email)}"></div>
+              <div class="field"><label>মোবাইল নম্বর *</label><input name="phone" required value="${esc(acc.phone)}"></div>
+              <div class="field"><label>রক্তের গ্রুপ</label><input name="bloodGroup" value="${esc(acc.bloodGroup || 'A+')}"></div>
+              <div class="field"><label>জরুরি অভিভাবক ফোন</label><input name="emergencyContact" value="${esc(acc.emergencyContact || g.guardianPhone || '')}"></div>
+              <div class="field wide"><label>বর্তমান ঠিকানা</label><input name="address" value="${esc(acc.address)}"></div>
             </div>
+            <button class="button sm" type="submit">তথ্য সংরক্ষণ করুন ✓</button>
+          </form>
+        </div>
+
+        <div class="stuPanel">
+          <div class="stuPanelHead">
+            <div>
+              <h3>একাডেমিক ও অভিভাবক তথ্য</h3>
+              <p class="muted">বোর্ড রেজিস্ট্রেশন ও অটো-SMS এলার্ট সেটিংস</p>
+            </div>
+          </div>
+          <div class="stuProfileInfoList">
+            <div><span>প্রতিষ্ঠান ও EIIN</span><b>${esc(p.institutionName)} (${esc(p.eiin)})</b></div>
+            <div><span>শিক্ষা বোর্ড / কর্তৃপক্ষ</span><b>${esc(p.boardName)}</b></div>
+            <div><span>শিক্ষার্থী আইডি ও রোল</span><b>${esc(p.studentId)} · রোল ${esc(p.rollNo)}</b></div>
+            <div><span>বোর্ড রেজিস্ট্রেশন নং</span><b>${esc(p.boardRegNo)}</b></div>
+            <div><span>শ্রেণি / বিভাগ ও শিফট</span><b>${esc(p.programLabel)} · ${esc(p.shift)}</b></div>
+            <div><span>শ্রেণি শিক্ষক / অ্যাডভাইজার</span><b>${esc(p.advisor)} (${esc(p.advisorPhone)})</b></div>
+            <div><span>পিতার নাম</span><b>${esc(g.fatherName || '—')}</b></div>
+            <div><span>মাতার নাম</span><b>${esc(g.motherName || '—')}</b></div>
+            <div><span>অভিভাবকের মোবাইল (SMS)</span><b>${esc(g.guardianPhone || '—')} ${g.smsAlertActive ? '<span class="pill">SMS সক্রিয়</span>' : ''}</b></div>
+            <div><span>জন্ম নিবন্ধন / NID নং</span><b>${esc(g.birthRegNo || acc.nid || '—')}</b></div>
+          </div>
+          <div class="btnrow" style="margin-top:14px">
+            <button type="button" class="button ghost sm" onclick="navigateStudentModule('Results','history')">একাডেমিক ইতিহাস</button>
+            <button type="button" class="button ghost sm" onclick="openUserPersonalProfile()">মূল ব্যক্তিগত প্রোফাইল ↗</button>
           </div>
         </div>
       </div>
     `;
   }
 
+  const showSwitcher = !profileStudentInstitutionId && mems.length > 1;
+
   root.innerHTML = `
-    <div class="studentHeroBar">
-      <div class="studentHeroIdentity">
-        <div class="studentHeroAvatar">${esc(acc.avatar || '👩‍🎓')}</div>
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="verifiedBadge" style="background:#ffffff24;color:#fff">🎓 STUDENT DASHBOARD</span>
-            <span class="verifiedBadge">ID: ${esc(p.studentId)}</span>
-            <span class="verifiedBadge" style="background:#fff4d6;color:#8c5800">★ ${esc(p.gpaLabel)}</span>
+    <div class="stuHeroPro">
+      <div class="stuHeroMain">
+        <div class="stuHeroAvatarWrap">
+          <div class="studentHeroAvatar">${esc(acc.avatar || '👩‍🎓')}</div>
+          <span class="stuOnlineDot" title="সক্রিয় শিক্ষার্থী"></span>
+        </div>
+        <div class="stuHeroText">
+          <div class="stuHeroBadges">
+            <span class="stuHeroPillGlass">🎓 শিক্ষার্থী পোর্টাল</span>
+            <span class="stuHeroPillWhite">আইডি: ${esc(p.studentId)}</span>
+            <span class="stuHeroPillWhite">রোল: ${esc(p.rollNo)}</span>
+            <span class="stuHeroPillGold">★ ${esc(p.gpaLabel)}</span>
           </div>
-          <h1 style="font-size:22px;margin:5px 0 3px">${esc(acc.name)} — ${esc(p.institutionName)}</h1>
-          <div style="font-size:12px;color:#d6f5e7">${esc(p.programLabel)} · Session ${esc(p.session)} · ${esc(p.advisor)}</div>
+          <h1>${esc(acc.name)} <span class="stuHeroSep">·</span> <span class="stuHeroInstName">${esc(p.institutionName)}</span></h1>
+          <div class="stuHeroSub">${esc(p.programLabel)} · ${esc(p.shift)} · সেশন ${esc(p.session)} · ${esc(p.advisor)}</div>
         </div>
       </div>
 
-      <div class="studentInstSwitcherBox">
-        <div>
-          <label style="display:block">Switch Student Institution (${mems.length})</label>
-          <select onchange="switchStudentInstitution(this.value)" aria-label="Switch Student Institution">
-            ${mems.map(m => `<option value="${esc(m.id)}" ${activeMem && m.id === activeMem.id ? 'selected' : ''}>${iconFor[m.institutionType] || '🏫'} ${esc(m.institutionName)} (${esc(m.institutionType)})</option>`).join('')}
+      <div class="stuHeroActions">
+        ${showSwitcher ? `
+          <select class="stuHeroSelect" onchange="switchStudentInstitution(this.value)" aria-label="প্রতিষ্ঠান পরিবর্তন করুন">
+            ${mems.map(m => `<option value="${esc(m.id)}" ${activeMem && m.id === activeMem.id ? 'selected' : ''}>${iconFor[m.institutionType] || '🏫'} ${esc(m.institutionName)}</option>`).join('')}
           </select>
-        </div>
-        <button class="button light sm" onclick="openPersonalAccountDashboard()">👤 Personal Account</button>
+        ` : ''}
+        <button type="button" class="button light sm" onclick="openStudentDigitalIdModal()">🪪 ডিজিটাল আইডি</button>
+        <button type="button" class="stuHeroGhostBtn" onclick="openUserPersonalProfile()">← আমার প্রোফাইল</button>
       </div>
     </div>
 
@@ -12894,15 +13905,14 @@ function renderStudentDashboard() {
       <aside class="studentSidebar">
         ${sidebarHTML}
       </aside>
-      <div>
-        <div class="demoTitle" style="margin-bottom:14px">
+      <div class="stuMainCanvas">
+        <div class="stuPageBar">
           <div>
             <div class="admin-crumb">শিক্ষার্থী পোর্টাল / ${esc(p.institutionName)} / ${esc(bnStudentModule(studentModule))}</div>
             <h2>${esc(bnStudentModule(studentModule))}</h2>
           </div>
           <div class="btnrow">
-            <button class="button ghost sm" onclick="openPublicProfile('${p.institutionId}')">🏛️ ক্যাম্পাস প্রোফাইল</button>
-            <button class="button ghost sm" onclick="navigateStudentModule('My Institutions')">🔄 প্রতিষ্ঠান পরিবর্তন</button>
+            <button type="button" class="button ghost sm" onclick="openPublicProfile('${p.institutionId}')">🏛️ ক্যাম্পাস প্রোফাইল</button>
           </div>
         </div>
         ${modContent}
@@ -12914,6 +13924,231 @@ function renderStudentDashboard() {
 
 // ==================== STEP 3 INTERACTIVE STUDENT WORKFLOW MODALS ====================
 
+function openStudentDigitalIdModal() {
+  const ctx = getActiveStudentContext();
+  if (!ctx.portalData) return;
+  modal(`
+    <h2 style="margin-bottom:6px">ডিজিটাল স্টুডেন্ট আইডি কার্ড</h2>
+    <p class="muted" style="margin-top:0">${esc(ctx.portalData.institutionName)} · কিউআর কোড ভেরিফাইড পরিচয়পত্র</p>
+    ${renderStudentDigitalIdMarkup(ctx.account, ctx.portalData)}
+    <footer>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ আইডি কার্ড প্রিন্ট / PDF</button>
+    </footer>
+  `);
+}
+
+function openStudentNoticeModal(noticeId) {
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  const acc = ctx.account;
+  let n = (p.notices || []).find(x => x.id === noticeId);
+  if (!n) n = (acc.notifications || []).find(x => x.id === noticeId);
+  if (!n) return;
+  if (!n.read) {
+    n.read = true;
+    persist(`Read notice ${n.title}`);
+    renderStudentDashboard();
+  }
+  modal(`
+    <span class="verifiedBadge">${n.priority === 'Urgent' ? '🚨 জরুরি বিজ্ঞপ্তি' : '📢 ' + esc(bnNoticeCat(n.category || 'General'))}</span>
+    <h2 style="margin-top:10px">${esc(n.title)}</h2>
+    <p class="muted">${esc(p.institutionName)} · প্রকাশের তারিখ: <b>${esc(n.date)}</b></p>
+    <div class="panel" style="font-size:13px;line-height:1.8">${esc(n.body)}</div>
+    ${n.attachment ? `<div style="margin:10px 0"><span class="stuAttachPill">📎 সংযুক্তি: ${esc(n.attachment)}</span></div>` : ''}
+    <footer>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      ${n.attachment ? `<button class="button" type="button" onclick="closeModal();notify('সংযুক্তি ডাউনলোড হয়েছে: ${esc(n.attachment)}')">⬇ সংযুক্তি ডাউনলোড</button>` : ''}
+    </footer>
+  `);
+}
+
+
+function openStudentNoticePdfModal(noticeId) {
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  const acc = ctx.account;
+  let n = (p.notices || []).find(x => x.id === noticeId);
+  if (!n) n = (acc.notifications || []).find(x => x.id === noticeId);
+  if (!n) return;
+  if (!n.read) {
+    n.read = true;
+    persist('Opened PDF for notice ' + n.title);
+    renderStudentDashboard();
+  }
+  modal(`
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="stuNoticeCat ${n.priority === 'Urgent' ? 'urgent' : ''}">📄 অফিশিয়াল পিডিএফ নথি</span>
+      <small class="muted">${esc(n.attachment || 'Notice.pdf')}</small>
+    </div>
+    <div class="certPreviewFrame" style="text-align:left;padding:22px 24px">
+      <div style="text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:14px">
+        <b style="font-size:17px;color:var(--deep)">${iconFor[p.institutionType] || '🏫'} ${esc(p.institutionName)}</b>
+        <div class="muted" style="font-size:11.5px">EIIN: ${esc(p.eiin)} · ${esc(p.boardName)}</div>
+        <div style="margin-top:6px;font-size:12px;font-weight:800;color:var(--green)">অফিশিয়াল নোটিশ / সার্কুলার · তারিখ: ${esc(n.date)}</div>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:15.5px;color:#0e2a22">${esc(n.title)}</h3>
+      <p style="font-size:13px;line-height:1.85;color:#274238;margin:0 0 16px">${esc(n.body)}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)">
+        <span>ফাইল: <b>${esc(n.attachment || 'Notice.pdf')}</b></span>
+        <span>স্বাক্ষরিত · অধ্যক্ষ / প্রশাসন</span>
+      </div>
+    </div>
+    <footer>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ পিডিএফ প্রিন্ট / ডাউনলোড</button>
+    </footer>
+  `);
+}
+
+function markAllStudentNoticesRead() {
+  const ctx = getActiveStudentContext();
+  (ctx.portalData.notices || []).forEach(n => n.read = true);
+  (ctx.account.notifications || []).forEach(n => { if (!n.institutionId || n.institutionId === ctx.portalData.institutionId) n.read = true; });
+  persist('Marked all student notices read');
+  renderStudentDashboard();
+  notify('সকল নোটিশ পঠিত হিসেবে চিহ্নিত হয়েছে ✓');
+}
+
+function openStudentLeaveModal() {
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  const gPhone = p.guardianInfo?.guardianPhone || ctx.account.phone || '';
+  modal(`
+    <h2>অনলাইন ছুটির আবেদন</h2>
+    <p class="muted">${esc(p.institutionName)} · শ্রেণি শিক্ষক: <b>${esc(p.advisor)}</b></p>
+    <form onsubmit="submitStudentLeaveForm(event)">
+      <div class="formgrid">
+        <div class="field">
+          <label>ছুটির ধরন *</label>
+          <select name="type" required>
+            <option>চিকিৎসা ছুটি (Sick Leave)</option>
+            <option>পারিবারিক প্রয়োজনে ছুটি</option>
+            <option>জরুরি ব্যক্তিগত ছুটি</option>
+            <option>অলিম্পিয়াড / প্রতিযোগিতায় অংশগ্রহণ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>অভিভাবকের মোবাইল নম্বর *</label>
+          <input name="guardianPhone" required value="${esc(gPhone)}" placeholder="017XXXXXXXX">
+        </div>
+        <div class="field">
+          <label>শুরুর তারিখ *</label>
+          <input name="fromDate" type="date" required value="${today()}">
+        </div>
+        <div class="field">
+          <label>শেষ তারিখ *</label>
+          <input name="toDate" type="date" required value="${today()}">
+        </div>
+        <div class="field wide">
+          <label>ছুটির বিস্তারিত কারণ *</label>
+          <textarea name="reason" rows="3" required placeholder="ছুটির কারণ সংক্ষেপে লিখুন..."></textarea>
+        </div>
+      </div>
+      <footer>
+        <button class="button ghost" type="button" onclick="closeModal()">বাতিল</button>
+        <button class="button" type="submit">আবেদন জমা দিন →</button>
+      </footer>
+    </form>
+  `);
+}
+
+function submitStudentLeaveForm(e) {
+  e.preventDefault();
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  const d = Object.fromEntries(new FormData(e.target).entries());
+  const ms = new Date(d.toDate) - new Date(d.fromDate);
+  const days = Math.max(1, Math.round(ms / 86400000) + 1);
+  if (!Array.isArray(p.leaveRequests)) p.leaveRequests = [];
+  p.leaveRequests.unshift({
+    id: uid('LV'),
+    type: d.type,
+    fromDate: d.fromDate,
+    toDate: d.toDate,
+    days,
+    reason: d.reason.trim(),
+    guardianPhone: d.guardianPhone.trim(),
+    status: 'Pending',
+    appliedOn: today()
+  });
+  persist(`Leave application submitted by ${ctx.account.name} at ${p.institutionName}`);
+  closeModal();
+  navigateStudentModule('Attendance & Leave');
+  notify('ছুটির আবেদন সফলভাবে শ্রেণি শিক্ষকের নিকট পাঠানো হয়েছে!');
+}
+
+function openStudentDocRequestModal() {
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  modal(`
+    <h2>অনলাইন সনদ ও কাগজপত্র আবেদন</h2>
+    <p class="muted">${esc(p.institutionName)} · শিক্ষার্থী: <b>${esc(ctx.account.name)} (${esc(p.studentId)})</b></p>
+    <form onsubmit="submitStudentDocRequestForm(event)">
+      <div class="field">
+        <label>কোন ডকুমেন্ট প্রয়োজন? *</label>
+        <select name="docType" required>
+          <option value="প্রশংসাপত্র (Testimonial)|200">প্রশংসাপত্র (Testimonial) — ফি ৳ ২০০</option>
+          <option value="প্রত্যয়নপত্র (Bonafide / Studentship Certificate)|0">প্রত্যয়নপত্র (Studentship Certificate) — বিনামূল্যে</option>
+          <option value="ছাড়পত্র (Transfer Certificate / TC)|500">ছাড়পত্র (Transfer Certificate / TC) — ফি ৳ ৫০০</option>
+          <option value="অফিশিয়াল ট্রান্সক্রিপ্ট / মার্কশিট|300">অফিশিয়াল ট্রান্সক্রিপ্ট / মার্কশিট — ফি ৳ ৩০০</option>
+          <option value="আইডি কার্ড / বোর্ড রেজিস্ট্রেশন সংশোধন|150">আইডি কার্ড / রেজিস্ট্রেশন সংশোধন — ফি ৳ ১৫০</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>আবেদনের উদ্দেশ্য / বিবরণ *</label>
+        <textarea name="purpose" rows="3" required placeholder="যেমন: উচ্চশিক্ষা ভর্তি / পাসপোর্ট / বৃত্তির আবেদনের জন্য..."></textarea>
+      </div>
+      <footer>
+        <button class="button ghost" type="button" onclick="closeModal()">বাতিল</button>
+        <button class="button" type="submit">আবেদন জমা দিন →</button>
+      </footer>
+    </form>
+  `);
+}
+
+function submitStudentDocRequestForm(e) {
+  e.preventDefault();
+  const ctx = getActiveStudentContext();
+  const p = ctx.portalData;
+  const d = Object.fromEntries(new FormData(e.target).entries());
+  const [docType, feeStr] = String(d.docType || '').split('|');
+  if (!Array.isArray(p.documentRequests)) p.documentRequests = [];
+  p.documentRequests.unshift({
+    id: uid('DOC'),
+    docType: docType || 'প্রত্যয়নপত্র',
+    purpose: d.purpose.trim(),
+    appliedDate: today(),
+    fee: Number(feeStr || 0),
+    status: 'Pending',
+    note: 'অফিস যাচাইকরণের অপেক্ষায় (২–৩ কর্মদিবস)'
+  });
+  persist(`Document request (${docType}) submitted at ${p.institutionName}`);
+  closeModal();
+  navigateStudentModule('Certificates & Requests');
+  notify(`${docType}-এর আবেদন সফলভাবে জমা হয়েছে!`);
+}
+
+function reserveLibraryBook(catId) {
+  const ctx = getActiveStudentContext();
+  const lib = ctx.portalData.library;
+  const book = (lib?.catalog || []).find(b => b.id === catId);
+  if (!book || !book.available) return;
+  book.available = false;
+  lib.borrowed.unshift({
+    id: uid('LIB'),
+    title: book.title,
+    author: book.author,
+    issueDate: today(),
+    dueDate: '2026-12-20',
+    fine: 0,
+    status: 'Reserved'
+  });
+  persist(`Reserved library book ${book.title}`);
+  renderStudentDashboard();
+  notify(`"${book.title}" সফলভাবে রিজার্ভ করা হয়েছে!`);
+}
+
 function openStudentHomeworkModal(hwId) {
   const ctx = getActiveStudentContext();
   const p = ctx.portalData;
@@ -12921,25 +14156,25 @@ function openStudentHomeworkModal(hwId) {
   if (!h) return;
 
   modal(`
-    <span class="pill ${esc(h.status)}">${esc(h.status)}</span>
+    <span class="pill ${esc(h.status)}">${esc(bnStatus(h.status))}</span>
     <h2 style="margin-top:8px">${esc(h.title)}</h2>
-    <p class="muted">${esc(h.subject)} · Assigned by <b>${esc(h.assignedBy)}</b> · Due: <b>${esc(h.dueDate)}</b> · Max Marks: <b>${esc(h.maxMarks)}</b></p>
-    <div class="panel" style="font-size:12px;line-height:1.7">
-      <b>Teacher Instructions:</b><br>${esc(h.instructions)}
-      ${h.feedback ? `<div style="margin-top:8px;color:var(--green)"><b>Evaluation Feedback:</b> ${esc(h.feedback)}</div>` : ''}
+    <p class="muted">${esc(h.subject)} · শিক্ষক: <b>${esc(h.assignedBy)}</b> · শেষ তারিখ: <b>${esc(h.dueDate)}</b> · পূর্ণমান: <b>${toBnDigits(h.maxMarks)}</b></p>
+    <div class="panel" style="font-size:12.5px;line-height:1.7">
+      <b>শিক্ষকের নির্দেশনা:</b><br>${esc(h.instructions)}
+      ${h.feedback ? `<div style="margin-top:8px;color:var(--green)"><b>মূল্যায়ন মন্তব্য:</b> ${esc(h.feedback)}</div>` : ''}
     </div>
     <form onsubmit="submitStudentHomeworkForm(event,'${h.id}')">
       <div class="field">
-        <label>Your Written Answer / Submission Notes *</label>
-        <textarea name="submissionText" rows="3" required placeholder="Type your solution summary, link, or notes for ${esc(h.assignedBy)}...">${esc(h.submissionText || '')}</textarea>
+        <label>আপনার উত্তর / জমার নোট *</label>
+        <textarea name="submissionText" rows="3" required placeholder="${esc(h.assignedBy)}-এর জন্য আপনার সমাধানের সারাংশ লিখুন...">${esc(h.submissionText || '')}</textarea>
       </div>
       <div class="field">
-        <label>Attach Assignment File (PDF / Image / ZIP Simulation) *</label>
-        <input name="submissionFile" required value="${esc(h.submissionFile || (h.id + '_Solution_Upload.pdf'))}">
+        <label>অ্যাসাইনমেন্ট ফাইল সংযুক্ত করুন (PDF / ছবি) *</label>
+        <input name="submissionFile" required value="${esc(h.submissionFile || (h.id + '_Solution.pdf'))}">
       </div>
       <footer>
-        <button class="button ghost" type="button" onclick="closeModal()">Cancel</button>
-        <button class="button" type="submit">📤 Submit Homework to Teacher →</button>
+        <button class="button ghost" type="button" onclick="closeModal()">বাতিল</button>
+        <button class="button" type="submit">📤 হোমওয়ার্ক জমা দিন →</button>
       </footer>
     </form>
   `);
@@ -12957,28 +14192,28 @@ function submitStudentHomeworkForm(e, hwId) {
   h.submittedAt = today();
   if (h.status === 'Pending') {
     h.status = 'Submitted';
-    h.feedback = 'Submitted on ' + h.submittedAt + ' — awaiting teacher grading.';
+    h.feedback = h.submittedAt + ' তারিখে জমা দেওয়া হয়েছে — শিক্ষকের মূল্যায়নের অপেক্ষায়।';
   }
   persist(`Homework "${h.title}" submitted by student at ${p.institutionName}`);
   closeModal();
   refresh();
-  notify('Homework submitted successfully!');
+  notify('হোমওয়ার্ক সফলভাবে জমা দেওয়া হয়েছে!');
 }
 
 function openLiveClassSimModal(subject, teacher, mode) {
   modal(`
     <div style="text-align:center;padding:10px">
-      <span class="modeBadge ${esc(mode)}">● ${esc(mode)} Live Classroom</span>
+      <span class="modeBadge ${esc(mode)}">● ${esc(bnMode(mode))} লাইভ ক্লাসরুম</span>
       <h2 style="margin:10px 0 4px">${esc(subject)}</h2>
-      <p class="muted">Instructor: <b>${esc(teacher)}</b> · Interactive Virtual Classroom Simulation</p>
+      <p class="muted">শিক্ষক: <b>${esc(teacher)}</b> · ইন্টারেক্টিভ ভার্চুয়াল ক্লাসরুম</p>
       <div class="panel" style="background:#0a362e;color:#fff;padding:28px;border-radius:14px;margin:14px 0">
         <div style="font-size:38px;margin-bottom:8px">🎥</div>
-        <b>Live Stream Active · Screen Sharing Enabled</b>
-        <div style="font-size:11px;color:#b2dfd0;margin-top:6px">Audio: Connected · Attendance: Automatically Recorded ✓</div>
+        <b>লাইভ ক্লাস সক্রিয় · স্ক্রিন শেয়ারিং চালু আছে</b>
+        <div style="font-size:11.5px;color:#b2dfd0;margin-top:6px">অডিও: সংযুক্ত · ডিজিটাল উপস্থিতি: স্বয়ংক্রিয়ভাবে রেকর্ড হয়েছে ✓</div>
       </div>
       <div class="btnrow" style="justify-content:center">
-        <button class="button ghost" onclick="notify('Hand raised in live session')">✋ Raise Hand</button>
-        <button class="button" onclick="closeModal();notify('Attendance logged for live session')">Leave Classroom</button>
+        <button class="button ghost" type="button" onclick="notify('লাইভ ক্লাসে প্রশ্ন করার জন্য হাত তোলা হয়েছে')">✋ প্রশ্ন করতে চাই</button>
+        <button class="button" type="button" onclick="closeModal();notify('লাইভ সেশনের উপস্থিতি সংরক্ষিত হয়েছে')">ক্লাস থেকে বের হন</button>
       </div>
     </div>
   `);
@@ -12991,16 +14226,16 @@ function openMaterialPreviewModal(matId) {
   modal(`
     <span class="verifiedBadge">${esc(m.type)}</span>
     <h2 style="margin-top:8px">${esc(m.title)}</h2>
-    <p class="muted">${esc(m.subject)} · Uploaded by <b>${esc(m.teacher)}</b> · ${esc(m.date)} (${esc(m.size)})</p>
-    <div class="panel" style="font-size:12px;line-height:1.75">
-      <b>Resource Summary:</b><br>${esc(m.summary)}
+    <p class="muted">${esc(m.subject)} · আপলোড: <b>${esc(m.teacher)}</b> · ${esc(m.date)} (${esc(m.size)})</p>
+    <div class="panel" style="font-size:12.5px;line-height:1.75">
+      <b>সংক্ষিপ্ত বিবরণ:</b><br>${esc(m.summary)}
       <div style="margin-top:12px;padding:12px;background:#f4faf7;border-radius:10px;border:1px solid var(--line)">
-        📄 <b>Preview Ready:</b> Full study resource is available for offline reading in this demo.
+        📄 <b>অফলাইন পড়ার জন্য প্রস্তুত:</b> ফাইলটি আপনার ডিভাইসে ডাউনলোড করে পড়তে পারবেন।
       </div>
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      <button class="button" onclick="closeModal();notify('Downloaded ' + '${esc(m.title)}')">⬇ Download Resource (${esc(m.size)})</button>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="closeModal();notify('ডাউনলোড শুরু হয়েছে: ${esc(m.title).replace(/'/g, "\\'")}')">⬇ ডাউনলোড (${esc(m.size)})</button>
     </footer>
   `);
 }
@@ -13009,30 +14244,37 @@ function openStudentAdmitCardModal() {
   const ctx = getActiveStudentContext();
   const acc = ctx.account;
   const p = ctx.portalData;
+  const clr = p.examClearance || {};
   modal(`
     <div class="certPreviewFrame" style="text-align:left">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:12px;gap:10px">
         <div>
           <b style="font-size:17px;color:var(--deep)">${iconFor[p.institutionType] || '🏫'} ${esc(p.institutionName)}</b>
-          <div class="muted">EXAMINATION ADMIT CARD · SESSION ${esc(p.session)}</div>
+          <div class="muted">পরীক্ষার প্রবেশপত্র (ADMIT CARD) · EIIN: ${esc(p.eiin)} · সেশন ${esc(p.session)}</div>
         </div>
-        <span class="verifiedBadge">✓ Cleared for Exam</span>
+        ${renderStudentQrSvg('ADMIT-' + p.studentId + '-' + p.rollNo)}
       </div>
-      <div class="formgrid" style="font-size:12px;line-height:1.8">
-        <div><b>Examinee Name:</b> ${esc(acc.name)}</div>
-        <div><b>Student ID:</b> ${esc(p.studentId)}</div>
-        <div><b>Program / Class:</b> ${esc(p.programLabel)}</div>
-        <div><b>Personal Account ID:</b> ${esc(acc.id)}</div>
+      <div class="formgrid" style="font-size:12px;line-height:1.85">
+        <div><b>পরীক্ষার্থীর নাম:</b> ${esc(acc.name)}</div>
+        <div><b>শিক্ষার্থী আইডি ও রোল:</b> ${esc(p.studentId)} · রোল ${esc(p.rollNo)}</div>
+        <div><b>বোর্ড রেজিস্ট্রেশন নং:</b> ${esc(p.boardRegNo)}</div>
+        <div><b>শ্রেণি / প্রোগ্রাম:</b> ${esc(p.programLabel)}</div>
+        <div><b>পরীক্ষা কেন্দ্র:</b> ${esc(clr.examCenter || 'মেইন ভবন')}</div>
+        <div><b>আসন ও রিপোর্টিং:</b> ${esc(clr.seatNo || p.rollNo)} · ${esc(clr.reportingTime || 'সকাল ০৯:৩০')}</div>
       </div>
-      <h4 style="font-size:12px;margin:12px 0 6px">Registered Examination Papers</h4>
+      <h4 style="font-size:12px;margin:12px 0 6px">নিবন্ধিত পরীক্ষার সময়সূচি</h4>
       ${table(
-    ['Subject / Paper', 'Date & Time', 'Venue / Seat'],
-    (p.exams || []).map(x => `<tr><td><b>${esc(x.subject)}</b></td><td>${esc(x.date)} · ${esc(x.time)}</td><td>${esc(x.room)}</td></tr>`)
-  )}
+        ['বিষয় ও কোড', 'তারিখ ও সময়', 'কক্ষ ও আসন'],
+        (p.exams || []).filter(x => x.status === 'Upcoming' || (p.exams || []).length <= 2).map(x => `<tr><td><b>${esc(x.subject)}</b></td><td>${esc(x.date)} · ${esc(x.time)}</td><td>${esc(x.room)}</td></tr>`)
+      )}
+      <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)">
+        <span>পরীক্ষার্থীর স্বাক্ষর</span>
+        <span>পরীক্ষা নিয়ন্ত্রক / অধ্যক্ষের স্বাক্ষর (ডিজিটাল ভেরিফাইড)</span>
+      </div>
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      <button class="button" onclick="window.print()">🖨️ Print Admit Card</button>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ প্রবেশপত্র প্রিন্ট / PDF</button>
     </footer>
   `);
 }
@@ -13047,22 +14289,23 @@ function openStudentReportCardModal(resId) {
     <div class="certPreviewFrame" style="text-align:left">
       <div style="text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:12px">
         <b style="font-size:18px;color:var(--deep)">${iconFor[p.institutionType] || '🏫'} ${esc(p.institutionName)}</b>
-        <div class="muted">OFFICIAL ACADEMIC REPORT CARD / TRANSCRIPT · ${esc(res.examName)}</div>
+        <div class="muted">অফিশিয়াল একাডেমিক ট্রান্সক্রিপ্ট / মার্কশিট · ${esc(res.examName)}</div>
+        <div class="muted" style="font-size:11px">${esc(p.boardName)} · EIIN: ${esc(p.eiin)}</div>
       </div>
       <div class="formgrid" style="font-size:12px;margin-bottom:10px">
-        <div><b>Student:</b> ${esc(acc.name)} (${esc(p.studentId)})</div>
-        <div><b>Program:</b> ${esc(p.programLabel)}</div>
-        <div><b>GPA / Result:</b> <b>${esc(res.gpa)} (${esc(res.grade)})</b></div>
-        <div><b>Merit Standing:</b> ${esc(res.position)}</div>
+        <div><b>শিক্ষার্থী:</b> ${esc(acc.name)} (${esc(p.studentId)})</div>
+        <div><b>রোল ও রেজি.:</b> ${esc(p.rollNo)} / ${esc(p.boardRegNo)}</div>
+        <div><b>অর্জিত GPA / CGPA:</b> <b>${esc(res.gpa)} (${esc(res.grade)})</b></div>
+        <div><b>মেধাক্রম:</b> ${esc(res.position)}</div>
       </div>
       ${table(
-    ['Code', 'Subject', 'Total Marks', 'Letter Grade', 'GP'],
-    (res.Breakdown || []).map(b => `<tr><td>${esc(b.code)}</td><td><b>${esc(b.subject)}</b></td><td>${esc(b.total)} / ${esc(b.max)}</td><td>${esc(b.letter)}</td><td><b>${esc(b.gp)}</b></td></tr>`)
-  )}
+        ['কোড', 'বিষয়', 'তত্ত্ব / CQ', 'MCQ', 'ব্যবহারিক', 'মোট', 'গ্রেড', 'GP'],
+        (res.Breakdown || []).map(b => `<tr><td>${esc(b.code)}</td><td><b>${esc(b.subject)}</b></td><td>${toBnDigits(b.written)}</td><td>${toBnDigits(b.mcq)}</td><td>${b.practical ? toBnDigits(b.practical) : '—'}</td><td><b>${toBnDigits(b.total)}/${toBnDigits(b.max)}</b></td><td>${esc(b.letter)}</td><td><b>${esc(b.gp)}</b></td></tr>`)
+      )}
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      <button class="button" onclick="window.print()">🖨️ Print Transcript</button>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ মার্কশিট প্রিন্ট / PDF</button>
     </footer>
   `);
 }
@@ -13076,19 +14319,20 @@ function openCertificatePreviewModal(certId) {
   modal(`
     <div class="certPreviewFrame">
       <div style="font-size:36px;margin-bottom:6px">🏅</div>
-      <span class="eyebrow">EDUCATION.BD VERIFIED ACADEMIC CREDENTIAL</span>
+      <span class="eyebrow">EDUCATION.BD যাচাইকৃত একাডেমিক সনদপত্র</span>
       <h2 style="color:var(--deep);margin:8px 0 4px">${esc(p.institutionName)}</h2>
-      <div class="muted" style="margin-bottom:14px">Serial No: <b>${esc(c.serialNo)}</b> · Issued: ${esc(c.issueDate)}</div>
-      <p style="font-size:12px">This is to certify that</p>
+      <div class="muted" style="margin-bottom:14px">সিরিয়াল নং: <b>${esc(c.serialNo)}</b> · ইস্যু তারিখ: ${esc(c.issueDate)}</div>
+      <p style="font-size:12.5px">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,</p>
       <h3 style="font-size:22px;color:var(--green);margin:6px 0">${esc(acc.name)}</h3>
-      <p style="font-size:12px;color:#395449;max-width:460px;margin:8px auto 16px;line-height:1.7">${esc(c.description)}</p>
-      <div style="border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)">
-        Authorized Signatory: <b>${esc(c.signatory)}</b>
+      <p style="font-size:12.5px;color:#395449;max-width:460px;margin:8px auto 16px;line-height:1.7">${esc(c.description)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--muted)">
+        <span>স্বাক্ষরকারী: <b>${esc(c.signatory)}</b></span>
+        ${renderStudentQrSvg(c.serialNo)}
       </div>
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      <button class="button" onclick="window.print()">🖨️ Download / Print Certificate</button>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ ডাউনলোড / প্রিন্ট সনদ</button>
     </footer>
   `);
 }
@@ -13098,34 +14342,40 @@ function openStudentFeePayModal(feeId) {
   const p = ctx.portalData;
   const f = (p.fees || []).find(x => x.id === feeId);
   if (!f) return;
-  const due = Math.max(0, Number(f.amount) - Number(f.paid));
+  const due = Math.max(0, Number(f.amount || 0) - Number(f.paid || 0));
 
   modal(`
-    <h2>Pay Student Fee Online (Simulated)</h2>
-    <p class="muted">${esc(p.institutionName)} · Invoice <b>${esc(f.id)}</b></p>
-    <div class="panel" style="font-size:12px;line-height:1.8">
-      <div><b>Fee Head:</b> ${esc(f.title)}</div>
-      <div><b>Total Amount:</b> ${money(f.amount)} · <b>Already Paid:</b> ${money(f.paid)}</div>
-      <div><b>Remaining Due:</b> <b style="color:var(--green)">${money(due)}</b></div>
+    <h2>অনলাইন ফি পরিশোধ (MFS / ব্যাংক)</h2>
+    <p class="muted">${esc(p.institutionName)} · ইনভয়েস <b>${esc(f.id)}</b></p>
+    <div class="panel" style="font-size:12.5px;line-height:1.8">
+      <div><b>খাত:</b> ${esc(f.title)}</div>
+      <div><b>মোট ফি:</b> ${money(f.amount)} · <b>পরিশোধিত:</b> ${money(f.paid)}</div>
+      <div><b>বর্তমান বকেয়া:</b> <b style="color:var(--green)">${money(due)}</b></div>
     </div>
     <form onsubmit="submitStudentFeePayment(event,'${f.id}')">
       <div class="formgrid">
         <div class="field">
-          <label>Payment Amount (BDT) *</label>
+          <label>পরিশোধের পরিমাণ (টাকা) *</label>
           <input name="amount" type="number" min="1" max="${due}" value="${due}" required>
         </div>
         <div class="field">
-          <label>Simulated Payment Method *</label>
+          <label>পেমেন্ট মাধ্যম নির্বাচন করুন *</label>
           <select name="method">
-            <option>bKash (demo)</option>
-            <option>Nagad (demo)</option>
-            <option>Bank Transfer / Card (demo)</option>
+            <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+            <option value="নগদ (Nagad)">নগদ (Nagad)</option>
+            <option value="রকেট (Rocket)">রকেট (Rocket)</option>
+            <option value="সোনালী সেবা (Sonali Sheba)">সোনালী সেবা / ব্যাংক চালান</option>
+            <option value="ভিসা / মাস্টারকার্ড">ডেবিট / ক্রেডিট কার্ড (SSLCommerz)</option>
           </select>
+        </div>
+        <div class="field wide">
+          <label>মোবাইল নম্বর / অ্যাকাউন্ট নম্বর *</label>
+          <input name="payerPhone" required value="${esc(p.guardianInfo?.guardianPhone || ctx.account.phone)}" placeholder="017XXXXXXXX">
         </div>
       </div>
       <footer>
-        <button class="button ghost" type="button" onclick="closeModal()">Cancel</button>
-        <button class="button" type="submit">Confirm Simulated Payment (${money(due)}) →</button>
+        <button class="button ghost" type="button" onclick="closeModal()">বাতিল</button>
+        <button class="button" type="submit">পেমেন্ট নিশ্চিত করুন (${money(due)}) →</button>
       </footer>
     </form>
   `);
@@ -13139,24 +14389,27 @@ function submitStudentFeePayment(e, feeId) {
   if (!f) return;
   const d = Object.fromEntries(new FormData(e.target).entries());
   const amt = Number(d.amount || 0);
+  const trxPrefix = String(d.method || '').includes('নগদ') ? 'NGD' : String(d.method || '').includes('রকেট') ? 'RKT' : String(d.method || '').includes('সোনালী') ? 'SNL' : 'BKS';
+  const trxId = trxPrefix + Math.random().toString(36).slice(2, 9).toUpperCase();
   f.paid = Math.min(Number(f.amount), Number(f.paid) + amt);
   f.status = f.paid >= Number(f.amount) ? 'Paid' : 'Partial';
   f.method = d.method;
   f.paidDate = today();
+  f.trxId = trxId;
 
-  // Also record in shared db.payments for cross-dashboard consistency
   db.payments.unshift({
     id: uid('PAY'),
     invoiceId: f.id,
     amount: amt,
     method: d.method,
+    trxId,
     date: today()
   });
 
-  persist(`Student paid ${money(amt)} for ${f.title} (${f.id}) at ${p.institutionName}`);
+  persist(`Student paid ${money(amt)} for ${f.title} (${f.id}) via ${d.method} (${trxId})`);
   closeModal();
   refresh();
-  notify(`Payment of ${money(amt)} confirmed! Receipt generated.`);
+  notify(`${money(amt)} পেমেন্ট সফল! TrxID: ${trxId} — রসিদ তৈরি হয়েছে।`);
 }
 
 function openStudentFeeReceiptModal(feeId) {
@@ -13166,20 +14419,27 @@ function openStudentFeeReceiptModal(feeId) {
   const f = (p.fees || []).find(x => x.id === feeId);
   if (!f) return;
   modal(`
-    <h2>Student Payment Receipt</h2>
-    <p class="muted">${esc(p.institutionName)} · Official Digital Receipt</p>
-    <div class="panel" style="font-size:12px;line-height:1.9">
-      <div><b>Invoice ID:</b> ${esc(f.id)}</div>
-      <div><b>Student:</b> ${esc(acc.name)} (${esc(p.studentId)})</div>
-      <div><b>Description:</b> ${esc(f.title)}</div>
-      <div><b>Amount Paid:</b> <b>${money(f.paid)}</b></div>
-      <div><b>Payment Method:</b> ${esc(f.method || 'Online')}</div>
-      <div><b>Payment Date:</b> ${esc(f.paidDate || today())}</div>
-      <div><b>Status:</b> <span class="pill">${esc(f.status)}</span></div>
+    <div class="certPreviewFrame" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:12px">
+        <div>
+          <b style="font-size:16.5px;color:var(--deep)">${esc(p.institutionName)}</b>
+          <div class="muted">টাকা জমার ডিজিটাল রসিদ (MONEY RECEIPT)</div>
+        </div>
+        <span class="verifiedBadge">✓ পরিশোধিত</span>
+      </div>
+      <div style="font-size:12.5px;line-height:1.95">
+        <div><b>রসিদ / ইনভয়েস নং:</b> ${esc(f.id)}</div>
+        <div><b>শিক্ষার্থীর নাম ও আইডি:</b> ${esc(acc.name)} (${esc(p.studentId)} · রোল ${esc(p.rollNo)})</div>
+        <div><b>ফির বিবরণ:</b> ${esc(f.title)}</div>
+        <div><b>পরিশোধিত পরিমাণ:</b> <b style="color:var(--green)">${money(f.paid)}</b></div>
+        <div><b>পেমেন্ট মাধ্যম:</b> ${esc(f.method || 'অনলাইন')}</div>
+        ${f.trxId ? `<div><b>ট্রানজেকশন আইডি (TrxID):</b> <b>${esc(f.trxId)}</b></div>` : ''}
+        <div><b>তারিখ:</b> ${esc(f.paidDate || today())}</div>
+      </div>
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      <button class="button" onclick="window.print()">🖨️ Print Receipt</button>
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      <button class="button" type="button" onclick="window.print()">🖨️ রসিদ প্রিন্ট / PDF</button>
     </footer>
   `);
 }
@@ -13188,27 +14448,28 @@ function openNewTeacherMessageModal() {
   const ctx = getActiveStudentContext();
   const p = ctx.portalData;
   const teachers = [...new Set((p.classes || []).map(c => c.teacher))];
+  if (!teachers.length) teachers.push(p.advisor || 'শ্রেণি শিক্ষক');
   modal(`
-    <h2>Send Message to Teacher</h2>
-    <p class="muted">${esc(p.institutionName)} · Direct Academic Communication</p>
+    <h2>শিক্ষককে নতুন মেসেজ পাঠান</h2>
+    <p class="muted">${esc(p.institutionName)} · সরাসরি একাডেমিক যোগাযোগ</p>
     <form onsubmit="submitNewTeacherMessage(event)">
       <div class="field">
-        <label>Select Teacher / Instructor *</label>
+        <label>শিক্ষক নির্বাচন করুন *</label>
         <select name="teacher" required>
           ${teachers.map(t => `<option>${esc(t)}</option>`).join('')}
         </select>
       </div>
       <div class="field">
-        <label>Subject / Topic *</label>
-        <input name="subject" required placeholder="e.g. Question about upcoming lab assignment">
+        <label>বিষয় / শিরোনাম *</label>
+        <input name="subject" required placeholder="যেমন: আসন্ন ল্যাব অ্যাসাইনমেন্ট প্রসঙ্গে">
       </div>
       <div class="field">
-        <label>Message *</label>
-        <textarea name="text" rows="3" required placeholder="Write your question clearly..."></textarea>
+        <label>মেসেজ *</label>
+        <textarea name="text" rows="3" required placeholder="আপনার প্রশ্নটি স্পষ্টভাবে লিখুন..."></textarea>
       </div>
       <footer>
-        <button class="button ghost" type="button" onclick="closeModal()">Cancel</button>
-        <button class="button" type="submit">Send Message →</button>
+        <button class="button ghost" type="button" onclick="closeModal()">বাতিল</button>
+        <button class="button" type="submit">মেসেজ পাঠান →</button>
       </footer>
     </form>
   `);
@@ -13222,17 +14483,17 @@ function submitNewTeacherMessage(e) {
   p.messages.unshift({
     id: uid('MSG'),
     teacher: d.teacher,
-    role: 'Course Instructor',
+    role: 'বিষয়ভিত্তিক শিক্ষক',
     subject: d.subject.trim(),
-    updatedAt: today() + ' Just now',
+    updatedAt: today() + ' এইমাত্র',
     thread: [
-      { sender: 'student', author: ctx.account.name, text: d.text.trim(), time: today() + ' Just now' }
+      { sender: 'student', author: ctx.account.name, text: d.text.trim(), time: today() + ' এইমাত্র' }
     ]
   });
   persist(`Sent message to ${d.teacher} at ${p.institutionName}`);
   closeModal();
   refresh();
-  notify('Message sent to ' + d.teacher);
+  notify(d.teacher + '-এর নিকট মেসেজ পাঠানো হয়েছে');
 }
 
 function submitStudentMessageReply(e, msgId) {
@@ -13246,12 +14507,12 @@ function submitStudentMessageReply(e, msgId) {
     sender: 'student',
     author: ctx.account.name,
     text: d.replyText.trim(),
-    time: today() + ' Just now'
+    time: today() + ' এইমাত্র'
   });
-  m.updatedAt = today() + ' Just now';
+  m.updatedAt = today() + ' এইমাত্র';
   persist(`Replied to ${m.teacher} in Teacher Communication`);
   refresh();
-  notify('Reply posted');
+  notify('উত্তর পাঠানো হয়েছে ✓');
 }
 
 function openStudentAdmissionTrackModal(appId) {
@@ -13261,18 +14522,18 @@ function openStudentAdmissionTrackModal(appId) {
   const paid = inv ? paidFor(inv.id) : 0;
   const due = inv ? Math.max(0, Number(inv.amount) - paid) : 0;
   modal(`
-    <h2>Admission Application Tracker</h2>
-    <p class="muted">Application ID: <b>${esc(a.id)}</b> · ${esc(a.institutionName || db.institute.name)}</p>
-    <div class="panel" style="font-size:12px;line-height:1.9">
-      <div><b>Applicant Name:</b> ${esc(a.name)}</div>
-      <div><b>Applied Class / Program:</b> ${esc(a.class)}</div>
-      <div><b>Guardian:</b> ${esc(a.guardian)} (${esc(a.phone)})</div>
-      <div><b>Current Status:</b> ${status(a.status)}</div>
-      ${inv ? `<div><b>Admission Invoice:</b> ${esc(inv.id)} · Total: ${money(inv.amount)} · Paid: ${money(paid)} · Due: <b>${money(due)}</b></div>` : ''}
+    <h2>ভর্তি আবেদন ট্র্যাকার</h2>
+    <p class="muted">আবেদন আইডি: <b>${esc(a.id)}</b> · ${esc(a.institutionName || db.institute.name)}</p>
+    <div class="panel" style="font-size:12.5px;line-height:1.9">
+      <div><b>আবেদনকারী:</b> ${esc(a.name)}</div>
+      <div><b>শ্রেণি / প্রোগ্রাম:</b> ${esc(a.class)}</div>
+      <div><b>অভিভাবক:</b> ${esc(a.guardian)} (${esc(a.phone)})</div>
+      <div><b>বর্তমান অবস্থা:</b> ${status(a.status)}</div>
+      ${inv ? `<div><b>ভর্তি ইনভয়েস:</b> ${esc(inv.id)} · মোট: ${money(inv.amount)} · পরিশোধ: ${money(paid)} · বকেয়া: <b>${money(due)}</b></div>` : ''}
     </div>
     <footer>
-      <button class="button ghost" onclick="closeModal()">Close</button>
-      ${(inv && due > 0) ? `<button class="button" onclick="openPayment('${inv.id}')">Pay Admission Fee (${money(due)}) →</button>` : ''}
+      <button class="button ghost" type="button" onclick="closeModal()">বন্ধ করুন</button>
+      ${(inv && due > 0) ? `<button class="button" type="button" onclick="openPayment('${inv.id}')">ভর্তি ফি পরিশোধ (${money(due)}) →</button>` : ''}
     </footer>
   `);
 }
@@ -15157,7 +16418,7 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--green);padding-bottom:12px;margin-bottom:14px;gap:10px;flex-wrap:wrap">
         <div>
           <span class="eyebrow">OFFICIAL INSTITUTIONAL CIRCULAR</span>
-          <h2 style="margin:4px 0 2px;color:var(--deep)">${iconFor[inst.type] || '🏫'} ${esc(inst.name)}</h2>
+          <h2 style="margin:4px 0 2px;color:var(--deep)">${regInstIcon(inst.type)} ${esc(inst.name)}</h2>
           <div class="muted">${esc(inst.address)} · EIIN/Code: ${esc(inst.eiin)}</div>
         </div>
         <div style="text-align:right;font-size:11px">
@@ -15167,15 +16428,12 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
         </div>
       </div>
 
-      <h3 style="font-size:17px;margin:0 0 10px;color:var(--ink)">${esc(n.title)}</h3>
+      <div class="noticeTitleRow">
+        <h3 style="font-size:17px;margin:0 0 10px;color:var(--ink)">${esc(n.title)}</h3>
+        ${renderNoticePdfButton(n.attachment)}
+      </div>
       <p style="font-size:13px;line-height:1.8;color:#2c463d;white-space:pre-line">${esc(n.body)}</p>
 
-      ${n.attachment ? `
-        <div style="margin:14px 0;padding:11px 14px;background:#f3faf6;border:1px solid #c5e3d4;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:12px;font-weight:700;color:var(--deep)">📎 Attached Circular: ${esc(n.attachment)}</span>
-          <button class="table-button" onclick="notify('Downloaded ' + '${esc(n.attachment)}')">⬇ Download PDF</button>
-        </div>
-      ` : ''}
 
       <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)">
         <span>Verified on Education.bd Notice Board</span>
@@ -15184,7 +16442,7 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
     </div>
     <footer>
       <button class="button ghost" type="button" onclick="closeModal()">Close</button>
-      <button class="button" type="button" onclick="window.print()">🖨️ Print Official Circular</button>
+      <button class="button" type="button" onclick="window.print()">${regIcon('printer', 16)} Print Official Circular</button>
     </footer>
   `);
 }
@@ -15457,16 +16715,16 @@ function openInstitutionNewsDetailModal(instId, newsId) {
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:8px">
         <span class="verifiedBadge">${esc(item.tag || 'NEWS')}</span>
-        <span class="muted" style="font-size:12px;font-weight:700">📅 ${esc(item.fullDate)} · 🕒 ${esc(item.timeLabel)}</span>
+        <span class="muted" style="font-size:12px;font-weight:700">${regIcon('calendar', 16)} ${esc(item.fullDate)} · ${regIcon('clock', 16)} ${esc(item.timeLabel)}</span>
       </div>
-      <span class="muted" style="font-size:11.5px">${iconFor[inst.type] || '🏫'} ${esc(inst.name)}</span>
+      <span class="muted" style="font-size:11.5px">${regInstIcon(inst.type)} ${esc(inst.name)}</span>
     </div>
     <h2 style="margin:0 0 10px;font-size:20px;line-height:1.35;color:var(--ink)">${esc(item.title)}</h2>
     <div style="font-size:11.5px;color:var(--green);font-weight:700;margin-bottom:14px">By ${esc(item.author || 'Campus Media Cell')}</div>
     <p style="font-size:13.5px;line-height:1.8;color:#2c463d;white-space:pre-line;margin:0">${esc(item.body || item.summary)}</p>
     <footer>
       <button class="button ghost" type="button" onclick="closeModal()">Close</button>
-      <button class="button" type="button" onclick="notify('News link copied to clipboard!')">🔗 Share Story</button>
+      <button class="button" type="button" onclick="notify('News link copied to clipboard!')">${regIcon('link', 16)} Share Story</button>
     </footer>
   `);
 }
@@ -15599,7 +16857,7 @@ const PAGE_HTML_FILES = {
   courses: 'courses.html',
   profile: 'institution-profile.html',
   'user-profile': 'user-profile.html',
-  account: 'account.html',
+  account: 'user-profile.html',
   student: 'student-dashboard.html',
   teacher: 'teacher-dashboard.html',
   demo: 'admin-dashboard.html',
@@ -15689,6 +16947,8 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instContactAltPhone = '';
   regDraft.instContactPhoneRegions = {};
   regDraft.instContactEmail = '';
+  delete regDraft.instPhoneEntries;
+  delete regDraft.instEmailEntries;
   regDraft.instWhatsapp = '';
   regDraft.instFacebook = '';
   regDraft.instLinkedIn = '';
@@ -15925,7 +17185,7 @@ function openOnboardingSubGroup(mainId, groupId) {
     if (resolvedMain === 'University') regDraft.onboardingUniSelectedSubId = '';
   }
   if (resolvedMain === 'University') {
-    regDraft.onboardingUniSector = groupId === 'private' ? 'private' : 'public';
+    regDraft.onboardingUniSector = groupId;
   }
 
   if (regDraft.instType !== defaultType && !regDraft.instSubCategoryId) {
@@ -15992,7 +17252,7 @@ function applySelectedSubCategoryToDraft(mainId, subId) {
   const derivedGroup = sub.group || sub.sector || (sub.mapsToType === 'Training Center' ? 'training_stream' : regDraft.onboardingActiveSubGroup);
   if (derivedGroup) {
     regDraft.onboardingActiveSubGroup = derivedGroup;
-    if (resolvedMain === 'University') regDraft.onboardingUniSector = derivedGroup === 'private' ? 'private' : 'public';
+    if (resolvedMain === 'University') regDraft.onboardingUniSector = derivedGroup;
   }
   regDraft.onboardingSelectedSubId = sub.id;
   if (resolvedMain === 'University') regDraft.onboardingUniSelectedSubId = sub.id;
@@ -16110,18 +17370,22 @@ function removeCustomCoachingTrainingOption(subId) {
   if (!Array.isArray(regDraft.customCoachingTrainingOptions)) return;
   regDraft.customCoachingTrainingOptions = regDraft.customCoachingTrainingOptions.filter(x => x.id !== subId);
   if (regDraft.onboardingSelectedSubId === subId) regDraft.onboardingSelectedSubId = '';
+  if (regDraft.instSubCategoryId === subId) {
+    regDraft.instSubCategoryId = '';
+    regDraft.instSubCategoryLabel = '';
+  }
   saveOnboardingDraft();
   renderInstitutionSetupPage();
   notify('কাস্টম ধরনটি তালিকা থেকে সরানো হয়েছে।');
 }
 
-function createCustomStreamCoachingTraining(groupId, autoProceed = false) {
-  const inp = $('obCustomCoachTrainInput');
+function createCustomStreamCoachingTraining(groupId, autoProceed = false, inp = $('obCustomCoachTrainInput')) {
   const val = (inp?.value || '').trim();
-  const isTraining = groupId === 'training_stream'
+  const customStream = getInstitutionTypeGroups('CoachingTraining').find(group => group.id === groupId);
+  const isTraining = groupId === 'training_stream' || customStream?.baseGroup === 'training_stream'
     || (!groupId && regDraft.onboardingActiveSubGroup === 'training_stream')
     || (!groupId && !regDraft.onboardingActiveSubGroup && regDraft.customCoachTrainFlowType === 'Training Center');
-  const resolvedGroup = isTraining ? 'training_stream' : 'coaching_stream';
+  const resolvedGroup = groupId || (isTraining ? 'training_stream' : 'coaching_stream');
   const flowType = isTraining ? 'Training Center' : 'Coaching';
 
   if (!val) {
@@ -16131,9 +17395,13 @@ function createCustomStreamCoachingTraining(groupId, autoProceed = false) {
   }
   if (!Array.isArray(regDraft.customCoachingTrainingOptions)) regDraft.customCoachingTrainingOptions = [];
 
-  let existing = regDraft.customCoachingTrainingOptions.find(
+  let existing = [...ONBOARDING_SUB_CATEGORIES.CoachingTraining, ...regDraft.customCoachingTrainingOptions].find(
     x => x.label.toLowerCase() === val.toLowerCase() && (x.group || (x.mapsToType === 'Training Center' ? 'training_stream' : 'coaching_stream')) === resolvedGroup
   );
+  if (existing && !existing.isCustom) {
+    pickOnboardingSubGroupOption(existing.id);
+    return;
+  }
   if (!existing) {
     existing = {
       id: 'custom_ct_' + Date.now().toString(36),
@@ -16266,7 +17534,7 @@ function chooseInstitutionMainTypeFromChooser(blockId) {
 
 function setInstitutionTab(tabNum) {
   const n = Number(tabNum);
-  const target = Number.isFinite(n) ? Math.max(0, Math.min(7, n)) : 1;
+  const target = Number.isFinite(n) ? Math.max(1, Math.min(7, n)) : 1;
   regDraft.instActiveTab = target;
   if (target === 0) {
     const mainGroup = resolveOnboardingMainGroupForDraft();
@@ -16275,7 +17543,7 @@ function setInstitutionTab(tabNum) {
       || (mainGroup === 'School' ? '' : (ONBOARDING_CATEGORY_GROUPS[mainGroup]?.[0]?.id || ''));
     if (grpId) {
       regDraft.onboardingActiveSubGroup = grpId;
-      if (mainGroup === 'University') regDraft.onboardingUniSector = grpId === 'private' ? 'private' : 'public';
+      if (mainGroup === 'University') regDraft.onboardingUniSector = grpId;
     }
     regDraft.instTypeSubStage = 'specific';
     const hasPicked = Boolean(regDraft.onboardingSelectedSubId || regDraft.instSubCategoryId);
@@ -16326,25 +17594,6 @@ function syncOnboardingPhoneField(field, raw) {
   regDraft[field] = cleaned.startsWith('0') ? cleaned : (cleaned ? '0' + cleaned : '');
   saveOnboardingDraft();
   updateOnboardingLiveSidebarDom();
-}
-
-function proceedFromContactStepToCerts() {
-  const ph = (regDraft.instContactPhone || '').trim();
-  const instType = normalizeOnboardingBlockType(regDraft.instType);
-  const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
-  const em = (regDraft.instContactEmail || '').trim();
-
-  if (!ph) {
-    notify('প্রতিষ্ঠানের অফিশিয়াল ফোন নম্বর লিখুন।');
-    $('obInstContactPhone')?.focus();
-    return;
-  }
-  if (!em && !isSchoolOrKindergarten) {
-    notify('প্রতিষ্ঠানের অফিশিয়াল ইমেইল ঠিকানা লিখুন।');
-    $('obInstContactEmail')?.focus();
-    return;
-  }
-  setInstitutionTab(5);
 }
 
 function selectCoverTheme(theme) {
@@ -16981,8 +18230,8 @@ function getGroupFlowKeys(kind) {
       customItems: 'trainingCustomCourses',
       configs: 'trainingCourseConfigs',
       itemField: 'course',
-      defaultSystem: 'Semester-wise',
-      defaultCount: '1'
+      defaultSystem: 'Month-based',
+      defaultCount: ''
     };
   }
   return {
@@ -17226,6 +18475,18 @@ const POLY_PROGRAM_SYSTEMS = {
 
 function getPolyProgramSystem(level) {
   return Object.hasOwn(POLY_PROGRAM_SYSTEMS, level) ? POLY_PROGRAM_SYSTEMS[level] : Object.values(POLY_PROGRAM_SYSTEMS)[0];
+}
+
+const TRAINING_DURATION_UNITS = {
+  'Week-based': ['সপ্তাহ', 'weeks'],
+  'Month-based': ['মাস', 'months'],
+  'Semester-wise': ['সেমিস্টার', 'semesters'],
+  'Year-wise': ['বছর', 'years'],
+};
+
+function formatTrainingCourseDuration(course) {
+  const unit = TRAINING_DURATION_UNITS[course.system || 'Month-based'];
+  return [isEn() ? course.count : toBnDigits(course.count || ''), unit?.[isEn() ? 1 : 0] || bnSys(course.system)].filter(Boolean).join(' ');
 }
 
 function updateGroupSubgroupMeta(kind, key, field, val, shouldRerender = false) {
@@ -17704,24 +18965,24 @@ function removeAdditionalInstitutionOwner(index) {
   $('obAddInstitutionOwner')?.focus();
 }
 
-function validateAdditionalInstitutionOwners() {
-  for (const [index, owner] of getAdditionalInstitutionOwners().entries()) {
+function validateInstitutionOwnerEmails() {
+  const owners = [regDraft, ...getAdditionalInstitutionOwners()];
+  const invalidIndex = owners.findIndex(owner => {
     const email = (owner.ownerEmail || '').trim();
-    const issue = !owner.ownerFullName?.trim()
-      ? ['Name', 'যোগ করা মালিক বা প্রতিনিধির পূর্ণ নাম দিন।', 'Enter the added owner or representative’s full name.']
-      : !owner.ownerNidNumber?.trim()
-        ? ['Nid', 'যোগ করা মালিক বা প্রতিনিধির এনআইডি নম্বর দিন।', 'Enter the added owner or representative’s NID number.']
-        : email && !/^[^\s@]+@[^\s@]+$/.test(email)
-          ? ['Email', 'সঠিক ইমেইল ঠিকানা দিন।', 'Enter a valid email address.']
-          : null;
-    if (!issue) continue;
-    const [field, bangla, english] = issue;
-    if (getNormalizedInstActiveTab() !== 6) setInstitutionTab(6);
-    $('obOwner' + field + 'Input_' + index)?.focus();
-    notify(isEn() ? english : bangla);
-    return false;
-  }
-  return true;
+    return email && !/^[^\s@]+@[^\s@]+$/.test(email);
+  });
+  if (invalidIndex === -1) return true;
+
+  if (getNormalizedInstActiveTab() !== 6) setInstitutionTab(6);
+  const suffix = invalidIndex === 0 ? '' : '_' + (invalidIndex - 1);
+  $('obOwnerEmailInput' + suffix)?.focus();
+  notify(isEn() ? 'Enter a valid email address.' : 'সঠিক ইমেইল ঠিকানা দিন।');
+  return false;
+}
+
+function hasInstitutionOwnerDetails(owner) {
+  return ['ownerFullName', 'ownerDesignation', 'ownerPhone', 'ownerEmail', 'ownerNidNumber', 'ownerNidDocName']
+    .some(field => (owner[field] || '').trim());
 }
 
 function serializeAdditionalInstitutionOwner(owner) {
@@ -17800,26 +19061,7 @@ function clearOwnerNidUpload(index = -1) {
 
 function proceedFromOwnerStepToReview(e) {
   if (e && e.preventDefault) e.preventDefault();
-  const ownerName = (regDraft.ownerFullName || '').trim();
-  const ownerPhone = (regDraft.ownerPhone || '').trim();
-  const ownerEmail = (regDraft.ownerEmail || '').trim();
-  const ownerNid = (regDraft.ownerNidNumber || '').trim();
-  if (!ownerName) {
-    notify('মালিকের পূর্ণ নাম লিখুন।');
-    $('obOwnerNameInput')?.focus();
-    return;
-  }
-  if (!ownerPhone && !ownerEmail) {
-    notify('মালিকের কমপক্ষে মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন।');
-    $('obOwnerPhoneInput')?.focus();
-    return;
-  }
-  if (!ownerNid) {
-    notify('মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।');
-    $('obOwnerNidInput')?.focus();
-    return;
-  }
-  if (!validateAdditionalInstitutionOwners()) return;
+  if (!validateInstitutionOwnerEmails()) return;
   saveOnboardingDraft();
   setInstitutionTab(7);
 }
@@ -17827,7 +19069,7 @@ function proceedFromOwnerStepToReview(e) {
 function getInstitutionStepCompletionMap() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const step0Done = Boolean((regDraft.instSubCategoryId || regDraft.onboardingSelectedSubId || '').trim());
-  const step0Badge = (regDraft.instSubCategoryLabel || '').trim();
+  const step0Badge = institutionTypeChoiceLabel((regDraft.instSubCategoryLabel || '').trim());
   const step1Done = Boolean((regDraft.createInstName || '').trim());
 
   let step2Done = false;
@@ -17881,18 +19123,15 @@ function getInstitutionStepCompletionMap() {
     : filledCerts.length > 0;
   const step5CertBadge = filledCerts.length ? `${toBnDigits(filledCerts.length)}টি সনদ` : '';
 
-  const step6OwnerDone = Boolean(
-    (regDraft.ownerFullName || '').trim() &&
-    ((regDraft.ownerPhone || '').trim() || (regDraft.ownerEmail || '').trim()) &&
-    (regDraft.ownerNidNumber || '').trim()
-  );
+  const step6OwnerDone = getNormalizedInstActiveTab() === 7 ||
+    [regDraft, ...getAdditionalInstitutionOwners()].some(hasInstitutionOwnerDetails);
 
-  const step7ReviewDone = Boolean(step0Done && step1Done && step6OwnerDone && regDraft.declarationAccepted);
+  const step7ReviewDone = Boolean(step0Done && step1Done && regDraft.declarationAccepted);
 
-  const completedCount = [step0Done, step1Done, step2Done, step3FacDone, step4ContactDone, step5CertDone, step6OwnerDone, step7ReviewDone].filter(Boolean).length;
+  const completedCount = [step0Done && step1Done, step2Done, step3FacDone, step4ContactDone, step5CertDone, step6OwnerDone, step7ReviewDone].filter(Boolean).length;
   return {
     0: { done: step0Done, badge: step0Badge },
-    1: { done: step1Done, badge: '' },
+    1: { done: step0Done && step1Done, badge: '' },
     2: { done: step2Done, badge: step2Badge },
     3: { done: step3FacDone, badge: step3FacBadge },
     4: { done: step4ContactDone, badge: step4ContactBadge },
@@ -17900,7 +19139,7 @@ function getInstitutionStepCompletionMap() {
     6: { done: step6OwnerDone, badge: '' },
     7: { done: step7ReviewDone, badge: '' },
     completedCount,
-    totalSteps: 8
+    totalSteps: 7
   };
 }
 
@@ -17959,7 +19198,7 @@ function updateOnboardingLiveSidebarDom() {
   const statusMap = getInstitutionStepCompletionMap();
   const progLabel = $('obSideProgLabel');
   const progFill = $('obSideProgFill');
-  const totalSteps = statusMap.totalSteps || 8;
+  const totalSteps = statusMap.totalSteps || 7;
   if (progLabel) progLabel.textContent = `${toBnDigits(totalSteps)}টির মধ্যে ${toBnDigits(statusMap.completedCount)}টি ধাপ পূরণ হয়েছে`;
   if (progFill) progFill.style.width = `${Math.round((statusMap.completedCount / totalSteps) * 100)}%`;
 
@@ -17979,7 +19218,7 @@ function updateOnboardingLiveSidebarDom() {
       const tag = (regDraft.instShortTitle || '').trim();
       prevTag.textContent = tag || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
     }
-    if (prevType) prevType.textContent = [regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · ');
+    if (prevType) prevType.textContent = [institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn), onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · ');
     if (prevSummary) prevSummary.textContent = getOnboardingLiveSummaryText();
     if (prevLoc) {
       const addrParts = [regDraft.address, regDraft.upazila, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
@@ -18006,7 +19245,7 @@ function updateOnboardingLiveSidebarDom() {
     if (prevCerts) {
       const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
       const hasNid = Boolean((regDraft.ownerNidNumber || '').trim());
-      prevCerts.textContent = `সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'অপেক্ষমাণ'}`;
+      prevCerts.textContent = `সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'ঐচ্ছিক'}`;
     }
   } else {
     const prevName = $('obLivePrevName');
@@ -18055,7 +19294,7 @@ function renderRoleChooser() {
 
           <div class="obBlockGrid ${gridCls}" role="list" aria-label="${esc(meta.title)}">
             ${groups.map(grp => {
-              const grpSubs = allMainSubs.filter(item => (item.group || item.sector) === grp.id);
+              const grpSubs = allMainSubs.filter(item => !item.legacyOnly && (item.group || item.sector) === grp.id);
               return `
                 <button type="button" class="obBlockCard obUniSectorCard" onclick="openOnboardingSubGroup('${esc(activeMainGroup)}', '${esc(grp.id)}')" role="listitem">
                   <div>
@@ -18133,23 +19372,9 @@ function renderInstitutionTabSidebar() {
   const totalSteps = statusMap.totalSteps || 8;
   const pct = Math.round((statusMap.completedCount / totalSteps) * 100);
 
-  // Step 1 (Tab 0): Specific Institution Type Dropdown
-  const mainGroup = resolveOnboardingMainGroupForDraft();
-  const mainBlockMeta = ONBOARDING_INST_BLOCKS.find(b => b.id === mainGroup);
-  const headerTypeLabel = (activeTab === 0 && !regDraft.instSubCategoryId && mainBlockMeta)
-    ? mainBlockMeta.label
-    : instTypeBn;
-  const groups = ONBOARDING_CATEGORY_GROUPS[mainGroup] || [];
-  const activeGroupId = resolveOnboardingActiveSubGroup(mainGroup) || groups[0]?.id || '';
-  const activeGroup = groups.find(g => g.id === activeGroupId) || null;
-  const inTypeStep = activeTab === 0;
-  const typeStepDone = Boolean(statusMap[0]?.done);
-  const typeHeaderHint = (regDraft.instSubCategoryLabel || '').trim()
-    || (activeGroup ? activeGroup.label : 'ড্রপডাউন থেকে নির্বাচন করুন');
-
   const inIdentityGroup = [1, 2, 3, 4].includes(activeTab);
   const identityGroupDone = Boolean(statusMap[1]?.done && statusMap[2]?.done && statusMap[3]?.done && statusMap[4]?.done);
-  const basicPreview = [regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType)].filter(Boolean).join(' · ');
+  const basicPreview = [institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn), onboardingGovernanceLabel(regDraft.instGovernanceType)].filter(Boolean).join(' · ');
   const acadPreview = statusMap[2]?.badge || cfg.step2TabSub || 'অনুষদ, বিভাগ ও কাঠামো';
   const facPreview = statusMap[3]?.badge || 'সুবিধাসমূহ নির্বাচন';
   const contactPreview = (regDraft.instContactPhone || '').trim()
@@ -18166,26 +19391,14 @@ function renderInstitutionTabSidebar() {
   return `
     <aside class="obTabSidebar obTreeSidebar" aria-label="নিবন্ধনের ধাপসমূহ">
       <div class="obTreeTopHead">
-        <strong class="obTreeMainTitle">প্রতিষ্ঠান নিবন্ধন · ${esc(headerTypeLabel)}</strong>
+        <strong class="obTreeMainTitle">প্রতিষ্ঠান নিবন্ধন · ${esc(instTypeBn)}</strong>
       </div>
 
-      <!-- Main Step 1: প্রতিষ্ঠানের ধরন -->
-      <button type="button" role="tab" aria-selected="${inTypeStep ? 'true' : 'false'}"
-        class="obTreeStepBtn ${inTypeStep ? 'active' : ''}" onclick="setInstitutionTab(0)">
-        <span class="obTreeCircle ${inTypeStep ? 'active' : (typeStepDone ? 'done' : '')}">
-          ${!inTypeStep && typeStepDone ? '✓' : '১'}
-        </span>
-        <span class="obTreeNodeText">
-          <strong>প্রতিষ্ঠানের ধরন</strong>
-          <small>${esc(typeHeaderHint)}</small>
-        </span>
-      </button>
-
-      <!-- Main Step 2: প্রতিষ্ঠানের পরিচিতি -->
+      <!-- Main Step 1: প্রতিষ্ঠানের পরিচিতি -->
       <div class="obTreeGroupCard ${inIdentityGroup ? 'active' : ''}" role="tablist" aria-orientation="vertical">
         <button type="button" class="obTreeMainBtn ${inIdentityGroup ? 'active' : ''}" onclick="setInstitutionTab(1)">
           <span class="obTreeCircle ${inIdentityGroup ? 'active' : (identityGroupDone ? 'done' : '')}">
-            ${!inIdentityGroup && identityGroupDone ? '✓' : '২'}
+            ${!inIdentityGroup && identityGroupDone ? '✓' : '১'}
           </span>
           <span class="obTreeNodeText">
             <strong>প্রতিষ্ঠানের পরিচিতি</strong>
@@ -18211,11 +19424,11 @@ function renderInstitutionTabSidebar() {
         </div>
       </div>
 
-      <!-- Main Step 3: সনদপত্র ও যাচাইকরণ -->
+      <!-- Main Step 2: সনদপত্র ও যাচাইকরণ -->
       <button type="button" role="tab" aria-selected="${activeTab === 5 ? 'true' : 'false'}"
         class="obTreeStepBtn ${activeTab === 5 ? 'active' : ''}" onclick="setInstitutionTab(5)">
         <span class="obTreeCircle ${activeTab === 5 ? 'active' : (statusMap[5]?.done ? 'done' : '')}">
-          ${statusMap[5]?.done && activeTab !== 5 ? '✓' : '৩'}
+          ${statusMap[5]?.done && activeTab !== 5 ? '✓' : '২'}
         </span>
         <span class="obTreeNodeText">
           <strong>সনদপত্র ও যাচাইকরণ</strong>
@@ -18223,11 +19436,11 @@ function renderInstitutionTabSidebar() {
         </span>
       </button>
 
-      <!-- Main Step 4: মালিকের তথ্য -->
+      <!-- Main Step 3: মালিকের তথ্য -->
       <button type="button" role="tab" aria-selected="${activeTab === 6 ? 'true' : 'false'}"
         class="obTreeStepBtn ${activeTab === 6 ? 'active' : ''}" onclick="setInstitutionTab(6)">
         <span class="obTreeCircle ${activeTab === 6 ? 'active' : (statusMap[6]?.done ? 'done' : '')}">
-          ${statusMap[6]?.done && activeTab !== 6 ? '✓' : '৪'}
+          ${statusMap[6]?.done && activeTab !== 6 ? '✓' : '৩'}
         </span>
         <span class="obTreeNodeText">
           <strong>মালিকের তথ্য</strong>
@@ -18235,11 +19448,11 @@ function renderInstitutionTabSidebar() {
         </span>
       </button>
 
-      <!-- Main Step 5: সারসংক্ষেপ ও চূড়ান্ত জমা -->
+      <!-- Main Step 4: সারসংক্ষেপ ও চূড়ান্ত জমা -->
       <button type="button" role="tab" aria-selected="${activeTab === 7 ? 'true' : 'false'}"
         class="obTreeStepBtn ${activeTab === 7 ? 'active' : ''}" onclick="setInstitutionTab(7)">
         <span class="obTreeCircle ${activeTab === 7 ? 'active' : (statusMap[7]?.done ? 'done' : '')}">
-          ${statusMap[7]?.done && activeTab !== 7 ? '✓' : '৫'}
+          ${statusMap[7]?.done && activeTab !== 7 ? '✓' : '৪'}
         </span>
         <span class="obTreeNodeText">
           <strong>সারসংক্ষেপ ও জমা</strong>
@@ -18266,10 +19479,97 @@ function renderInstitutionTabSidebar() {
 
 function institutionTypeChoiceLabel(label) {
   if (isEn()) return localizeTextToEnglish(label);
-  return label.replace(/ \([A-Za-z][A-Za-z /&-]*\)$/u, '');
+  if (!/[ঀ-৿]/u.test(label)) return label;
+  return label.replace(/\s+\((?=[A-Za-z0-9 .,&/'’+-]*[A-Za-z])[A-Za-z0-9 .,&/'’+-]+\)\s*$/u, '');
 }
 
-function renderInstStep0Type() {
+function getInstitutionTypeGroups(mainGroup) {
+  const groups = ONBOARDING_CATEGORY_GROUPS[mainGroup] || [];
+  return mainGroup === 'CoachingTraining' ? [...groups, ...(regDraft.customCoachingTrainingStreams || [])] : groups;
+}
+
+function addCustomCoachingTrainingStream(form) {
+  const input = form.elements.streamName;
+  const label = input.value.trim();
+  if (!label) {
+    input.value = '';
+    input.reportValidity();
+    return;
+  }
+  const existing = getInstitutionTypeGroups('CoachingTraining').find(group => group.label.toLowerCase() === label.toLowerCase());
+  const id = existing?.id || uid('CTS');
+  if (!existing) {
+    const groups = getInstitutionTypeGroups('CoachingTraining');
+    const activeId = resolveOnboardingActiveSubGroup('CoachingTraining');
+    const active = groups.find(group => group.id === activeId);
+    const baseGroup = active?.baseGroup || (activeId === 'training_stream' ? 'training_stream' : 'coaching_stream');
+    (regDraft.customCoachingTrainingStreams ||= []).push({
+      id, label, baseGroup, iconName: baseGroup === 'training_stream' ? 'laptop' : 'sparkles',
+    });
+  }
+  changeOnboardingSubGroupInStep0('CoachingTraining', id);
+}
+
+function removeCustomCoachingTrainingStream(id) {
+  const streams = regDraft.customCoachingTrainingStreams || [];
+  const stream = streams.find(item => item.id === id);
+  if (!stream) return;
+  const active = resolveOnboardingActiveSubGroup('CoachingTraining') === id;
+  regDraft.customCoachingTrainingStreams = streams.filter(item => item.id !== id);
+  for (const type of regDraft.customCoachingTrainingOptions || []) {
+    if (type.group === id) type.group = stream.baseGroup;
+  }
+  if (active) {
+    regDraft.onboardingSelectedSubId = '';
+    regDraft.instSubCategoryId = '';
+    regDraft.instSubCategoryLabel = '';
+    changeOnboardingSubGroupInStep0('CoachingTraining', stream.baseGroup);
+    return;
+  }
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function renderCoachingTrainingPicker({ id, label, options, selected, groupId }) {
+  const isStream = id === 'obStep0GroupSelect';
+  const action = isStream ? "changeOnboardingSubGroupInStep0('CoachingTraining'," : 'pickOnboardingSubGroupOption(';
+  const addAction = isStream ? 'addCustomCoachingTrainingStream(this)' :
+    `createCustomStreamCoachingTraining('${esc(groupId)}', false, this.elements.typeName)`;
+  const removeAction = isStream ? 'removeCustomCoachingTrainingStream' : 'removeCustomCoachingTrainingOption';
+  return `<div class="obField">
+    <label id="${id}Label">${esc(label)}</label>
+    <details class="obContactLinkPicker obCoachingTypePicker" name="coaching-type-picker"
+      onfocusout="if(event.relatedTarget && !this.contains(event.relatedTarget)) this.open=false"
+      onkeydown="if(event.key === 'Escape' && this.open){event.preventDefault();this.open=false;this.querySelector('summary').focus()}">
+      <summary id="${id}" class="obSelect" aria-labelledby="${id}Label ${id}Value">
+        <span id="${id}Value">${esc(selected?.label || 'নির্বাচন করুন')}</span><span aria-hidden="true">▾</span>
+      </summary>
+      <div class="obContactLinkOptions">
+        <div class="obCoachingTypeOptions">
+          ${options.map(option => `<div class="obCoachingTypeOption">
+            <button type="button" aria-pressed="${selected?.id === option.id}"
+              onclick="${action}'${esc(option.id)}')">${esc(option.label)}</button>
+            ${(isStream ? option.baseGroup : option.isCustom) ? `<button type="button" class="obCoachingTypeRemove"
+              onclick="${removeAction}('${esc(option.id)}')" aria-label="${esc(option.label)} সরান" title="সরান">×</button>` : ''}
+          </div>`).join('')}
+        </div>
+        <form class="obCoachingTypeCreate" onsubmit="event.preventDefault();${addAction}">
+          <div class="obCoachingTypeAddRow">
+            <input class="obInput" name="${isStream ? 'streamName' : 'typeName'}"
+              placeholder="${isStream ? 'নতুন ধারার নাম' : 'নতুন ধরনের নাম'}" aria-label="${isStream ? 'নতুন ধারার নাম' : 'নতুন ধরনের নাম'}"
+              maxlength="80" required>
+            <button class="obCoachingTypeAddButton" type="submit"
+              aria-label="${isStream ? 'নতুন ধারা যোগ করুন' : 'নতুন ধরন যোগ করুন'}" title="যোগ করুন">
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </details>
+  </div>`;
+}
+
+function renderInstitutionTypeFields() {
   const activeMainGroup = resolveOnboardingMainGroupForDraft();
   const meta = ONBOARDING_MAIN_CATEGORY_META[activeMainGroup] || ONBOARDING_MAIN_CATEGORY_META.University;
   const customSubItems = activeMainGroup === 'CoachingTraining' && Array.isArray(regDraft.customCoachingTrainingOptions)
@@ -18279,23 +19579,25 @@ function renderInstStep0Type() {
       }))
     : [];
   const allMainSubs = [...(ONBOARDING_SUB_CATEGORIES[activeMainGroup] || []), ...customSubItems];
-  const groups = ONBOARDING_CATEGORY_GROUPS[activeMainGroup] || [];
+  const groups = getInstitutionTypeGroups(activeMainGroup);
   const isSchool = activeMainGroup === 'School';
   const activeGroupId = resolveOnboardingActiveSubGroup(activeMainGroup) || (isSchool ? '' : (groups[0]?.id || ''));
   const activeGroup = groups.find(g => g.id === activeGroupId) || null;
 
   // Specific Institution Type Dropdown + Selected Preview + Continue to Next Step
-  const grpSubs = activeGroup
-    ? allMainSubs.filter(item => (item.group || item.sector) === activeGroup.id)
-    : (isSchool ? [] : allMainSubs);
   const pickedId = regDraft.onboardingSelectedSubId
     || (activeMainGroup === 'University' ? regDraft.onboardingUniSelectedSubId : '')
     || regDraft.instSubCategoryId;
+  const availableSubs = allMainSubs.filter(item => !item.legacyOnly || item.id === pickedId);
+  const needsGroup = isSchool || activeMainGroup === 'University';
+  const grpSubs = activeGroup
+    ? availableSubs.filter(item => (item.group || item.sector) === activeGroup.id)
+    : (needsGroup ? [] : availableSubs);
   const selectedSub = grpSubs.find(u => u.id === pickedId) || null;
   const dropOpen = Boolean(obUniDropdownState.subChooserOpen);
 
   const groupSelectLabels = {
-    University: 'প্রতিষ্ঠানের খাত',
+    University: 'বিশ্ববিদ্যালয়ের ক্যাটাগরি',
     School: 'স্কুলের ধারা',
     College: 'কলেজের ধারা',
     Madrasah: 'মাদ্রাসার ধারা',
@@ -18312,85 +19614,31 @@ function renderInstStep0Type() {
   };
   const groupSelectLabel = groupSelectLabels[activeMainGroup] || 'প্রতিষ্ঠানের খাত';
   const specificSelectLabel = specificSelectLabels[activeMainGroup] || 'প্রতিষ্ঠানের সুনির্দিষ্ট ধরন';
-  const useChoiceCards = activeMainGroup === 'University' || activeMainGroup === 'School';
-
+  if (activeMainGroup === 'CoachingTraining') {
+    return `<div class="obCard"><div class="obFormGrid2">
+      ${renderCoachingTrainingPicker({ id: 'obStep0GroupSelect', label: groupSelectLabel, options: groups, selected: activeGroup })}
+      ${renderCoachingTrainingPicker({ id: 'obStep0SpecificSelect', label: specificSelectLabel, options: grpSubs, selected: selectedSub, groupId: activeGroupId })}
+    </div></div>`;
+  }
   return `
-    <div class="obStepHeader">
-      ${activeMainGroup === 'CoachingTraining' && activeGroup?.id === 'training_stream' ? `<div class="obInPanelTypeTopBar">
-        <button type="button" class="obOthersBackBtn" onclick="closeOnboardingSubGroup()">← প্রধান ক্যাটাগরিতে ফিরুন</button>
-        <span class="obEntryEyebrow">${esc(activeGroup.eyebrow)}</span>
-      </div>` : ''}
-      <h1 class="obStepHeading">${esc(meta.title)}</h1>
-      <p class="obStepSubtitle">খাত বা ধারা এবং সুনির্দিষ্ট ধরন নির্বাচন করে পরবর্তী ধাপে এগিয়ে যান।</p>
-    </div>
-
-    <div class="obUniDropStageCard obInPanelDropStage">
-      <div class="${useChoiceCards ? 'obTypeChoiceStack' : ''}" style="display:flex;flex-direction:column;gap:14px;margin-bottom:4px">
-        ${groups.length ? `
-          ${useChoiceCards ? `
-          <section class="obCard obTypeChoicePanel" aria-labelledby="obStep0GroupHeading">
-            <div class="obCardSectionHead">
-              <span id="obStep0GroupHeading" class="obCardSectionTitle">
-                <span class="obCardSectionIcon">${regIcon('landmark', 16)}</span> ${esc(groupSelectLabel)}${isSchool ? ' <span class="obReq">*</span>' : ''}
-              </span>
-            </div>
-            ${isSchool ? `
-              <select id="obStep0GroupSelect" class="obSelect" aria-labelledby="obStep0GroupHeading" required
-                onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
-                <option value="" ${activeGroupId ? '' : 'selected'} disabled>${isEn() ? 'Select school stream' : 'স্কুলের ধারা বেছে নিন'}</option>
-                ${groups.map(group => `<option value="${esc(group.id)}" ${group.id === activeGroupId ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(group.label))}</option>`).join('')}
-              </select>
-            ` : `
-            <div class="obTypeChoiceGrid">
-              ${groups.map(group => `
-                <button type="button" class="obTypeChoiceTile" aria-pressed="${group.id === activeGroupId}"
-                  onclick="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', '${esc(group.id)}')">
-                  <span class="obCardSectionIcon">${regIcon(group.iconName, 18)}</span>
-                  <span class="obTypeChoiceCopy"><strong>${esc(institutionTypeChoiceLabel(group.label))}</strong><small>${esc(group.footerTag)}</small></span>
-                  <span class="obTypeChoiceIndicator" aria-hidden="true">${group.id === activeGroupId ? regIcon('check', 13) : ''}</span>
-                </button>
-              `).join('')}
-            </div>
-            `}
-          </section>
-          ` : `
-          <div class="obField" style="margin-bottom:0">
-            <label for="obStep0GroupSelect">১. ${esc(groupSelectLabel)} <span class="obReq">*</span></label>
-            <select id="obStep0GroupSelect" class="obSelect" onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
-              ${groups.map(g => `<option value="${esc(g.id)}" ${activeGroup && activeGroup.id === g.id ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(g.label))}</option>`).join('')}
-            </select>
-          </div>
-          `}
-        ` : ''}
-
-        <div class="obField${useChoiceCards ? ' obCard obTypeChoicePanel' : ''}" style="margin-bottom:0">
-          <label for="obStep0SpecificSelect"${useChoiceCards ? ' class="obCardSectionTitle obTypeChoiceLabel"' : ''}>${useChoiceCards ? `<span class="obCardSectionIcon">${regIcon(activeMainGroup === 'University' ? 'graduation-cap' : 'school', 16)}</span>` : (groups.length ? '২. ' : '')}${esc(specificSelectLabel)} <span class="obReq">*</span></label>
-          <select id="obStep0SpecificSelect" class="obSelect" ${isSchool && !activeGroup ? 'disabled' : ''} onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
+    <div class="obCard">
+      <div class="obFormGrid2">
+        ${groups.length ? `<div class="obField">
+          <label for="obStep0GroupSelect">${esc(groupSelectLabel)}</label>
+          <select id="obStep0GroupSelect" class="obSelect" onchange="changeOnboardingSubGroupInStep0('${esc(activeMainGroup)}', this.value)">
+            <option value="" disabled ${activeGroup ? '' : 'selected'}>নির্বাচন করুন</option>
+            ${groups.map(g => `<option value="${esc(g.id)}" ${g.id === activeGroupId ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(g.label))}</option>`).join('')}
+          </select>
+        </div>` : ''}
+        <div class="obField">
+          <label for="obStep0SpecificSelect">${esc(specificSelectLabel)}</label>
+          <select id="obStep0SpecificSelect" class="obSelect" ${needsGroup && !activeGroup ? 'disabled' : ''} onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
             <option value="">ধরন নির্বাচন করুন...</option>
-            ${grpSubs.map(sub => `<option value="${esc(sub.id)}" ${selectedSub && selectedSub.id === sub.id ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(sub.label))}</option>`).join('')}
+            ${grpSubs.map(sub => `<option value="${esc(sub.id)}" ${selectedSub?.id === sub.id ? 'selected' : ''}>${esc(institutionTypeChoiceLabel(sub.label))}</option>`).join('')}
           </select>
         </div>
       </div>
 
-      ${activeMainGroup === 'CoachingTraining' && activeGroup ? `
-        <div class="obStreamCustomAddBox">
-          <div class="obStreamCustomAddHead">
-            <span class="obInlineRow">${regIcon('plus-circle', 16, 'obAccentIcon')}<strong>${activeGroup.id === 'training_stream' ? 'তালিকায় নেই? নতুন প্রশিক্ষণ কেন্দ্রের ধরন তৈরি করুন' : 'তালিকায় নেই? নতুন কোচিংয়ের ধরন তৈরি করুন'}</strong></span>
-            <span class="obCardSectionHint">কাস্টম অপশন</span>
-          </div>
-          <div class="obStreamCustomAddRow">
-            <input id="obCustomCoachTrainInput" class="obInput" type="text"
-              placeholder="${activeGroup.id === 'training_stream' ? 'যেমন: আর্ট ও সংগীত একাডেমি, ড্রাইভিং প্রশিক্ষণ, গ্রাফিক ও অ্যানিমেশন...' : 'যেমন: ক্যাডেট ভর্তি কোচিং, অলিম্পিয়াড প্রস্তুতি, গণিত কেয়ার...'}"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();createCustomStreamCoachingTraining('${esc(activeGroup.id)}', false);}">
-            <button type="button" class="obAddNewBtn" onclick="createCustomStreamCoachingTraining('${esc(activeGroup.id)}', false)">+ তৈরি ও নির্বাচন করুন</button>
-          </div>
-        </div>
-      ` : ''}
-
-      <div class="obUniDropActionBar">
-        <button type="button" class="obBtnBack" onclick="closeOnboardingSubGroup()">← পিছনে</button>
-        <button type="button" class="obBtnNext ${selectedSub ? '' : 'isPendingPick'}" onclick="proceedOnboardingSubGroupOption('${esc(activeMainGroup)}')">পরবর্তী ধাপে যান →</button>
-      </div>
     </div>
   `;
 }
@@ -18490,7 +19738,9 @@ function renderInstStep1BasicInfo() {
             oninput="syncInstBasicField('instDescription', this.value)">${esc(regDraft.instDescription || '')}</textarea>
         </div>
 
-        <div class="obField" style="margin-bottom:0">
+        ${renderInstitutionTypeFields()}
+
+        <div class="obField" style="margin-top:18px;margin-bottom:0">
           <div class="obFieldLabelRow">
             <label for="obInstGenderSelect">শিক্ষার্থী / ক্যাম্পাস ধরন</label>
             <span class="obFieldInfo">
@@ -18506,10 +19756,10 @@ function renderInstStep1BasicInfo() {
     </div>
 
     <div class="obActionBar">
-      <button type="button" class="obBtnBack" onclick="setInstitutionTab(0)">← প্রতিষ্ঠানের ধরন</button>
+      <button type="button" class="obBtnBack" onclick="switchOnboardingPath()">← মূল ক্যাটাগরি</button>
       <span class="obAutoSaveText">খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত</span>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের নাম লিখুন।');$('obInstNameInput')?.focus();return;}setInstitutionTab(2)">পরবর্তী: একাডেমিক কাঠামো →</button>
+        <button type="button" class="obBtnNext" onclick="if(!regDraft.instSubCategoryId){notify('প্রথমে প্রতিষ্ঠানের ধরন নির্বাচন করুন।');$('obStep0SpecificSelect')?.focus();return;}if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের নাম লিখুন।');$('obInstNameInput')?.focus();return;}setInstitutionTab(2)">পরবর্তী: একাডেমিক কাঠামো →</button>
       </div>
     </div>
   `;
@@ -18958,6 +20208,14 @@ function renderSchoolKindergartenAcademicStep() {
 }
 
 let openPolyTechnologyGroup = '';
+let openCollegeBranchGroup = '';
+
+function toggleCollegeBranchDropdown(trigger) {
+  const group = trigger.dataset.group;
+  openCollegeBranchGroup = openCollegeBranchGroup === group ? '' : group;
+  renderInstitutionSetupPage();
+  $(trigger.id)?.focus();
+}
 const collapsedPolyTechnologyGroups = new Set();
 
 function togglePolyTechnologyGroup(trigger) {
@@ -19052,14 +20310,14 @@ function renderGroupSubgroupAcademicStep() {
 
     <div class="obCard">
       <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('clipboard-list', 16)}</span> ২. ${isPoly ? 'টেকনোলজি ও সিস্টেম কনফিগারেশন' : 'শাখা ও একাডেমিক সিস্টেম'}</span>
+        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('clipboard-list', 16)}</span> ২. ${isPoly ? 'টেকনোলজি ও সিস্টেম কনফিগারেশন' : isTrain ? 'কোর্স ও মেয়াদ' : 'শাখা ও একাডেমিক সিস্টেম'}</span>
         <span class="obCardSectionHint">${toBnDigits(totalSelectedItems)}টি কনফিগার করা হয়েছে</span>
       </div>
 
       ${!selectedGroups.length ? `
         <div class="obEmptyNotice">
-          <b>উপরে কমপক্ষে একটি ${isPoly ? 'টেকনোলজি গ্রুপ' : 'একাডেমিক গ্রুপ'} নির্বাচন করুন</b>
-          <p>গ্রুপ নির্বাচন করলে নিচে তার অধীন ${isPoly ? 'ইঞ্জিনিয়ারিং টেকনোলজিসমূহ' : 'শাখা ও প্রোগ্রামসমূহ'} লোড হবে।</p>
+          <b>উপরে কমপক্ষে একটি ${isPoly ? 'টেকনোলজি গ্রুপ' : isTrain ? 'প্রশিক্ষণ ট্র্যাক' : 'একাডেমিক গ্রুপ'} নির্বাচন করুন</b>
+          <p>${isTrain ? 'ট্র্যাক বাছলে এখানে সংশ্লিষ্ট কোর্সগুলো দেখা যাবে।' : `গ্রুপ নির্বাচন করলে নিচে তার অধীন ${isPoly ? 'ইঞ্জিনিয়ারিং টেকনোলজিসমূহ' : 'শাখা ও প্রোগ্রামসমূহ'} লোড হবে।`}</p>
         </div>
       ` : `
         <div class="obFacultyPanelsStack">
@@ -19068,11 +20326,12 @@ function renderGroupSubgroupAcademicStep() {
             const selectedItems = availItems.filter(it => Boolean(configs[makeDeptKey(grpName, it)]));
             const safeGrp = esc(grpName).replace(/'/g, "\\'");
 
+            const branchMenuOpen = (isPoly ? openPolyTechnologyGroup : openCollegeBranchGroup) === grpName;
             const collapsed = isPoly && collapsedPolyTechnologyGroups.has(grpName);
             const customItemEntry = `
                 <div class="${isPoly ? 'obMultiDropAddFooter' : 'obAddNewRow compact'}">
                   <input id="obCustomSubItemInput_${grpIdx}" class="obInput" type="text"
-                    placeholder="${isPoly ? `${esc(grpName)}-এর অধীনে নতুন টেকনোলজি যোগ করুন...` : `${esc(grpName)}-এর অধীনে নতুন শাখা যোগ করুন...`}"
+                    placeholder="${esc(grpName)}-এর অধীনে নতুন ${isPoly ? 'টেকনোলজি' : isTrain ? 'কোর্স' : 'শাখা'} যোগ করুন..."
                     onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomGroupSubgroupItem('${kind}', ${grpIdx});}">
                   <button type="button" class="obAddNewBtn sm" onclick="addCustomGroupSubgroupItem('${kind}', ${grpIdx})">+ নতুন যোগ</button>
                 </div>
@@ -19096,23 +20355,23 @@ function renderGroupSubgroupAcademicStep() {
                 </div>
 
                 ${isPoly ? `<div id="obPolyGroupBody_${grpIdx}" ${collapsed ? 'hidden' : ''}>` : ''}
-                ${isPoly ? `
-                  <div class="obMultiDropdown compact ${openPolyTechnologyGroup === grpName ? 'open' : ''}">
+                ${(isPoly || kind === 'College') ? `
+                  <div class="obMultiDropdown compact ${branchMenuOpen ? 'open' : ''}">
                     <button id="obPolyTechTrigger_${grpIdx}" type="button" class="obMultiDropTrigger"
-                      data-group="${esc(grpName)}" onclick="togglePolyTechnologyDropdown(this)"
-                      aria-expanded="${openPolyTechnologyGroup === grpName}">
+                      data-group="${esc(grpName)}" onclick="${isPoly ? 'togglePolyTechnologyDropdown(this)' : 'toggleCollegeBranchDropdown(this)'}"
+                      aria-expanded="${branchMenuOpen}">
                       <span class="obMultiDropTriggerContent">
                         ${selectedItems.length
                           ? selectedItems.map(item => `<span class="obDropChip">${esc(item)}</span>`).join('')
-                          : `<span class="obMultiDropPlaceholder">টেকনোলজি নির্বাচন করুন...</span>`}
+                          : `<span class="obMultiDropPlaceholder">${isPoly ? 'টেকনোলজি' : 'শাখা'} নির্বাচন করুন...</span>`}
                       </span>
-                      <span class="obMultiDropCaret" aria-hidden="true">${openPolyTechnologyGroup === grpName ? '▴' : '▾'}</span>
+                      <span class="obMultiDropCaret" aria-hidden="true">${branchMenuOpen ? '▴' : '▾'}</span>
                     </button>
-                    ${openPolyTechnologyGroup === grpName ? `
+                    ${branchMenuOpen ? `
                       <div class="obMultiDropMenu">
                         <div class="obMultiDropSearch">
                           <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
-                          <input type="text" aria-label="টেকনোলজি খুঁজুন..." placeholder="টেকনোলজি খুঁজুন..."
+                          <input type="text" aria-label="${isPoly ? 'টেকনোলজি' : 'শাখা'} খুঁজুন..." placeholder="${isPoly ? 'টেকনোলজি' : 'শাখা'} খুঁজুন..."
                             oninput="filterObDropdownList(this, 'obPolyTechList_${grpIdx}')">
                         </div>
                         <div id="obPolyTechList_${grpIdx}" class="obMultiDropList">
@@ -19122,7 +20381,7 @@ function renderGroupSubgroupAcademicStep() {
                               <button id="obPolyTechOption_${grpIdx}_${itemIdx}" type="button"
                                 data-group="${esc(grpName)}" data-ob-opt="${esc(item)}"
                                 class="obMultiDropOption ${selected ? 'selected' : ''}" aria-pressed="${selected}"
-                                onclick="toggleGroupSubgroupItem('Polytechnic', this.dataset.group, this.dataset.obOpt); $(this.id)?.focus()">
+                                onclick="toggleGroupSubgroupItem('${kind}', this.dataset.group, this.dataset.obOpt); $(this.id)?.focus()">
                                 <span class="obCheckBox sm" aria-hidden="true">${selected ? '✓' : ''}</span>
                                 <span class="obMultiDropOptLabel">${esc(item)}</span>
                               </button>
@@ -19151,7 +20410,7 @@ function renderGroupSubgroupAcademicStep() {
 
                 ${selectedItems.length ? `
                   <div class="obDeptConfigStack">
-                    ${selectedItems.map(item => {
+                    ${selectedItems.map((item, itemIdx) => {
                       const key = makeDeptKey(grpName, item);
                       const safeKey = esc(key).replace(/'/g, "\\'");
                       const meta = configs[key];
@@ -19160,7 +20419,7 @@ function renderGroupSubgroupAcademicStep() {
                       const count = polySystem && meta.system && meta.system !== polySystem.system ? '' : meta.count;
                       const safeItem = esc(item).replace(/'/g, "\\'");
                       return `
-                        <div class="obDeptConfigCard compact">
+                        <div class="obDeptConfigCard compact${isTrain ? ' obTrainingCourseCard' : ''}">
                           <div class="obDeptConfigHead">
                             <div>
                               <span class="obDeptTag">${esc(grpName)}</span>
@@ -19168,7 +20427,17 @@ function renderGroupSubgroupAcademicStep() {
                             </div>
                             <button type="button" class="obRowRemoveBtn sm" onclick="toggleGroupSubgroupItem('${kind}', '${safeGrp}', '${safeItem}')" title="সরান">×</button>
                           </div>
-                          <div class="obDegreeSysRow">
+                          ${isTrain ? `<div class="obTrainingDurationRow">
+                            <label for="obTrainingDuration_${grpIdx}_${itemIdx}">কোর্সের মেয়াদ</label>
+                            <input id="obTrainingDuration_${grpIdx}_${itemIdx}" class="obInput"
+                              type="number" min="1" max="99" value="${esc(count || '')}" placeholder="যেমন ৩"
+                              oninput="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'count', this.value)">
+                            <select class="obSelect obCompactSelect" aria-label="মেয়াদের একক"
+                              onchange="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'system', this.value)">
+                              ${Object.entries(TRAINING_DURATION_UNITS).map(([system, units]) => `<option value="${system}"
+                                ${system === (meta.system || keys.defaultSystem) ? 'selected' : ''}>${units[isEn() ? 1 : 0]}</option>`).join('')}
+                            </select>
+                          </div>` : `<div class="obDegreeSysRow">
                             ${isPoly ? `
                               <select class="obSelect obCompactSelect" onchange="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'programLevel', this.value, true)">
                                 ${Object.keys(POLY_PROGRAM_SYSTEMS).map(lv =>
@@ -19188,7 +20457,7 @@ function renderGroupSubgroupAcademicStep() {
                                 oninput="updateGroupSubgroupMeta('${kind}', '${safeKey}', 'count', this.value, false)">
                               <span class="obCountUnit">${polySystem?.unit || (isSem ? 'সেমিস্টার' : 'বছর')}</span>
                             </div>
-                          </div>
+                          </div>`}
                         </div>
                       `;
                     }).join('')}
@@ -19877,6 +21146,103 @@ function changeInstitutionContactLocation(select) {
   $(select.id)?.focus();
 }
 
+const campusMapBoundaries = new Map();
+let campusMapLookupTimer;
+let campusMapInstance;
+
+function mountInstitutionCampusMap() {
+  const canvas = $('obCampusMapCanvas');
+  if (!canvas) return;
+  campusMapInstance?.remove();
+  const status = $('obCampusMapStatus');
+  const fallback = $('obCampusMapFallback');
+  function showFallback() {
+    if (!canvas.isConnected || canvas.hidden) return;
+    canvas.hidden = true;
+    fallback.src = fallback.dataset.src;
+    fallback.hidden = false;
+    status.textContent = isEn() ? 'Boundary overlay unavailable in this map view.' : 'এই ম্যাপ ভিউতে এলাকার সীমানা হাইলাইট পাওয়া যাচ্ছে না।';
+  }
+  const leaflet = window.L;
+  if (!leaflet) {
+    showFallback();
+    return;
+  }
+  const map = leaflet.map(canvas, { scrollWheelZoom: false }).setView([23.7, 90.3], 7);
+  campusMapInstance = map;
+  const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const tileTimeout = setTimeout(showFallback, 7000);
+  tiles.once('tileload', () => clearTimeout(tileTimeout));
+
+  const query = canvas.dataset.query;
+  clearTimeout(campusMapLookupTimer);
+  async function locate() {
+    try {
+      let geometry = campusMapBoundaries.get(query);
+      if (!geometry) {
+        const params = new URLSearchParams({
+          q: query, format: 'jsonv2', countrycodes: 'bd', limit: '5',
+          polygon_geojson: '1', polygon_threshold: '0.001',
+        });
+        const response = await fetch('https://nominatim.openstreetmap.org/search?' + params);
+        if (!response.ok) throw new Error('Boundary lookup failed');
+        const results = await response.json();
+        geometry = results.find(result => result.category === 'boundary' && result.type === 'administrative'
+          && ['Polygon', 'MultiPolygon'].includes(result.geojson?.type))?.geojson;
+        if (!geometry) throw new Error('Boundary unavailable');
+        campusMapBoundaries.set(query, geometry);
+      }
+      if (!canvas.isConnected || canvas.hidden) return;
+      const boundary = leaflet.geoJSON(geometry, {
+        style: { color: '#b91c32', weight: 3, fill: false },
+        interactive: false,
+      }).addTo(map);
+      map.fitBounds(boundary.getBounds(), { padding: [26, 26], maxZoom: 14 });
+      status.hidden = true;
+    } catch {
+      if (!canvas.isConnected || canvas.hidden) return;
+      status.textContent = isEn() ? 'Boundary data unavailable for this area.' : 'এই এলাকার সীমানার তথ্য পাওয়া যায়নি।';
+    }
+  }
+  if (campusMapBoundaries.has(query)) locate();
+  else campusMapLookupTimer = setTimeout(locate, 1100);
+}
+
+function renderInstitutionCampusMap(district) {
+  const division = regDraft.division || 'Dhaka';
+  const divisionLabel = OB_DIVISIONS_BN.find(([key]) => key === division)?.[1] || division;
+  const upazila = district?.[2]?.find(location => matchesInstitutionLocation(location, regDraft.upazila || ''));
+  const districtName = district?.[1] || regDraft.district;
+  const upazilaName = upazila?.[1] || regDraft.upazila;
+  const label = [
+    isEn() ? division : divisionLabel,
+    (isEn() ? districtName : district?.[0]) || districtName,
+    (isEn() ? upazilaName : upazila?.[0]) || upazilaName,
+  ].filter(Boolean).join(' › ');
+  const query = [upazilaName && upazilaName + ' Upazila', districtName && districtName + ' District',
+    division + ' Division', 'Bangladesh'].filter(Boolean).join(', ');
+  const zoom = upazilaName ? 12 : districtName ? 10 : 8;
+  const embed = new URLSearchParams({ q: query, z: String(zoom), output: 'embed' });
+  const external = new URLSearchParams({ api: '1', query });
+  requestAnimationFrame(mountInstitutionCampusMap);
+  return `<div class="obCampusMap">
+    <div class="obCampusMapHeader">
+      <span>${regIcon('map-pin', 16)} ${esc(label)}</span>
+      <a href="https://www.google.com/maps/search/?${esc(external.toString())}" target="_blank" rel="noopener noreferrer">
+        ${isEn() ? 'Open in Maps ↗' : 'ম্যাপে খুলুন ↗'}</a>
+    </div>
+    <div id="obCampusMapCanvas" class="obCampusMapCanvas" role="region" aria-label="${esc(label)}"
+      data-query="${esc(query)}"></div>
+    <iframe id="obCampusMapFallback" class="obCampusMapCanvas" title="${esc(label)}"
+      data-src="https://maps.google.com/maps?${esc(embed.toString())}"
+      referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+    <p id="obCampusMapStatus" class="obCampusMapStatus" role="status">${isEn() ? 'Locating selected area…' : 'নির্বাচিত এলাকা খোঁজা হচ্ছে…'}</p>
+  </div>`;
+}
+
 function renderInstitutionContactLinkChoice(type) {
   return `<span class="obContactChoiceIcon" data-contact-icon="${type.id}" aria-hidden="true">${regIcon(type.icon, 16)}</span><span>${isEn() ? type.en : type.bn}</span>`;
 }
@@ -20081,12 +21447,173 @@ function syncInstitutionContactPhone(field, input, picker, selectedRegion) {
   updateOnboardingLiveSidebarDom();
 }
 
+const contactEntryTypes = {
+  phone: {
+    instContactPhone: 'অফিশিয়াল ফোন',
+    instContactAltPhone: 'বিকল্প ফোন / হেল্পলাইন',
+    admission: 'ভর্তি অফিস',
+    administration: 'প্রশাসন / প্রতিষ্ঠান প্রধানের অফিস',
+    studentSupport: 'শিক্ষার্থী ও অভিভাবক সহায়তা',
+    fees: 'হিসাব ও ফি',
+    examinations: 'পরীক্ষা, ফলাফল ও সনদ',
+    other: 'অন্যান্য',
+  },
+  email: {
+    instContactEmail: 'অফিশিয়াল ইমেইল',
+    admission: 'ভর্তি অফিস',
+    administration: 'প্রশাসন / প্রতিষ্ঠান প্রধানের অফিস',
+    support: 'শিক্ষার্থী ও অভিভাবক সহায়তা',
+    accounts: 'হিসাব ও ফি',
+    examinations: 'পরীক্ষা, ফলাফল ও সনদ',
+    other: 'অন্যান্য',
+  },
+};
+
+function getInstitutionContactEntries(kind) {
+  const key = kind === 'phone' ? 'instPhoneEntries' : 'instEmailEntries';
+  const entries = regDraft[key] || (kind === 'phone'
+    ? ['instContactPhone', 'instContactAltPhone', 'instWhatsapp'] : ['instContactEmail'])
+    .filter(type => regDraft[type]).map(type => ({ type, value: regDraft[type] }));
+  if (kind !== 'phone') return entries;
+  const legacyWhatsapp = entries.find(entry => entry.type === 'instWhatsapp');
+  if (!legacyWhatsapp) return entries;
+  const hasMatchingPhone = entries.some(entry => entry.type !== 'instWhatsapp' && entry.value === legacyWhatsapp.value);
+  return entries.filter(entry => !hasMatchingPhone || entry.type !== 'instWhatsapp').map(entry => {
+    if (entry.type === 'instWhatsapp') return { ...entry, type: 'other', label: 'হোয়াটসঅ্যাপ', whatsapp: true };
+    return entry.value === legacyWhatsapp.value ? { ...entry, whatsapp: true } : entry;
+  });
+}
+
+function institutionContactEntryLabel(kind, entry) {
+  const label = entry.label || contactEntryTypes[kind][entry.type] || entry.type;
+  return [label, entry.whatsapp && label !== 'হোয়াটসঅ্যাপ' && 'হোয়াটসঅ্যাপ',
+    entry.telegram && 'টেলিগ্রাম'].filter(Boolean).join(' · ');
+}
+
+function updateInstitutionContactCustomLabel(form) {
+  const field = form.elements.customLabel;
+  const custom = form.elements.contactType.value === 'other';
+  field.closest('label').hidden = !custom;
+  field.required = custom;
+}
+
+function changeInstitutionContactEntries(kind, form, removeIndex) {
+  const phone = kind === 'phone';
+  const entries = [...getInstitutionContactEntries(kind)];
+  if (form) {
+    const input = form.elements.contactValue;
+    const value = phone ? toEnDigits(input.value).replace(/[\s()-]/g, '') : input.value.trim();
+    if (!(phone ? /^\+?\d{7,15}$/ : /^[^\s@]+@[^\s@]+\.[^\s@]+$/).test(value)) {
+      input.setCustomValidity(phone ? 'সঠিক ফোন নম্বর লিখুন।' : 'সঠিক ইমেইল লিখুন।');
+      input.reportValidity();
+      return;
+    }
+    const type = form.elements.contactType.value;
+    const label = type === 'other' ? form.elements.customLabel.value.trim() : '';
+    if (type === 'other' && !label) {
+      form.elements.customLabel.value = '';
+      form.elements.customLabel.reportValidity();
+      return;
+    }
+    if (entries.some(entry => entry.type === type && (entry.label || '') === label
+      && entry.value.toLowerCase() === value.toLowerCase())) {
+      input.setCustomValidity('এই যোগাযোগটি আগেই যোগ করা হয়েছে।');
+      input.reportValidity();
+      return;
+    }
+    entries.push({
+      type, value,
+      ...(label && { label }),
+      ...(phone && form.elements.whatsapp.checked && { whatsapp: true }),
+      ...(phone && form.elements.telegram.checked && { telegram: true }),
+    });
+  } else entries.splice(removeIndex, 1);
+
+  regDraft[phone ? 'instPhoneEntries' : 'instEmailEntries'] = entries;
+  const fields = phone ? ['instContactPhone', 'instContactAltPhone'] : ['instContactEmail'];
+  fields.forEach(key => { regDraft[key] = entries.find(entry => entry.type === key)?.value || ''; });
+  if (phone) regDraft.instWhatsapp = entries.find(entry => entry.whatsapp)?.value || '';
+  saveOnboardingDraft();
+  $('obContactEntries_' + kind).innerHTML = renderInstitutionContactEntryList(kind);
+  if (form) {
+    form.reset();
+    updateInstitutionContactCustomLabel(form);
+    form.closest('dialog').close();
+  }
+}
+
+function renderInstitutionContactEntryList(kind) {
+  return getInstitutionContactEntries(kind).map((entry, index) => `<li>
+    <div>
+      ${entry.whatsapp && entry.label === 'হোয়াটসঅ্যাপ' ? '' : `<strong>${esc(entry.label || contactEntryTypes[kind][entry.type] || entry.type)}</strong>`}
+      <bdi>${esc(entry.value)}</bdi>
+      ${entry.whatsapp ? `<span class="obContactWhatsappIcon" role="img" aria-label="হোয়াটসঅ্যাপ চালু"
+        title="হোয়াটসঅ্যাপ চালু">${regIcon('whatsapp', 15)}</span>` : ''}
+      ${entry.telegram ? `<span class="obContactTelegramIcon" role="img" aria-label="টেলিগ্রাম চালু"
+        title="টেলিগ্রাম চালু">${regIcon('telegram', 15)}</span>` : ''}
+    </div>
+    <button type="button" class="obTextDangerBtn" aria-label="${kind === 'phone' ? 'ফোন নম্বর সরান' : 'ইমেইল ঠিকানা সরান'}"
+      onclick="changeInstitutionContactEntries('${kind}', null, ${index})"><span aria-hidden="true">×</span></button>
+  </li>`).join('');
+}
+
+function toggleInstitutionContactEntry(kind) {
+  $('obContactDialog_' + kind).showModal();
+}
+
+function renderInstitutionContactEntries(kind) {
+  const phone = kind === 'phone';
+  const title = phone ? 'ফোন নম্বর' : 'ইমেইল ঠিকানা';
+  return `<section class="obContactChannel" aria-labelledby="obContactChannelTitle_${kind}">
+    <div class="obContactChannelSummary">
+      <h2 id="obContactChannelTitle_${kind}" class="obContactChannelTitle">
+        ${regIcon(phone ? 'phone' : 'mail', 14)}${title}
+      </h2>
+      <button type="button" class="obContactChannelAction" id="obContactToggle_${kind}"
+        aria-label="${title} যোগ করুন" aria-controls="obContactDialog_${kind}" aria-haspopup="dialog"
+        onclick="toggleInstitutionContactEntry('${kind}')">+ যোগ করুন</button>
+    </div>
+    <ul class="obContactEntryList" id="obContactEntries_${kind}" aria-live="polite">${renderInstitutionContactEntryList(kind)}</ul>
+  </section>`;
+}
+
+function renderInstitutionContactForm(kind) {
+  const phone = kind === 'phone';
+  const title = phone ? 'ফোন নম্বর' : 'ইমেইল ঠিকানা';
+  return `<dialog class="obContactDialog" id="obContactDialog_${kind}" aria-labelledby="obContactTitle_${kind}">
+    <header class="obContactDialogHeader">
+      <span class="obContactDialogIcon">${regIcon(phone ? 'phone' : 'mail', 21)}</span>
+      <h2 id="obContactTitle_${kind}">${title} যোগ করুন</h2>
+      <button type="button" class="obContactDialogClose" aria-label="বন্ধ করুন"
+        onclick="this.closest('dialog').close()">×</button>
+    </header>
+    <form class="obContactEntryForm"
+    onsubmit="event.preventDefault();changeInstitutionContactEntries('${kind}', this)">
+      <label>${phone ? 'ফোনের ধরন' : 'ইমেইলের ধরন'}<select class="obSelect" name="contactType" autofocus
+        onchange="this.form.elements.contactValue.setCustomValidity('');updateInstitutionContactCustomLabel(this.form)">
+        ${Object.entries(contactEntryTypes[kind]).map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}
+      </select></label>
+      <label hidden>${phone ? 'ফোনের লেবেল' : 'ইমেইলের লেবেল'}
+        <input class="obInput" name="customLabel" maxlength="60" placeholder="যেমন শাখা অফিস"
+          oninput="this.form.elements.contactValue.setCustomValidity('')">
+      </label>
+      <label>${title}<input id="${phone ? 'obInstContactPhone' : 'obInstContactEmail'}" class="obInput" name="contactValue"
+        type="${phone ? 'tel' : 'email'}" placeholder="${phone ? '+8801711223344' : 'info@example.edu.bd'}"
+        oninput="this.setCustomValidity('')" required></label>
+      ${phone ? `<fieldset class="obContactMessagingOptions">
+        <legend>মেসেজিং অ্যাপ</legend>
+        <label><input type="checkbox" name="whatsapp">${regIcon('whatsapp', 15)} হোয়াটসঅ্যাপ</label>
+        <label><input type="checkbox" name="telegram">${regIcon('telegram', 15)} টেলিগ্রাম</label>
+      </fieldset>` : ''}
+      <footer class="obContactDialogActions">
+        <button type="button" class="obContactDialogCancel" onclick="this.closest('dialog').close()">বাতিল</button>
+        <button type="submit" class="obAddNewBtn obContactDialogSubmit">${regIcon('check', 16)} যোগ করুন</button>
+      </footer>
+    </form>
+  </dialog>`;
+}
+
 function renderInstStep4Contact() {
-  const instType = normalizeOnboardingBlockType(regDraft.instType);
-  const isSchoolOrKindergarten = instType === 'School' || instType === 'Kindergarten';
-  const contactPhone = getInstitutionPhoneParts('instContactPhone');
-  const altPhone = getInstitutionPhoneParts('instContactAltPhone');
-  const whatsapp = getInstitutionPhoneParts('instWhatsapp');
   const linksHidden = $('obInstContactLinksContent')?.hidden ?? false;
   const selectedLink = $('obInstContactLinkType')?.dataset.selected || 'website';
   const selectedLinkType = INST_CONTACT_LINK_TYPES.find(type => type.id === selectedLink);
@@ -20098,60 +21625,14 @@ function renderInstStep4Contact() {
       <h1 class="obStepHeading">প্রতিষ্ঠানের যোগাযোগ</h1>
     </div>
 
+    <div class="obCard obContactChannels">
+      ${renderInstitutionContactEntries("phone")}
+      ${renderInstitutionContactEntries("email")}
+      ${renderInstitutionContactForm("phone")}
+      ${renderInstitutionContactForm("email")}
+    </div>
+
     <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle">অফিশিয়াল ফোন ও ইমেইল</span>
-        <span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক যোগাযোগ</span>
-      </div>
-
-      <div class="obFormGrid2">
-        <div class="obField">
-          <label for="obInstContactPhone">অফিশিয়াল ফোন নম্বর <span class="obReq">*</span></label>
-          <div class="obPhoneWrap">
-            ${renderInstitutionPhoneCode('obInstContactPhone', 'instContactPhone', contactPhone.region, isEn() ? 'Official phone country code' : 'অফিশিয়াল ফোনের দেশ কোড')}
-            <input id="obInstContactPhone" type="tel" required
-              value="${esc(contactPhone.number)}"
-              placeholder="1711223344"
-              oninput="syncInstitutionContactPhone('instContactPhone', this, this.previousElementSibling)">
-          </div>
-        </div>
-
-        <div class="obField">
-          <label for="obInstContactEmail">অফিশিয়াল ইমেইল ঠিকানা${isSchoolOrKindergarten ? '' : ' <span class="obReq">*</span>'}</label>
-          <input id="obInstContactEmail" class="obInput" type="email" ${isSchoolOrKindergarten ? '' : 'required'}
-            value="${esc(regDraft.instContactEmail || '')}"
-            placeholder="${isSchoolOrKindergarten ? 'যেমন: school@gmail.com বা info@school.edu.bd' : 'info@institution.edu.bd'}"
-            oninput="syncInstBasicField('instContactEmail', this.value)">
-        </div>
-      </div>
-
-      <div class="obFormGrid2">
-        <div class="obField">
-          <label for="obInstAltPhone">বিকল্প ফোন / হেল্পলাইন</label>
-          <div class="obPhoneWrap">
-            ${renderInstitutionPhoneCode('obInstAltPhone', 'instContactAltPhone', altPhone.region, isEn() ? 'Alternate phone country code' : 'বিকল্প ফোনের দেশ কোড')}
-            <input id="obInstAltPhone" type="tel"
-              value="${esc(altPhone.number)}"
-              placeholder="1811223344"
-              oninput="syncInstitutionContactPhone('instContactAltPhone', this, this.previousElementSibling)">
-          </div>
-        </div>
-
-        <div class="obField">
-          <div class="obLabelActionRow">
-            <label for="obInstWhatsapp">হোয়াটসঅ্যাপ নম্বর</label>
-            ${contactPhone.number ? `<button type="button" class="obMiniFillBtn" onclick="copyOfficialPhoneToWhatsapp()">অফিশিয়াল নম্বর দিন</button>` : ''}
-          </div>
-          <div class="obPhoneWrap obWhatsappWrap">
-            ${renderInstitutionPhoneCode('obInstWhatsapp', 'instWhatsapp', whatsapp.region, isEn() ? 'WhatsApp country code' : 'হোয়াটসঅ্যাপের দেশ কোড')}
-            <input id="obInstWhatsapp" type="tel"
-              value="${esc(whatsapp.number)}"
-              placeholder="1711223344"
-              oninput="syncInstitutionContactPhone('instWhatsapp', this, this.previousElementSibling)">
-          </div>
-        </div>
-      </div>
-
       <section id="obInstContactLinks" class="obContactLinks" aria-labelledby="obInstContactLinksTitle">
         <div class="obContactLinksHeader">
           <h2 id="obInstContactLinksTitle">${isEn() ? 'Social media and websites' : 'সামাজিক মাধ্যম ও ওয়েবসাইট'}</h2>
@@ -20159,6 +21640,7 @@ function renderInstStep4Contact() {
             aria-expanded="${!linksHidden}" onclick="toggleInstitutionContactLinks(this)">${institutionContactLinksToggleLabel(linksHidden)}</button>
         </div>
         <div id="obInstContactLinksContent" ${linksHidden ? 'hidden' : ''}>
+          <div class="obContactLinkEditor">
           <div class="obField">
             <label id="obInstContactLinkTypeLabel">${isEn() ? 'Link type' : 'লিংকের ধরন'}</label>
             <details id="obInstContactLinkType" class="obContactLinkPicker" data-selected="${selectedLink}"
@@ -20187,6 +21669,7 @@ function renderInstStep4Contact() {
               </div>
             </div>
           `).join('')}
+          </div>
           ${INST_CONTACT_LINK_TYPES.map(type => `<div id="obInstSavedLinks_${type.id}" class="obSavedContactLinks"
             aria-live="polite">${renderSavedInstitutionContactLinks(type)}</div>`).join('')}
         </div>
@@ -20213,7 +21696,7 @@ function renderInstStep4Contact() {
         </div>
         <div class="obField">
           <label for="obInstContactUpazila">উপজেলা</label>
-          <select id="obInstContactUpazila" class="obSelect" onchange="syncInstBasicField('upazila', this.value)" ${selectedDistrict || regDraft.upazila ? '' : 'disabled'}>
+          <select id="obInstContactUpazila" class="obSelect" onchange="syncInstBasicField('upazila', this.value); renderInstitutionSetupPage(); $('obInstContactUpazila')?.focus()" ${selectedDistrict || regDraft.upazila ? '' : 'disabled'}>
             ${renderInstitutionLocationOptions(selectedDistrict?.[2] || [], regDraft.upazila || '', isEn() ? 'Select an upazila' : 'উপজেলা নির্বাচন করুন')}
           </select>
         </div>
@@ -20223,12 +21706,13 @@ function renderInstStep4Contact() {
             oninput="syncInstBasicField('address', this.value)">
         </div>
       </div>
+      ${renderInstitutionCampusMap(selectedDistrict)}
     </div>
 
     <div class="obActionBar">
       <button type="button" class="obBtnBack" onclick="setInstitutionTab(3)">← ক্যাম্পাস সুবিধা</button>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="proceedFromContactStepToCerts()">পরবর্তী: সনদপত্র ও যাচাইকরণ →</button>
+        <button type="button" class="obBtnNext" onclick="setInstitutionTab(5)">পরবর্তী: সনদপত্র ও যাচাইকরণ →</button>
       </div>
     </div>
   `;
@@ -20237,15 +21721,15 @@ function renderInstStep4Contact() {
 // ==================== STEP 5: CERTIFICATIONS & VERIFICATION ====================
 
 function renderCompactOnboardingUpload({ buttonId, inputId, label, fileName, error, onChange, onClear,
-  replaceLabel = 'ফাইল বদলান', clearLabel = 'ফাইল মুছুন' }) {
+  replaceLabel = 'ফাইল বদলান', clearLabel = 'ফাইল মুছুন', showLabel = true, emptyIcon = 'paperclip' }) {
   const hasFile = Boolean(fileName);
   return `
-    <label for="${buttonId}">${esc(label)}</label>
+    ${showLabel ? `<label for="${buttonId}">${esc(label)}</label>` : ''}
     <div class="obCompactUploadRow">
       <button id="${buttonId}" type="button" class="obCompactUploadButton regCertUploadBox ${hasFile ? 'hasFile' : ''} ${error ? 'hasError' : ''}"
-        ${hasFile ? `aria-label="${esc(localizeTextForCurrentLang(replaceLabel))} · ${esc(fileName)}"` : ''}
+        ${hasFile ? `aria-label="${esc(localizeTextForCurrentLang(replaceLabel))} · ${esc(fileName)}"` : !showLabel ? `aria-label="${esc(localizeTextForCurrentLang(label))}"` : ''}
         onclick="$('${inputId}').click()">
-        ${regIcon(hasFile ? 'check' : 'paperclip', 16)}
+        ${regIcon(hasFile ? 'check' : emptyIcon, 16)}
         <span class="regCertUploadContent">
           ${hasFile ? `<span class="regCertFileName">${esc(fileName)}</span>` : '<span>ফাইল বেছে নিন</span>'}
         </span>
@@ -20328,7 +21812,7 @@ function renderInstStep4Certifications() {
             <div class="obCardSectionHead" style="margin-bottom:14px">
               <span class="obCardSectionTitle">
                 <span class="obCardSectionIcon">${regIcon('file-text', 16)}</span>
-                সনদপত্র #${toBnDigits(idx + 1)}
+                সনদপত্র
               </span>
               ${certs.length > 1
                 ? `<button type="button" class="obTextDangerBtn" onclick="removeInstCertificationRow(${idx})">মুছে ফেলুন</button>`
@@ -20362,11 +21846,13 @@ function renderInstStep4Certifications() {
               </div>
             ` : ''}
 
-            <div class="obField" style="margin-bottom:0">
+            <div class="obField obCertUploadCenter">
               ${renderCompactOnboardingUpload({
                 buttonId: 'obCertFile_' + idx,
                 inputId: 'obCertFileInput_' + idx,
                 label: 'ফাইল আপলোড (PDF / ছবি)',
+                showLabel: false,
+                emptyIcon: 'file-plus',
                 fileName: cert.fileName,
                 error: cert.error,
                 onChange: `handleInstCertFileUpload(${idx}, this)`,
@@ -20415,19 +21901,18 @@ function renderInstitutionOwnerCard(owner, index = -1) {
   if (ownerDesignation && !designations.some(([value]) => value === ownerDesignation)) {
     designations.unshift([ownerDesignation, localizeTextToEnglish(ownerDesignation)]);
   }
-  const phone = getInstitutionPhoneParts('ownerPhone', owner);
 
   return `
       <div class="obCard obInstitutionOwnerCard">
         <div class="obCardSectionHead">
           <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('id-card', 16)}</span> ${isPrimary ? 'মালিক বা অনুমোদিত প্রতিনিধির তথ্য' : 'মালিক বা অনুমোদিত প্রতিনিধির তথ্য ' + toBnDigits(index + 2)}</span>
-          ${isPrimary ? `<span class="obCardSectionHint"><span class="obReq">*</span> আবশ্যক</span>` : `<button type="button" class="obTextDangerBtn" onclick="removeAdditionalInstitutionOwner(${index})">মুছে ফেলুন</button>`}
+          ${isPrimary ? `<span class="obCardSectionHint">ঐচ্ছিক</span>` : `<button type="button" class="obTextDangerBtn" onclick="removeAdditionalInstitutionOwner(${index})">মুছে ফেলুন</button>`}
         </div>
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerNameInput${suffix}">পূর্ণ নাম <span class="obReq">*</span></label>
-            <input id="obOwnerNameInput${suffix}" class="obInput" type="text" required
+            <label for="obOwnerNameInput${suffix}">পূর্ণ নাম</label>
+            <input id="obOwnerNameInput${suffix}" class="obInput" type="text"
               value="${esc(owner.ownerFullName || '')}"
               placeholder="এনআইডি অনুযায়ী পূর্ণ নাম লিখুন"
               oninput="syncOwnerField('ownerFullName', this.value, ${index})">
@@ -20443,14 +21928,11 @@ function renderInstitutionOwnerCard(owner, index = -1) {
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerPhoneInput${suffix}">যোগাযোগের মোবাইল নম্বর ${isPrimary ? '<span class="obReq">*</span>' : ''}</label>
-            <div class="obPhoneWrap">
-              ${renderInstitutionPhoneCode('obOwnerPhoneInput' + suffix, 'ownerPhone', phone.region, isEn() ? 'Owner or representative phone country code' : 'মালিক বা প্রতিনিধির ফোনের দেশ কোড', index)}
-              <input id="obOwnerPhoneInput${suffix}" type="tel" ${isPrimary ? 'required' : ''}
-                value="${esc(phone.number)}"
-                placeholder="1711223344"
-                oninput="syncInstitutionContactPhone('ownerPhone', this, this.previousElementSibling)">
-            </div>
+            <label for="obOwnerPhoneInput${suffix}">যোগাযোগের মোবাইল নম্বর</label>
+            <input id="obOwnerPhoneInput${suffix}" class="obInput" type="tel" autocomplete="tel" dir="ltr"
+              value="${esc(owner.ownerPhone || '')}"
+              placeholder="01711223344"
+              oninput="syncOwnerField('ownerPhone', toEnDigits(this.value), ${index})">
           </div>
           <div class="obField">
             <label for="obOwnerEmailInput${suffix}">ইমেইল ঠিকানা</label>
@@ -20463,8 +21945,8 @@ function renderInstitutionOwnerCard(owner, index = -1) {
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerNidInput${suffix}">জাতীয় পরিচয়পত্র (NID) নম্বর <span class="obReq">*</span></label>
-            <input id="obOwnerNidInput${suffix}" class="obInput" type="text" required
+            <label for="obOwnerNidInput${suffix}">জাতীয় পরিচয়পত্র (NID) নম্বর</label>
+            <input id="obOwnerNidInput${suffix}" class="obInput" type="text"
               value="${esc(owner.ownerNidNumber || '')}"
               placeholder="১০, ১৩ বা ১৭ সংখ্যার এনআইডি নম্বর"
               oninput="syncOwnerField('ownerNidNumber', this.value, ${index})">
@@ -20492,7 +21974,7 @@ function renderInstStep5OwnerAndSubmit() {
   return `
     <div class="obStepHeader">
       <h1 class="obStepHeading">মালিকের তথ্য</h1>
-      <p class="obStepSubtitle">মালিক বা অনুমোদিত প্রতিনিধির যোগাযোগ ও পরিচয়পত্রের তথ্য দিন।</p>
+      <p class="obStepSubtitle">মালিক বা অনুমোদিত প্রতিনিধির তথ্য ঐচ্ছিক। এই পেজ খালি রেখেও পরবর্তী ধাপে যেতে পারবেন।</p>
     </div>
 
     <form onsubmit="proceedFromOwnerStepToReview(event)">
@@ -20646,7 +22128,8 @@ function renderInstStep6ReviewAndSubmit() {
                     const polySystem = isPoly ? getPolyProgramSystem(x.programLevel) : null;
                     const systemLabel = polySystem ? (isEn() ? polySystem.system : polySystem.label) : bnSys(x.system);
                     const count = polySystem && x.system && x.system !== polySystem.system ? '' : x.count;
-                    const meta = systemLabel ? ` (${systemLabel}${count ? ' · ' + toBnDigits(count) : ''})` : '';
+                    const meta = isTrain ? (count ? ` (${formatTrainingCourseDuration(x)})` : '')
+                      : (systemLabel ? ` (${systemLabel}${count ? ' · ' + toBnDigits(count) : ''})` : '');
                     return `<span class="obReviewChip">${esc(label)}${esc(meta)}</span>`;
                   }).join('') : '<span class="muted">শাখা নির্বাচন করা হয়নি</span>'}
                 </div>
@@ -20676,7 +22159,7 @@ function renderInstStep6ReviewAndSubmit() {
             </div>
             <div class="obReviewHeroHeadActions">
               <span class="obUnverifiedMiniPill">${regIcon('clock', 12)}<span>অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে</span></span>
-              <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(0)">ধরন পরিবর্তন</button>
+              <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">ধরন পরিবর্তন</button>
               <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">মৌলিক তথ্য পরিবর্তন</button>
             </div>
           </div>
@@ -20685,7 +22168,7 @@ function renderInstStep6ReviewAndSubmit() {
           <p class="obReviewHeroTagline">${esc(tagline)}</p>
 
           <div class="obReviewHeroBadges">
-            <span class="obReviewHeroPill primary">${regInstIcon(instType, 13)}<span>${esc(regDraft.instSubCategoryLabel || instTypeBn)}</span></span>
+            <span class="obReviewHeroPill primary">${regInstIcon(instType, 13)}<span>${esc(institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn))}</span></span>
             ${regDraft.instGovernanceType ? `<span class="obReviewHeroPill">${regIcon('landmark', 13)}<span>${esc(onboardingGovernanceLabel(regDraft.instGovernanceType))}</span></span>` : ''}
             <span class="obReviewHeroPill">${regIcon('users', 13)}<span>${esc(genderLabel)}</span></span>
             ${regDraft.instEstYear ? `<span class="obReviewHeroPill">${regIcon('calendar', 13)}<span>স্থাপিত ${esc(toBnDigits(regDraft.instEstYear))}</span></span>` : ''}
@@ -20706,7 +22189,7 @@ function renderInstStep6ReviewAndSubmit() {
           ${regDraft.instEnglishName?.trim() ? `<div class="obReviewRow"><span>${isEn() ? 'Institution name in English' : 'প্রতিষ্ঠানের ইংরেজি নাম'}</span><b lang="en">${esc(regDraft.instEnglishName.trim())}</b></div>` : ''}
           <div class="obReviewRow"><span>সংক্ষিপ্ত শিরোনাম</span><b>${esc((regDraft.instShortTitle || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>মূল ক্যাটাগরি</span><b>${esc(instTypeBn)}</b></div>
-          <div class="obReviewRow"><span>প্রতিষ্ঠানের উপ-ধরন</span><b>${esc(regDraft.instSubCategoryLabel || '—')}</b></div>
+          <div class="obReviewRow"><span>প্রতিষ্ঠানের উপ-ধরন</span><b>${esc(institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || '—'))}</b></div>
           <div class="obReviewRow"><span>পরিচালনা / মালিকানা</span><b>${esc(onboardingGovernanceLabel(regDraft.instGovernanceType) || '—')}</b></div>
           <div class="obReviewRow"><span>শিক্ষার্থী / ক্যাম্পাস ধরন</span><b>${esc(genderLabel)}</b></div>
           <div class="obReviewRow"><span>প্রতিষ্ঠাকাল</span><b>${esc(regDraft.instEstYear ? toBnDigits(regDraft.instEstYear) : '—')}</b></div>
@@ -20731,10 +22214,9 @@ function renderInstStep6ReviewAndSubmit() {
             <strong class="obInlineRow">${regIcon('phone', 16, 'obAccentIcon')}<span>২. যোগাযোগ ও ক্যাম্পাসের ঠিকানা</span></strong>
             <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(4)">পরিবর্তন</button>
           </div>
-          <div class="obReviewRow"><span>অফিশিয়াল ফোন নম্বর</span><b>${esc(regDraft.instContactPhone ? toBnDigits(regDraft.instContactPhone) : '—')}</b></div>
-          <div class="obReviewRow"><span>বিকল্প ফোন / হেল্পলাইন</span><b>${esc(regDraft.instContactAltPhone ? toBnDigits(regDraft.instContactAltPhone) : '—')}</b></div>
-          <div class="obReviewRow"><span>হোয়াটসঅ্যাপ নম্বর</span><b>${esc(regDraft.instWhatsapp ? toBnDigits(regDraft.instWhatsapp) : '—')}</b></div>
-          <div class="obReviewRow"><span>অফিশিয়াল ইমেইল</span><b>${esc((regDraft.instContactEmail || '').trim() || '—')}</b></div>
+          ${['phone', 'email'].flatMap(kind => getInstitutionContactEntries(kind).map(entry =>
+            `<div class="obReviewRow"><span>${esc(institutionContactEntryLabel(kind, entry))}</span><bdi>${esc(entry.value)}</bdi></div>`
+          )).join('')}
           ${INST_CONTACT_LINK_TYPES.map(type => {
             const links = getInstitutionContactLinks(type);
             return links.length ? `<div class="obReviewRow"><span>${isEn() ? type.en : type.bn}</span><b>${esc(links.join(', '))}</b></div>` : '';
@@ -20839,13 +22321,13 @@ function renderInstStep6ReviewAndSubmit() {
             <strong class="obInlineRow">${regIcon('id-card', 16, 'obAccentIcon')}<span>৬. মালিক / অনুমোদিত প্রতিনিধি</span></strong>
             <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(6)">পরিবর্তন</button>
           </div>
-          <div class="obReviewRow"><span>পূর্ণ নাম</span><b>${esc((regDraft.ownerFullName || '').trim() || 'পূরণ আবশ্যক')}</b></div>
+          <div class="obReviewRow"><span>পূর্ণ নাম</span><b>${esc((regDraft.ownerFullName || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>পদবি / ভূমিকা</span><b>${esc((regDraft.ownerDesignation || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>মোবাইল নম্বর</span><b>${esc(regDraft.ownerPhone ? toBnDigits(regDraft.ownerPhone) : '—')}</b></div>
           <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${esc((regDraft.ownerEmail || '').trim() || '—')}</b></div>
-          <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(regDraft.ownerNidNumber ? toBnDigits(regDraft.ownerNidNumber) : 'পূরণ আবশ্যক')}</b></div>
+          <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(regDraft.ownerNidNumber ? toBnDigits(regDraft.ownerNidNumber) : '—')}</b></div>
           <div class="obReviewRow"><span>এনআইডি ডকুমেন্ট</span><b>${regDraft.ownerNidDocName ? `${esc(regDraft.ownerNidDocName)}${regDraft.ownerNidDocSize ? ` (${esc(regDraft.ownerNidDocSize)})` : ''}` : 'সংযুক্ত করা হয়নি'}</b></div>
-          ${renderAdditionalInstitutionOwnerReview(getAdditionalInstitutionOwners().map(serializeAdditionalInstitutionOwner))}
+          ${renderAdditionalInstitutionOwnerReview(getAdditionalInstitutionOwners().filter(hasInstitutionOwnerDetails).map(serializeAdditionalInstitutionOwner))}
         </div>
       </div>
 
@@ -20870,7 +22352,6 @@ function renderInstStep6ReviewAndSubmit() {
 
 function renderInstitutionOnboardingCenter() {
   const tab = getNormalizedInstActiveTab();
-  if (tab === 0) return renderInstStep0Type();
   if (tab === 1) return renderInstStep1BasicInfo();
   if (tab === 2) return renderInstStep2Academics();
   if (tab === 3) return renderInstStep3Facilities();
@@ -20977,12 +22458,10 @@ const OB_VIDEO_GUIDES = {
   inst_6: {
     duration: '০:৪৫',
     stepLabel: 'মালিকের তথ্য',
-    title: 'মালিক বা অনুমোদিত প্রতিনিধির পরিচয় (NID)',
-    caption: 'প্রতিষ্ঠানের মালিক বা অনুমোদিত প্রতিনিধির পূর্ণ নাম, পদবি, মোবাইল নম্বর, ইমেইল ও এনআইডি তথ্য পূরণ করুন।',
+    title: 'মালিক বা অনুমোদিত প্রতিনিধির তথ্য (ঐচ্ছিক)',
+    caption: 'মালিক বা অনুমোদিত প্রতিনিধির যেসব তথ্য দিতে চান, সেগুলো যোগ করুন।',
     tips: [
-      'এনআইডি অনুযায়ী পূর্ণ নাম, সচল মোবাইল নম্বর, ইমেইল এবং ১০/১৩/১৭ সংখ্যার এনআইডি নম্বর দিন।',
-      'এনআইডি কপি বা স্পষ্ট ছবি আপলোড করলে যাচাইকরণ দ্রুত সম্পন্ন হয়।',
-      'তথ্য পূরণ শেষে পরবর্তী ধাপে সকল ডেটা একসঙ্গে দেখে চূড়ান্ত জমা দিতে পারবেন।'
+      'মালিকের তথ্য খালি রেখেও সারসংক্ষেপে যেতে পারবেন।'
     ]
   },
   inst_7: {
@@ -21309,7 +22788,7 @@ function openOnboardingFullPreviewModal() {
         <h3 style="margin:6px 0 3px;font-size:18px;color:#0f2822">${esc(name)}</h3>
         <div style="font-size:12.5px;color:#087b5b;font-weight:700;margin-bottom:4px">${esc(tagline)}</div>
         <div class="muted" style="font-size:12px">
-          ${esc(regDraft.instSubCategoryLabel || instTypeBn)} · ${esc(onboardingGovernanceLabel(regDraft.instGovernanceType))}${regDraft.instGenderType ? ` · ${esc(regDraft.instGenderType)}` : ''}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
+          ${esc(institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn))} · ${esc(onboardingGovernanceLabel(regDraft.instGovernanceType))}${regDraft.instGenderType ? ` · ${esc(regDraft.instGenderType)}` : ''}${regDraft.instEstYear ? ` · স্থাপিত ${toBnDigits(regDraft.instEstYear)}` : ''}
         </div>
         ${(regDraft.instDescription || '').trim() ? `<p class="obReviewDescText" style="margin-top:10px">${esc(regDraft.instDescription.trim())}</p>` : ''}
 
@@ -21408,7 +22887,7 @@ function renderLivePreviewCardHTML() {
 
             <div id="obLivePrevName" class="obPreviewName">${esc(name)}</div>
             <div id="obLivePrevTagline" class="obPreviewSub">${esc(tagline)}</div>
-            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([regDraft.instSubCategoryLabel || instTypeBn, onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
+            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn), onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
             <div id="obLivePrevSummary" class="obPreviewSummaryTag">${esc(getOnboardingLiveSummaryText())}</div>
 
             <div class="obPreviewMetaList">
@@ -21416,7 +22895,7 @@ function renderLivePreviewCardHTML() {
               <div class="obMetaRow">${regIcon('phone', 13, 'obMetaIcon')}<span id="obLivePrevPhone">${esc(phoneDisplay ? toBnDigits(phoneDisplay) : 'ফোন নম্বর এখনো যুক্ত হয়নি')}</span></div>
               <div class="obMetaRow">${regIcon('mail', 13, 'obMetaIcon')}<span id="obLivePrevEmail">${esc(emailDisplay || 'ইমেইল এখনো যুক্ত হয়নি')}</span></div>
               <div class="obMetaRow" style="${liveSocialParts.length ? '' : 'display:none'}">${regIcon('globe', 13, 'obMetaIcon')}<span id="obLivePrevWeb">${esc(liveSocialParts.join(' · '))}</span></div>
-              <div class="obMetaRow">${regIcon('award', 13, 'obMetaIcon')}<span id="obLivePrevCerts">সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'অপেক্ষমাণ'}</span></div>
+              <div class="obMetaRow">${regIcon('award', 13, 'obMetaIcon')}<span id="obLivePrevCerts">সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'ঐচ্ছিক'}</span></div>
             </div>
           </div>
         </div>
@@ -21822,7 +23301,7 @@ function renderInstitutionSetupPage() {
               </span>
               ${createdInst ? '' : `<h2>Education.bd-এ স্বাগতম, ${esc(u.name)}!</h2>`}
               <p>${createdInst
-                ? 'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন আপনার সনদপত্র ও মালিকের এনআইডি যাচাই করার পর যাচাইকৃত / অনুমোদিত অবস্থা চালু করবেন।'
+                ? 'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন জমা দেওয়া নথি পর্যালোচনা করে প্রতিষ্ঠানের অনুমোদনের সিদ্ধান্ত নেবেন।'
                 : 'আপনার Education.bd প্রোফাইল তৈরি হয়েছে। যেকোনো সময় প্রতিষ্ঠান, কোর্স ও ড্যাশবোর্ড ব্যবহার করতে পারবেন।'}</p>
             </div>
             <div class="welAccountChip">
@@ -21847,7 +23326,7 @@ function renderInstitutionSetupPage() {
                   ${createdInst.established ? `<span class="welMetaPill">স্থাপিত: ${toBnDigits(createdInst.established)}</span>` : ''}
                 </div>
                 <h3>${esc(createdInst.name)}</h3>
-                <p>${createdInst.tagline ? esc(createdInst.tagline) + ' · ' : ''}${isEn() ? `Founders: <b>${founderCount}</b> · Facilities: <b>${(createdInst.facilities || []).length}</b> · Certificates: <b>${certCount}</b> · Owner NID: <b>${esc(toEnDigits(createdInst.owner?.nidNumber || 'Submitted'))}</b>` : `প্রতিষ্ঠাতা: <b>${toBnDigits(founderCount)}</b> · সুবিধা: <b>${toBnDigits((createdInst.facilities || []).length)}</b> · সনদপত্র: <b>${toBnDigits(certCount)}</b> · মালিকের এনআইডি: <b>${esc(toBnDigits(createdInst.owner?.nidNumber || 'জমা দেওয়া হয়েছে'))}</b>`}</p>
+                <p>${createdInst.tagline ? esc(createdInst.tagline) + ' · ' : ''}${isEn() ? `Founders: <b>${founderCount}</b> · Facilities: <b>${(createdInst.facilities || []).length}</b> · Certificates: <b>${certCount}</b> · Owner NID: <b>${esc(toEnDigits(createdInst.owner?.nidNumber || '—'))}</b>` : `প্রতিষ্ঠাতা: <b>${toBnDigits(founderCount)}</b> · সুবিধা: <b>${toBnDigits((createdInst.facilities || []).length)}</b> · সনদপত্র: <b>${toBnDigits(certCount)}</b> · মালিকের এনআইডি: <b>${esc(toBnDigits(createdInst.owner?.nidNumber || '—'))}</b>`}</p>
               </div>
             </div>
 
@@ -21937,7 +23416,7 @@ function renderInstitutionSetupPage() {
   if (regDraft.onboardingPath === 'institution') {
     const isReviewStep = Number(regDraft.instActiveTab) === 7;
     root.innerHTML = `
-      <div class="obTabWorkspace ${isReviewStep ? 'isReviewFull' : ''}">
+      <div class="obTabWorkspace obInstitutionWorkspace ${isReviewStep ? 'isReviewFull' : ''}">
         ${renderInstitutionTabSidebar()}
         <section class="obTabMainPanel" role="tabpanel">
           ${renderInstitutionOnboardingCenter()}
@@ -21973,6 +23452,8 @@ function saveMultiPageNavState(extra = {}) {
       currentProfileTab,
       accountTab,
       studentModule,
+      profileStudentInstitutionId,
+      studentPortalAccountId: profileStudentInstitutionId ? getCurrentAccount()?.id : '',
       teacherModule,
       adminActiveModule: active,
       authMode,
@@ -22101,21 +23582,21 @@ function renderUserPersonalProfilePage() {
   });
 
   const contactFields = [
-    ['📧', 'ইমেইল ঠিকানা', acc.email || 'প্রদান করা হয়নি'],
-    ['📞', 'মোবাইল নম্বর', acc.phone || 'প্রদান করা হয়নি'],
-    ['📍', 'বিভাগ / শহর', bnLocation(acc.division || 'Dhaka')],
-    ['🏠', 'বর্তমান ঠিকানা', acc.address || 'প্রদান করা হয়নি'],
-    ['🆘', 'জরুরি যোগাযোগ', acc.emergencyContact || 'প্রদান করা হয়নি']
+    ['mail', 'ইমেইল ঠিকানা', acc.email || 'প্রদান করা হয়নি'],
+    ['phone', 'মোবাইল নম্বর', acc.phone || 'প্রদান করা হয়নি'],
+    ['map-pin', 'বিভাগ / শহর', bnLocation(acc.division || 'Dhaka')],
+    ['home', 'বর্তমান ঠিকানা', acc.address || 'প্রদান করা হয়নি'],
+    ['phone', 'জরুরি যোগাযোগ', acc.emergencyContact || 'প্রদান করা হয়নি']
   ];
 
   const identityFields = [
-    ['🆔', 'অ্যাকাউন্ট আইডি', acc.id || '—'],
-    ['🎂', 'জন্ম তারিখ', acc.dob || 'প্রদান করা হয়নি'],
-    ['👤', 'লিঙ্গ', acc.gender || 'প্রদান করা হয়নি'],
-    ['🩸', 'রক্তের গ্রুপ', acc.bloodGroup || 'প্রদান করা হয়নি'],
-    ['🪪', 'এনআইডি / জন্ম নিবন্ধন', acc.nid || 'প্রদান করা হয়নি'],
-    ['📄', 'পরিচয় নথি', acc.idDocName || 'যাচাইকৃত'],
-    ['📅', 'সদস্য হওয়ার তারিখ', acc.createdAt || today()]
+    ['id-card', 'অ্যাকাউন্ট আইডি', acc.id || '—'],
+    ['calendar', 'জন্ম তারিখ', acc.dob || 'প্রদান করা হয়নি'],
+    ['user', 'লিঙ্গ', acc.gender || 'প্রদান করা হয়নি'],
+    ['droplet', 'রক্তের গ্রুপ', acc.bloodGroup || 'প্রদান করা হয়নি'],
+    ['id-card', 'এনআইডি / জন্ম নিবন্ধন', acc.nid || 'প্রদান করা হয়নি'],
+    ['file-text', 'পরিচয় নথি', acc.idDocName || 'যাচাইকৃত'],
+    ['calendar', 'সদস্য হওয়ার তারিখ', acc.createdAt || today()]
   ];
 
   const renderConnectedInstCard = (m) => {
@@ -22123,7 +23604,7 @@ function renderUserPersonalProfilePage() {
     const isCreated = m.role === 'Institution Owner' || m.institutionId === acc.createdInstitutionId;
     const logoHTML = inst?.logoUrl
       ? `<img src="${esc(inst.logoUrl)}" alt="লোগো">`
-      : esc(inst?.logoEmoji || iconFor[m.institutionType] || '🏛️');
+      : regInstIcon(inst?.type || m.institutionType, 23);
     const statusClass = m.status === 'Approved' ? 'isApproved' : m.status === 'Pending' ? 'isPending' : 'isRejected';
     return `
       <article class="upInstCard">
@@ -22132,7 +23613,7 @@ function renderUserPersonalProfilePage() {
           <div class="upInstTitleBlock">
             <div class="upInstTitleRow">
               <h4>${esc(m.institutionName)}</h4>
-              <span class="${isCreated ? 'upTagCreated' : 'upTagJoined'}">${isCreated ? '★ প্রতিষ্ঠিত' : '✓ যুক্ত'}</span>
+              <span class="${isCreated ? 'upTagCreated' : 'upTagJoined'}">${isCreated ? `${regIcon('star', 13)} প্রতিষ্ঠিত` : `${regIcon('check', 13)} যুক্ত`}</span>
             </div>
             <p class="upInstSub">${esc(bnType(m.institutionType))}${inst?.subType ? ` · ${esc(inst.subType)}` : ''}${inst?.location ? ` · ${esc(bnLocation(inst.location))}` : ''}</p>
           </div>
@@ -22142,7 +23623,7 @@ function renderUserPersonalProfilePage() {
         <div class="upInstMetaStrip">
           <div class="upInstMetaCell">
             <span>ভূমিকা</span>
-            <b>${ROLE_ICONS[m.role] || '🏛️'} ${esc(bnRole(m.role))}</b>
+            <b>${regIcon(PROFILE_ROLE_ICON_NAMES[m.role] || 'landmark', 14)} ${esc(bnRole(m.role))}</b>
           </div>
           <div class="upInstMetaCell">
             <span>রেফারেন্স আইডি</span>
@@ -22156,7 +23637,7 @@ function renderUserPersonalProfilePage() {
 
         ${inst?.validationCertificate?.name ? `
           <div class="upInstCertRow">
-            <span>📄 অনুমোদন সনদপত্র:</span>
+            <span>${regIcon('file-text', 16)} অনুমোদন সনদপত্র:</span>
             <b>${esc(inst.validationCertificate.name)}</b>
           </div>
         ` : ''}
@@ -22164,6 +23645,7 @@ function renderUserPersonalProfilePage() {
         <div class="upInstFooter">
           <button type="button" class="button sm" onclick="openMemberInstitutionDashboard('${esc(m.id)}','${esc(m.institutionId)}','${esc(m.role)}')">ড্যাশবোর্ড খুলুন ↗</button>
           <button type="button" class="button ghost sm" onclick="openPublicProfile('${esc(m.institutionId)}')">পাবলিক প্রোফাইল</button>
+          <button type="button" class="button light sm" data-student-institution="${esc(m.institutionId)}" onclick="openInstitutionStudentPortal(this.dataset.studentInstitution)">স্টুডেন্ট পোর্টাল</button>
         </div>
       </article>
     `;
@@ -22179,27 +23661,27 @@ function renderUserPersonalProfilePage() {
             <span>/</span>
             <span>ব্যক্তিগত প্রোফাইল</span>
           </div>
-          <span class="upCoverBadge">✓ ${esc(bnStatus(acc.verificationStatus || 'Verified'))} পরিচয়</span>
+          <span class="upCoverBadge">${regIcon('check', 14)} ${esc(bnStatus(acc.verificationStatus || 'Verified'))} পরিচয়</span>
         </div>
 
         <div class="upIdentityBar">
           <div class="upAvatarWrap">
-            <div class="upAvatarBox">${esc(acc.avatar || '🎓')}</div>
-            <span class="upAvatarVerifiedDot" title="যাচাইকৃত অ্যাকাউন্ট">✓</span>
+            <div class="upAvatarBox">${regIcon('user', 34)}</div>
+            <span class="upAvatarVerifiedDot" title="যাচাইকৃত অ্যাকাউন্ট">${regIcon('check', 12)}</span>
           </div>
 
           <div class="upIdentityMain">
             <h1>${esc(acc.name)}</h1>
             <p class="upIdentityBio">${esc(acc.bio || 'Education.bd-এর সদস্য')}</p>
             <div class="upIdentityChips">
-              <span>📧 ${esc(acc.email)}</span>
-              <span>📞 ${esc(acc.phone)}</span>
-              <span>📍 ${esc(bnLocation(acc.division || 'Dhaka'))}</span>
+              <span>${regIcon('mail', 16)} ${esc(acc.email)}</span>
+              <span>${regIcon('phone', 16)} ${esc(acc.phone)}</span>
+              <span>${regIcon('map-pin', 16)} ${esc(bnLocation(acc.division || 'Dhaka'))}</span>
             </div>
           </div>
 
           <div class="upIdentityActions">
-            <button type="button" class="button ghost sm" onclick="accountTab='Profile';openPersonalAccountDashboard('Profile')">✏️ প্রোফাইল সম্পাদনা</button>
+            <button type="button" class="button ghost sm" onclick="accountTab='Profile';openPersonalAccountDashboard('Profile')">${regIcon('pencil', 16)} প্রোফাইল সম্পাদনা</button>
             <button type="button" class="button light sm" onclick="accountTab='Join';openPersonalAccountDashboard('Join')">+ প্রতিষ্ঠানে যুক্ত হোন</button>
             <button type="button" class="button sm" onclick="openCreateInstitutionFlow()">+ প্রতিষ্ঠান তৈরি করুন</button>
           </div>
@@ -22220,7 +23702,7 @@ function renderUserPersonalProfilePage() {
           </div>
           <div class="upKpiItem">
             <span>অ্যাকাউন্টের অবস্থা</span>
-            <b style="color:var(--green)">✓ ${esc(bnStatus(acc.verificationStatus || 'Verified'))}</b>
+            <b style="color:var(--green)">${regIcon('check', 14)} ${esc(bnStatus(acc.verificationStatus || 'Verified'))}</b>
           </div>
         </div>
       </section>
@@ -22242,7 +23724,7 @@ function renderUserPersonalProfilePage() {
               <div class="upDossierGroupTitle">যোগাযোগ ও অবস্থান</div>
               ${contactFields.map(([icon, label, val]) => `
                 <div class="upDossierRow">
-                  <span class="upDossierIcon">${icon}</span>
+                  <span class="upDossierIcon">${regIcon(icon, 16)}</span>
                   <div class="upDossierText">
                     <small>${esc(label)}</small>
                     <b>${esc(val)}</b>
@@ -22257,7 +23739,7 @@ function renderUserPersonalProfilePage() {
               <div class="upDossierGroupTitle">পরিচয় ও বিবরণ</div>
               ${identityFields.map(([icon, label, val]) => `
                 <div class="upDossierRow">
-                  <span class="upDossierIcon">${icon}</span>
+                  <span class="upDossierIcon">${regIcon(icon, 16)}</span>
                   <div class="upDossierText">
                     <small>${esc(label)}</small>
                     <b>${esc(val)}</b>
@@ -22295,7 +23777,7 @@ function renderUserPersonalProfilePage() {
               </div>
             ` : `
               <div class="upEmptyBox">
-                <div class="upEmptyIcon">🏛️</div>
+                <div class="upEmptyIcon">${regIcon('landmark', 26)}</div>
                 <h4>এখনো কোনো প্রতিষ্ঠান যুক্ত নেই</h4>
                 <p>নতুন প্রতিষ্ঠান তৈরি করুন অথবা বিদ্যমান প্রতিষ্ঠানে সদস্য হিসেবে যুক্ত হোন।</p>
                 <div class="btnrow" style="justify-content:center;gap:10px;margin-top:14px">
@@ -22320,7 +23802,7 @@ function renderUserPersonalProfilePage() {
 
             <div class="upCreateBanner">
               <div class="upCreateBannerLeft">
-                <div class="upCreateBannerIcon">✦</div>
+                <div class="upCreateBannerIcon">${regIcon('plus-circle', 23)}</div>
                 <div>
                   <b>Education.bd-এ নতুন প্রতিষ্ঠান নিবন্ধন করুন</b>
                   <p>কয়েক মিনিটেই আপনার স্কুল, কলেজ, বিশ্ববিদ্যালয়, পলিটেকনিক বা কিন্ডারগার্টেন সেটআপ করুন।</p>
@@ -22334,7 +23816,7 @@ function renderUserPersonalProfilePage() {
                 <article class="upExploreCard">
                   <div class="upExploreTop">
                     <div class="upExploreLogo">
-                      ${i.logoUrl ? `<img src="${esc(i.logoUrl)}" alt="লোগো">` : esc(i.logoEmoji || iconFor[i.type] || '🏫')}
+                      ${i.logoUrl ? `<img src="${esc(i.logoUrl)}" alt="লোগো">` : regInstIcon(i.type, 20)}
                     </div>
                     <div class="upExploreInfo">
                       <b title="${esc(i.name)}">${esc(i.name)}</b>
@@ -22463,6 +23945,9 @@ function initMultiPageRoute() {
   if (saved.currentProfileTab) currentProfileTab = saved.currentProfileTab;
   if (saved.accountTab) accountTab = saved.accountTab;
   if (saved.studentModule) studentModule = saved.studentModule;
+  if (bodyPage === 'student' && saved.studentPortalAccountId === getCurrentAccount()?.id) {
+    profileStudentInstitutionId = saved.profileStudentInstitutionId || '';
+  }
   if (saved.teacherModule) teacherModule = saved.teacherModule;
   if (saved.adminActiveModule) active = saved.adminActiveModule;
   if (saved.regInstType) {
