@@ -122,6 +122,7 @@ const REG_FLOW_ICON_PATHS = {
   'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="m10 9 5 3-5 3z" fill="#fff" stroke="none"/>',
   'facebook': '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  'share': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>',
   'bus': '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
   'ruler': '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
   'bd-flag': '<rect x="1" y="4" width="22" height="16" rx="2.5" fill="#006a4e" stroke="none"/><circle cx="10.5" cy="12" r="4.5" fill="#f42a41" stroke="none"/>'
@@ -223,7 +224,7 @@ const BN_STATUS_MAP = {
   'Rejected': 'প্রত্যাখ্যাত',
   'Verified': 'যাচাইকৃত',
   'Unverified': 'অযাচাইকৃত',
-  'Pending / Unverified': 'অপেক্ষমাণ / অযাচাইকৃত',
+  'Pending / Unverified': 'অপেক্ষমাণ',
   'Verified / Approved': 'যাচাইকৃত / অনুমোদিত',
   'Pending Review': 'যাচাইয়ের অপেক্ষায়',
   'Pending Approval': 'অনুমোদনের অপেক্ষায়',
@@ -1344,7 +1345,7 @@ const BN_UI_EXACT = {
   'Male': 'পুরুষ',
   'Female': 'নারী',
   'Other': 'অন্যান্য',
-  'Your institution listing is saved as Pending / Unverified until admin review of uploaded certification documents.': 'আপলোডকৃত সনদপত্রগুলো অ্যাডমিন যাচাই না করা পর্যন্ত আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত থাকবে।',
+  'Your institution listing is saved as Pending / Unverified until admin review of uploaded certification documents.': 'আপলোডকৃত সনদপত্রগুলো অ্যাডমিন যাচাই না করা পর্যন্ত আপনার প্রতিষ্ঠানটি অপেক্ষমাণ হিসেবে সংরক্ষিত থাকবে।',
   'Your navigation and permissions automatically adapt to your approved': 'আপনার মেনু এবং অনুমতিসমূহ স্বয়ংক্রিয়ভাবে আপনার অনুমোদিত',
   'role at': 'ভূমিকা অনুযায়ী সমন্বয় করা হয়েছে — প্রতিষ্ঠান:',
   '. Switch to another institution or role from the top bar at any time.': '। উপরের বার থেকে যেকোনো সময় অন্য প্রতিষ্ঠান বা ভূমিকায় পরিবর্তন করতে পারবেন।',
@@ -2149,7 +2150,8 @@ const BN_TO_EN_EXACT = {
   'নির্বাচন করুন (ঐচ্ছিক)': 'Select (Optional)',
   'বোর্ড, EIIN/DPE কোড ও স্কুলের সরকারি অনুমোদন সনদপত্র যুক্ত করুন।': 'Add your education board, EIIN/DPE code, and official school certificates.',
   'প্রতিষ্ঠানের খাত': 'Institution Sector',
-  'বিশ্ববিদ্যালয়ের ক্যাটাগরি': 'University Category',
+  'পরিচালনা ধরন': 'Governance Type',
+  'একাডেমিক ধরন': 'Academic Type',
   'আন্তঃসীমান্ত উচ্চশিক্ষা প্রতিষ্ঠান (CBHE)': 'Cross-Border Higher Education Institution (CBHE)',
   'আন্তর্জাতিক সাধারণ ও বহু-অনুষদ বিশ্ববিদ্যালয়': 'International General and Multidisciplinary University',
   'আন্তর্জাতিক প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়': 'International Engineering and Technology University',
@@ -2405,9 +2407,8 @@ const BN_TO_EN_EXACT = {
   'প্রতিষ্ঠানের পরিচিতি': 'Institution Profile',
   'লোগো আপলোড হয়েছে (পরিবর্তন)': 'Logo uploaded (Change)',
   'লোগো আপলোড করুন': 'Upload Logo',
-  'অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে': 'Will be saved as Pending / Unverified',
+  'অপেক্ষমাণ': 'Pending',
   'কভার ছবি যোগ করুন': 'Add Cover Photo',
-  'অপেক্ষমাণ / অযাচাইকৃত — অ্যাডমিন অনুমোদনের অপেক্ষায়': 'Pending / Unverified — Awaiting Admin Approval',
   'শিক্ষক প্রোফাইল প্রস্তুত': 'Teacher Profile Ready',
   'ব্যক্তিগত অ্যাকাউন্ট প্রস্তুত': 'Personal Account Ready',
   'খসড়া স্থানীয়ভাবে সংরক্ষিত হয়েছে।': 'Draft saved locally.',
@@ -2550,7 +2551,7 @@ const BN_TO_EN_EXACT = {
   'PDF, JPG, PNG (সর্বোচ্চ ৫ মেগাবাইট)': 'PDF, JPG, PNG (max 5MB)',
   'এনআইডি ফাইল মুছুন': 'Remove NID file',
   'জমার আগে সারসংক্ষেপ': 'Pre-Submission Review Summary',
-  '⏳ অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে': '⏳ Will be saved as Pending / Unverified',
+  '⏳ অপেক্ষমাণ': '⏳ Pending',
   '১. মৌলিক তথ্য': '1. Basic Information',
   'পরিবর্তন': 'Edit',
   'পূরণ আবশ্যক': 'Required',
@@ -2656,11 +2657,10 @@ const BN_TO_EN_EXACT = {
   'নিবন্ধন সম্পন্ন করুন ✓': 'Complete Registration ✓',
 
   // Welcome / Post-Registration Screen
-  '⏳ অপেক্ষমাণ / অযাচাইকৃত — অ্যাডমিন অনুমোদনের অপেক্ষায়': '⏳ Pending / Unverified — Awaiting Admin Approval',
   '✦ শিক্ষক প্রোফাইল প্রস্তুত': '✦ Teacher Profile Ready',
   '✦ ব্যক্তিগত অ্যাকাউন্ট প্রস্তুত': '✦ Personal Account Ready',
   'প্রতিষ্ঠান নিবন্ধন সফলভাবে জমা হয়েছে!': 'Institution Registration Submitted Successfully!',
-  'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন জমা দেওয়া নথি পর্যালোচনা করে প্রতিষ্ঠানের অনুমোদনের সিদ্ধান্ত নেবেন।': 'Your institution has been saved as Pending / Unverified. Education.bd admins will review the documents provided and decide whether to approve the institution.',
+  'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন জমা দেওয়া নথি পর্যালোচনা করে প্রতিষ্ঠানের অনুমোদনের সিদ্ধান্ত নেবেন।': 'Your institution has been saved as Pending / Unverified. Education.bd admins will review the documents provided and decide whether to approve the institution.',
   'আপনার Education.bd প্রোফাইল তৈরি হয়েছে। যেকোনো সময় প্রতিষ্ঠান, কোর্স ও ড্যাশবোর্ড ব্যবহার করতে পারবেন।': 'Your Education.bd profile is ready. You can explore institutions, courses and dashboards anytime.',
   'জমা দেওয়া হয়েছে': 'Submitted',
   'পরবর্তী পদক্ষেপ': 'Next Steps',
@@ -2668,7 +2668,7 @@ const BN_TO_EN_EXACT = {
   'অ্যাডমিন যাচাইকরণ তালিকা খুলুন': 'Open Admin Verification Queue',
   'আপলোডকৃত সনদপত্র পর্যালোচনা ও অনুমোদন করুন': 'Review and approve uploaded certificates',
   'প্রতিষ্ঠানের প্রোফাইল দেখুন': 'View Institution Profile',
-  'আপনার তালিকা দেখুন (বর্তমানে অপেক্ষমাণ / অযাচাইকৃত)': 'Preview your listing (currently Pending / Unverified)',
+  'আপনার তালিকা দেখুন (বর্তমানে অপেক্ষমাণ)': 'Preview your listing (currently Pending / Unverified)',
   'আরেকটি প্রতিষ্ঠান নিবন্ধন করুন': 'Register Another Institution',
   '৫টি প্রতিষ্ঠানের ধরন নির্বাচন স্ক্রিনে ফিরে যান': 'Return to the 5 institution types selector',
   'শিক্ষক ড্যাশবোর্ডে যান': 'Go to Teacher Dashboard',
@@ -2746,7 +2746,7 @@ const BN_TO_EN_EXACT = {
   'মালিকের কমপক্ষে মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন।': 'Please provide at least the owner\'s mobile number or email.',
   'জমা দেওয়ার আগে মালিকের জাতীয় পরিচয়পত্র (NID) নম্বর লিখুন।': 'Please enter the owner\'s NID number before submitting.',
   'নিবন্ধন জমা দিতে তথ্যের সত্যতা ঘোষণা চেকবক্সে টিক দিন।': 'Please check the declaration box to submit registration.',
-  'প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!': 'Institution submitted as Pending / Unverified for admin verification!',
+  'প্রতিষ্ঠানটি অপেক্ষমাণ হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!': 'Institution submitted as Pending / Unverified for admin verification!',
   'আপনার প্রোফাইল সফলভাবে তৈরি হয়েছে!': 'Your profile has been created successfully!',
   'ডেমো রিসেট': 'Demo reset',
 
@@ -3527,7 +3527,7 @@ const BN_TO_EN_EXACT = {
   'সকল তথ্যের পূর্ণাঙ্গ পর্যালোচনা ও চূড়ান্ত জমা': 'Complete Review & Final Submission',
   'প্রতিষ্ঠানের লোগো, নাম, একাডেমিক কাঠামো, সুবিধা, যোগাযোগ, সনদপত্র ও মালিকের তথ্য একসঙ্গে যাচাই করে জমা দিন।': 'Review your institution\'s logo, name, academics, facilities, contact, certificates, and owner details together before submitting.',
   'কোনো তথ্য পরিবর্তন করতে চাইলে সংশ্লিষ্ট কার্ডের "পরিবর্তন" বাটনে ক্লিক করে সরাসরি সেই ধাপে যেতে পারবেন।': 'Click the "Change" button on any card to jump directly back to that step and update details.',
-  'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ / অযাচাইকৃত" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।': 'After submission, your listing is saved as "Pending / Unverified"; once approved by admin, you can manage admissions and fees from the Dashboard.',
+  'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।': 'After submission, your listing is saved as "Pending / Unverified"; once approved by admin, you can manage admissions and fees from the Dashboard.',
   'ব্যক্তিগত পরিচয় ও প্রোফাইল ছবি যুক্ত করুন': 'Add Personal Identity & Profile Photo',
   'বাংলা ও ইংরেজি নাম, মোবাইল নম্বর এবং ঐচ্ছিক প্রোফাইল ছবি যোগ করে আপনার সমন্বিত Education.bd প্রোফাইল তৈরি করুন।': 'Add your Bangla & English name, mobile number, and optional profile photo to create your unified Education.bd profile.',
   'সচল বাংলাদেশি মোবাইল নম্বর দিন যাতে ভর্তি ও ফলাফলের আপডেট পেতে পারেন।': 'Provide an active Bangladeshi mobile number to receive admission and result updates.',
@@ -3660,9 +3660,9 @@ const BN_TO_EN_PATTERNS = [
   [/^যাচাইকৃত \/ অনুমোদিত — (.+)$/, (_, inst) => `Verified / Approved — ${inst}`],
   [/^যাচাইকরণ হালনাগাদ — (.+)$/, (_, inst) => `Verification Update — ${inst}`],
   [/^(.+) এখন যাচাইকৃত \/ অনুমোদিত!$/, (_, inst) => `${inst} is now Verified / Approved!`],
-  [/^(.+) অপেক্ষমাণ \/ অযাচাইকৃত অবস্থায় রাখা হয়েছে।$/, (_, inst) => `${inst} has been set to Pending / Unverified.`],
+  [/^(.+) অপেক্ষমাণ অবস্থায় রাখা হয়েছে।$/, (_, inst) => `${inst} has been set to Pending / Unverified.`],
   [/^আপনার সনদপত্রগুলো যাচাই সম্পন্ন হয়েছে এবং (.+) এখন যাচাইকৃত \/ অনুমোদিত। এখন অ্যাডমিন ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।$/, (_, inst) => `Your certificates have been verified and ${inst} is now Verified / Approved. You can now manage admissions and fees from the Admin Dashboard.`],
-  [/^(.+) পুনরায় অপেক্ষমাণ \/ অযাচাইকৃত অবস্থায় স্থানান্তর করা হয়েছে।$/, (_, inst) => `${inst} has been moved back to Pending / Unverified status.`],
+  [/^(.+) পুনরায় অপেক্ষমাণ অবস্থায় স্থানান্তর করা হয়েছে।$/, (_, inst) => `${inst} has been moved back to Pending / Unverified status.`],
   [/^(.+) সম্পাদনা করুন$/, (_, t) => `Edit ${translateBnToken(t)}`],
   [/^(.+) যুক্ত করুন$/, (_, t) => `Add ${translateBnToken(t)}`],
   [/^(.+) সংরক্ষণ করুন$/, (_, t) => `Save ${translateBnToken(t)}`],
@@ -4728,8 +4728,17 @@ function getDefaultNoticesForInstitution(inst) {
   ];
 }
 
+// Institutions registered through onboarding only show what they actually publish.
+function isUserRegisteredInstitution(inst) {
+  return Boolean(inst?.submittedAt);
+}
+
 function ensureInstitutionNotices(inst) {
   if (!inst) return [];
+  if (isUserRegisteredInstitution(inst)) {
+    inst.notices = (inst.notices || []).filter(n => !new RegExp(`^${inst.id}-N\\d+$`).test(n.id));
+    return inst.notices;
+  }
   if (!Array.isArray(inst.notices) || !inst.notices.length) {
     inst.notices = getDefaultNoticesForInstitution(inst);
   }
@@ -4756,13 +4765,6 @@ function formatNoticeDateParts(dateStr) {
   };
 }
 
-function renderNoticePdfButton(attachment, noticeId = '') {
-  if (!attachment) return '';
-  return `<button type="button" class="iconbtn noticePdfButton" title="পিডিএফ সংযুক্তি" aria-label="পিডিএফ সংযুক্তি"
-    data-attachment="${esc(attachment)}" data-notice-id="${esc(noticeId)}"
-    onclick="event.stopPropagation();openInstitutionNoticePdf(this)">${regIcon('file-text', 18)}</button>`;
-}
-
 function renderInstitutionNoticeItemHTML(instId, n) {
   const dp = formatNoticeDateParts(n.date);
   return `
@@ -4774,7 +4776,7 @@ function renderInstitutionNoticeItemHTML(instId, n) {
       </div>
       <div class="noticeBodyCol">
         <div class="noticeMetaTop">
-          <span class="noticeCatBadge ${esc(n.category)}">${esc(bnNoticeCat(n.category))}</span>
+          <span class="noticeCategoryText">${esc(bnNoticeCat(n.category))}</span>
         </div>
         <h4 onclick="openInstitutionNoticeDetailModal('${instId}','${n.id}')">${esc(n.title)}</h4>
         <p>${esc(n.body)}</p>
@@ -4782,7 +4784,6 @@ function renderInstitutionNoticeItemHTML(instId, n) {
       </div>
       <div class="noticeActionCol">
         <button class="button sm" onclick="openInstitutionNoticeDetailModal('${instId}','${n.id}')">নোটিশ পড়ুন ↗</button>
-        ${renderNoticePdfButton(n.attachment, n.hasUploadedPdf ? n.id : '')}
       </div>
     </div>
   `;
@@ -4794,16 +4795,45 @@ const today = () => new Date().toLocaleDateString('en-CA');
 const by = (arr, id) => arr.find(x => x.id === id);
 const uid = (p) => p + '-' + (Date.now().toString(36).slice(-6).toUpperCase()) + Math.random().toString(36).slice(2, 5).toUpperCase();
 
+let useIndexedDemoStorage = false;
+let demoStorageWrites = Promise.resolve();
+
+function accessDemoSnapshot(snapshot) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('edubd-demo-storage', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('snapshots');
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Demo storage is blocked'));
+    request.onsuccess = () => {
+      const database = request.result;
+      const transaction = database.transaction('snapshots', snapshot === undefined ? 'readonly' : 'readwrite');
+      const store = transaction.objectStore('snapshots');
+      const operation = snapshot === undefined ? store.get(KEY) : store.put(snapshot, KEY);
+      transaction.oncomplete = () => { database.close(); resolve(operation.result); };
+      transaction.onabort = () => { database.close(); reject(transaction.error); };
+    };
+  });
+}
+
 function persist(log) {
   if (log) {
     db.logs.unshift({ at: new Date().toLocaleString(), text: log });
     db.logs = db.logs.slice(0, 40);
   }
-  try {
-    localStorage.setItem(KEY, JSON.stringify(db));
-  } catch (e) {
-    notify('Browser storage full or blocked — changes may not persist');
+  if (!useIndexedDemoStorage) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      return true;
+    } catch {
+      useIndexedDemoStorage = true;
+    }
   }
+  const snapshot = clone(db);
+  demoStorageWrites = demoStorageWrites.then(() => accessDemoSnapshot(snapshot)).then(() => true, () => {
+    notify('Browser storage full or blocked — changes may not persist');
+    return false;
+  });
+  return demoStorageWrites;
 }
 
 function notify(msg) {
@@ -4902,7 +4932,16 @@ function logout() {
   notify('Signed out from demo session');
 }
 
+let noticePdfObjectUrl = '';
+
+function releaseNoticePdfPreview() {
+  if (!noticePdfObjectUrl) return;
+  URL.revokeObjectURL(noticePdfObjectUrl);
+  noticePdfObjectUrl = '';
+}
+
 function closeModal() {
+  releaseNoticePdfPreview();
   if (typeof __obGuidePlayTimer !== 'undefined' && __obGuidePlayTimer) {
     clearInterval(__obGuidePlayTimer);
     __obGuidePlayTimer = null;
@@ -4913,6 +4952,7 @@ function closeModal() {
 function modal(body) {
   const mc = $('modalContent');
   if (!mc) return;
+  releaseNoticePdfPreview();
   mc.innerHTML = '<button class="close" onclick="closeModal()" aria-label="বন্ধ করুন">×</button>' + body;
   if (typeof localizeDomToBangla === 'function') localizeDomToBangla(mc);
   $('overlay')?.classList.remove('hidden');
@@ -4983,8 +5023,10 @@ function renderHomepageDiscovery() {
 }
 
 function renderInstitutionCardHTML(inst, { featured = false } = {}) {
-  const avgRating = toBnDigits(Number(inst.rating || 4.8).toFixed(1));
   const reviewCount = (inst.reviews || []).length;
+  const ratingValue = Number(inst.rating) || (reviewCount
+    ? inst.reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / reviewCount : 0);
+  const avgRating = ratingValue ? toBnDigits(ratingValue.toFixed(1)) : '';
   const display = value => isEn() ? localizeTextToEnglish(value || '') : localizeTextToBangla(value || '');
   const category = inst.institutionCategory || inst.subType || '';
   const typeLabel = !isEn() && inst.type === 'University' && /বেসরকারি|private/i.test(category)
@@ -5002,10 +5044,10 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
   const board = (!isEn() && boardLabels[inst.board]) || display(inst.board) || (isEn() ? 'Awaiting verification' : 'যাচাইয়ের অপেক্ষায়');
   return `
     <div class="instCard">
-      <div>
+      <div class="instCardContent">
         <div class="instCardBanner">
           <div style="display:flex;gap:12px;align-items:center">
-            <div class="instLogo">${iconFor[inst.type] || '🏫'}</div>
+            <div class="instLogo${inst.logoUrl ? ' hasImage' : ''}">${inst.logoUrl ? institutionLogoHTML(inst) : (iconFor[inst.type] || '🏫')}</div>
             <div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                 <span class="eyebrow">${esc(typeLabel)}</span>
@@ -5016,13 +5058,13 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
               <div class="muted" style="font-size:11px;margin-top:3px">${regIcon('map-pin', 13)} ${esc(bnLocation(inst.location))}${inst.established ? ` · স্থাপিত ${toBnDigits(inst.established)}` : ''}</div>
             </div>
           </div>
-          <span class="ratingPill">${regIcon('star', 13)} ${avgRating}${reviewCount ? ` (${toBnDigits(reviewCount)})` : ''}</span>
+          <span class="ratingPill">${regIcon('star', 13)} ${avgRating ? `${avgRating}${reviewCount ? ` (${toBnDigits(reviewCount)})` : ''}` : (isEn() ? 'New' : 'নতুন')}</span>
         </div>
         <div class="instCardBody">
           <h3 onclick="openPublicProfile('${inst.id}')">${esc(inst.name)}</h3>
           <div class="instMeta">
-            <span>${regIcon('graduation-cap', 14)} ${toBnDigits(Number(inst.studentsCount || 0).toLocaleString())} শিক্ষার্থী</span>
-            <span>${regIcon('teacher', 14)} ${toBnDigits(inst.teachersCount || 0)} শিক্ষক</span>
+            ${Number(inst.studentsCount) ? `<span>${regIcon('graduation-cap', 14)} ${toBnDigits(Number(inst.studentsCount).toLocaleString())} শিক্ষার্থী</span>` : ''}
+            ${Number(inst.teachersCount) ? `<span>${regIcon('teacher', 14)} ${toBnDigits(inst.teachersCount)} শিক্ষক</span>` : ''}
             <span>${regIcon('landmark', 14)} ${esc(board)}</span>
           </div>
           <p class="muted" style="line-height:1.55;margin:0 0 8px">${esc(inst.tagline)}</p>
@@ -5396,9 +5438,9 @@ function renderPublicCampusDetails(inst) {
     ['ক্যাম্পাসের আয়তন', campus.campusArea || [area.value, area.unit].filter(Boolean).join(' ')],
     ['ভবনের সংখ্যা', area.buildingCount],
     ['তলার সংখ্যা', area.buildingFloors],
-    ['পরিবহন', [campus.busRoutes, ...(transport.routes || []).map(route =>
+    ['পরিবহন', typeof campus.hasTransport === 'boolean' ? (campus.hasTransport ? 'আছে' : 'নেই') : [campus.busRoutes, ...(transport.routes || []).map(route =>
       [route.name, route.time].filter(Boolean).join(' · '))].filter(Boolean).join(', ')],
-    ['শিক্ষার্থী ক্লাব', (inst.studentClubs || []).join(', ')],
+    ['শিক্ষার্থী ক্লাব', typeof campus.hasStudentClubs === 'boolean' ? (campus.hasStudentClubs ? 'আছে' : 'নেই') : (inst.studentClubs || []).join(', ')],
   ];
   const details = rows.filter(([, value]) => value)
     .map(([label, value]) => `<div><b>${label}:</b> ${esc(value)}</div>`).join('');
@@ -5410,22 +5452,792 @@ function renderPublicCampusDetails(inst) {
   </div>` : '';
 }
 
-const publicProfileTeacherExamples = [
-  { name: 'তানভীর আহমেদ', role: 'প্রশিক্ষক', dept: 'কম্পিউটার বিজ্ঞান', qualification: 'কম্পিউটার বিজ্ঞানে স্নাতকোত্তর', exp: '৬ বছর' },
-  { name: 'নুসরাত জাহান', role: 'শিক্ষক', dept: 'ইংরেজি', qualification: 'ইংরেজিতে স্নাতকোত্তর', exp: '৫ বছর' },
-  { name: 'আরিফুল ইসলাম', role: 'শিক্ষক', dept: 'গণিত', qualification: 'গণিতে স্নাতকোত্তর', exp: '৮ বছর' },
-  { name: 'সাদিয়া রহমান', role: 'প্রশিক্ষক', dept: 'ডিজাইন', qualification: 'চারুকলায় স্নাতক', exp: '৪ বছর' },
-].map(teacher => ({ ...teacher, sample: true }));
+// ==================== PUBLIC INSTITUTION PROFILE (CLEAN PUBLIC VIEW) ====================
+// Everything below renders only what an institution actually submitted. Missing data is
+// hidden or shown as an honest empty state — never filled with sample people or stock photos.
 
-const publicProfileReviewExamples = [
-  { author: 'মাহির হাসান', role: 'শিক্ষার্থী', rating: 5, comment: 'ক্লাসের বিষয়গুলো সহজ করে বুঝিয়ে দেওয়া হয়েছে।' },
-  { author: 'শারমিন আক্তার', role: 'অভিভাবক', rating: 4, comment: 'ক্লাসের সময়সূচি ও অগ্রগতির খবর সহজেই পেয়েছি।' },
-  { author: 'রিদওয়ান কবির', role: 'প্রাক্তন শিক্ষার্থী', rating: 5, comment: 'অনুশীলনের সুযোগ আর শিক্ষকদের দিকনির্দেশনা কাজে লেগেছে।' },
+const ppT = (bn, en) => (isEn() ? en : bn);
+const ppNum = n => (isEn() ? String(n) : toBnDigits(String(n)));
+// Free text typed by the institution: translate digits/known words but keep every bracketed detail.
+const ppRaw = v => (isEn() ? localizeTextToEnglish(v || '') : localizeTextToBangla(v || ''));
+
+const PP_REVIEW_CRITERIA = [
+  ['academics', 'পাঠদান ও একাডেমিক মান', 'Teaching & academics'],
+  ['faculty', 'শিক্ষকমণ্ডলী', 'Teachers'],
+  ['facilities', 'ক্যাম্পাস ও সুবিধা', 'Campus & facilities'],
+  ['value', 'খরচ অনুযায়ী মান', 'Value for money'],
+  ['environment', 'নিরাপত্তা ও পরিবেশ', 'Safety & environment'],
 ];
 
+const PP_REVIEW_ROLES = [
+  ['Student', 'বর্তমান শিক্ষার্থী', 'Current student'],
+  ['Alumnus', 'প্রাক্তন শিক্ষার্থী', 'Alumnus'],
+  ['Parent / Guardian', 'অভিভাবক', 'Parent / guardian'],
+  ['Applicant', 'ভর্তিচ্ছু / দর্শনার্থী', 'Applicant / visitor'],
+];
+
+function ppReviewRoleKey(role) {
+  const r = String(role || '');
+  if (/parent|guardian|অভিভাবক/i.test(r)) return 'Parent / Guardian';
+  if (/alum|প্রাক্তন/i.test(r)) return 'Alumnus';
+  if (/student|শিক্ষার্থী/i.test(r)) return 'Student';
+  return 'Applicant';
+}
+
+function ppReviewRoleLabel(role) {
+  const found = PP_REVIEW_ROLES.find(([key]) => key === role);
+  return found ? ppT(found[1], found[2]) : publicProfileText(role);
+}
+
+function institutionLogoHTML(inst, size = 22) {
+  return inst?.logoUrl
+    ? `<img class="instLogoImg" src="${esc(inst.logoUrl)}" alt="${esc(inst.name)}" loading="lazy">`
+    : regInstIcon(inst?.type, size);
+}
+
+function getInstitutionReviewStats(inst) {
+  const reviews = Array.isArray(inst?.reviews) ? inst.reviews : [];
+  const count = reviews.length;
+  const avg = count ? reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / count : null;
+  const dist = [5, 4, 3, 2, 1].map(star => ({ star, n: reviews.filter(r => Math.round(Number(r.rating)) === star).length }));
+  const criteria = PP_REVIEW_CRITERIA.map(([key, bn, en]) => {
+    const vals = reviews.map(r => Number(r.scores?.[key])).filter(v => v >= 1 && v <= 5);
+    return { key, label: ppT(bn, en), avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, n: vals.length };
+  });
+  return { reviews, count, avg, dist, criteria };
+}
+
+function ppStars(value, size = 14) {
+  const v = Number(value || 0);
+  return `<span class="ppStars" aria-label="${ppNum(v.toFixed(1))} / ${ppNum(5)}">${[1, 2, 3, 4, 5]
+    .map(i => `<span class="ppStar ${v >= i - 0.25 ? 'on' : ''}">${regIcon('star', size)}</span>`).join('')}</span>`;
+}
+
+function ppDuration(count, system) {
+  const n = String(count || '').trim();
+  const unit = /semester/i.test(system || '') ? ppT('সেমিস্টার', 'semesters') : ppT('বছর', 'years');
+  return n ? `${ppNum(n)} ${unit}` : (system ? bnSys(system) : '');
+}
+
+function ppInitials(name) {
+  const words = String(name || '').replace(/^(dr|prof|md|mr|mrs|ms)\.?\s+/i, '').trim().split(/\s+/).filter(Boolean);
+  return (words.slice(0, 2).map(w => [...w][0]).join('') || '•').toUpperCase();
+}
+
+// Normalises every institution type into groups → items → programs so one UI renders them all.
+function getPublicAcademicModel(inst) {
+  const s = inst?.academicStructure || {};
+  if (s.kind === 'university' && Array.isArray(s.faculties) && s.faculties.length) {
+    return {
+      groupLabel: ppT('অনুষদ', 'Faculty'), itemLabel: ppT('বিভাগ', 'Department'), programLabel: ppT('ডিগ্রি প্রোগ্রাম', 'Degree programs'),
+      groups: s.faculties.map(fac => ({
+        name: publicProfileText(fac.name),
+        items: (fac.departments || []).map(dept => ({
+          name: publicProfileText(dept.name),
+          programs: (dept.degrees || []).map(deg => ({
+            name: bnDegree(deg.degree),
+            meta: ppDuration(deg.count, deg.system),
+            subs: (deg.subCategories || []).filter(sc => sc.name).map(sc => ({
+              name: ppRaw(sc.name),
+              meta: [ppDuration(sc.count, sc.system), sc.credits ? `${ppNum(sc.credits)} ${ppT('ক্রেডিট', 'credits')}` : ''].filter(Boolean).join(' · '),
+            })),
+          })),
+        })),
+      })),
+    };
+  }
+  if (['college', 'polytechnic', 'training'].includes(s.kind) && Array.isArray(s.groups) && s.groups.length) {
+    return {
+      groupLabel: ppT('গ্রুপ / টেকনোলজি', 'Group'), itemLabel: ppT('প্রোগ্রাম', 'Program'), programLabel: ppT('প্রোগ্রাম', 'Programs'),
+      groups: s.groups.map(grp => ({
+        name: publicProfileText(grp.name),
+        items: (grp.items || []).map(it => ({
+          name: publicProfileText(it.name),
+          meta: s.kind === 'training' && it.count ? formatTrainingCourseDuration(it) : ppDuration(it.count, it.system),
+          programs: [],
+        })),
+      })),
+    };
+  }
+  if (s.kind === 'coaching' && Array.isArray(s.groups) && s.groups.length) {
+    return {
+      groupLabel: ppT('কোচিং ধারা', 'Track'), itemLabel: ppT('প্রোগ্রাম', 'Program'), programLabel: ppT('ব্যাচ ও প্রোগ্রাম', 'Programs'),
+      highlights: s.highlights || [],
+      groups: s.groups.map(grp => ({
+        name: publicProfileText(grp.name),
+        items: (grp.items || []).map(it => ({
+          name: publicProfileText(it.name),
+          meta: [(it.modes || []).map(bnMode).join(', '), it.duration].filter(Boolean).join(' · '),
+          programs: [],
+        })),
+      })),
+    };
+  }
+  if (s.kind === 'school_kg' && Array.isArray(s.levels) && s.levels.length) {
+    return {
+      groupLabel: ppT('শ্রেণি', 'Classes'), itemLabel: ppT('শ্রেণি', 'Class'), programLabel: ppT('শ্রেণি', 'Classes'),
+      school: s,
+      groups: [{
+        name: ppT('শ্রেণিসমূহ', 'Classes offered'),
+        items: s.levels.map(level => ({ name: publicProfileText(level), programs: [] })),
+      }],
+    };
+  }
+  const programs = getPublicAdmissionPrograms(inst);
+  if (programs.length) {
+    return {
+      groupLabel: ppT('প্রোগ্রাম', 'Program'), itemLabel: ppT('প্রোগ্রাম', 'Program'), programLabel: ppT('প্রোগ্রাম', 'Programs'),
+      admission: true,
+      groups: [{
+        name: ppT('প্রোগ্রাম ও ভর্তি তথ্য', 'Programs & admission'),
+        items: programs.map(p => ({ name: ppRaw(p.name), admission: p, programs: [] })),
+      }],
+    };
+  }
+  return null;
+}
+
+function ppModelCounts(model) {
+  if (!model) return { groups: 0, items: 0, programs: 0 };
+  const items = model.groups.flatMap(g => g.items);
+  return {
+    groups: model.groups.length,
+    items: items.length,
+    programs: items.reduce((n, it) => n + Math.max(it.programs.reduce((m, p) => m + Math.max(p.subs?.length || 0, 1), 0), 0), 0),
+  };
+}
+
+function isDaffodilProfile(inst) {
+  return inst?.type === 'University' && [inst.name, inst.englishName].some(name =>
+    /daffodil|ড[্য়াা]*ফোডিল/iu.test(name || ''));
+}
+
+function getDaffodilProfileExamples(inst, section) {
+  if (!isDaffodilProfile(inst)) return [];
+  const label = ppT('নমুনা', 'Sample');
+  const rows = {
+    notices: [
+      ['Academic', 'গ্রন্থাগার পরিচিতি', ''],
+      ['Academic', 'সেমিস্টারের কোর্স নিবন্ধন', 'কোর্স নিবন্ধনের ধাপ দেখানোর জন্য একটি উদাহরণ।'],
+      ['Examination', 'মধ্যবর্তী পরীক্ষার প্রস্তুতি', 'পরীক্ষার সময়সূচি ও নির্দেশনা কীভাবে প্রকাশ করা যায়, তার উদাহরণ।'],
+      ['General', 'গ্রন্থাগারের সেবা', 'গ্রন্থাগারের সেবা সম্পর্কে নোটিশের একটি উদাহরণ।'],
+    ],
+    news: [
+      ['কর্মশালা', 'প্রযুক্তি ও উদ্ভাবন কর্মশালা', 'দলগুলো একটি সমস্যা বেছে নিয়ে সমাধানের প্রাথমিক নকশা তৈরি করে। শেষে তারা নকশাটি উপস্থাপন করে এবং পরের ধাপে কী পরীক্ষা করবে তা ঠিক করে।'],
+      ['ক্যাম্পাস', 'শিক্ষার্থী প্রকল্প প্রদর্শনী', 'প্রদর্শনীতে শিক্ষার্থীরা তাদের গবেষণা, নকশা ও প্রোটোটাইপ তুলে ধরে। দর্শনার্থীরা সরাসরি প্রশ্ন করে প্রকল্পের কাজ ও পরবর্তী পরিকল্পনা জানতে পারে।'],
+      ['ক্যারিয়ার', 'জীবনবৃত্তান্ত ও সাক্ষাৎকার প্রস্তুতি', 'সেশনে শিক্ষার্থীরা একটি চাকরির বিজ্ঞপ্তি ধরে জীবনবৃত্তান্ত সাজায়। এরপর জোড়ায় জোড়ায় সাক্ষাৎকারের প্রশ্ন অনুশীলন করে।'],
+    ],
+    teachers: [
+      ['কম্পিউটার সায়েন্স', ['তানভীর আহমেদ', 'ফারজানা কবির', 'ইমরান হোসেন', 'মেহজাবিন সুলতানা', 'রায়হান করিম', 'সামিরা নওশীন', 'অনিক চৌধুরী', 'মাহমুদা ফেরদৌস', 'শাহরিয়ার আলম', 'নাবিলা ইসলাম']],
+      ['সফটওয়্যার ইঞ্জিনিয়ারিং', ['নুসরাত জাহান', 'সাকিব রহমান', 'তাসনিম আক্তার', 'রাফিদ হাসান', 'সায়মা হক']],
+      ['ব্যবসায় প্রশাসন', ['সাদিয়া রহমান', 'ফাহিম কবির', 'মুনতাহা আফরিন', 'শিহাব খান', 'রুবাইয়া জামান']],
+      ['ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং', ['আরিফুল ইসলাম', 'ফারহানা মাহমুদ', 'আদনান হোসেন', 'মারিয়া জাহান', 'রেজওয়ান আহমেদ']],
+    ].flatMap(([department, names]) => names.map((name, index) =>
+      [name, ['সহকারী অধ্যাপক', 'প্রভাষক', 'প্রভাষক'][index % 3], department])),
+  }[section];
+  return rows.map(([first, second, third], index) => {
+    const date = `2026-12-0${3 - Math.min(index, 2)}`;
+    const id = `sample-diu-${section}-${index + 1}`;
+    if (section === 'teachers') {
+      const subjects = {
+        'কম্পিউটার সায়েন্স': ['অ্যালগরিদম', 'ডেটাবেজ সিস্টেম', 'মেশিন লার্নিং', 'কম্পিউটার নেটওয়ার্ক', 'মানব–কম্পিউটার আন্তঃক্রিয়া'],
+        'সফটওয়্যার ইঞ্জিনিয়ারিং': ['সফটওয়্যার স্থাপত্য', 'সফটওয়্যার পরীক্ষা', 'ওয়েব অ্যাপ্লিকেশন', 'প্রয়োজনীয়তা বিশ্লেষণ', 'বিতরণকৃত সিস্টেম'],
+        'ব্যবসায় প্রশাসন': ['বিপণন', 'আর্থিক ব্যবস্থাপনা', 'মানবসম্পদ ব্যবস্থাপনা', 'উদ্যোক্তা উন্নয়ন', 'সরবরাহব্যবস্থা'],
+        'ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং': ['বিদ্যুৎ ব্যবস্থা', 'ডিজিটাল ইলেকট্রনিকস', 'নিয়ন্ত্রণ ব্যবস্থা', 'নবায়নযোগ্য শক্তি', 'সিগন্যাল প্রসেসিং'],
+      }[third];
+      const subject = subjects[index % subjects.length];
+      const related = subjects[(index + 1) % subjects.length];
+      return {
+        name: first, role: second, dept: third, sample: true,
+        qualification: third === 'ব্যবসায় প্রশাসন' ? `এমবিএ, ${subject}` : `এমএসসি, ${third}`,
+        exp: `${'৩৪৫৬৭৮'[index % 6]} বছর`,
+        bio: `${subject} বিষয়ে পাঠদান করেন এবং শিক্ষার্থীদের ${related}–সংক্রান্ত প্রকল্পে দিকনির্দেশনা দেন।`,
+        teachingSubjects: [subject, related],
+        researchInterests: [`${subject}–এর প্রয়োগ`, `${related}–এর পদ্ধতি ও মূল্যায়ন`],
+        previousExperience: [{
+          institution: 'দিগন্ত উচ্চশিক্ষা ইনস্টিটিউট',
+          role: 'প্রভাষক',
+          department: third,
+          years: 1 + index % 3,
+        }],
+      };
+    }
+    const attachment = section === 'notices' && index === 0 ? 'diu-sample-notice.pdf' : '';
+    const title = attachment || section === 'news' ? second : `${label}: ${second}`;
+    return section === 'notices' ? { id, title, date, category: first, body: third, sample: true,
+      ...(attachment ? { attachment, pdfUrl: attachment } : {}) }
+      : { id, title, date, tag: first, summary: third.match(/^.*?।/)?.[0] || third, body: third, fullDate: date, sample: true,
+        image: [
+          'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
+        ][index] };
+  });
+}
+
 function getPublicProfileTeachers(inst) {
-  const teachers = inst.teachers || [];
-  return teachers.length <= 1 ? [...teachers, ...publicProfileTeacherExamples] : teachers;
+  const published = (Array.isArray(inst?.teachers) ? inst.teachers : []).filter(teacher =>
+    teacher && !teacher.sample && !/^Institution Owner$/i.test(String(teacher.qualification || '').trim())
+    && !/^Registered owner of /i.test(String(teacher.bio || '').trim()));
+  return [...published, ...getDaffodilProfileExamples(inst, 'teachers')];
+}
+
+function ppTeacherRank(role) {
+  const r = String(role || '').toLowerCase();
+  if (/vice.?chancellor|উপাচার্য/.test(r)) return 0;
+  if (/principal|অধ্যক্ষ|প্রধান শিক্ষক|head ?master|headmaster|director|পরিচালক|owner|founder|মালিক|প্রতিষ্ঠাতা/.test(r)) return 1;
+  if (/dean|ডিন/.test(r)) return 2;
+  if (/chair|head of|বিভাগীয় প্রধান/.test(r)) return 3;
+  if (/associate prof|সহযোগী অধ্যাপক/.test(r)) return 5;
+  if (/assistant prof|সহকারী অধ্যাপক/.test(r)) return 6;
+  if (/prof|অধ্যাপক/.test(r)) return 4;
+  if (/senior lecturer|সিনিয়র প্রভাষক/.test(r)) return 7;
+  if (/lecturer|প্রভাষক/.test(r)) return 8;
+  if (/senior|সিনিয়র/.test(r)) return 9;
+  return 10;
+}
+
+function ppTeacherGroup(t) {
+  const dept = String(t.dept || '').trim();
+  if (!dept || /^(administration|প্রশাসন)$/i.test(dept)) return ppT('প্রশাসন', 'Administration');
+  return publicProfileText(dept);
+}
+
+function ppTeacherAvatar(t, size = 'md') {
+  return t.photo
+    ? `<img class="ppAvatar ${size}" src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy">`
+    : `<span class="ppAvatar ${size} ppTeacherAvatarIcon" aria-hidden="true">${regIcon('user', size === 'lg' ? 32 : 19)}</span>`;
+}
+
+function ppCoverImage(inst) {
+  return inst.coverUrl || inst.bannerUrl || (inst.campusPhotos || [])[0]?.dataUrl || '';
+}
+
+function ppPhoneHref(value) {
+  return 'tel:' + String(value || '').replace(/[^\d+]/g, '');
+}
+
+function ppExternalHref(url) {
+  const v = String(url || '').trim();
+  if (!v) return '';
+  return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+}
+
+function getPublicContactModel(inst) {
+  const contact = inst.contact || {};
+  const ownerPhone = inst.owner?.phone;
+  const ownerEmail = inst.owner?.email;
+  const phones = (contact.phoneEntries?.length ? contact.phoneEntries : [contact.phone || inst.phone, contact.altPhone || inst.altPhone]
+    .filter(Boolean).map(value => ({ value })))
+    .filter(e => e.value && (contact.phoneEntries?.length || e.value !== ownerPhone));
+  const emails = (contact.emailEntries?.length ? contact.emailEntries : [contact.email || inst.email].filter(Boolean).map(value => ({ value })))
+    .filter(e => e.value && (contact.emailEntries?.length || e.value !== ownerEmail));
+  const websites = [...new Set((contact.websites || inst.websites || [contact.website || inst.website]).filter(Boolean))];
+  const knownLinks = new Map(INST_CONTACT_LINK_TYPES.map(type => [type.id, { label: isEn() ? type.en : type.bn, icon: type.icon }]));
+  for (const type of contact.customLinkTypes || []) knownLinks.set(type.id, { label: type.name, icon: 'link' });
+  const socials = Object.entries(contact.socialLinks || inst.socialLinks || {})
+    .flatMap(([id, links]) => (Array.isArray(links) ? links : [links]).filter(Boolean)
+      .map(url => ({ id, url, label: knownLinks.get(id)?.label || id, icon: knownLinks.get(id)?.icon || 'link' })));
+  if (!socials.some(s => s.id === 'facebook') && (contact.facebook || inst.facebook)) socials.push({ id: 'facebook', url: contact.facebook || inst.facebook, label: 'Facebook', icon: 'facebook' });
+  const whatsapp = contact.whatsapp || inst.whatsapp || '';
+  const point = contact.campusMapPoint;
+  const mapQuery = point ? `${point.lat},${point.lng}` : (contact.address || inst.address || '');
+  return { phones, emails, websites, socials, whatsapp, address: contact.address || inst.address || '', mapQuery };
+}
+
+function ppSection(title, body, { icon = '', action = '', id = '' } = {}) {
+  if (!body) return '';
+  return `<section class="ppCard"${id ? ` id="${id}"` : ''}>
+    <header class="ppCardHead"><h2>${icon ? regIcon(icon, 18) : ''}<span>${title}</span></h2>${action}</header>
+    ${body}
+  </section>`;
+}
+
+function ppEmpty(icon, title, text) {
+  return `<div class="ppEmpty">${regIcon(icon, 26)}<b>${title}</b>${text ? `<p>${text}</p>` : ''}</div>`;
+}
+
+function ppKeyFacts(inst) {
+  const publicBoard = inst.board && !/^Pending\b/i.test(inst.board) ? inst.board : '';
+  const publicSession = inst.session && !/অনুমোদনের পর|post.approval|pending/i.test(inst.session) ? inst.session : '';
+  const isUni = inst.type === 'University';
+  return [
+    [ppT('একাডেমিক ধরন', 'Academic type'), inst.institutionSubCategory || (!inst.institutionCategory ? inst.subType : '')],
+    [ppT('শিক্ষার্থী / ক্যাম্পাস ধরন', 'Student body'), inst.genderType],
+    [isUni ? ppT('প্রকাশিত নিবন্ধন নম্বর', 'Published registration no.') : ppT('EIIN / প্রতিষ্ঠান কোড', 'EIIN / code'),
+      isUni ? inst.publicRegistrationNumber : inst.eiin],
+    [ppT('এমপিও কোড', 'MPO code'), inst.mpoCode],
+    [ppT('বোর্ড / কর্তৃপক্ষ', 'Board / authority'), publicBoard],
+    [ppT('শিক্ষাবর্ষ', 'Academic session'), publicSession],
+  ].filter(([, v]) => v).map(([k, v]) => [k, publicProfileText(String(v))]);
+}
+
+function renderPublicProfileHeader(inst, ctx) {
+  const cover = ppCoverImage(inst);
+  const contact = ctx.contact;
+  const loc = [inst.contact?.upazila, inst.contact?.district || inst.location].filter(Boolean)
+    .map(v => publicProfileText(bnLocation(v))).join(', ');
+  const badges = [
+    `<span class="ppBadge ${inst.verified ? 'ok' : 'wait'}">${regIcon(inst.verified ? 'shield-check' : 'clock', 13)}${inst.verified ? ppT('Education.bd যাচাইকৃত', 'Verified by Education.bd') : ppT('অপেক্ষমাণ', 'Pending')}</span>`,
+    `<span class="ppBadge">${regInstIcon(inst.type, 13)}${esc(bnType(inst.type))}</span>`,
+    inst.institutionCategory ? `<span class="ppBadge">${esc(publicProfileText(onboardingGovernanceLabel(inst.institutionCategory) || inst.institutionCategory))}</span>` : '',
+  ].join('');
+  const stats = ctx.stats.filter(([, v]) => v !== '' && v != null);
+  const firstPhone = contact.phones[0]?.value;
+  const firstSite = contact.websites[0];
+  return `
+    <header class="ppHero">
+      <div class="ppCover${cover ? '' : ' plain'}">
+        ${cover ? `<img src="${esc(cover)}" alt="${esc(inst.name)}">` : ''}
+      </div>
+      <div class="ppIdentity">
+        <div class="ppLogo">${institutionLogoHTML(inst, 40)}</div>
+        <div class="ppIdentityText">
+          <div class="ppBadges">${badges}</div>
+          ${(() => {
+            const en = inst.englishName && inst.englishName !== inst.name ? inst.englishName : '';
+            const main = isEn() && en ? en : inst.name;
+            return `<h1>${esc(main)}</h1>`;
+          })()}
+          <div class="ppMetaLine">
+            ${loc ? `<span>${regIcon('map-pin', 14)}${esc(loc)}</span>` : ''}
+            ${inst.established ? `<span>${regIcon('calendar', 14)}${ppT('স্থাপিত', 'Est.')} ${ppNum(inst.established)}</span>` : ''}
+            <span>${regIcon('star', 14)}${ctx.review.count ? `${ppNum(ctx.review.avg.toFixed(1))} (${ppNum(ctx.review.count)} ${ppT('রিভিউ', 'reviews')})` : ppT('এখনো রিভিউ নেই', 'No reviews yet')}</span>
+          </div>
+        </div>
+        <div class="ppActions">
+          ${ctx.canApply ? `<button class="button" onclick="openPublicAdmissionModal('${inst.id}')">${ppT('ভর্তির আবেদন', 'Apply')}</button>` : ''}
+          ${firstPhone ? `<a class="button ghost" href="${esc(ppPhoneHref(firstPhone))}">${regIcon('phone', 15)}${ppT('কল করুন', 'Call')}</a>` : ''}
+          ${firstSite ? `<a class="button ghost" href="${esc(ppExternalHref(firstSite))}" target="_blank" rel="noopener noreferrer">${regIcon('globe', 15)}${ppT('ওয়েবসাইট', 'Website')}</a>` : ''}
+          <button class="iconbtn ppShareBtn" type="button" onclick="sharePublicProfile('${inst.id}')" aria-label="${ppT('প্রোফাইল শেয়ার করুন', 'Share profile')}" title="${ppT('শেয়ার', 'Share')}">${regIcon('share', 18)}</button>
+        </div>
+      </div>
+      ${stats.length ? `<dl class="ppStats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+    </header>`;
+}
+
+function renderPublicOverviewTab(inst, ctx) {
+  const model = ctx.model;
+  const counts = ppModelCounts(model);
+  const about = inst.about && !/Currently pending document verification/.test(inst.about) ? inst.about : '';
+  const tagline = inst.tagline && !/(?:Govt|Private)\) University$|^(সরকারি|বেসরকারি)/.test(inst.tagline) && inst.tagline !== `${inst.institutionCategory} ${inst.type}` ? inst.tagline : '';
+  const founders = (inst.founders || []).filter(Boolean);
+
+  const aboutBody = (tagline || about || founders.length) ? `
+    ${tagline ? `<p class="ppLead">${esc(ppRaw(tagline))}</p>` : ''}
+    ${about ? about.split(/\n{2,}/).map(p => `<p class="ppText">${esc(ppRaw(p))}</p>`).join('') : ''}
+    ${founders.length ? `<div class="ppSub"><h3>${ppT('প্রতিষ্ঠাতা', 'Founders')}</h3>
+      <ul class="ppPeople">${founders.map(f => `<li><span class="ppAvatar sm">${esc(ppInitials(f))}</span>${esc(f)}</li>`).join('')}</ul></div>` : ''}` : '';
+
+  let academicBody = '';
+  if (model) {
+    if (model.school) {
+      const s = model.school;
+      academicBody = `<div class="ppChips">
+        <span class="ppChip strong">${regIcon('book-open', 14)}${esc(publicProfileText(s.classRangeFrom))} – ${esc(publicProfileText(s.classRangeTo))}</span>
+        ${s.sessionStartMonth ? `<span class="ppChip">${regIcon('calendar', 14)}${ppT('শিক্ষাবর্ষ শুরু', 'Session starts')}: ${esc(publicProfileText(s.sessionStartMonth))}</span>` : ''}
+        ${(s.curriculums || []).map(c => `<span class="ppChip">${esc(publicProfileText(c))}</span>`).join('')}
+        ${(s.groups || []).map(g => `<span class="ppChip">${regIcon('graduation-cap', 14)}${esc(publicProfileText(g))}</span>`).join('')}
+      </div>`;
+    } else {
+      academicBody = `<div class="ppGroupTiles">${model.groups.map((g, gi) => `
+        <button type="button" class="ppGroupTile" onclick="openPublicProgramGroup(${gi})">
+          <b>${esc(g.name)}</b>
+          <small>${ppNum(g.items.length)} ${model.itemLabel}</small>
+          <span>${g.items.slice(0, 4).map(it => esc(it.name)).join(' · ')}${g.items.length > 4 ? ` · +${ppNum(g.items.length - 4)}` : ''}</span>
+        </button>`).join('')}</div>`;
+    }
+  }
+
+  const campus = inst.campusInfrastructure || {};
+  const transportText = typeof campus.hasTransport === 'boolean'
+    ? (campus.hasTransport ? ppT('আছে', 'Available') : ppT('নেই', 'Not available'))
+    : [campus.busRoutes, ...(campus.transportDetails?.routes || []).map(r => [r.name, r.time].filter(Boolean).join(' · '))].filter(Boolean).join(', ');
+  const campusRows = [
+    [ppT('ক্যাম্পাসের অবস্থা', 'Campus status'), campus.status],
+    [ppT('আবাসন / হোস্টেল', 'Residence / hostel'), campus.hostelType],
+    [ppT('ক্যাম্পাসের আয়তন', 'Campus area'), campus.campusArea || [campus.campusAreaDetails?.value, campus.campusAreaDetails?.unit].filter(Boolean).join(' ')],
+    [ppT('পরিবহন সুবিধা', 'Transport'), transportText],
+    [ppT('সহশিক্ষা কার্যক্রম / ক্লাব', 'Clubs & activities'), typeof campus.hasStudentClubs === 'boolean' ? (campus.hasStudentClubs ? ppT('আছে', 'Available') : ppT('নেই', 'Not available')) : ''],
+  ].filter(([, v]) => v);
+  const facilities = (inst.facilities || []).filter(Boolean);
+  const clubs = (inst.studentClubs || []).filter(Boolean);
+  const campuses = (inst.additionalCampuses || []).filter(c => c.name || c.address);
+  const campusBody = (campusRows.length || facilities.length || clubs.length || campuses.length) ? `
+    ${campusRows.length ? `<dl class="ppDefGrid">${campusRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(publicProfileText(v))}</dd></div>`).join('')}</dl>` : ''}
+    ${facilities.length ? `<div class="ppSub"><h3>${ppT('সুবিধাসমূহ', 'Facilities')}</h3><div class="ppChips">${facilities.map(f => `<span class="ppChip">${regIcon('check', 13)}${esc(publicProfileText(f))}</span>`).join('')}</div></div>` : ''}
+    ${clubs.length ? `<div class="ppSub"><h3>${ppT('ক্লাব ও সংগঠন', 'Clubs & societies')}</h3><div class="ppChips">${clubs.map(c => `<span class="ppChip">${esc(publicProfileText(c))}</span>`).join('')}</div></div>` : ''}
+    ${campuses.length ? `<div class="ppSub"><h3>${ppT('অন্যান্য ক্যাম্পাস', 'Other campuses')}</h3><ul class="ppCampusList">${campuses.map(c => `<li>${regIcon('building', 16)}<div><b>${esc(c.name)}</b><span>${esc(c.address || '')}</span></div></li>`).join('')}</ul></div>` : ''}` : '';
+
+  const photos = (inst.campusPhotos || []).filter(p => p.dataUrl);
+  const galleryBody = photos.length ? `<div class="ppGallery">${photos.map((p, i) => `
+    <button type="button" class="ppPhoto" onclick="openPublicCampusPhoto('${inst.id}', ${i})">
+      <img src="${esc(p.dataUrl)}" alt="${esc(p.caption || inst.name)}" loading="lazy">
+      ${p.caption ? `<span>${esc(p.caption)}</span>` : ''}
+    </button>`).join('')}</div>` : '';
+
+  const notices = ctx.notices.slice(0, 3);
+  const news = ctx.news.slice(0, 3);
+  const updatesBody = (notices.length || news.length) ? `<div class="ppUpdates">
+    ${notices.length ? `<div><h3>${ppT('নোটিশ', 'Notices')}</h3><ul class="ppLinkList">${notices.map(n => `
+      <li><button type="button" onclick="openInstitutionNoticeDetailModal('${inst.id}','${n.id}')">
+        <span class="ppDate">${esc(ppShortDate(n.date))}</span><span>${esc(n.title)}</span></button></li>`).join('')}</ul>
+      <button class="linkbtn" onclick="switchProfileTab('Notices')">${ppT('সব নোটিশ', 'All notices')} →</button></div>` : ''}
+    ${news.length ? `<div><h3>${ppT('সংবাদ ও ইভেন্ট', 'News & events')}</h3><ul class="ppLinkList">${news.map(n => `
+      <li><button type="button" onclick="openInstitutionNewsDetailModal('${inst.id}','${n.id}')">
+        <span class="ppDate">${esc(n.fullDate || n.dayMonth || '')}</span><span>${esc(n.title)}</span></button></li>`).join('')}</ul>
+      <button class="linkbtn" onclick="switchProfileTab('News')">${ppT('সব সংবাদ', 'All news')} →</button></div>` : ''}
+  </div>` : '';
+
+  const main = [
+    ppSection(ppT('এক নজরে', 'About'), aboutBody, { icon: 'info' }),
+    ppSection(ppT('একাডেমিক কাঠামো', 'Academic structure'), academicBody, {
+      icon: 'graduation-cap',
+      action: model && !model.school ? `<span class="ppHeadMeta">${ppNum(counts.groups)} ${model.groupLabel} · ${ppNum(counts.items)} ${model.itemLabel}</span>` : '',
+    }),
+    ppSection(ppT('ক্যাম্পাস ও সুবিধা', 'Campus & facilities'), campusBody, { icon: 'building' }),
+    ppSection(ppT('ক্যাম্পাসের ছবি', 'Campus photos'), galleryBody, { icon: 'camera' }),
+    ppSection(ppT('সাম্প্রতিক আপডেট', 'Latest updates'), updatesBody, { icon: 'megaphone' }),
+  ].join('') || ppSection(ppT('এক নজরে', 'About'),
+    ppEmpty('info', ppT('বিস্তারিত তথ্য শীঘ্রই যুক্ত হবে', 'Details coming soon'), ''), { icon: 'info' });
+
+  return `<div class="ppGrid"><div class="ppMain">${main}</div><aside class="ppAside">${renderPublicProfileAside(inst, ctx)}</aside></div>`;
+}
+
+function ppShortDate(dateStr) {
+  const p = formatNoticeDateParts(dateStr);
+  return `${p.day} ${p.month} ${p.year}`;
+}
+
+function renderPublicProfileAside(inst, ctx) {
+  const facts = ppKeyFacts(inst);
+  const c = ctx.contact;
+  const contactRows = [
+    ...c.phones.map(p => `<li>${regIcon('phone', 16)}<div><small>${esc(p.type ? institutionContactEntryLabel('phone', p) : ppT('ফোন', 'Phone'))}</small><a href="${esc(ppPhoneHref(p.value))}"><bdi>${esc(p.value)}</bdi></a></div></li>`),
+    c.whatsapp ? `<li>${regIcon('whatsapp', 16)}<div><small>WhatsApp</small><a href="https://wa.me/${esc(String(c.whatsapp).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener noreferrer"><bdi>${esc(c.whatsapp)}</bdi></a></div></li>` : '',
+    ...c.emails.map(e => `<li>${regIcon('mail', 16)}<div><small>${esc(e.type ? institutionContactEntryLabel('email', e) : ppT('ইমেইল', 'Email'))}</small><a href="mailto:${esc(e.value)}"><bdi>${esc(e.value)}</bdi></a></div></li>`),
+    ...c.websites.map(w => `<li>${regIcon('globe', 16)}<div><small>${ppT('ওয়েবসাইট', 'Website')}</small><a href="${esc(ppExternalHref(w))}" target="_blank" rel="noopener noreferrer"><bdi>${esc(w.replace(/^https?:\/\//, ''))}</bdi></a></div></li>`),
+    c.address ? `<li>${regIcon('map-pin', 16)}<div><small>${ppT('ঠিকানা', 'Address')}</small><span>${esc(c.address)}</span></div></li>` : '',
+  ].filter(Boolean).join('');
+  const socials = c.socials.length ? `<div class="ppSocials">${c.socials.map(s => `<a href="${esc(ppExternalHref(s.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" title="${esc(s.label)}">${regIcon(s.icon, 17)}</a>`).join('')}</div>` : '';
+  const map = c.mapQuery ? `<div class="ppMap">
+      <iframe title="${esc(inst.name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        src="https://maps.google.com/maps?${esc(new URLSearchParams({ q: c.mapQuery, z: '15', output: 'embed' }).toString())}"></iframe>
+      <a href="https://www.google.com/maps/search/?${esc(new URLSearchParams({ api: '1', query: c.mapQuery }).toString())}" target="_blank" rel="noopener noreferrer">${regIcon('map-pin', 14)}${ppT('দিকনির্দেশনা দেখুন', 'Get directions')} ↗</a>
+    </div>` : '';
+
+  const authority = (Array.isArray(inst.publicLeadership) ? inst.publicLeadership : [])
+    .filter(o => o && (o.fullName || o.name))
+    .map(o => ({ name: o.fullName || o.name, role: o.designation || o.role || '' }));
+  const regulatorLink = inst.type === 'University'
+    ? `<a href="https://www.ugc.gov.bd/universities" target="_blank" rel="noopener noreferrer">${ppT('ইউজিসির বিশ্ববিদ্যালয় তালিকা দেখুন', 'Check the UGC university directory')} ↗</a>`
+    : '';
+
+  return [
+    ppSection(ppT('প্রতিষ্ঠানের তথ্য', 'Institution facts'), facts.length
+      ? `<dl class="ppFacts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '', { icon: 'landmark' }),
+    ppSection(ppT('যোগাযোগ', 'Contact'), (contactRows || socials || map)
+      ? `${contactRows ? `<ul class="ppContactList">${contactRows}</ul>` : ''}${socials}${map}` : '', { icon: 'phone', id: 'ppContact' }),
+    ppSection(ppT('কর্তৃপক্ষ', 'Leadership'), authority.length
+      ? `<ul class="ppPeople">${authority.map(a => `<li><span class="ppAvatar sm">${esc(ppInitials(a.name))}</span><div><b>${esc(a.name)}</b>${a.role ? `<small>${esc(publicProfileText(a.role))}</small>` : ''}</div></li>`).join('')}</ul>` : '', { icon: 'user' }),
+    ppSection(ppT('নিয়ন্ত্রক কর্তৃপক্ষ', 'Regulatory authority'), regulatorLink, { icon: 'landmark' }),
+  ].join('');
+}
+
+function renderPublicProgramsTab(inst, ctx) {
+  const model = ctx.model;
+  const courses = ctx.courses;
+  let structure = '';
+  if (model) {
+    const counts = ppModelCounts(model);
+    const highlights = model.highlights?.length ? `<div class="ppChips" style="margin-bottom:14px">${model.highlights.map(h => `<span class="ppChip">${regIcon('check', 13)}${esc(publicProfileText(h))}</span>`).join('')}</div>` : '';
+    structure = `
+      <div class="ppToolbar ppProgToolbar" data-pp-filter-bar="ppProgramList">
+        <label class="ppSearch ppProgSearch">${regIcon('search', 16)}<input type="search" placeholder="${ppT(`${model.itemLabel} বা প্রোগ্রাম খুঁজুন...`, `Search ${model.itemLabel.toLowerCase()} or program...`)}"
+          oninput="ppApplyFilter('ppProgramList')" data-pp-search></label>
+        ${model.groups.length > 1 ? `<div class="ppChipRow ppProgChips" role="group" aria-label="${model.groupLabel}">
+          <button type="button" class="ppFilterChip active" data-pp-group-btn="" onclick="ppSetFilterGroup('ppProgramList', this)">${ppT('সব', 'All')} <span class="ppChipCount">${ppNum(counts.items)}</span></button>
+          ${model.groups.map((g, gi) => `<button type="button" class="ppFilterChip" data-pp-group-btn="${gi}" onclick="ppSetFilterGroup('ppProgramList', this)">${esc(g.name)} <span class="ppChipCount">${ppNum(g.items.length)}</span></button>`).join('')}
+        </div>` : ''}
+      </div>
+      ${highlights}
+      <div id="ppProgramList" class="ppFilterScope ppProgScope">
+        ${model.groups.map((g, gi) => `
+          <section class="ppProgGroup" data-pp-group="${gi}">
+            <header class="ppProgGroupHead">
+              <div class="ppProgGroupTitle">
+                <span class="ppProgGroupAccent" aria-hidden="true"></span>
+                <h3>${esc(g.name)}</h3>
+              </div>
+              <span class="ppProgGroupBadge">${ppNum(g.items.length)} ${model.itemLabel}</span>
+            </header>
+            ${g.items.length ? `<div class="ppProgGrid">${g.items.map(it => renderPublicProgramCard(it, model)).join('')}</div>`
+              : `<p class="ppMuted">${ppT('এই অংশে এখনো তথ্য যুক্ত হয়নি।', 'No details added yet.')}</p>`}
+          </section>`).join('')}
+        <div class="ppEmptyFilter" hidden>${ppEmpty('search', ppT('কিছু পাওয়া যায়নি', 'No matches'), ppT('অন্য নাম লিখে খুঁজুন।', 'Try a different search.'))}</div>
+      </div>`;
+  }
+  const modeChips = ['All', 'Online', 'Offline', 'Hybrid'].filter(m => m === 'All' || courses.some(c => c.mode === m));
+  const shownCourses = courses.filter(c => profileCourseMode === 'All' || c.mode === profileCourseMode);
+  const courseSection = courses.length ? ppSection(ppT('কোর্সসমূহ', 'Courses'), `
+    ${modeChips.length > 2 ? `<div class="ppChipRow" style="margin-bottom:14px">${modeChips.map(m => `<button type="button" class="ppFilterChip ${profileCourseMode === m ? 'active' : ''}" onclick="profileCourseMode='${m}';renderPublicProfile('${inst.id}')">${m === 'All' ? ppT('সব মাধ্যম', 'All modes') : bnMode(m)}</button>`).join('')}</div>` : ''}
+    <div class="courseGrid">${shownCourses.map(renderCourseCardHTML).join('')}</div>`, { icon: 'laptop' }) : '';
+
+  if (!structure && !courseSection) {
+    return ppSection(ppT('একাডেমিক প্রোগ্রাম', 'Academic programs'),
+      ppEmpty('book-open', ppT('প্রোগ্রামের তথ্য এখনো প্রকাশ হয়নি', 'Programs not published yet'), ppT('প্রতিষ্ঠান তথ্য যুক্ত করলে এখানে দেখা যাবে।', 'They will appear here once the institution adds them.')), { icon: 'graduation-cap' });
+  }
+  return `${structure ? ppSection(model.programLabel === model.itemLabel ? ppT('একাডেমিক প্রোগ্রাম', 'Academic programs') : `${model.groupLabel}, ${model.itemLabel} ও ${model.programLabel}`, structure, { icon: 'graduation-cap' }) : ''}${courseSection}`;
+}
+
+function renderPublicProgramCard(it, model) {
+  const searchText = [it.name, it.meta, ...it.programs.flatMap(p => [p.name, ...(p.subs || []).map(s => s.name)])].join(' ').toLowerCase();
+  const a = it.admission;
+  const progCount = it.programs.length;
+  const chevronSvg = `<svg class="ppDegreeChevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+  return `<article class="ppProgCard" data-pp-item data-text="${esc(searchText)}">
+    <div class="ppProgCardHead">
+      <div class="ppProgCardTitleWrap">
+        <h4>${esc(it.name)}</h4>
+        ${it.meta ? `<div class="ppProgMeta">${regIcon('clock', 13)}${esc(it.meta)}</div>` : ''}
+      </div>
+      ${progCount ? `<span class="ppProgCountPill">${ppNum(progCount)} ${ppT('ডিগ্রি', 'deg.')}</span>` : ''}
+    </div>
+    ${progCount ? `<ul class="ppDegreeList">${it.programs.map(p => {
+      const hasSubs = Boolean(p.subs?.length);
+      const isPostgrad = /স্নাতকোত্তর|মাস্টার্স|master|postgrad|mphil|phd|পিএইচডি/i.test(p.name || '');
+      const badgeCls = isPostgrad ? 'ppDegree ppDegreeAlt' : 'ppDegree';
+      if (hasSubs) {
+        return `<li class="ppDegreeItem">
+          <details class="ppDegreeDetails">
+            <summary class="ppDegreeSummary">
+              <span class="${badgeCls}">${esc(p.name)}</span>
+              <span class="ppDegreeRight">
+                ${p.meta ? `<small class="ppDegreeMeta">${esc(p.meta)}</small>` : ''}
+                <span class="ppDegreeToggleHint" aria-hidden="true">${chevronSvg}</span>
+              </span>
+            </summary>
+            <div class="ppSubWrap">
+              <ul class="ppSubList">${p.subs.map(s => `<li><span class="ppSubName">${esc(s.name)}</span>${s.meta ? `<small class="ppSubMeta">${esc(s.meta)}</small>` : ''}</li>`).join('')}</ul>
+            </div>
+          </details>
+        </li>`;
+      }
+      return `<li class="ppDegreeItem">
+        <div class="ppDegreeStatic">
+          <span class="${badgeCls}">${esc(p.name)}</span>
+          ${p.meta ? `<small class="ppDegreeMeta">${esc(p.meta)}</small>` : ''}
+        </div>
+      </li>`;
+    }).join('')}</ul>` : ''}
+    ${a ? `<dl class="ppMiniFacts">
+      ${a.seats ? `<div><dt>${ppT('আসন', 'Seats')}</dt><dd>${esc(ppNum(a.seats))}</dd></div>` : ''}
+      ${a.fee ? `<div><dt>${ppT('ফি', 'Fee')}</dt><dd>${esc(publicProfileText(a.fee))}</dd></div>` : ''}
+      ${a.deadline ? `<div><dt>${ppT('শেষ তারিখ', 'Deadline')}</dt><dd>${esc(ppShortDate(a.deadline))}</dd></div>` : ''}
+      ${a.eligibility ? `<div class="wide"><dt>${ppT('যোগ্যতা', 'Eligibility')}</dt><dd>${esc(publicProfileText(a.eligibility))}</dd></div>` : ''}
+    </dl>` : ''}
+  </article>`;
+}
+
+function renderPublicNoticesTab(inst, ctx) {
+  const notices = ctx.notices;
+  if (!notices.length) {
+    return ppSection(ppT('নোটিশ বোর্ড', 'Notice board'), ppEmpty('megaphone', ppT('কোনো নোটিশ প্রকাশ হয়নি', 'No notices yet'), ppT('প্রতিষ্ঠান নোটিশ প্রকাশ করলে এখানে দেখা যাবে।', 'Published notices will appear here.')), { icon: 'megaphone' });
+  }
+  const cats = [...new Set(notices.map(n => n.category).filter(Boolean))];
+  const sorted = [...notices].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
+  return ppSection(ppT('নোটিশ বোর্ড', 'Notice board'), `
+    <div class="ppToolbar">
+      <label class="ppSearch">${regIcon('search', 16)}<input type="search" placeholder="${ppT('নোটিশ খুঁজুন', 'Search notices')}" oninput="ppApplyFilter('ppNoticeList')" data-pp-search></label>
+      ${cats.length > 1 ? `<div class="ppChipRow">
+        <button type="button" class="ppFilterChip active" data-pp-group-btn="" onclick="ppSetFilterGroup('ppNoticeList', this)">${ppT('সকল', 'All')} (${ppNum(notices.length)})</button>
+        ${cats.map(c => `<button type="button" class="ppFilterChip" data-pp-group-btn="${esc(c)}" onclick="ppSetFilterGroup('ppNoticeList', this)">${esc(bnNoticeCat(c))}</button>`).join('')}
+      </div>` : ''}
+    </div>
+    <div id="ppNoticeList" class="ppFilterScope">
+      ${sorted.map(n => `<div data-pp-item data-pp-group="${esc(n.category || '')}" data-text="${esc([n.title, n.body, n.memoNo, bnNoticeCat(n.category)].join(' ').toLowerCase())}">${renderInstitutionNoticeItemHTML(inst.id, n)}</div>`).join('')}
+      <div class="ppEmptyFilter" hidden>${ppEmpty('search', ppT('মিলে এমন নোটিশ নেই', 'No matching notices'), '')}</div>
+    </div>`, { icon: 'megaphone' });
+}
+
+function renderPublicNewsTab(inst, ctx) {
+  const news = ctx.news;
+  if (!news.length) {
+    return ppSection(ppT('সংবাদ ও ইভেন্ট', 'News & events'), ppEmpty('file-text', ppT('কোনো সংবাদ প্রকাশ হয়নি', 'No news yet'), ppT('ক্যাম্পাসের খবর ও ইভেন্ট এখানে দেখা যাবে।', 'Campus news and events will appear here.')), { icon: 'file-text' });
+  }
+  const card = n => `<article class="ppNewsCard">
+    ${n.image ? `<div class="ppNewsImg"><img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>` : ''}
+    <div class="ppNewsBody">
+      ${renderPublicNewsMeta(n)}
+      <h3>${esc(n.title)}</h3>
+      ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
+      <button type="button" class="ppNewsReadButton" data-news-id="${esc(n.id)}"
+        aria-label="${ppT('পড়ুন', 'Read')}: ${esc(n.title)}"
+        onclick="openInstitutionNewsDetailModal('${inst.id}',this.dataset.newsId)">${ppT('বিস্তারিত পড়ুন', 'Read more')} <span aria-hidden="true">→</span></button>
+    </div>
+  </article>`;
+  return ppSection(ppT('সংবাদ ও ইভেন্ট', 'News & events'), `
+    <div class="ppNewsGrid">${news.map(card).join('')}</div>`, { icon: 'file-text' });
+}
+
+function renderPublicNewsMeta(item) {
+  const date = item.sample && item.date ? ppShortDate(item.date) : (item.fullDate || item.date || '');
+  return `<div class="ppNewsMeta">${[publicProfileText(item.tag), date, item.sample ? ppT('নমুনা', 'Sample') : '']
+    .filter(Boolean).map(value => `<span>${esc(value)}</span>`).join('')}</div>`;
+}
+
+function renderPublicTeachersTab(inst) {
+  const teachers = getPublicProfileTeachers(inst)
+    .map((t, idx) => ({ ...t, idx, group: ppTeacherGroup(t), rank: ppTeacherRank(t.role) }));
+  if (!teachers.length) {
+    return ppSection(ppT('শিক্ষকমণ্ডলী', 'Faculty members'), ppEmpty('teacher', ppT('শিক্ষকদের তালিকা এখনো প্রকাশ হয়নি', 'Faculty list not published yet'), ppT('প্রতিষ্ঠান শিক্ষকদের তথ্য যুক্ত করলে এখানে বিভাগভিত্তিক তালিকা দেখা যাবে।', 'Once added, teachers appear here grouped by department.')), { icon: 'teacher' });
+  }
+  const adminLabel = ppT('প্রশাসন', 'Administration');
+  const groups = [...new Set(teachers.map(t => t.group))].sort((a, b) => (a === adminLabel ? -1 : b === adminLabel ? 1 : a.localeCompare(b)));
+  return ppSection(ppT('শিক্ষকমণ্ডলী', 'Faculty members'), `
+    <div class="ppToolbar">
+      <label class="ppSearch">${regIcon('search', 16)}<input type="search" placeholder="${ppT('নাম, পদবি বা বিষয় দিয়ে খুঁজুন', 'Search by name, designation or subject')}" oninput="ppApplyFilter('ppTeacherList')" data-pp-search></label>
+      ${groups.length > 1 ? `<div class="ppChipRow">
+        <button type="button" class="ppFilterChip active" data-pp-group-btn="" onclick="ppSetFilterGroup('ppTeacherList', this)">${ppT('সব বিভাগ', 'All departments')} (${ppNum(teachers.length)})</button>
+        ${groups.map(g => `<button type="button" class="ppFilterChip" data-pp-group-btn="${esc(g)}" onclick="ppSetFilterGroup('ppTeacherList', this)">${esc(g)}</button>`).join('')}
+      </div>` : ''}
+    </div>
+    <div id="ppTeacherList" class="ppFilterScope">
+      ${groups.map(g => {
+        const list = teachers.filter(t => t.group === g).sort((a, b) => a.rank - b.rank || String(a.name).localeCompare(String(b.name)));
+        return `<section class="ppProgGroup" data-pp-group="${esc(g)}">
+          <header><h3>${esc(g)}</h3><span>${ppNum(list.length)} ${ppT('জন', '')}</span></header>
+          <div class="ppTeacherGrid">${list.map(t => `
+            <button type="button" class="ppTeacherCard" data-pp-item data-text="${esc([t.name, t.role, t.dept, t.qualification].join(' ').toLowerCase())}" onclick="openTeacherBioModal('${inst.id}', ${t.idx})">
+              ${ppTeacherAvatar(t)}
+              <span class="ppTeacherInfo">
+                <b>${esc(t.name)}</b>
+                ${t.role ? `<span class="ppRole">${esc(ppRaw(t.role))}</span>` : ''}
+              </span>
+            </button>`).join('')}</div>
+        </section>`;
+      }).join('')}
+      <div class="ppEmptyFilter" hidden>${ppEmpty('search', ppT('কাউকে পাওয়া যায়নি', 'No one found'), '')}</div>
+    </div>`, { icon: 'teacher' });
+}
+
+function renderPublicReviewsTab(inst, ctx) {
+  const st = ctx.review;
+  const max = Math.max(1, ...st.dist.map(d => d.n));
+  const summary = st.count ? `
+    <div class="ppReviewSummary">
+      <div class="ppScoreBig"><strong>${ppNum(st.avg.toFixed(1))}</strong>${ppStars(st.avg, 16)}<small>${ppNum(st.count)} ${ppT('টি রিভিউ', 'reviews')}</small></div>
+      <ul class="ppDist">${st.dist.map(d => `<li><span>${ppNum(d.star)}${regIcon('star', 12)}</span><span class="ppBar"><i style="width:${(d.n / max) * 100}%"></i></span><span>${ppNum(d.n)}</span></li>`).join('')}</ul>
+      ${st.criteria.some(c => c.avg) ? `<ul class="ppCriteria">${st.criteria.filter(c => c.avg).map(c => `<li><span>${c.label}</span><span class="ppBar"><i style="width:${(c.avg / 5) * 100}%"></i></span><b>${ppNum(c.avg.toFixed(1))}</b></li>`).join('')}</ul>` : ''}
+    </div>` : '';
+  const roles = PP_REVIEW_ROLES.filter(([key]) => st.reviews.some(r => ppReviewRoleKey(r.role) === key));
+  const list = st.count ? `
+    ${roles.length > 1 ? `<div class="ppChipRow" style="margin:4px 0 14px">
+      <button type="button" class="ppFilterChip active" data-pp-group-btn="" onclick="ppSetFilterGroup('ppReviewList', this)">${ppT('সব', 'All')} (${ppNum(st.count)})</button>
+      ${roles.map(([key, bn, en]) => `<button type="button" class="ppFilterChip" data-pp-group-btn="${esc(key)}" onclick="ppSetFilterGroup('ppReviewList', this)">${ppT(bn, en)}</button>`).join('')}
+    </div>` : ''}
+    <div id="ppReviewList" class="ppFilterScope">
+      ${st.reviews.map(r => {
+        const roleKey = ppReviewRoleKey(r.role);
+        const context = [ppReviewRoleLabel(roleKey === 'Applicant' && r.role && !PP_REVIEW_ROLES.some(([k]) => k === r.role) ? r.role : roleKey),
+          r.program ? ppRaw(r.program) : '', r.batch ? `${ppT('ব্যাচ', 'Batch')} ${ppNum(r.batch)}` : ''].filter(Boolean).join(' · ');
+        return `<article class="ppReview" data-pp-item data-pp-group="${esc(roleKey)}" data-text="">
+          <header>
+            <span class="ppAvatar sm">${esc(ppInitials(r.author))}</span>
+            <div><b>${esc(r.author)}</b><small>${esc(context)}</small></div>
+            <div class="ppReviewRight">${ppStars(r.rating, 13)}${r.date ? `<small>${esc(ppShortDate(r.date))}</small>` : ''}</div>
+          </header>
+          <p>${esc(r.comment)}</p>
+          ${r.verified ? `<span class="ppBadge ok">${regIcon('shield-check', 12)}${ppT('যাচাইকৃত সদস্য', 'Verified member')}</span>` : ''}
+        </article>`;
+      }).join('')}
+      <div class="ppEmptyFilter" hidden>${ppEmpty('search', ppT('এই বিভাগে রিভিউ নেই', 'No reviews here'), '')}</div>
+    </div>` : ppEmpty('star', ppT('এখনো কোনো রিভিউ নেই', 'No reviews yet'), ppT('প্রথম রিভিউটি আপনিই লিখুন।', 'Be the first to write one.'));
+
+  const programs = ctx.model ? ctx.model.groups.flatMap(g => g.items.map(it => it.name)) : [];
+  const form = `
+    <form class="ppReviewForm" onsubmit="submitInstitutionReview(event,'${inst.id}')">
+      <div class="field"><label>${ppT('সার্বিক রেটিং', 'Overall rating')} *</label>
+        <div class="ppStarInput" role="radiogroup" aria-label="${ppT('সার্বিক রেটিং', 'Overall rating')}">
+          ${[5, 4, 3, 2, 1].map(v => `<input type="radio" id="ppRate${v}" name="rating" value="${v}" required><label for="ppRate${v}" title="${ppNum(v)}">${regIcon('star', 22)}</label>`).join('')}
+        </div>
+      </div>
+      <div class="ppFormRow">
+        <div class="field"><label for="ppRevName">${ppT('আপনার নাম', 'Your name')} *</label><input id="ppRevName" name="author" required maxlength="60"></div>
+        <div class="field"><label for="ppRevRole">${ppT('আপনি কে?', 'You are')} *</label>
+          <select id="ppRevRole" name="role" required>${PP_REVIEW_ROLES.map(([key, bn, en]) => `<option value="${key}">${ppT(bn, en)}</option>`).join('')}</select></div>
+      </div>
+      <div class="ppFormRow">
+        <div class="field"><label for="ppRevProgram">${ctx.model?.itemLabel || ppT('প্রোগ্রাম', 'Program')}</label>
+          ${programs.length ? `<select id="ppRevProgram" name="program"><option value="">${ppT('নির্বাচন করুন (ঐচ্ছিক)', 'Select (optional)')}</option>${programs.map(p => `<option>${esc(p)}</option>`).join('')}</select>`
+            : `<input id="ppRevProgram" name="program" maxlength="80" placeholder="${ppT('ঐচ্ছিক', 'Optional')}">`}</div>
+        <div class="field"><label for="ppRevBatch">${ppT('ব্যাচ / সাল', 'Batch / year')}</label><input id="ppRevBatch" name="batch" inputmode="numeric" maxlength="12" placeholder="${ppT('যেমন: ২০২৪', 'e.g. 2024')}"></div>
+      </div>
+      <fieldset class="ppCriteriaInput"><legend>${ppT('বিস্তারিত মূল্যায়ন (ঐচ্ছিক)', 'Detailed ratings (optional)')}</legend>
+        ${PP_REVIEW_CRITERIA.map(([key, bn, en]) => `<label><span>${ppT(bn, en)}</span><select name="score_${key}"><option value="">—</option>${[5, 4, 3, 2, 1].map(v => `<option value="${v}">${ppNum(v)}</option>`).join('')}</select></label>`).join('')}
+      </fieldset>
+      <div class="field"><label for="ppRevComment">${ppT('আপনার অভিজ্ঞতা', 'Your experience')} *</label>
+        <textarea id="ppRevComment" name="comment" rows="4" required minlength="30" maxlength="1500" placeholder="${ppT('পাঠদান, শিক্ষক, ক্যাম্পাস, খরচ — যা আপনার কাছে গুরুত্বপূর্ণ তা লিখুন', 'Teaching, faculty, campus, cost — what mattered to you')}"></textarea></div>
+      <p class="ppFormNote">${regIcon('info', 14)}${ppT('ফোন নম্বর, ব্যক্তিগত আক্রমণ বা অপ্রাসঙ্গিক তথ্য দেবেন না। নীতিমালা ভঙ্গ করলে রিভিউ সরিয়ে দেওয়া হতে পারে।', 'Do not share phone numbers, personal attacks or unrelated content. Reviews breaking the guidelines may be removed.')}</p>
+      <button class="button" type="submit">${ppT('রিভিউ প্রকাশ করুন', 'Publish review')}</button>
+    </form>`;
+  return `<div class="ppGrid"><div class="ppMain">${ppSection(ppT('রিভিউ ও রেটিং', 'Reviews & ratings'), summary + list, { icon: 'star' })}</div>
+    <aside class="ppAside">${ppSection(ppT('রিভিউ লিখুন', 'Write a review'), form, { icon: 'pencil' })}</aside></div>`;
+}
+
+function ppSetFilterGroup(scopeId, button) {
+  button.parentElement.querySelectorAll('[data-pp-group-btn]').forEach(b => b.classList.toggle('active', b === button));
+  const scope = $(scopeId);
+  if (scope) scope.dataset.activeGroup = button.dataset.ppGroupBtn;
+  ppApplyFilter(scopeId);
+}
+
+function ppApplyFilter(scopeId) {
+  const scope = $(scopeId);
+  if (!scope) return;
+  const card = scope.closest('.ppCard') || document;
+  const query = (card.querySelector('[data-pp-search]')?.value || '').trim().toLowerCase();
+  const group = scope.dataset.activeGroup || '';
+  let visible = 0;
+  scope.querySelectorAll('[data-pp-item]').forEach(item => {
+    const itemGroup = item.dataset.ppGroup ?? item.closest('[data-pp-group]')?.dataset.ppGroup ?? '';
+    const show = (!group || itemGroup === group) && (!query || (item.dataset.text || '').includes(query));
+    item.hidden = !show;
+    if (show) visible++;
+  });
+  scope.querySelectorAll('section[data-pp-group]').forEach(section => {
+    section.hidden = !section.querySelector('[data-pp-item]:not([hidden])');
+  });
+  const empty = scope.querySelector('.ppEmptyFilter');
+  if (empty) empty.hidden = visible > 0;
+}
+
+function openPublicProgramGroup(groupIdx) {
+  switchProfileTab('Courses');
+  const button = document.querySelector(`[data-pp-filter-bar="ppProgramList"] [data-pp-group-btn="${groupIdx}"]`);
+  if (button) ppSetFilterGroup('ppProgramList', button);
+  $('ppProgramList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openPublicCampusPhoto(instId, idx) {
+  const inst = by(db.institutions, instId);
+  const photo = inst?.campusPhotos?.[idx];
+  if (!photo) return;
+  modal(`<figure class="ppPhotoModal"><img src="${esc(photo.dataUrl)}" alt="${esc(photo.caption || inst.name)}">
+    ${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}</figure>
+    <footer><button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button></footer>`);
+}
+
+async function sharePublicProfile(instId) {
+  const inst = by(db.institutions, instId);
+  const url = location.href;
+  try {
+    if (navigator.share) await navigator.share({ title: inst?.name || 'Education.bd', url });
+    else {
+      await navigator.clipboard.writeText(url);
+      notify(ppT('প্রোফাইলের লিংক কপি হয়েছে।', 'Profile link copied.'));
+    }
+  } catch { }
 }
 
 function publicProfileText(value) {
@@ -5438,376 +6250,63 @@ function renderPublicProfile(instId) {
   if (!root) return;
   const inst = instId ? by(db.institutions, instId) : db.institutions[0];
   if (!inst) {
-    root.innerHTML = '<div class="empty-state">প্রতিষ্ঠানের প্রোফাইল পাওয়া যায়নি।</div>';
+    root.innerHTML = `<div class="ppCard">${ppEmpty('landmark', ppT('প্রতিষ্ঠানের প্রোফাইল পাওয়া যায়নি', 'Institution not found'), '')}</div>`;
     return;
   }
   currentProfileId = inst.id;
-  if (currentProfileTab === 'Admissions') currentProfileTab = 'Overview';
-  const teachers = getPublicProfileTeachers(inst);
-  const publicBoard = inst.board && !/^Pending\b/i.test(inst.board) ? inst.board : '';
-  const publicSession = inst.session && !/অনুমোদনের পর|post.approval|pending/i.test(inst.session) ? inst.session : '';
-  const profileApprovalLabel = inst.verified
-    ? (isEn() ? 'Approved' : 'অনুমোদিত')
-    : (isEn() ? 'Unverified' : 'অযাচাই');
-  const admissionPrograms = getPublicAdmissionPrograms(inst);
-  const canApply = admissionPrograms.length && !['Pending Approval', 'Admissions Closed', 'Closed'].includes(inst.admissionStatus);
+  if (!['Overview', 'Courses', 'Notices', 'News', 'Teachers', 'Reviews'].includes(currentProfileTab)) currentProfileTab = 'Overview';
 
-  const instCourses = db.courses.filter(c => c.institutionId === inst.id);
-  const filteredCourses = instCourses.filter(c => profileCourseMode === 'All' || c.mode === profileCourseMode);
-  const instNotices = ensureInstitutionNotices(inst);
-  const instNews = ensureInstitutionNews(inst);
-  const reviews = inst.reviews || [];
-  const avgRating = reviews.length
-    ? (reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / reviews.length).toFixed(1)
-    : Number(inst.rating || 4.8).toFixed(1);
+  const model = getPublicAcademicModel(inst);
+  const counts = ppModelCounts(model);
+  const review = getInstitutionReviewStats(inst);
+  const ctx = {
+    model,
+    review,
+    contact: getPublicContactModel(inst),
+    notices: [...ensureInstitutionNotices(inst), ...getDaffodilProfileExamples(inst, 'notices')],
+    news: [...ensureInstitutionNews(inst), ...getDaffodilProfileExamples(inst, 'news')],
+    courses: db.courses.filter(c => c.institutionId === inst.id),
+    canApply: getPublicAdmissionPrograms(inst).length && !['Pending Approval', 'Admissions Closed', 'Closed'].includes(inst.admissionStatus),
+  };
+  const teacherCount = getPublicProfileTeachers(inst).length;
+  ctx.stats = model && !model.school && !model.admission
+    ? [[model.groupLabel, counts.groups ? ppNum(counts.groups) : ''], [model.itemLabel, counts.items ? ppNum(counts.items) : ''],
+      [model.programLabel, counts.programs ? ppNum(counts.programs) : ''],
+      inst.type === 'University' ? [ppT('ক্যাম্পাস', 'Campuses'), ppNum(1 + (inst.additionalCampuses || []).length)] : ['', '']]
+    : [[ppT('শ্রেণি পরিসর', 'Classes'), model?.school ? `${publicProfileText(model.school.classRangeFrom)} – ${publicProfileText(model.school.classRangeTo)}` : ''],
+      [ppT('শিক্ষার্থী', 'Students'), Number(inst.studentsCount) ? ppNum(Number(inst.studentsCount).toLocaleString('en-US')) : ''],
+      [ppT('শিক্ষক', 'Teachers'), Number(inst.teachersCount) ? ppNum(inst.teachersCount) : ''],
+      [ppT('ভর্তি', 'Admission'), inst.admissionStatus && inst.admissionStatus !== 'Pending Approval' ? bnStatus(inst.admissionStatus) : '']];
+  ctx.stats = ctx.stats.filter(([k, v]) => k && v);
 
+  const programTabLabel = inst.type === 'University' ? ppT('অনুষদ ও প্রোগ্রাম', 'Faculties & programs')
+    : (model?.school ? ppT('শ্রেণি ও পাঠ্যক্রম', 'Classes & curriculum') : ppT('প্রোগ্রাম ও কোর্স', 'Programs & courses'));
   const tabs = [
-    ['Overview', `${regIcon('landmark', 16)} প্রতিষ্ঠান পরিচিতি`],
-    ['Notices', `${regIcon('megaphone', 16)} নোটিশ বোর্ড (${toBnDigits(instNotices.length)})`],
-    ['News', `${regIcon('file-text', 16)} সংবাদ ও ইভেন্ট (${toBnDigits(instNews.length)})`],
-    ['Courses', `${regIcon('laptop', 16)} কোর্সসমূহ (${toBnDigits(instCourses.length)})`],
-    ['Teachers', `${regIcon('teacher', 16)} শিক্ষক ও প্রশিক্ষক`],
-    ['Reviews', `${regIcon('star', 16)} রিভিউ ও রেটিং (${toBnDigits(reviews.length)})`]
+    ['Overview', ppT('পরিচিতি', 'Overview'), ''],
+    ['Courses', programTabLabel, counts.items || ctx.courses.length],
+    ['Notices', ppT('নোটিশ বোর্ড', 'Notices'), ctx.notices.length],
+    ['News', ppT('সংবাদ ও ইভেন্ট', 'News'), ctx.news.length],
+    ['Teachers', ppT('শিক্ষকমণ্ডলী', 'Teachers'), teacherCount],
+    ['Reviews', ppT('রিভিউ', 'Reviews'), review.count],
   ];
 
-  let tabBody = '';
-
-  if (currentProfileTab === 'Overview') {
-    tabBody = `
-      <div class="profileLayout">
-        <div>
-          <div class="panel" style="margin-top:0">
-            <h3>${isEn() ? 'About ' + esc(inst.name) : esc(inst.name) + ' সম্পর্কে'}</h3>
-            ${inst.tagline && !/(?:Govt|Private)\) University$/.test(inst.tagline) ? `<p style="font-weight:700;color:#0b5d47;font-size:13px;margin:8px 0 0">${esc(publicProfileText(inst.tagline))}</p>` : ''}
-            ${inst.about && !/Currently pending document verification/.test(inst.about) ? `<p class="muted" style="line-height:1.75;font-size:13px;margin-top:8px">${esc(publicProfileText(inst.about))}</p>` : ''}
-            ${Array.isArray(inst.founders) && inst.founders.length ? `
-              <div style="margin-top:14px">
-                <h4 style="font-size:13px;margin:0 0 8px">Founders</h4>
-                <div class="instTags">
-                  ${inst.founders.map(f => `<span class="instTag">${regIcon('user', 16)} ${esc(f)}</span>`).join('')}
-                </div>
-              </div>
-            ` : ''}
-            ${renderPublicAcademicStructureBlock(inst)}
-            <h4 style="font-size:13px;margin:18px 0 10px">Campus Facilities &amp; Learning Environment</h4>
-            <div class="instTags">
-              ${(inst.facilities || []).length
-                ? (inst.facilities || []).map(f => `<span class="instTag">✓ ${esc(f)}</span>`).join('')
-                : '<span class="muted">Facilities will be updated after verification.</span>'}
-            </div>
-          </div>
-
-          <!-- Official Institutional Notice Board on Overview -->
-          <div class="instNoticeBoardPanel">
-            <div class="panel-head" style="margin-bottom:12px">
-              <div>
-                <h3 style="margin:3px 0 0">${regIcon('megaphone', 16)} ${isEn() ? 'Notice Board' : 'নোটিশ বোর্ড'}</h3>
-              </div>
-              <div class="btnrow">
-                <button class="button ghost sm" onclick="switchProfileTab('Notices')">All Notices (${instNotices.length}) →</button>
-              </div>
-            </div>
-            <div>
-              ${instNotices.slice(0, 3).map(n => renderInstitutionNoticeItemHTML(inst.id, n)).join('')}
-            </div>
-          </div>
-
-          ${renderPublicCampusDetails(inst)}
-        </div>
-
-        <div>
-          <div class="panel" style="margin-top:0">
-            <h3>Institution Details &amp; Contact</h3>
-            <div style="font-size:12px;line-height:2;color:#385349;margin-top:10px">
-              <div><b>Category:</b> ${esc(bnType(inst.type))}${inst.institutionCategory || inst.subType ? ` · ${esc(publicProfileText(inst.institutionCategory || inst.subType))}` : ''}</div>
-              <div><b>${isEn() ? 'Approval status' : 'অনুমোদনের অবস্থা'}:</b> ${esc(profileApprovalLabel)}</div>
-              ${inst.eiin ? `<div><b>EIIN / Code:</b> ${esc(inst.eiin)}</div>` : ''}
-              ${publicBoard ? `<div><b>Board / Authority:</b> ${esc(publicProfileText(publicBoard))}</div>` : ''}
-              ${publicSession ? `<div><b>Academic Session:</b> ${esc(publicProfileText(publicSession))}</div>` : ''}
-              ${Array.isArray(inst.certifications) && inst.certifications.length ? `<div><b>Certifications Submitted:</b> ${inst.certifications.length} document(s)</div>` : ''}
-              <div><b>Location:</b> ${esc(inst.address || inst.location || 'Bangladesh')}</div>
-              ${isEn() && inst.englishName ? `<div><b>English name:</b> ${esc(inst.englishName)}</div>` : ''}
-              ${inst.genderType ? `<div><b>শিক্ষার্থী / ক্যাম্পাস ধরন:</b> ${esc(publicProfileText(inst.genderType))}</div>` : ''}
-              ${renderPublicInstitutionContacts(inst)}
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>${regIcon('file-text', 16)} ${isEn() ? 'Recent circulars' : 'সাম্প্রতিক সার্কুলার'}</h3>
-            </div>
-            <div class="notice-list">
-              ${instNotices.slice(0, 3).map(n => `
-                <article style="cursor:pointer" onclick="openInstitutionNoticeDetailModal('${inst.id}','${n.id}')">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-                    <span class="noticeCatBadge ${esc(n.category)}">${esc(bnNoticeCat(n.category))}</span>
-                    <small class="muted">${esc(n.date)}</small>
-                  </div>
-                  <div class="noticeTitleRow">
-                    <b style="font-size:12px;color:var(--ink)">${esc(n.title)}</b>
-                    ${renderNoticePdfButton(n.attachment, n.hasUploadedPdf ? n.id : '')}
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>${isEn() ? 'Featured teachers' : 'বিশিষ্ট শিক্ষকমণ্ডলী'}</h3>
-              <button class="linkbtn" onclick="switchProfileTab('Teachers')">${isEn() ? 'See all →' : 'সব শিক্ষক দেখুন →'}</button>
-            </div>
-            <div class="notice-list">
-              ${teachers.slice(0, 5).map((rawT, idx) => {
-      const t = enrichTeacherProfileData(inst, rawT, idx);
-      return `
-                <article style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer" onclick="openTeacherBioModal('${inst.id}',${idx})">
-                  <div style="display:flex;align-items:center;gap:11px;min-width:0">
-                    ${rawT.sample ? `<span class="publicTeacherAvatar">${regIcon('teacher', 20)}</span>`
-                      : `<img src="${esc(t.photo)}" alt="" style="width:42px;height:42px;border-radius:11px;object-fit:cover;border:1.5px solid #cbe5d8;flex-shrink:0" onerror="this.onerror=null;this.src='${t.fallbackSvg}'">`}
-                    <div style="min-width:0">
-                      <b style="display:block;font-size:12.5px;color:var(--ink)">${esc(t.name)}</b>
-                      <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(publicProfileText(t.role))}${rawT.sample ? (isEn() ? ' · Sample' : ' · নমুনা') : ''}</div>
-                    </div>
-                  </div>
-                  <button class="table-button" onclick="event.stopPropagation();openTeacherBioModal('${inst.id}',${idx})">Profile</button>
-                </article>
-              `;
-    }).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      ${renderInstitutionNewsSectionHTML(inst)}
-    `;
-  } else if (currentProfileTab === 'News') {
-    tabBody = `
-      ${renderInstitutionNewsSectionHTML(inst, true)}
-    `;
-  } else if (currentProfileTab === 'Notices') {
-    const noticeCats = ['All', ...getInstitutionNoticeCategories(inst)];
-    const filteredNotices = instNotices.filter(n => {
-      const mCat = profileNoticeCategory === 'All' || n.category === profileNoticeCategory;
-      const mQ = !profileNoticeSearch || [n.title, n.body, n.memoNo, n.category].join(' ').toLowerCase().includes(profileNoticeSearch.toLowerCase());
-      return mCat && mQ;
-    });
-
-    tabBody = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <div>
-            <h3 style="margin:4px 0 3px">${regIcon('megaphone', 16)} ${isEn() ? 'Notices and circulars' : 'নোটিশ ও সার্কুলার'}</h3>
-          </div>
-        </div>
-
-        <div class="inputrow" style="align-items:center;justify-content:space-between">
-          <div class="chips" style="margin:0">
-            ${noticeCats.map(c => `<button class="chip ${profileNoticeCategory === c ? 'active' : ''}" data-category="${esc(c)}"
-              onclick="profileNoticeCategory=this.dataset.category;renderPublicProfile('${inst.id}')">${c === 'All' ? (isEn() ? 'All notices' : 'সকল নোটিশ') : esc(bnNoticeCat(c))}</button>`).join('')}
-          </div>
-          <input placeholder="${isEn() ? 'Search notices' : 'নোটিশ খুঁজুন'}" value="${esc(profileNoticeSearch)}" oninput="profileNoticeSearch=this.value;renderPublicProfile('${inst.id}')" style="max-width:300px">
-        </div>
-
-        <div style="margin-top:14px">
-          ${filteredNotices.length
-        ? filteredNotices.map(n => renderInstitutionNoticeItemHTML(inst.id, n)).join('')
-        : '<div class="empty-state">No notices match your current filter.</div>'}
-        </div>
-      </div>
-    `;
-  } else if (currentProfileTab === 'Courses') {
-    const structure = renderPublicAcademicStructureBlock(inst);
-    tabBody = `
-      <div class="panel" style="margin-top:0">
-        <h3>${isEn() ? 'Academic structure and courses' : 'একাডেমিক কাঠামো ও কোর্স'}</h3>
-        ${structure || (!instCourses.length ? `<div class="empty-state">${isEn() ? 'No courses listed yet.' : 'কোর্সের তথ্য এখনও যোগ করা হয়নি।'}</div>` : '')}
-        ${filteredCourses.length ? `<div class="courseGrid" style="margin-top:16px">${filteredCourses.map(renderCourseCardHTML).join('')}</div>` : ''}
-      </div>`;
-  } else if (currentProfileTab === 'Teachers') {
-    tabBody = `
-      <div class="panel" style="margin-top:0">
-        <div class="panel-head">
-          <h3>${regIcon('teacher', 16)} ${isEn() ? 'Teachers and instructors' : 'শিক্ষক ও প্রশিক্ষক'}</h3>
-        </div>
-        <div class="teacherGrid">
-          ${teachers.map((raw, idx) => {
-            const t = enrichTeacherProfileData(inst, raw, idx);
-            const department = /^Other$|^Others$|^অন্যান্য$/i.test(t.dept) ? '' : t.dept;
-            return `<article class="proTeacherCard publicTeacherCard">
-              <div class="proTeacherCardTop">
-                <div class="proTeacherPhotoWrap">
-                  ${raw.sample ? `<span class="publicTeacherAvatar">${regIcon('teacher', 24)}</span>`
-                    : `<img class="proTeacherPhoto" src="${esc(t.photo)}" alt="" onerror="this.onerror=null;this.src='${t.fallbackSvg}'">`}
-                </div>
-                <div class="proTeacherTitleBlock">
-                  <h4>${esc(t.name)} ${raw.sample ? `<small class="muted">${isEn() ? 'Sample' : 'নমুনা'}</small>` : ''}</h4>
-                  <div class="proTeacherRoleText">${esc(publicProfileText(t.role))}</div>
-                  ${department ? `<div class="muted">${esc(publicProfileText(department))}</div>` : ''}
-                </div>
-              </div>
-              <div class="publicTeacherQualifications">
-                ${raw.qualification ? `<span>${regIcon('graduation-cap', 15)} ${esc(publicProfileText(raw.qualification))}</span>` : ''}
-                ${raw.exp && raw.exp !== '—' ? `<span>${regIcon('clock', 15)} ${esc(publicProfileText(raw.exp))}</span>` : ''}
-              </div>
-              <div class="proTeacherFooter">
-                <button type="button" class="button ghost sm" onclick="openTeacherBioModal('${inst.id}',${idx})">${isEn() ? 'Profile' : 'প্রোফাইল'}</button>
-              </div>
-            </article>`;
-          }).join('')}
-        </div>
-      </div>`;
-  } else if (currentProfileTab === 'Reviews') {
-    const shownReviews = reviews.length ? reviews : publicProfileReviewExamples;
-    tabBody = `
-      <div class="profileLayout">
-        <div>
-          <div class="panel" style="margin-top:0">
-            <div class="panel-head">
-              <h3>${reviews.length ? (isEn() ? 'Reviews' : 'প্রকাশিত রিভিউ') : (isEn() ? 'Sample reviews' : 'নমুনা রিভিউ')}</h3>
-              ${reviews.length ? `<span class="ratingPill" style="font-size:13px">${regIcon('star', 16)} ${avgRating} / 5.0</span>` : ''}
-            </div>
-            ${shownReviews.map(r => `
-              <div class="reviewCard">
-                <div class="reviewHeader">
-                  <div>
-                    <b>${esc(r.author)}</b>
-                    <span class="muted"> · ${esc(r.role)}</span>
-                  </div>
-                  <span class="ratingPill">${regIcon('star', 16)} ${esc(r.rating)}.0</span>
-                </div>
-                <p style="font-size:12px;line-height:1.65;color:#365147;margin:0 0 6px">${esc(r.comment)}</p>
-                ${r.date ? `<small class="muted">${esc(r.date)}</small>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div>
-          <div class="panel" style="margin-top:0">
-            <h3>${isEn() ? 'Write a review' : 'একটি রিভিউ লিখুন'}</h3>
-            <p class="muted">${isEn() ? `Share your feedback as a student, parent or alumnus of ${esc(inst.name)}.`
-              : `${esc(inst.name)}-এর শিক্ষার্থী, অভিভাবক বা প্রাক্তন শিক্ষার্থী হিসেবে আপনার মতামত দিন।`}</p>
-            <form onsubmit="submitInstitutionReview(event,'${inst.id}')">
-              <div class="field">
-                <label>Your Name *</label>
-                <input name="author" required placeholder="e.g. Mahmudul Islam">
-              </div>
-              <div class="field">
-                ${renderPublicReviewRolePicker()}
-              </div>
-              <div class="field">
-                <label>Rating *</label>
-                <select name="rating" required>
-                  <option value="5">(5 - Excellent)</option>
-                  <option value="4">(4 - Very Good)</option>
-                  <option value="3">(3 - Good)</option>
-                  <option value="2">(2 - Fair)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Your Review *</label>
-                <textarea name="comment" rows="3" required placeholder="Write about academics, faculty, campus facilities..."></textarea>
-              </div>
-              <button class="button" type="submit">Publish Review →</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  const heroSlides = ensureInstitutionHeroSlides(inst);
-  const activeSlideIdx = ((profileHeroSlideIdx % heroSlides.length) + heroSlides.length) % heroSlides.length;
-  const activeSlide = heroSlides[activeSlideIdx] || heroSlides[0];
-  const heroSvgFallback = "data:image/svg+xml;utf8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
-      <defs>
-        <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#053f35"/>
-          <stop offset="55%" stop-color="#087b5b"/>
-          <stop offset="100%" stop-color="#149974"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="500" fill="url(#hg)"/>
-      <circle cx="980" cy="110" r="210" fill="rgba(255,255,255,0.08)"/>
-      <circle cx="210" cy="420" r="260" fill="rgba(255,255,255,0.06)"/>
-    </svg>`
-  );
+  const body = {
+    Overview: () => renderPublicOverviewTab(inst, ctx),
+    Courses: () => renderPublicProgramsTab(inst, ctx),
+    Notices: () => renderPublicNoticesTab(inst, ctx),
+    News: () => renderPublicNewsTab(inst, ctx),
+    Teachers: () => renderPublicTeachersTab(inst),
+    Reviews: () => renderPublicReviewsTab(inst, ctx),
+  }[currentProfileTab]();
 
   root.innerHTML = `
-    <div class="profileHero">
-      <div class="profileCover hasHeroCarousel">
-        <div class="profileHeroSlides">
-          ${heroSlides.map((s, idx) => `
-            <div class="profileHeroSlide ${idx === activeSlideIdx ? 'active' : ''}">
-              <img src="${esc(s.image)}" alt="${esc(s.caption)}" onerror="this.onerror=null;this.src='${heroSvgFallback}'">
-            </div>
-          `).join('')}
-        </div>
-        <div class="profileHeroOverlay"></div>
-
-        <div class="profileHeroTopBar">
-          <div class="profileHeroSlideCaption">
-            <span>${regIcon('camera', 16)} ${esc(activeSlide.caption)}</span>
-            <span style="opacity:0.78">(${activeSlideIdx + 1}/${heroSlides.length})</span>
-          </div>
-          <div class="profileHeroCarouselControls">
-            <div class="profileHeroDotsRow">
-              ${heroSlides.map((s, idx) => `
-                <button
-                  type="button"
-                  class="profileHeroDot ${idx === activeSlideIdx ? 'active' : ''}"
-                  title="${esc(s.caption)}"
-                  onclick="setProfileHeroSlide('${inst.id}', ${idx})"
-                ></button>
-              `).join('')}
-            </div>
-            <button type="button" class="heroCarouselArrow" title="Previous Campus Photo" onclick="stepProfileHeroSlide('${inst.id}', -1)">‹</button>
-            <button type="button" class="heroCarouselArrow" title="Next Campus Photo" onclick="stepProfileHeroSlide('${inst.id}', 1)">›</button>
-          </div>
-        </div>
-
-        <div class="profileHeroBottomContent">
-          <div class="profileIdentity">
-            <div class="profileAvatar">${regInstIcon(inst.type, 34)}</div>
-            <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <span class="verifiedBadge" style="background:#ffffff24;color:#fff">✦ ${esc(bnType(inst.type))}${inst.institutionCategory ? ' · ' + esc(inst.institutionCategory) : ''}</span>
-                <span class="${inst.verified ? 'verifiedBadge' : 'unverifiedBadge'}">
-                  ${regIcon(inst.verified ? 'check-circle' : 'clock', 16)} ${esc(profileApprovalLabel)}
-                </span>
-                <span class="verifiedBadge" style="background:#fff4d6;color:#8c5800">${regIcon('star', 16)} ${toBnDigits(avgRating)} (${toBnDigits(reviews.length)}টি রিভিউ)</span>
-              </div>
-              <h1>${esc(inst.name)}</h1>
-              <div class="profileSubMeta">
-                <span>${regIcon('map-pin', 16)} ${esc(inst.address)}</span>
-                ${inst.eiin ? `<span>${regIcon('landmark', 16)} ইআইআইএন / কোড: ${esc(inst.eiin)}</span>` : ''}
-                ${inst.established ? `<span>${regIcon('calendar', 16)} স্থাপিত: ${esc(toBnDigits(inst.established))}</span>` : ''}
-                ${publicBoard ? `<span>${regIcon('graduation-cap', 16)} ${esc(publicProfileText(publicBoard))}</span>` : ''}
-              </div>
-            </div>
-          </div>
-          ${canApply ? `<div class="profileCoverActions">
-            <button class="button pink" onclick="openPublicAdmissionModal('${inst.id}')">ভর্তির আবেদন করুন ↗</button>
-          </div>` : ''}
-        </div>
-      </div>
-      <div class="profileQuickStats">
-        <div class="profileStatBox"><small>Active Students</small><strong>${Number(inst.studentsCount || 0).toLocaleString()}</strong></div>
-        <div class="profileStatBox"><small>Teachers &amp; Faculty</small><strong>${esc(inst.teachersCount)}</strong></div>
-        ${inst.admissionStatus && inst.admissionStatus !== 'Pending Approval' ? `<div class="profileStatBox"><small>ভর্তির অবস্থা</small><strong style="color:var(--green)">${esc(bnStatus(inst.admissionStatus))}</strong></div>` : ''}
-        ${publicSession ? `<div class="profileStatBox"><small>বর্তমান শিক্ষাবর্ষ</small><strong>${esc(toBnDigits(publicSession))}</strong></div>` : ''}
-      </div>
-    </div>
-
-    <div class="profileTabs">
-      ${tabs.map(([key, label]) =>
-    `<button class="profileTabBtn ${currentProfileTab === key ? 'active' : ''}" onclick="switchProfileTab('${key}')">${label}</button>`
-  ).join('')}
-    </div>
-
-    ${tabBody}
-  `;
+    <article class="pp">
+      ${renderPublicProfileHeader(inst, ctx)}
+      <nav class="ppTabs" role="tablist" aria-label="${ppT('প্রোফাইলের অংশ', 'Profile sections')}">
+        ${tabs.map(([key, label, n]) => `<button type="button" role="tab" aria-selected="${currentProfileTab === key}" class="ppTab ${currentProfileTab === key ? 'active' : ''}" onclick="switchProfileTab('${key}')">${esc(label)}${n ? `<span>${ppNum(n)}</span>` : ''}</button>`).join('')}
+      </nav>
+      <div class="ppBody">${body}</div>
+    </article>`;
   if (typeof localizeDomToBangla === 'function') localizeDomToBangla(root);
 }
 
@@ -6064,191 +6563,58 @@ function submitOpportunityApplication(e, oppId) {
   notify('Application submitted for ' + (o?.title || 'Opportunity'));
 }
 
-function enrichTeacherProfileData(inst, rawT, idx = 0) {
-  if (!rawT) return null;
-  const nameLower = (rawT.name || '').toLowerCase();
-  const isFemale = ['dr. salma', 'shabana', 'nusrat', 'farzana', 'tahmina', 'nasrin', 'fatema', 'ayesha', 'rubina', 'sharmin', 'begum', 'akhter', 'khatun', 'sultana', 'chowdhury'].some(k => nameLower.includes(k));
-
-  const malePortraits = [
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-    'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80'
-  ];
-  const femalePortraits = [
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-    'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80',
-    'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80'
-  ];
-
-  const initials = (rawT.name || 'ED').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-  const fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-      <defs>
-        <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#064d42"/>
-          <stop offset="100%" stop-color="#087b5b"/>
-        </linearGradient>
-      </defs>
-      <rect width="160" height="160" rx="28" fill="url(#tg)"/>
-      <text x="80" y="94" text-anchor="middle" font-family="Manrope, Noto Sans Bengali, sans-serif" font-size="48" font-weight="800" fill="#ffffff">${initials}</text>
-    </svg>`
-  );
-
-  const photo = rawT.photo || (isFemale
-    ? femalePortraits[idx % femalePortraits.length]
-    : malePortraits[idx % malePortraits.length]);
-
-  const yearsNum = parseInt(String(rawT.exp || '8'), 10) || 8;
-  let previousExperience = Array.isArray(rawT.previousExperience) ? rawT.previousExperience : null;
-
-  if (!previousExperience) {
-    if (yearsNum >= 10) {
-      previousExperience = [
-        {
-          role: `Senior Lecturer (${rawT.dept || 'Academic Faculty'})`,
-          institution: inst?.type === 'University' ? 'Dhaka University Affiliated Research Cell' : 'Notre Dame College / Residential Model Campus',
-          period: '2017 – 2022 (5 Years)',
-          highlights: `Coordinated curriculum modernization, mentored national olympiad finalists, and led faculty assessment committees in ${rawT.dept || 'core subjects'}.`
-        },
-        {
-          role: `Subject Teacher & Academic Mentor`,
-          institution: 'Ideal School & College, Motijheel',
-          period: '2013 – 2017 (4 Years)',
-          highlights: 'Delivered classroom and laboratory instruction, achieving a 99% board examination distinction rate.'
-        }
-      ];
-    } else if (yearsNum >= 5) {
-      previousExperience = [
-        {
-          role: `Lecturer / Instructor in ${rawT.dept || 'Academics'}`,
-          institution: inst?.type === 'Training Center' ? 'BASIS Institute of Technology & Management (BITM)' : 'Viqarunnisa Noon School & College',
-          period: '2019 – 2023 (4 Years)',
-          highlights: `Designed interactive lesson modules, supervised student projects, and conducted board exam preparation workshops.`
-        }
-      ];
-    } else {
-      previousExperience = [];
-    }
-  }
-
-  const specializations = Array.isArray(rawT.specializations) && rawT.specializations.length
-    ? rawT.specializations
-    : [
-      `${rawT.dept || 'Core Subject'} Curriculum & Pedagogy`,
-      'Board & Competitive Exam Mentorship',
-      'Outcome-Based Assessment & Lab Research'
-    ];
-
-  const emailSlug = (rawT.name || 'faculty').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$|/g, '');
-  const email = rawT.email || `${emailSlug}@${(inst?.website || 'education.bd').replace(/^https?:\/\//, '')}`;
-
-  return {
-    ...rawT,
-    photo,
-    fallbackSvg,
-    email,
-    specializations,
-    previousExperience
-  };
-}
-
 function openTeacherBioModal(instId, idx) {
   const inst = by(db.institutions, instId);
-  const rawT = inst && getPublicProfileTeachers(inst)[idx];
-  if (!rawT) return;
-  if (rawT.sample) {
-    modal(`<h2>${esc(rawT.name)}</h2><p class="muted">${isEn() ? 'Sample teacher profile' : 'নমুনা শিক্ষক প্রোফাইল'}</p>
-      <p>${esc([rawT.role, rawT.dept, rawT.qualification, rawT.exp].join(' · '))}</p>`);
-    return;
-  }
-  const t = enrichTeacherProfileData(inst, rawT, idx);
-  const relatedCourses = db.courses.filter(c => c.institutionId === instId && c.instructor === t.name);
-
+  const t = inst && getPublicProfileTeachers(inst)[idx];
+  if (!t) return;
+  const courses = db.courses.filter(c => c.institutionId === instId && c.instructor === t.name);
+  const facts = [
+    [ppT('পদবি', 'Designation'), t.role],
+    [ppT('বিভাগ', 'Department'), t.dept && !/^administration$/i.test(t.dept) ? t.dept : ''],
+    [ppT('শিক্ষাগত যোগ্যতা', 'Qualification'), t.qualification && !/^Institution Owner$/i.test(t.qualification) ? t.qualification : ''],
+    [ppT('অভিজ্ঞতা', 'Experience'), t.exp && t.exp !== '—' ? t.exp : ''],
+  ].filter(([, v]) => v);
+  const specs = (t.specializations || []).filter(Boolean);
+  const history = (t.previousExperience || []).filter(e => e && (e.role || e.institution));
+  const academicTopics = [
+    [ppT('পাঠদানের বিষয়', 'Teaching subjects'), t.teachingSubjects],
+    [ppT('গবেষণার আগ্রহ', 'Research interests'), t.researchInterests],
+  ].filter(([, items]) => Array.isArray(items) && items.some(Boolean));
   modal(`
-    <div class="teacherModalHero">
-      <img class="teacherModalPhoto" src="${esc(t.photo)}" alt="${esc(t.name)}" onerror="this.onerror=null;this.src='${t.fallbackSvg}'">
-      <div class="teacherModalHeroInfo">
-        <span class="verifiedBadge" style="background:rgba(255,255,255,0.2);color:#ffffff">✓ Education.bd Verified Educator</span>
-        <h2>${esc(t.name)}</h2>
-        <div class="teacherModalRoleLine">${esc(t.role)} · <b>${esc(inst.name)}</b></div>
-        <div class="teacherModalHeroBadges">
-          <span class="teacherHeroPill">${regIcon('landmark', 16)} ${esc(t.dept)}</span>
-          <span class="teacherHeroPill">${regIcon('clock', 16)} ${esc(t.exp)} Teaching Experience</span>
-          <span class="teacherHeroPill">${regIcon('mail', 16)} ${esc(t.email)}</span>
+    <div class="ppTeacherModal">
+      <header>
+        ${ppTeacherAvatar(t, 'lg')}
+        <div>
+          <h2>${esc(t.name)}</h2>
+          <p>${[t.role, inst.name].filter(Boolean).map(v => esc(publicProfileText(v))).join(' · ')}</p>
         </div>
+      </header>
+      <div class="ppTeacherModalBody">
+      ${t.sample ? `<p class="ppTeacherDirectoryNote">${ppT('প্রোটোটাইপের কাল্পনিক শিক্ষক প্রোফাইল।', 'Fictional teacher profile for the prototype.')}</p>` : ''}
+      ${facts.length ? `<dl class="ppFacts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(ppRaw(v))}</dd></div>`).join('')}</dl>` : ''}
+      ${t.bio && !/^Registered owner/i.test(t.bio) ? `<div class="ppSub"><h3>${ppT('পরিচিতি', 'About')}</h3><p class="ppText">${esc(ppRaw(t.bio))}</p></div>` : ''}
+      ${history.length ? `<section class="ppSub"><h3>${ppT('অভিজ্ঞতা', 'Experience')}</h3>
+        <ul class="ppTeacherHistory">${history.map(e => {
+          const duration = e.years > 0 ? `${ppNum(e.years)} ${ppT('বছর', Number(e.years) === 1 ? 'year' : 'years')}` : ppRaw(e.period);
+          const details = [e.role, e.department || e.dept].filter(Boolean).map(value => esc(ppRaw(value))).join(' · ');
+          return `<li>
+            <span class="ppTeacherHistoryLogo">${e.logoUrl ? `<img src="${esc(e.logoUrl)}" alt="">` : regIcon('landmark', 21)}</span>
+            <div><strong>${esc(ppRaw(e.institution || e.role))}</strong>${e.institution && details ? `<small>${details}</small>` : ''}</div>
+            ${duration ? `<span class="ppTeacherHistoryDuration">${esc(duration)}</span>` : ''}
+          </li>`;
+        }).join('')}</ul>
+      </section>` : ''}
+      ${specs.length ? `<div class="ppSub"><h3>${ppT('বিশেষজ্ঞতা', 'Specializations')}</h3><div class="ppChips">${specs.map(s => `<span class="ppChip">${esc(publicProfileText(s))}</span>`).join('')}</div></div>` : ''}
+      ${academicTopics.map(([label, items]) => `<section class="ppSub"><h3>${label}</h3><ul class="ppTeacherTopics">${items.filter(Boolean).map(item => `<li>${esc(publicProfileText(item))}</li>`).join('')}</ul></section>`).join('')}
+      ${courses.length ? `<div class="ppSub"><h3>${ppT('পরিচালিত কোর্স', 'Courses taught')}</h3><ul class="ppLinkList">${courses.map(c => `<li><button type="button" onclick="openCourseDetailModal('${c.id}')"><span class="ppDate">${esc(bnMode(c.mode))}</span><span>${esc(c.title)}</span></button></li>`).join('')}</ul></div>` : ''}
+      ${t.email ? `<p class="ppFormNote">${regIcon('mail', 14)}<a href="mailto:${esc(t.email)}">${esc(t.email)}</a></p>` : ''}
       </div>
+      <footer><button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button></footer>
     </div>
-
-    <div class="teacherModalStatsGrid">
-      <div class="teacherModalStatCard">
-        <small>Department / Faculty</small>
-        <strong>${esc(t.dept)}</strong>
-      </div>
-      <div class="teacherModalStatCard">
-        <small>Academic Qualification</small>
-        <strong>${esc(t.qualification)}</strong>
-      </div>
-      <div class="teacherModalStatCard">
-        <small>Total Experience</small>
-        <strong>${esc(t.exp)} (${(t.previousExperience || []).length + 1} Institutions)</strong>
-      </div>
-    </div>
-
-    <div class="teacherModalSection">
-      <h4>${regIcon('book-open', 16)} Academic Biography &amp; Specializations</h4>
-      <p style="font-size:12.5px;line-height:1.75;color:#2c4a3e;margin:0 0 10px">${esc(t.bio)}</p>
-      <div class="instTags" style="margin:0">
-        ${(t.specializations || []).map(s => `<span class="instTag">✓ ${esc(s)}</span>`).join('')}
-      </div>
-    </div>
-
-    <div class="teacherModalSection">
-      <h4>${regIcon('briefcase', 16)} Career &amp; Previous Teaching Experience</h4>
-      <div class="teacherExpTimeline">
-        <div class="teacherExpItem currentRole">
-          <div class="teacherExpHeader">
-            <b>${esc(t.role)} (${esc(t.dept)})</b>
-            <span class="teacherExpPeriod">Present · Active Role</span>
-          </div>
-          <div class="teacherExpOrg">${regInstIcon(inst.type)} ${esc(inst.name)}</div>
-          <p class="teacherExpDesc">${esc(t.bio)}</p>
-        </div>
-
-        ${(t.previousExperience || []).length ? t.previousExperience.map(exp => `
-          <div class="teacherExpItem">
-            <div class="teacherExpHeader">
-              <b>${esc(exp.role)}</b>
-              <span class="teacherExpPeriod">${esc(exp.period)}</span>
-            </div>
-            <div class="teacherExpOrg">${regIcon('landmark', 16)} ${esc(exp.institution)}</div>
-            <p class="teacherExpDesc">${esc(exp.highlights)}</p>
-          </div>
-        `).join('') : `
-          <div class="muted" style="font-size:11.5px;padding:4px 0">No prior external institution experience listed (joined ${esc(inst.name)} directly).</div>
-        `}
-      </div>
-    </div>
-
-    ${relatedCourses.length ? `
-      <div class="teacherModalSection" style="margin-bottom:0">
-        <h4>${regIcon('laptop', 16)} Courses Taught on Education.bd (${relatedCourses.length})</h4>
-        <div class="notice-list">
-          ${relatedCourses.map(c => `<article style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-            <div>
-              <b>${esc(c.title)}</b>
-              <div class="muted">${esc(c.mode)} Mode · ${money(c.fee)}</div>
-            </div>
-            <button class="table-button" onclick="openCourseDetailModal('${c.id}')">View Course →</button>
-          </article>`).join('')}
-        </div>
-      </div>
-    ` : ''}
-
-    <footer style="margin-top:16px">
-      <button class="button ghost" type="button" onclick="closeModal()">Close</button>
-    </footer>
   `);
+  const navbar = document.querySelector('.shell .top');
+  const navbarBottom = Math.max(0, navbar?.getBoundingClientRect().bottom || 0);
+  $('overlay')?.style.setProperty('--teacher-nav-bottom', `${navbarBottom}px`);
 }
 
 function openJoinInstitutionModal(instId) {
@@ -6341,19 +6707,29 @@ function submitInstitutionReview(e, instId) {
   const inst = by(db.institutions, instId);
   if (!inst) return;
   const d = Object.fromEntries(new FormData(e.target).entries());
+  const rating = Number(d.rating);
+  const comment = String(d.comment || '').trim();
+  if (!(rating >= 1 && rating <= 5)) return notify(ppT('সার্বিক রেটিং দিন।', 'Please choose an overall rating.'));
+  if (comment.length < 30) return notify(ppT('অভিজ্ঞতা অন্তত ৩০ অক্ষরে লিখুন।', 'Please write at least 30 characters.'));
+  const scores = Object.fromEntries(PP_REVIEW_CRITERIA
+    .map(([key]) => [key, Number(d[`score_${key}`])]).filter(([, v]) => v >= 1 && v <= 5));
   if (!Array.isArray(inst.reviews)) inst.reviews = [];
   inst.reviews.unshift({
-    author: d.author.trim(),
+    id: uid('REV'),
+    author: String(d.author || '').trim(),
     role: d.role,
-    rating: Number(d.rating || 5),
+    program: String(d.program || '').trim(),
+    batch: String(d.batch || '').trim(),
+    rating,
+    scores,
     date: today(),
-    comment: d.comment.trim()
+    comment
   });
   const avg = inst.reviews.reduce((s, r) => s + Number(r.rating), 0) / inst.reviews.length;
   inst.rating = Number(avg.toFixed(1));
   persist(`New review posted for ${inst.name}`);
   renderPublicProfile(instId);
-  notify('Thank you! Your review has been published.');
+  notify(ppT('ধন্যবাদ! আপনার রিভিউ প্রকাশ হয়েছে।', 'Thank you! Your review has been published.'));
 }
 
 // ==================== AUTH & EXISTING ADMIN DEMO (PRESERVED & INTEGRATED) ====================
@@ -6883,13 +7259,13 @@ function viewVerificationQueue() {
 
   return `
     <div class="stats-grid">
-      ${stat('অপেক্ষমাণ / অযাচাইকৃত', toBnDigits(pendingList.length), 'নথিপত্র পর্যালোচনার অপেক্ষায়')}
+      ${stat('অপেক্ষমাণ', toBnDigits(pendingList.length), 'নথিপত্র পর্যালোচনার অপেক্ষায়')}
       ${stat('যাচাইকৃত / অনুমোদিত', toBnDigits(verifiedList.length), 'সক্রিয় যাচাইকৃত প্রতিষ্ঠান')}
       ${stat('মোট প্রতিষ্ঠান', toBnDigits(allInsts.length), 'প্ল্যাটফর্ম ডিরেক্টরি')}
       ${stat('জমাকৃত সনদপত্র', toBnDigits(allInsts.reduce((s, i) => s + (Array.isArray(i.certifications) ? i.certifications.length : 0), 0)), 'আপলোডকৃত সনদ ফাইল')}
     </div>
     <div class="tabbar">
-      ${[['Unverified', `অপেক্ষমাণ / অযাচাইকৃত (${toBnDigits(pendingList.length)})`], ['Verified', `যাচাইকৃত / অনুমোদিত (${toBnDigits(verifiedList.length)})`], ['All', `সকল (${toBnDigits(allInsts.length)})`]].map(([k, lbl]) =>
+      ${[['Unverified', `অপেক্ষমাণ (${toBnDigits(pendingList.length)})`], ['Verified', `যাচাইকৃত / অনুমোদিত (${toBnDigits(verifiedList.length)})`], ['All', `সকল (${toBnDigits(allInsts.length)})`]].map(([k, lbl]) =>
         `<button class="${filterTab === k ? 'active' : ''}" onclick="subtab='${k}';renderDemo()">${lbl}</button>`
       ).join('')}
     </div>
@@ -6985,7 +7361,7 @@ function setInstitutionVerificationDecision(instId, approve) {
         title: approve ? `যাচাইকৃত / অনুমোদিত — ${inst.name}` : `যাচাইকরণ হালনাগাদ — ${inst.name}`,
         body: approve
           ? `আপনার সনদপত্রগুলো যাচাই সম্পন্ন হয়েছে এবং ${inst.name} এখন যাচাইকৃত / অনুমোদিত। এখন অ্যাডমিন ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।`
-          : `${inst.name} পুনরায় অপেক্ষমাণ / অযাচাইকৃত অবস্থায় স্থানান্তর করা হয়েছে।`,
+          : `${inst.name} পুনরায় অপেক্ষমাণ অবস্থায় স্থানান্তর করা হয়েছে।`,
         date: today(),
         read: false
       });
@@ -6993,7 +7369,7 @@ function setInstitutionVerificationDecision(instId, approve) {
   });
   persist(`${inst.name} — ${bnStatus(inst.approvalStatus)}`);
   refresh();
-  notify(approve ? `${inst.name} এখন যাচাইকৃত / অনুমোদিত!` : `${inst.name} অপেক্ষমাণ / অযাচাইকৃত অবস্থায় রাখা হয়েছে।`);
+  notify(approve ? `${inst.name} এখন যাচাইকৃত / অনুমোদিত!` : `${inst.name} অপেক্ষমাণ অবস্থায় রাখা হয়েছে।`);
 }
 
 function viewSettings() {
@@ -8632,25 +9008,58 @@ const ONBOARDING_CATEGORY_GROUPS = {
   College: [
     {
       id: 'general_hsc_uni',
-      label: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
       iconName: 'graduation-cap',
-      footerTag: 'HSC · ডিগ্রি · অনার্স · ক্যাডেট',
-      eyebrow: 'সাধারণ ও উচ্চ মাধ্যমিক কলেজ ধারা',
+      footerTag: 'স্কুল অ্যান্ড কলেজ · HSC · ডিগ্রি · অনার্স · ক্যাডেট',
+      eyebrow: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ ধারা',
       dropTitle: 'সাধারণ, এইচএসসি বা বিশ্ববিদ্যালয় কলেজ নির্বাচন করুন',
-      listLabel: 'সাধারণ ও বিশ্ববিদ্যালয় কলেজের তালিকা',
-      searchPlaceholder: 'HSC, ডিগ্রি, অনার্স, ক্যাডেট কলেজ খুঁজুন...',
-      desc: 'উচ্চ মাধ্যমিক (HSC), ডিগ্রি (পাস), অনার্স ও মাস্টার্স বিশ্ববিদ্যালয় কলেজ এবং ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ।'
+      listLabel: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজের তালিকা',
+      searchPlaceholder: 'স্কুল অ্যান্ড কলেজ, HSC, ডিগ্রি, অনার্স, ক্যাডেট খুঁজুন...',
+      desc: 'স্কুল অ্যান্ড কলেজ, উচ্চ মাধ্যমিক (HSC), ডিগ্রি (পাস), স্নাতক (সম্মান)/অনার্স, অনার্স ও মাস্টার্স এবং ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ।'
+    },
+    {
+      id: 'technical_bmt',
+      label: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা (বিএমটি) কলেজ',
+      iconName: 'cog',
+      footerTag: 'বিএম/বিএমটি · ভোকেশনাল · ডিপ্লোমা-ইন-কমার্স',
+      eyebrow: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা কলেজ ধারা',
+      dropTitle: 'কারিগরি ও বিএমটি কলেজের ধরন নির্বাচন করুন',
+      listLabel: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা কলেজের তালিকা',
+      searchPlaceholder: 'বিএমটি, ভোকেশনাল, ডিপ্লোমা-ইন-কমার্স খুঁজুন...',
+      desc: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB) অধিভুক্ত এইচএসসি (বিএম/বিএমটি), ভোকেশনাল ও টেকনিক্যাল এবং ডিপ্লোমা-ইন-কমার্স কলেজ।'
     },
     {
       id: 'specialized_prof',
       label: 'বিশেষায়িত ও পেশাগত কলেজ',
       iconName: 'microscope',
-      footerTag: 'মেডিকেল · ইঞ্জিনিয়ারিং · আইন · টিটিসি',
+      footerTag: 'মেডিকেল · নার্সিং · ইঞ্জিনিয়ারিং · আইন · টিটিসি',
       eyebrow: 'বিশেষায়িত ও পেশাগত কলেজ ধারা',
       dropTitle: 'বিশেষায়িত বা পেশাগত কলেজের ধরন নির্বাচন করুন',
       listLabel: 'বিশেষায়িত ও পেশাগত কলেজের তালিকা',
-      searchPlaceholder: 'মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন, টিটিসি খুঁজুন...',
-      desc: 'মেডিকেল ও ডেন্টাল, নার্সিং ও হেলথ, ইঞ্জিনিয়ারিং ও টেক্সটাইল, আইন কলেজ, টিটিসি এবং কৃষি/গার্হস্থ্য/চারুকলা কলেজ।'
+      searchPlaceholder: 'মেডিকেল, নার্সিং, ইঞ্জিনিয়ারিং, আইন, টিটিসি, কৃষি খুঁজুন...',
+      desc: 'মেডিকেল ও ডেন্টাল, হোমিওপ্যাথিক/ইউনানি/আয়ুর্বেদিক, নার্সিং ও হেলথ, ইঞ্জিনিয়ারিং, বিবিএ/আইটি, ফ্যাশন, আইন, টিটিসি, কৃষি, চারুকলা ও মেরিন কলেজ।'
+    },
+    {
+      id: 'open_distance',
+      label: 'উন্মুক্ত ও দূরশিক্ষণ কলেজ',
+      iconName: 'book-open',
+      footerTag: 'বাউবি · এইচএসসি · ডিগ্রি · অনার্স',
+      eyebrow: 'উন্মুক্ত ও দূরশিক্ষণ কলেজ ধারা',
+      dropTitle: 'উন্মুক্ত ও দূরশিক্ষণ কলেজ নির্বাচন করুন',
+      listLabel: 'উন্মুক্ত ও দূরশিক্ষণ কলেজের তালিকা',
+      searchPlaceholder: 'উন্মুক্ত কলেজ, বাউবি স্টাডি সেন্টার খুঁজুন...',
+      desc: 'বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (বাউবি) পরিচালিত উন্মুক্ত কলেজ ও স্টাডি সেন্টার (এইচএসসি, ডিগ্রি, অনার্স)।'
+    },
+    {
+      id: 'international_curriculum',
+      label: 'আন্তর্জাতিক কারিকুলাম কলেজ',
+      iconName: 'globe',
+      footerTag: 'ইংলিশ মিডিয়াম · এ-লেভেল · আইবি',
+      eyebrow: 'আন্তর্জাতিক কারিকুলাম কলেজ ধারা',
+      dropTitle: 'আন্তর্জাতিক কারিকুলাম কলেজ নির্বাচন করুন',
+      listLabel: 'আন্তর্জাতিক কারিকুলাম কলেজের তালিকা',
+      searchPlaceholder: 'ইংলিশ মিডিয়াম, এ-লেভেল, আইবি কলেজ খুঁজুন...',
+      desc: 'ক্যামব্রিজ (CAIE), এডএক্সেল (Edexcel) এ-লেভেল এবং ইন্টারন্যাশনাল বাকালোরিয়েট (IB) কারিকুলামভিত্তিক কলেজ।'
     }
   ],
   University: [
@@ -8880,10 +9289,22 @@ const ONBOARDING_SUB_CATEGORIES = {
   ],
   College: [
     {
+      id: 'school_and_college',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'স্কুল অ্যান্ড কলেজ',
+      iconName: 'building',
+      badge: '১ম–১২শ · SSC ও HSC',
+      desc: 'মাধ্যমিক ও উচ্চ মাধ্যমিক সমন্বিত স্কুল অ্যান্ড কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+    },
+    {
       id: 'hsc_college',
       group: 'general_hsc_uni',
-      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
-      label: 'উচ্চ মাধ্যমিক কলেজ (HSC College)',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'উচ্চ মাধ্যমিক কলেজ',
       iconName: 'graduation-cap',
       badge: 'একাদশ–দ্বাদশ · HSC',
       desc: 'আঞ্চলিক সাধারণ শিক্ষা বোর্ডের অধীন উচ্চ মাধ্যমিক কলেজ (বিজ্ঞান, ব্যবসায় শিক্ষা ও মানবিক শাখা)।',
@@ -8894,7 +9315,7 @@ const ONBOARDING_SUB_CATEGORIES = {
     {
       id: 'degree_pass_college',
       group: 'general_hsc_uni',
-      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
       label: 'ডিগ্রি (পাস) কলেজ',
       iconName: 'book-open',
       badge: 'HSC + ৩ বছর ডিগ্রি পাস',
@@ -8904,34 +9325,94 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
+      id: 'honours_college',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'স্নাতক (সম্মান) / অনার্স কলেজ',
+      iconName: 'award',
+      badge: '৪ বছর অনার্স · NU',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় বা অধিভুক্ত বিশ্ববিদ্যালয়ের অধীন ৪ বছর মেয়াদি স্নাতক (সম্মান) / অনার্স কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+    },
+    {
       id: 'honours_masters_college',
       group: 'general_hsc_uni',
-      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
-      label: 'অনার্স ও মাস্টার্স কলেজ (University College)',
-      iconName: 'award',
-      badge: '৪ বছর অনার্স ও মাস্টার্স',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'অনার্স ও মাস্টার্স (বিশ্ববিদ্যালয়) কলেজ',
+      iconName: 'landmark',
+      badge: 'অনার্স ও মাস্টার্স',
       desc: 'জাতীয় বিশ্ববিদ্যালয় (NU) বা ঢাকা বিশ্ববিদ্যালয় অধিভুক্ত পূর্ণাঙ্গ অনার্স ও মাস্টার্স কলেজ।',
       mapsToType: 'College',
       defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
       defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
-      id: 'cadet_cantt_college',
+      id: 'cadet_college',
       group: 'general_hsc_uni',
-      section: 'সাধারণ, উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
-      label: 'ক্যাডেট ও ক্যান্টনমেন্ট পাবলিক কলেজ',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'ক্যাডেট কলেজ',
       iconName: 'shield-check',
-      badge: '৭ম–১২শ / ১ম–১২শ',
-      desc: 'বাংলাদেশ সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত আবাসিক ক্যাডেট কলেজ ও ক্যান্টনমেন্ট পাবলিক কলেজ।',
+      badge: '৭ম–১২শ · আবাসিক',
+      desc: 'বাংলাদেশ সেনাবাহিনীর তত্ত্বাবধানে পরিচালিত আবাসিক ক্যাডেট কলেজ।',
       mapsToType: 'College',
       defaultGovernance: 'ক্যাডেট / ক্যান্টনমেন্ট',
       defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
     },
     {
+      id: 'cantt_forces_college',
+      group: 'general_hsc_uni',
+      section: 'সাধারণ উচ্চ মাধ্যমিক ও বিশ্ববিদ্যালয় কলেজ',
+      label: 'ক্যান্টনমেন্ট পাবলিক ও বাহিনী পরিচালিত কলেজ',
+      iconName: 'shield-check',
+      badge: 'সেনা · নৌ · বিমান · বিজিবি · পুলিশ',
+      desc: 'সশস্ত্র বাহিনী, বিজিবি ও পুলিশ পরিচালিত ক্যান্টনমেন্ট পাবলিক ও বিশেষায়িত কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'ক্যাডেট / ক্যান্টনমেন্ট',
+      defaultCertType: 'শিক্ষা বোর্ড / EIIN অনুমোদন'
+    },
+    {
+      id: 'hsc_bmt_college',
+      group: 'technical_bmt',
+      section: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা (বিএমটি) কলেজ',
+      label: 'এইচএসসি (বিএম/বিএমটি) কলেজ',
+      iconName: 'cog',
+      badge: 'HSC (BM/BMT) · BTEB',
+      desc: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড অধিভুক্ত এইচএসসি (বিজনেস ম্যানেজমেন্ট অ্যান্ড টেকনোলজি) কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'কারিগরি শিক্ষা বোর্ড (BTEB) অনুমোদন'
+    },
+    {
+      id: 'hsc_vocational_tech_college',
+      group: 'technical_bmt',
+      section: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা (বিএমটি) কলেজ',
+      label: 'এইচএসসি (ভোকেশনাল) ও টেকনিক্যাল কলেজ',
+      iconName: 'cog',
+      badge: 'HSC (Vocational) · BTEB',
+      desc: 'কারিগরি শিক্ষা বোর্ডের অধীন এইচএসসি (ভোকেশনাল) ও টেকনিক্যাল স্কুল অ্যান্ড কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'কারিগরি শিক্ষা বোর্ড (BTEB) অনুমোদন'
+    },
+    {
+      id: 'diploma_commerce_college',
+      group: 'technical_bmt',
+      section: 'কারিগরি ও ব্যবসায় ব্যবস্থাপনা (বিএমটি) কলেজ',
+      label: 'ডিপ্লোমা-ইন-কমার্স কলেজ',
+      iconName: 'book-open',
+      badge: 'Diploma-in-Commerce · BTEB',
+      desc: 'কারিগরি শিক্ষা বোর্ডের অধীন ২ বছর মেয়াদি ডিপ্লোমা-ইন-কমার্স কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'কারিগরি শিক্ষা বোর্ড (BTEB) অনুমোদন'
+    },
+    {
       id: 'medical_dental_college',
       group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'মেডিকেল ও ডেন্টাল কলেজ',
+      label: 'মেডিকেল ও ডেন্টাল কলেজ (MBBS/BDS)',
       iconName: 'microscope',
       badge: 'MBBS / BDS · BMDC',
       desc: 'বিএমডিসি অনুমোদিত ও মেডিকেল বিশ্ববিদ্যালয় অধিভুক্ত ৫ বছর মেয়াদি এমবিবিএস ও বিডিএস কলেজ।',
@@ -8940,13 +9421,25 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultCertType: 'বিএমডিসি / বিএনএমসি অনুমোদন'
     },
     {
+      id: 'homeo_unani_ayurvedic_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'হোমিওপ্যাথিক, ইউনানি ও আয়ুর্বেদিক মেডিকেল কলেজ',
+      iconName: 'microscope',
+      badge: 'BHMS / BUMS / BAMS',
+      desc: 'সংশ্লিষ্ট বোর্ড ও বিশ্ববিদ্যালয় অধিভুক্ত হোমিওপ্যাথিক, ইউনানি ও আয়ুর্বেদিক মেডিকেল কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
       id: 'nursing_health_college',
       group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'নার্সিং ও হেলথ টেকনোলজি কলেজ',
+      label: 'নার্সিং, মিডওয়াইফারি ও হেলথ টেকনোলজি কলেজ (IHT/MATS)',
       iconName: 'shield-check',
-      badge: 'B.Sc. Nursing · BNMC',
-      desc: 'বিএনএমসি অনুমোদিত ৪ বছর মেয়াদি বি.এসসি. ইন নার্সিং, মিডওয়াইফারি ও হেলথ সায়েন্স কলেজ।',
+      badge: 'Nursing / IHT / MATS',
+      desc: 'বিএনএমসি ও রাষ্ট্রীয় চিকিৎসা অনুষদ অনুমোদিত নার্সিং, মিডওয়াইফারি ও হেলথ টেকনোলজি কলেজ।',
       mapsToType: 'College',
       defaultGovernance: 'সরকারি (পাবলিক)',
       defaultCertType: 'বিএমডিসি / বিএনএমসি অনুমোদন'
@@ -8964,10 +9457,34 @@ const ONBOARDING_SUB_CATEGORIES = {
       defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     },
     {
+      id: 'bba_it_prof_honours_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'বিবিএ, আইটি ও প্রফেশনাল অনার্স কলেজ',
+      iconName: 'laptop',
+      badge: 'BBA / CSE / Professional Hons',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত প্রফেশনাল বিবিএ, সিএসই, ইসিই ও আইটি অনার্স কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'fashion_apparel_design_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'ফ্যাশন, অ্যাপারেল ও ডিজাইন কলেজ',
+      iconName: 'palette',
+      badge: 'Fashion & Apparel Design',
+      desc: 'ফ্যাশন ডিজাইন, অ্যাপারেল ম্যানুফ্যাকচারিং ও মার্চেন্ডাইজিং বিষয়ক বিশেষায়িত কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
       id: 'law_college',
       group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'আইন কলেজ (Law College)',
+      label: 'আইন কলেজ (LL.B)',
       iconName: 'file-text',
       badge: 'LL.B. Pass / Hons · NU',
       desc: 'জাতীয় বিশ্ববিদ্যালয় ও বাংলাদেশ বার কাউন্সিল অনুমোদিত এলএল.বি. (পাস ও অনার্স) আইন কলেজ।',
@@ -8979,33 +9496,109 @@ const ONBOARDING_SUB_CATEGORIES = {
       id: 'ttc_college',
       group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'টিচার্স ট্রেনিং ও শারীরিক শিক্ষা কলেজ (TTC)',
+      label: 'টিচার্স ট্রেনিং কলেজ (B.Ed/M.Ed)',
       iconName: 'teacher',
-      badge: 'B.Ed. / M.Ed. / B.P.Ed.',
-      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত শিক্ষক প্রশিক্ষণ (টিটিসি — বি.এড., এম.এড.) ও শারীরিক শিক্ষা কলেজ।',
+      badge: 'B.Ed. / M.Ed. · NU',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত সরকারি ও বেসরকারি শিক্ষক প্রশিক্ষণ কলেজ (টিটিসি)।',
       mapsToType: 'College',
       defaultGovernance: 'সরকারি (পাবলিক)',
       defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     },
     {
-      id: 'agri_home_finearts_college',
+      id: 'physical_edu_sports_college',
       group: 'specialized_prof',
       section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ',
-      iconName: 'palette',
-      badge: 'B.Sc. Hons / B.F.A.',
-      desc: 'ঢাকা বিশ্ববিদ্যালয় বা জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত কৃষি, গার্হস্থ্য অর্থনীতি ও চারুকলা কলেজ।',
+      label: 'শারীরিক শিক্ষা ও ক্রীড়া কলেজ (B.P.Ed/BKSP)',
+      iconName: 'award',
+      badge: 'B.P.Ed. / BKSP',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত শারীরিক শিক্ষা কলেজ ও বিকেএসপি ক্রীড়া কলেজ।',
       mapsToType: 'College',
       defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'agri_fisheries_livestock_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'কৃষি, মৎস্য ও প্রাণিসম্পদ কলেজ',
+      iconName: 'book-open',
+      badge: 'Agriculture / Fisheries / Livestock',
+      desc: 'কৃষি, মৎস্য ও প্রাণিসম্পদ বিষয়ক স্নাতক ও ডিপ্লোমা পর্যায়ের বিশেষায়িত কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'home_economics_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'গার্হস্থ্য অর্থনীতি / অ্যাপ্লায়েড হিউম্যান সায়েন্স কলেজ',
+      iconName: 'building',
+      badge: 'Home Economics · DU/NU',
+      desc: 'ঢাকা বিশ্ববিদ্যালয় বা জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত গার্হস্থ্য অর্থনীতি ও অ্যাপ্লায়েড হিউম্যান সায়েন্স কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'finearts_music_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'চারুকলা, সংগীত ও শিল্পকলা কলেজ',
+      iconName: 'palette',
+      badge: 'B.F.A. / B.Music',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত চারুকলা, সংগীত ও শিল্পকলা কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'marine_aviation_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'মেরিন ও এভিয়েশন কলেজ',
+      iconName: 'globe',
+      badge: 'Marine / Aviation',
+      desc: 'মেরিন একাডেমি, নটিক্যাল ও এভিয়েশন বিষয়ক পেশাগত কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'library_info_science_college',
+      group: 'specialized_prof',
+      section: 'বিশেষায়িত ও পেশাগত কলেজ',
+      label: 'গ্রন্থাগার ও তথ্যবিজ্ঞান কলেজ',
+      iconName: 'book-open',
+      badge: 'Library & Info Science',
+      desc: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত গ্রন্থাগার ও তথ্যবিজ্ঞান (ডিপ্লোমা ও স্নাতক) কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'জাতীয় বিশ্ববিদ্যালয় অধিভুক্ত',
       defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
     },
     {
       id: 'open_college',
-      group: 'specialized_prof',
-      section: 'বিশেষায়িত ও পেশাগত কলেজ',
-      label: 'উন্মুক্ত কলেজ',
+      group: 'open_distance',
+      section: 'উন্মুক্ত ও দূরশিক্ষণ কলেজ',
+      label: 'উন্মুক্ত কলেজ / বাউবি স্টাডি সেন্টার (এইচএসসি, ডিগ্রি, অনার্স)',
       iconName: 'book-open',
-      mapsToType: 'College'
+      badge: 'BOU · HSC / ডিগ্রি / অনার্স',
+      desc: 'বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় (বাউবি) অধিভুক্ত উন্মুক্ত কলেজ ও স্টাডি সেন্টার।',
+      mapsToType: 'College',
+      defaultGovernance: 'সরকারি (পাবলিক)',
+      defaultCertType: 'সরকারি লাইসেন্স / অনুমোদনপত্র'
+    },
+    {
+      id: 'english_medium_alevel_ib_college',
+      group: 'international_curriculum',
+      section: 'আন্তর্জাতিক কারিকুলাম কলেজ',
+      label: 'ইংলিশ মিডিয়াম / এ-লেভেল ও আইবি কলেজ',
+      iconName: 'globe',
+      badge: 'A-Level / IB · CAIE / Edexcel',
+      desc: 'ক্যামব্রিজ, এডএক্সেল এ-লেভেল এবং আইবি ডিপ্লোমা প্রোগ্রাম পরিচালনাকারী ইংলিশ মিডিয়াম কলেজ।',
+      mapsToType: 'College',
+      defaultGovernance: 'বেসরকারি (প্রাইভেট)',
+      defaultCertType: 'আন্তর্জাতিক বোর্ড অনুমোদন'
     }
   ],
   University: [
@@ -10867,13 +11460,18 @@ function buildSubmittedAcademicStructure(instType) {
   };
 }
 
-function completePersonalAccountRegistration(e) {
+let registrationSavePending = false;
+
+async function completePersonalAccountRegistration(e) {
   if (e && e.preventDefault) e.preventDefault();
+  if (registrationSavePending) return;
   ensureRegOnboardingState();
   ensureStep2Data();
 
   const path = regDraft.onboardingPath || (regDraft.skipInstitution ? 'student' : 'institution');
   const isInstitutionFlow = path === 'institution' && !regDraft.skipInstitution;
+  const previousDb = clone(db);
+  const previousSession = session;
 
   let createdInstitutionId = '';
   let newInstObj = null;
@@ -10927,14 +11525,14 @@ function completePersonalAccountRegistration(e) {
       ? regDraft.instCampusPhotos.map(p => ({ id: p.id, dataUrl: p.dataUrl, name: p.name, caption: (p.caption || '').trim() }))
       : [];
     const campusInfrastructure = {
+      hasTransport: hasDraftCampusTransport(),
+      hasStudentClubs: hasDraftStudentClubs(),
       status: (regDraft.instCampusStatus || '').trim(),
       hostelType: (regDraft.instHostelType || '').trim(),
-      campusArea: (regDraft.instCampusArea || '').trim(),
+      campusArea: buildCampusAreaSummaryText(),
       campusAreaDetails: {
         value: (regDraft.instCampusAreaValue || '').trim(),
-        unit: (regDraft.instCampusAreaUnit || '').trim(),
-        buildingCount: (regDraft.instBuildingCount || '').trim(),
-        buildingFloors: (regDraft.instBuildingFloors || '').trim()
+        unit: (regDraft.instCampusAreaUnit || '').trim()
       },
       busRoutes: (regDraft.instBusRoutes || '').trim(),
       transportDetails: {
@@ -10999,7 +11597,7 @@ function completePersonalAccountRegistration(e) {
       campusInfrastructure,
       ...(instType === 'University' ? { additionalCampuses } : {}),
       campusPhotos,
-      studentClubs,
+      studentClubs: hasDraftStudentClubs() ? studentClubs : [],
       certifications,
       validationCertificate: primaryCert ? {
         name: primaryCert.fileName || primaryCert.name,
@@ -11085,16 +11683,7 @@ function completePersonalAccountRegistration(e) {
           ? `${instName} — ${shortTitle}. Registered as a ${govType} ${instType}${regDraft.instEstYear ? ` (Est. ${regDraft.instEstYear})` : ''}. Currently pending document verification by Education.bd Admin.`
           : `${instName} is a ${govType} ${instType}${regDraft.instEstYear ? ` established in ${regDraft.instEstYear}` : ''}. Currently pending document verification by Education.bd Admin.`),
       programs: summaryPrograms,
-      teachers: [
-        {
-          name: ownerName,
-          role: (regDraft.ownerDesignation || 'Founder / Owner').trim(),
-          dept: 'Administration',
-          qualification: 'Institution Owner',
-          exp: '—',
-          bio: `Registered owner of ${instName}.`
-        }
-      ],
+      teachers: [],
       reviews: []
     };
 
@@ -11203,17 +11792,28 @@ function completePersonalAccountRegistration(e) {
     finalUser = newUser;
   }
 
+  registrationSavePending = true;
+  const saved = await persist(isInstitutionFlow && newInstObj
+    ? `Submitted institution ${newInstObj.name} (Pending / Unverified)`
+    : `Created account ${finalUser.name} (${path})`);
+  registrationSavePending = false;
+  if (!saved) {
+    db = previousDb;
+    session = previousSession;
+    try { sessionStorage.setItem('edubd_session_v6', session); } catch { }
+    notify(isEn() ? 'Registration could not be saved. Your draft is still open.' : 'নিবন্ধন সংরক্ষণ করা যায়নি। খসড়া এখনও খোলা আছে।');
+    return;
+  }
   lastRegisteredUser = finalUser;
   regWizardStep = 5;
   if (typeof clearOnboardingDraft === 'function') clearOnboardingDraft(true);
-  persist(isInstitutionFlow && newInstObj ? `Submitted institution ${newInstObj.name} (Pending / Unverified)` : `Created account ${finalUser.name} (${path})`);
   authMode = 'register-success';
   if (typeof saveMultiPageNavState === 'function') {
     saveMultiPageNavState({ authMode: 'register-success', regWizardStep: 5, regDraft });
   }
   renderTopHeaderAuthAndContextBar();
   refreshInstitutionSetupOrAuth();
-  notify(isInstitutionFlow ? 'প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!' : 'আপনার প্রোফাইল সফলভাবে তৈরি হয়েছে!');
+  notify(isInstitutionFlow ? 'প্রতিষ্ঠানটি অপেক্ষমাণ হিসেবে অ্যাডমিন যাচাইয়ের জন্য জমা দেওয়া হয়েছে!' : 'আপনার প্রোফাইল সফলভাবে তৈরি হয়েছে!');
 }
 
 function submitPersonalSignIn(e) {
@@ -16541,32 +17141,34 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
   const inst = by(db.institutions, instId) || db.institutions[0];
   if (!inst) return;
   const notices = ensureInstitutionNotices(inst);
-  const n = notices.find(x => x.id === noticeId) || notices[0];
+  const n = notices.find(x => x.id === noticeId)
+    || getDaffodilProfileExamples(inst, 'notices').find(x => x.id === noticeId);
   if (!n) return;
 
   modal(`
     <div class="certPreviewFrame" style="text-align:left;padding:22px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--green);padding-bottom:12px;margin-bottom:14px;gap:10px;flex-wrap:wrap">
         <div>
-          <span class="eyebrow">OFFICIAL INSTITUTIONAL CIRCULAR</span>
+          <span class="eyebrow">${n.sample ? ppT('নমুনা নোটিশ', 'Sample notice') : ppT('প্রাতিষ্ঠানিক বিজ্ঞপ্তি', 'Institutional notice')}</span>
           <h2 style="margin:4px 0 2px;color:var(--deep)">${regInstIcon(inst.type)} ${esc(inst.name)}</h2>
           <div class="muted">${esc(inst.address)} · EIIN/Code: ${esc(inst.eiin)}</div>
         </div>
-        <div style="text-align:right;font-size:11px">
-          <div><b>Date:</b> ${esc(n.date)}</div>
-          <span class="noticeCatBadge ${esc(n.category)}" style="margin-top:4px">${esc(n.category)}</span>
+        <div class="noticeDetailMeta">
+          <span>${regIcon('calendar', 14)} <time datetime="${esc(n.date)}">${esc(ppShortDate(n.date))}</time></span>
+          ${n.category ? `<span class="noticeCategoryText">${esc(bnNoticeCat(n.category))}</span>` : ''}
         </div>
       </div>
 
       <div class="noticeTitleRow">
         <h3 style="font-size:17px;margin:0 0 10px;color:var(--ink)">${esc(n.title)}</h3>
-        ${renderNoticePdfButton(n.attachment, n.hasUploadedPdf ? n.id : '')}
       </div>
-      <p style="font-size:13px;line-height:1.8;color:#2c463d;white-space:pre-line">${esc(n.body)}</p>
+      ${n.body ? `<p style="font-size:13px;line-height:1.8;color:#2c463d;white-space:pre-line">${esc(n.body)}</p>` : ''}
+      ${n.pdfUrl ? `<iframe class="noticePdfPreview" src="${esc(n.pdfUrl)}" title="${esc(n.title)}"></iframe>` : ''}
+      ${n.hasUploadedPdf && !n.pdfUrl ? `<iframe id="institutionNoticePdfPreview" class="noticePdfPreview" title="${esc(n.title)}" hidden></iframe>` : ''}
 
 
       <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)">
-        <span>Verified on Education.bd Notice Board</span>
+        ${n.sample ? `<span>${ppT('নমুনা নোটিশ', 'Sample notice')}</span>` : '<span>Verified on Education.bd Notice Board</span>'}
         ${n.signatory ? `<span>Authorized by: <b style="color:var(--ink)">${esc(n.signatory)}</b></span>` : ''}
       </div>
     </div>
@@ -16575,6 +17177,8 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
       <button class="button" type="button" onclick="window.print()">${regIcon('printer', 16)} Print Official Circular</button>
     </footer>
   `);
+  const preview = $('institutionNoticePdfPreview');
+  if (preview) loadInstitutionNoticePdfPreview(preview, n.id);
 }
 
 function getInstitutionNoticeCategories(inst) {
@@ -16634,21 +17238,17 @@ function accessInstitutionNoticePdf(id, file) {
   });
 }
 
-async function openInstitutionNoticePdf(button) {
-  const { noticeId, attachment } = button.dataset;
-  if (!noticeId) return notify('পিডিএফ সংযুক্তি: ' + attachment);
-  const view = window.open('', '_blank');
-  if (!view) return notify('পিডিএফ খুলতে ব্রাউজারে পপআপের অনুমতি দিন।');
-  view.opener = null;
+async function loadInstitutionNoticePdfPreview(preview, noticeId) {
+  const isOpen = () => preview.isConnected && !$('overlay')?.classList.contains('hidden');
   try {
     const file = await accessInstitutionNoticePdf(noticeId);
+    if (!isOpen()) return;
     if (!file) throw new Error('PDF missing');
-    const url = URL.createObjectURL(new Blob([file], { type: 'application/pdf' }));
-    view.location.replace(url);
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    noticePdfObjectUrl = URL.createObjectURL(new Blob([file], { type: 'application/pdf' }));
+    preview.src = noticePdfObjectUrl;
+    preview.hidden = false;
   } catch {
-    view.close();
-    notify('সংযুক্ত পিডিএফটি পাওয়া যায়নি।');
+    if (isOpen()) notify('সংযুক্ত পিডিএফটি পাওয়া যায়নি।');
   }
 }
 
@@ -16772,6 +17372,10 @@ let profileFeaturedNewsIdx = 0;
 
 function ensureInstitutionNews(inst) {
   if (!inst) return [];
+  if (isUserRegisteredInstitution(inst)) {
+    inst.news = (inst.news || []).filter(n => !new RegExp(`^${inst.id}-NEWS-\\d+$`).test(n.id));
+    return inst.news;
+  }
   if (Array.isArray(inst.news) && inst.news.length) return inst.news;
 
   const fallbackPhotoA = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80';
@@ -16931,26 +17535,23 @@ function openInstitutionNewsDetailModal(instId, newsId) {
   const inst = by(db.institutions, instId) || db.institutions[0];
   if (!inst) return;
   const newsList = ensureInstitutionNews(inst);
-  const item = newsList.find(n => n.id === newsId) || newsList[0];
+  const item = newsList.find(n => n.id === newsId)
+    || getDaffodilProfileExamples(inst, 'news').find(n => n.id === newsId);
   if (!item) return;
 
   modal(`
-    <div style="border-radius:14px;overflow:hidden;margin-bottom:16px;max-height:260px;background:#092c22;position:relative">
-      <img src="${esc(item.image)}" alt="${esc(item.title)}" style="width:100%;height:240px;object-fit:cover;display:block" onerror="this.style.display='none'">
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="verifiedBadge">${esc(item.tag || 'NEWS')}</span>
-        <span class="muted" style="font-size:12px;font-weight:700">${regIcon('calendar', 16)} ${esc(item.fullDate)} · ${regIcon('clock', 16)} ${esc(item.timeLabel)}</span>
-      </div>
-      <span class="muted" style="font-size:11.5px">${regInstIcon(inst.type)} ${esc(inst.name)}</span>
-    </div>
-    <h2 style="margin:0 0 10px;font-size:20px;line-height:1.35;color:var(--ink)">${esc(item.title)}</h2>
-    <div style="font-size:11.5px;color:var(--green);font-weight:700;margin-bottom:14px">By ${esc(item.author || 'Campus Media Cell')}</div>
-    <p style="font-size:13.5px;line-height:1.8;color:#2c463d;white-space:pre-line;margin:0">${esc(item.body || item.summary)}</p>
+    <article class="ppNewsArticle">
+      ${renderPublicNewsMeta(item)}
+      <h2>${esc(item.title)}</h2>
+      ${item.author || item.timeLabel ? `<p class="muted">${esc([item.author, item.timeLabel].filter(Boolean).join(' · '))}</p>` : ''}
+      ${item.image ? `<figure class="ppNewsArticleImage">
+        <img src="${esc(item.image)}" alt="" onerror="this.parentElement.remove()">
+        ${item.sample ? `<figcaption>${ppT('প্রতীকী ছবি', 'Illustrative photo')}</figcaption>` : ''}
+      </figure>` : ''}
+      ${item.body || item.summary ? `<p class="ppNewsArticleText">${esc(item.body || item.summary)}</p>` : ''}
+    </article>
     <footer>
-      <button class="button ghost" type="button" onclick="closeModal()">Close</button>
-      <button class="button" type="button" onclick="notify('News link copied to clipboard!')">${regIcon('link', 16)} Share Story</button>
+      <button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button>
     </footer>
   `);
 }
@@ -17247,6 +17848,8 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instTransportRoutes = [];
   regDraft.instCampusPhotos = [];
   regDraft.instStudentClubs = [];
+  delete regDraft.instHasTransport;
+  delete regDraft.instHasStudentClubs;
   regDraft.instCustomClubs = [];
   regDraft.instCertifications = [createDefaultCertRow(normalized, 1)];
   regDraft.ownerNidDocName = '';
@@ -18875,17 +19478,6 @@ function buildCampusAreaSummaryText() {
   if (rawVal) {
     parts.push(`${toBnDigits(rawVal)} ${isEn() ? unitObj.en : unitObj.label}`);
   }
-  const bldCount = String(regDraft.instBuildingCount || '').trim();
-  const bldFloors = String(regDraft.instBuildingFloors || '').trim();
-  if (bldCount && bldFloors) {
-    parts.push(isEn()
-      ? `${toEnDigits(bldCount)} Buildings (${toEnDigits(bldFloors)} Floors)`
-      : `${toBnDigits(bldCount)}টি ভবন (${toBnDigits(bldFloors)} তলা)`);
-  } else if (bldCount) {
-    parts.push(isEn() ? `${toEnDigits(bldCount)} Buildings` : `${toBnDigits(bldCount)}টি ভবন`);
-  } else if (bldFloors) {
-    parts.push(isEn() ? `${toEnDigits(bldFloors)}-Story Building` : `${toBnDigits(bldFloors)} তলা ভবন`);
-  }
   return parts.join(' · ');
 }
 
@@ -18923,6 +19515,9 @@ function getEnteredAdditionalCampuses() {
 }
 
 function buildTransportSummaryText() {
+  if (typeof regDraft.instHasTransport === 'boolean') {
+    return regDraft.instHasTransport ? (isEn() ? 'Available' : 'আছে') : (isEn() ? 'Not available' : 'নেই');
+  }
   const modeId = regDraft.instTransportMode || '';
   if (!modeId) return '';
   const modeObj = ONBOARDING_TRANSPORT_MODES.find(m => m.id === modeId);
@@ -19338,14 +19933,15 @@ function getInstitutionStepCompletionMap() {
   }
 
   const facCount = (regDraft.instFacilities || []).length;
-  const clubCount = (regDraft.instStudentClubs || []).length;
+  const clubCount = hasDraftStudentClubs();
   const photoCount = (regDraft.instCampusPhotos || []).length;
   const hasInfra = Boolean((regDraft.instCampusStatus || '').trim() || (regDraft.instHostelType || '').trim() || (regDraft.instCampusArea || '').trim() || (regDraft.instBusRoutes || '').trim());
   const hasAdditionalCampus = instType === 'University' && getEnteredAdditionalCampuses().some(campus => campus.name && campus.address);
-  const step3FacDone = facCount > 0 || clubCount > 0 || photoCount > 0 || hasInfra || hasAdditionalCampus;
+  const step3FacDone = facCount > 0 || clubCount || photoCount > 0 || hasInfra || hasAdditionalCampus || hasDraftCampusTransport()
+    || typeof regDraft.instHasTransport === 'boolean' || typeof regDraft.instHasStudentClubs === 'boolean';
   const step3FacBadge = facCount
     ? `${toBnDigits(facCount)}টি সুবিধা`
-    : (clubCount ? `${toBnDigits(clubCount)}টি ক্লাব` : (photoCount ? `${toBnDigits(photoCount)}টি ছবি` : (hasInfra ? 'অবকাঠামো যুক্ত' : '')));
+    : (clubCount ? 'সহশিক্ষা কার্যক্রম আছে' : (photoCount ? `${toBnDigits(photoCount)}টি ছবি` : (hasInfra || hasDraftCampusTransport() ? 'অবকাঠামো যুক্ত' : '')));
 
   const step4ContactDone = Boolean((regDraft.instContactPhone || '').trim() || (regDraft.instContactEmail || '').trim());
   const step4ContactBadge = (regDraft.instContactPhone || '').trim() && (regDraft.instContactEmail || '').trim() ? 'সম্পন্ন' : (step4ContactDone ? 'আংশিক' : '');
@@ -19411,8 +20007,7 @@ function getOnboardingLiveSummaryText() {
   }
   const facCnt = (regDraft.instFacilities || []).length;
   if (facCnt) parts.push(`${toBnDigits(facCnt)}টি সুবিধা`);
-  const clubCnt = (regDraft.instStudentClubs || []).length;
-  if (clubCnt) parts.push(`${toBnDigits(clubCnt)}টি ক্লাব`);
+  if (hasDraftStudentClubs()) parts.push('সহশিক্ষা কার্যক্রম আছে');
   const photoCnt = (regDraft.instCampusPhotos || []).length;
   if (photoCnt) parts.push(`${toBnDigits(photoCnt)}টি ছবি`);
   const certCnt = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
@@ -19559,7 +20154,7 @@ function renderRoleChooser() {
     <div class="obChooserWrap obChooserWide">
       <div class="obChooserHeader">
         <h1>আপনার প্রতিষ্ঠানের মূল ক্যাটাগরি নির্বাচন করুন</h1>
-        <p>${isEn() ? 'Choose a main category below to see all Bangladeshi institution types under it. Newly registered institutions remain <b>Pending / Unverified</b> until reviewed by an admin.' : 'নিচের যেকোনো একটি মূল ক্যাটাগরিতে ক্লিক করে এর অধীনস্থ প্রতিষ্ঠানের ধরন নির্বাচন করুন। নতুন নিবন্ধিত প্রতিষ্ঠান অ্যাডমিন যাচাই না হওয়া পর্যন্ত <b>অপেক্ষমাণ / অযাচাইকৃত</b> অবস্থায় থাকবে।'}</p>
+        <p>${isEn() ? 'Choose a main category below to see all Bangladeshi institution types under it. Newly registered institutions remain <b>Pending</b> until reviewed by an admin.' : 'নিচের যেকোনো একটি মূল ক্যাটাগরিতে ক্লিক করে এর অধীনস্থ প্রতিষ্ঠানের ধরন নির্বাচন করুন। নতুন নিবন্ধিত প্রতিষ্ঠান অ্যাডমিন যাচাই না হওয়া পর্যন্ত <b>অপেক্ষমাণ</b> অবস্থায় থাকবে।'}</p>
       </div>
 
       <div class="obBlockGrid obMainCatGrid6" role="list" aria-label="প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ">
@@ -19830,7 +20425,7 @@ function renderInstitutionTypeFields() {
   const dropOpen = Boolean(obUniDropdownState.subChooserOpen);
 
   const groupSelectLabels = {
-    University: 'বিশ্ববিদ্যালয়ের ক্যাটাগরি',
+    University: 'পরিচালনা ধরন',
     School: 'স্কুলের ধারা',
     College: 'কলেজের ধারা',
     Madrasah: 'মাদ্রাসার ধারা',
@@ -19838,7 +20433,7 @@ function renderInstitutionTypeFields() {
     CoachingTraining: 'কোচিং ও প্রশিক্ষণ ধারা'
   };
   const specificSelectLabels = {
-    University: 'বিশ্ববিদ্যালয়ের ধরন',
+    University: 'একাডেমিক ধরন',
     School: 'স্কুলের সুনির্দিষ্ট ধরন',
     College: 'কলেজের ধরন',
     Madrasah: 'মাদ্রাসার স্তর ও ধরন',
@@ -20965,21 +21560,8 @@ function renderInstCampusInfrastructureCard() {
   const activeUnitId = regDraft.instCampusAreaUnit || getDefaultCampusAreaUnit(regDraft.instType);
   const activeUnit = ONBOARDING_CAMPUS_AREA_UNITS.find(u => u.id === activeUnitId) || ONBOARDING_CAMPUS_AREA_UNITS[0];
   const areaHint = getCampusAreaConversionHint(regDraft.instCampusAreaValue, activeUnit.id);
-  const areaSummary = buildCampusAreaSummaryText() || regDraft.instCampusArea || '';
+  const areaSummary = buildCampusAreaSummaryText();
 
-  const transportMode = regDraft.instTransportMode || '';
-  const transportActive = Boolean(transportMode && transportMode !== 'none');
-  const transportRoutes = Array.isArray(regDraft.instTransportRoutes) ? regDraft.instTransportRoutes : [];
-  const activeModeObj = ONBOARDING_TRANSPORT_MODES.find(m => m.id === transportMode);
-  const transportBadgeParts = [];
-  if (activeModeObj) transportBadgeParts.push(activeModeObj.label);
-  if (transportActive && String(regDraft.instTransportCount || '').trim()) {
-    transportBadgeParts.push(`${toBnDigits(regDraft.instTransportCount)}টি গাড়ি`);
-  }
-  if (transportActive && transportRoutes.length) {
-    transportBadgeParts.push(`${toBnDigits(transportRoutes.length)}টি রুট`);
-  }
-  const transportBadgeTxt = transportBadgeParts.join(' · ');
 
   return `
     <div class="obCard">
@@ -21010,14 +21592,14 @@ function renderInstCampusInfrastructureCard() {
           </div>
         </div>
 
-        <!-- Structured Campus Area & Building Section (Bangladesh Land Units) -->
+        <div class="obCampusQuickFields">
         <div class="obInfraSubBox">
           <div class="obInfraSubHead">
-            <span class="obInfraSubTitle">${regIcon('ruler', 15, 'obAccentIcon')}<span>ক্যাম্পাসের আয়তন ও ভবন</span></span>
+            <span class="obInfraSubTitle">${regIcon('ruler', 15, 'obAccentIcon')}<span>ক্যাম্পাসের আয়তন</span></span>
             <span id="obCampusAreaSummaryBadge" class="obInfraSummaryBadge" style="display:${areaSummary ? 'inline-flex' : 'none'}">${esc(areaSummary)}</span>
           </div>
 
-          <div class="obAreaGrid">
+          <div class="obCampusAreaOnly">
             <div class="obField" style="margin-bottom:0">
               <label for="obCampusAreaValInput">জমির / ক্যাম্পাসের আয়তন</label>
               <div class="obInputUnitWrap">
@@ -21032,99 +21614,17 @@ function renderInstCampusInfrastructureCard() {
               </div>
             </div>
 
-            <div class="obField" style="margin-bottom:0">
-              <label for="obBuildingCountInput">মোট ভবন সংখ্যা</label>
-              <div class="obInputSuffixWrap">
-                <input id="obBuildingCountInput" type="number" min="1" max="500"
-                  value="${esc(regDraft.instBuildingCount || '')}"
-                  placeholder="যেমন: ৩"
-                  oninput="updateInstCampusAreaField('instBuildingCount', this.value, false)">
-                <span class="obInputSuffix">টি</span>
-              </div>
-            </div>
-
-            <div class="obField" style="margin-bottom:0">
-              <label for="obBuildingFloorsInput">সর্বোচ্চ তলা</label>
-              <div class="obInputSuffixWrap">
-                <input id="obBuildingFloorsInput" type="number" min="1" max="60"
-                  value="${esc(regDraft.instBuildingFloors || '')}"
-                  placeholder="যেমন: ১০"
-                  oninput="updateInstCampusAreaField('instBuildingFloors', this.value, false)">
-                <span class="obInputSuffix">তলা</span>
-              </div>
-            </div>
           </div>
 
           <div id="obCampusAreaHint" class="obAreaConversionPill" style="display:${areaHint ? 'inline-flex' : 'none'}">${esc(areaHint)}</div>
         </div>
 
-        <!-- Structured Transport & Bus Route Builder -->
         <div class="obInfraSubBox">
-          <div class="obInfraSubHead">
-            <span class="obInfraSubTitle">${regIcon('bus', 15, 'obAccentIcon')}<span>পরিবহন ও বাস রুট</span></span>
-            <span id="obTransportSummaryBadge" class="obInfraSummaryBadge" style="display:${transportBadgeTxt ? 'inline-flex' : 'none'}">${esc(transportBadgeTxt)}</span>
-          </div>
-
-          <div class="obField" style="margin-bottom:${transportActive ? '14px' : '0'}">
-            <label for="obTransportModeSelect">পরিবহন ব্যবস্থার ধরন</label>
-            <select id="obTransportModeSelect" class="obSelect" onchange="selectInstTransportMode(this.value)">
-              <option value="">নির্বাচন করুন</option>
-              ${ONBOARDING_TRANSPORT_MODES.map(mode => `<option value="${esc(mode.id)}" ${transportMode === mode.id ? 'selected' : ''}>${esc(mode.label)}</option>`).join('')}
-            </select>
-          </div>
-
-          ${transportActive ? `
-            <div class="obFormGrid2" style="margin-bottom:14px">
-              <div class="obField" style="margin-bottom:0">
-                <label for="obTransportCountInput">মোট বাস / গাড়ির সংখ্যা</label>
-                <div class="obInputSuffixWrap">
-                  <input id="obTransportCountInput" type="number" min="1" max="500"
-                    value="${esc(regDraft.instTransportCount || '')}"
-                    placeholder="যেমন: ১২"
-                    oninput="updateInstTransportField('instTransportCount', this.value, false)">
-                  <span class="obInputSuffix">টি</span>
-                </div>
-              </div>
-
-              <div class="obField" style="margin-bottom:0">
-                <label for="obTransportAudienceSelect">যাতায়াত সুবিধা</label>
-                <select id="obTransportAudienceSelect" class="obSelect"
-                  onchange="updateInstTransportField('instTransportAudience', this.value, false)">
-                  ${ONBOARDING_TRANSPORT_AUDIENCES.map(aud => `<option value="${esc(aud)}" ${(regDraft.instTransportAudience || ONBOARDING_TRANSPORT_AUDIENCES[0]) === aud ? 'selected' : ''}>${esc(aud)}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
-            <div class="obField" style="margin-bottom:0">
-              <label for="obTransportRouteNameInput">বাস রুট ও স্টপেজ তালিকা</label>
-              <div class="obRouteAddBar">
-                <input id="obTransportRouteNameInput" class="obInput" type="text"
-                  placeholder="রুট বা এলাকা লিখুন (যেমন: মিরপুর ১০ – ফার্মগেট – ক্যাম্পাস)"
-                  onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
-                <input id="obTransportRouteTimeInput" class="obInput obRouteTimeInput" type="text"
-                  placeholder="সময় (যেমন: সকাল ৭:৩০)"
-                  onkeydown="if(event.key==='Enter'){event.preventDefault();addInstTransportRoute();}">
-                <button type="button" class="obAddNewBtn sm" onclick="addInstTransportRoute()">+ রুট যোগ</button>
-              </div>
-
-              ${transportRoutes.length ? `
-                <div class="obRouteList">
-                  ${transportRoutes.map((rt, idx) => `
-                    <div class="obRouteItem">
-                      <div class="obRouteItemMain">
-                        <span class="obRouteNumBadge">রুট ${toBnDigits(idx + 1)}</span>
-                        <span class="obRouteName">${esc(rt.name)}</span>
-                        ${rt.time ? `<span class="obRouteTimePill">${regIcon('clock', 12)}<span>${esc(rt.time)}</span></span>` : ''}
-                      </div>
-                      <button type="button" class="obRowRemoveBtn sm" onclick="removeInstTransportRoute(${idx})" title="সরান" aria-label="রুট সরান">×</button>
-                    </div>
-                  `).join('')}
-                </div>
-              ` : `
-                <p class="obRouteEmptyHint">এখনো কোনো বাস রুট যোগ করা হয়নি — উপরের বক্সে রুট লিখে "+ রুট যোগ" চাপুন।</p>
-              `}
-            </div>
-          ` : ''}
+          ${renderCampusAvailability('instHasTransport', 'bus', 'পরিবহন ও বাস রুট', hasDraftCampusTransport())}
+        </div>
+        <div class="obInfraSubBox">
+          ${renderCampusAvailability('instHasStudentClubs', 'users', 'স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম', hasDraftStudentClubs())}
+        </div>
         </div>
       </div>
     </div>
@@ -21185,63 +21685,22 @@ function renderInstCampusPhotoGalleryCard() {
   `;
 }
 
-function renderInstStudentClubsCard() {
-  const instType = normalizeOnboardingBlockType(regDraft.instType);
-  const allClubs = getAvailableClubsForType(instType);
-  const selectedClubs = Array.isArray(regDraft.instStudentClubs) ? regDraft.instStudentClubs : [];
-  const clubsDropOpen = Boolean(obUniDropdownState.clubsOpen);
+function hasDraftCampusTransport() {
+  return regDraft.instHasTransport ?? Boolean((regDraft.instTransportMode && regDraft.instTransportMode !== 'none') || regDraft.instTransportRoutes?.length);
+}
 
-  return `
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('users', 16)}</span> স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম</span>
-        <div style="display:flex;align-items:center;gap:10px">
-          <span class="obCardSectionHint">${toBnDigits(selectedClubs.length)}টি নির্বাচিত</span>
-          ${selectedClubs.length ? `<button type="button" class="obTextDangerBtn" onclick="clearInstStudentClubs()">সব মুছুন</button>` : ''}
-        </div>
-      </div>
+function hasDraftStudentClubs() {
+  return regDraft.instHasStudentClubs ?? Boolean(regDraft.instStudentClubs?.length);
+}
 
-      <div class="obMultiDropdown ${clubsDropOpen ? 'open' : ''}">
-        <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('clubs')" aria-expanded="${clubsDropOpen ? 'true' : 'false'}">
-          <span class="obMultiDropTriggerContent">
-            ${selectedClubs.length
-              ? selectedClubs.map(club => `
-                  <span class="obDropChip">${esc(club)}<span class="obDropChipX" data-club="${esc(club)}" onclick="event.stopPropagation();toggleInstStudentClub(this.dataset.club)" title="সরান">×</span></span>
-                `).join('')
-              : `<span class="obMultiDropPlaceholder">স্টুডেন্ট ক্লাব বা সহশিক্ষা কার্যক্রম নির্বাচন করুন...</span>`}
-          </span>
-          <span class="obMultiDropCaret">${clubsDropOpen ? '▴' : '▾'}</span>
-        </button>
-
-        ${clubsDropOpen ? `
-          <div class="obMultiDropMenu">
-            <div class="obMultiDropSearch">
-              <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
-              <input type="text" placeholder="ক্লাব খুঁজুন..." oninput="filterObDropdownList(this, 'obClubsDropList')">
-              <button type="button" class="obSelChangeBtn" onclick="toggleObUniDropdown('clubs')" style="flex-shrink:0">সম্পন্ন ✓</button>
-            </div>
-            <div id="obClubsDropList" class="obMultiDropList">
-              ${allClubs.map(club => {
-                const isOn = selectedClubs.includes(club);
-                return `
-                  <button type="button" data-ob-opt="${esc(club)}" data-club="${esc(club)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleInstStudentClub(this.dataset.club)">
-                    <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
-                    <span class="obMultiDropOptLabel">${esc(club)}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            <div class="obMultiDropAddFooter">
-              <input id="obCustomClubInput" class="obInput" type="text"
-                placeholder="নতুন ক্লাব বা সহশিক্ষা কার্যক্রম লিখুন (যেমন: এআই ক্লাব, ডিবেট ফোরাম)..."
-                onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomInstStudentClub();}">
-              <button type="button" class="obAddNewBtn sm" onclick="addCustomInstStudentClub()">+ নতুন ক্লাব যোগ</button>
-            </div>
-          </div>
-        ` : ''}
-      </div>
-    </div>
-  `;
+function renderCampusAvailability(field, icon, label, checked) {
+  return `<label class="obCampusAvailability">
+    <span class="obCampusAvailabilityTitle">${regIcon(icon, 18)} ${label}</span>
+    <span class="obCampusAvailabilityChoice">
+      <input type="checkbox" ${checked ? 'checked' : ''} onchange="syncInstBasicField('${field}', this.checked)">
+      <span class="obCampusAvailabilityYes">আছে</span><span class="obCampusAvailabilityNo">নেই</span>
+    </span>
+  </label>`;
 }
 
 function renderInstStep3Facilities() {
@@ -21252,7 +21711,6 @@ function renderInstStep3Facilities() {
 
     ${renderInstCampusFacilitiesCard()}
     ${renderInstCampusInfrastructureCard()}
-    ${renderInstStudentClubsCard()}
     ${renderInstCampusPhotoGalleryCard()}
 
     <div class="obActionBar">
@@ -21405,6 +21863,7 @@ function changeInstitutionContactLocation(select) {
 const campusMapBoundaries = new Map();
 let campusMapLookupTimer;
 let campusMapInstance;
+let campusMapLastView;
 
 function mountInstitutionCampusMap() {
   const canvas = $('obCampusMapCanvas');
@@ -21424,7 +21883,8 @@ function mountInstitutionCampusMap() {
     showFallback();
     return;
   }
-  const map = leaflet.map(canvas, { scrollWheelZoom: false }).setView([23.7, 90.3], 7);
+  const map = leaflet.map(canvas, { scrollWheelZoom: false })
+    .setView(campusMapLastView?.center || [23.7, 90.3], campusMapLastView?.zoom || 7);
   campusMapInstance = map;
   let pin;
   let addressTimer;
@@ -21475,39 +21935,151 @@ function mountInstitutionCampusMap() {
   }).addTo(map);
   const tileTimeout = setTimeout(showFallback, 7000);
   tiles.once('tileload', () => clearTimeout(tileTimeout));
+  map.on('moveend', () => { campusMapLastView = { center: map.getCenter(), zoom: map.getZoom() }; });
 
-  const query = canvas.dataset.query;
+  // Levels run from division (index 0) down to the most specific selection.
+  let levels = [];
+  try { levels = JSON.parse(canvas.dataset.levels || '[]'); } catch { levels = []; }
+  const alive = () => canvas.isConnected && !canvas.hidden;
+  let boundaryLayer;
+  function drawArea(area, animate) {
+    if (!alive() || !area) return;
+    boundaryLayer?.remove();
+    boundaryLayer = area.geometry
+      ? leaflet.geoJSON(area.geometry, { style: { color: '#b91c32', weight: 3, fill: false }, interactive: false })
+      : leaflet.rectangle(area.bounds, { color: '#b91c32', weight: 2, dashArray: '6 6', fill: false, interactive: false });
+    boundaryLayer.addTo(map);
+    const bounds = boundaryLayer.getBounds();
+    const options = { padding: [26, 26], maxZoom: 14 };
+    if (animate) map.flyToBounds(bounds, { ...options, duration: 0.6 });
+    else map.fitBounds(bounds, options);
+  }
+  function setStatus(text) {
+    if (addressRequest) return;
+    status.hidden = !text;
+    if (text) status.textContent = text;
+  }
+  const deepestCachedIndex = () => {
+    for (let i = levels.length - 1; i >= 0; i--) if (campusMapBoundaries.get(levels[i].key)) return i;
+    return -1;
+  };
+
+  // Show the best area already known straight away, so the map never jumps back to the whole country.
+  const cachedIndex = deepestCachedIndex();
+  if (cachedIndex >= 0) drawArea(campusMapBoundaries.get(levels[cachedIndex].key), false);
+  const target = levels.length - 1;
+  if (target < 0 || cachedIndex === target) {
+    setStatus('');
+    return;
+  }
   clearTimeout(campusMapLookupTimer);
-  async function locate() {
-    try {
-      let geometry = campusMapBoundaries.get(query);
-      if (!geometry) {
-        const params = new URLSearchParams({
-          q: query, format: 'jsonv2', countrycodes: 'bd', limit: '5',
-          polygon_geojson: '1', polygon_threshold: '0.001',
-        });
-        const response = await fetch('https://nominatim.openstreetmap.org/search?' + params);
-        if (!response.ok) throw new Error('Boundary lookup failed');
-        const results = await response.json();
-        geometry = results.find(result => result.category === 'boundary' && result.type === 'administrative'
-          && ['Polygon', 'MultiPolygon'].includes(result.geojson?.type))?.geojson;
-        if (!geometry) throw new Error('Boundary unavailable');
-        campusMapBoundaries.set(query, geometry);
+  campusMapLookupTimer = setTimeout(async () => {
+    let parentBounds = null;
+    let shown = -1;
+    for (let i = 0; i <= target; i++) {
+      if (!alive()) return;
+      const level = levels[i];
+      let area = campusMapBoundaries.get(level.key);
+      if (area === undefined) {
+        area = await lookupCampusArea(level, parentBounds, alive);
+        if (!alive()) return;
+        if (area !== undefined) campusMapBoundaries.set(level.key, area);
       }
-      if (!canvas.isConnected || canvas.hidden) return;
-      const boundary = leaflet.geoJSON(geometry, {
-        style: { color: '#b91c32', weight: 3, fill: false },
-        interactive: false,
-      }).addTo(map);
-      map.fitBounds(boundary.getBounds(), { padding: [26, 26], maxZoom: 14 });
-      if (!addressRequest) status.hidden = true;
+      if (!area) break;
+      parentBounds = area.geometry ? leaflet.geoJSON(area.geometry).getBounds() : leaflet.latLngBounds(area.bounds);
+      shown = i;
+    }
+    if (!alive()) return;
+    if (shown >= 0 && shown !== cachedIndex) drawArea(campusMapBoundaries.get(levels[shown].key), true);
+    const shownArea = shown >= 0 ? campusMapBoundaries.get(levels[shown].key) : null;
+    if (shown === target && shownArea?.geometry) setStatus('');
+    else if (shown === target) setStatus(isEn() ? 'Exact boundary unavailable — showing the approximate area.' : 'সঠিক সীমানা পাওয়া যায়নি — আনুমানিক এলাকা দেখানো হচ্ছে।');
+    else if (shown >= 0) setStatus(isEn()
+      ? `Boundary for ${levels[target].label} not found — showing ${levels[shown].label}. Drop a pin on the campus.`
+      : `${levels[target].label}-এর সীমানা পাওয়া যায়নি — ${levels[shown].label} দেখানো হচ্ছে। ম্যাপে ক্লিক করে ক্যাম্পাসের পিন দিন।`);
+    else setStatus(isEn() ? 'Boundary data unavailable for this area.' : 'এই এলাকার সীমানার তথ্য পাওয়া যায়নি।');
+  }, cachedIndex >= 0 ? 350 : 0);
+}
+
+// Nominatim allows about one request per second; queue every search behind the previous one.
+let campusNominatimQueue = Promise.resolve();
+function campusNominatimSearch(query) {
+  const run = campusNominatimQueue.then(async () => {
+    const params = new URLSearchParams({
+      q: query, format: 'jsonv2', countrycodes: 'bd', limit: '8',
+      polygon_geojson: '1', polygon_threshold: '0.001', 'accept-language': 'en',
+    });
+    const response = await fetch('https://nominatim.openstreetmap.org/search?' + params);
+    if (!response.ok) throw new Error('Boundary lookup failed');
+    return response.json();
+  });
+  campusNominatimQueue = run.catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1100)));
+  return run;
+}
+
+const CAMPUS_LEVEL_ADDRESS_TYPES = {
+  division: ['state'],
+  district: ['state_district'],
+  upazila: ['county', 'city_district', 'municipality', 'suburb', 'town', 'city'],
+};
+// Address types that belong to a larger area than the level being searched.
+const CAMPUS_LEVEL_TOO_BROAD = {
+  division: [],
+  district: ['state', 'country'],
+  upazila: ['state', 'state_district', 'country'],
+};
+// Largest believable size (degrees) of an approximate, non-boundary match.
+const CAMPUS_LEVEL_MAX_SPAN = { division: 5, district: 1.6, upazila: 0.6 };
+// OpenStreetMap spells these districts differently from bangladesh-locations.js.
+const CAMPUS_OSM_DISTRICT_NAMES = {
+  Coxsbazar: "Cox's Bazar",
+  Rangamati: 'Rangamati Hill',
+  Khagrachhari: 'Khagrachari Hill',
+  Bandarban: 'Bandarban Hill',
+  Chapainawabganj: 'Chapai Nawabganj',
+  Jhalakathi: 'Jhalokathi',
+};
+
+// Returns {geometry} for a boundary, {bounds} for an approximate area, null when nothing matches,
+// or undefined when the network failed (so the next visit tries again).
+async function lookupCampusArea(level, parentBounds, alive) {
+  const leaflet = window.L;
+  const preferred = CAMPUS_LEVEL_ADDRESS_TYPES[level.level] || [];
+  const insideParent = bounds => !parentBounds || parentBounds.pad(0.05).contains(bounds.getCenter());
+  let approximate = null;
+  let networkFailed = false;
+  for (const query of level.queries) {
+    if (!alive()) return undefined;
+    let results;
+    try {
+      results = await campusNominatimSearch(query);
     } catch {
-      if (!canvas.isConnected || canvas.hidden) return;
-      if (!addressRequest) status.textContent = isEn() ? 'Boundary data unavailable for this area.' : 'এই এলাকার সীমানার তথ্য পাওয়া যায়নি।';
+      networkFailed = true;
+      continue;
+    }
+    const candidates = results
+      .map(result => {
+        const box = result.boundingbox?.map(Number);
+        const bounds = box?.length === 4 ? leaflet.latLngBounds([box[0], box[2]], [box[1], box[3]]) : null;
+        return { result, bounds };
+      })
+      .filter(({ bounds }) => bounds && insideParent(bounds));
+    const boundaries = candidates.filter(({ result }) => result.category === 'boundary' && result.type === 'administrative'
+      && ['Polygon', 'MultiPolygon'].includes(result.geojson?.type));
+    const tooBroad = CAMPUS_LEVEL_TOO_BROAD[level.level] || [];
+    const best = boundaries.find(({ result }) => preferred.includes(result.addresstype))
+      || boundaries.find(({ result }) => !tooBroad.includes(result.addresstype));
+    if (best) return { geometry: best.result.geojson };
+    if (!approximate) {
+      const maxSpan = CAMPUS_LEVEL_MAX_SPAN[level.level] || 1;
+      const place = candidates.find(({ result, bounds }) =>
+        (preferred.includes(result.addresstype) || result.category === 'place')
+        && bounds.getNorth() - bounds.getSouth() <= maxSpan && bounds.getEast() - bounds.getWest() <= maxSpan);
+      if (place) approximate = { bounds: [[place.bounds.getSouth(), place.bounds.getWest()], [place.bounds.getNorth(), place.bounds.getEast()]] };
     }
   }
-  if (campusMapBoundaries.has(query)) locate();
-  else campusMapLookupTimer = setTimeout(locate, 1100);
+  if (approximate) return approximate;
+  return networkFailed ? undefined : null;
 }
 
 function renderInstitutionCampusMap(district) {
@@ -21524,6 +22096,27 @@ function renderInstitutionCampusMap(district) {
   const query = [upazilaName && upazilaName + ' Upazila', districtName && districtName + ' District',
     division + ' Division', 'Bangladesh'].filter(Boolean).join(', ');
   const zoom = upazilaName ? 12 : districtName ? 10 : 8;
+  const districtBn = district?.[0] || '';
+  const upazilaBn = upazila?.[0] || '';
+  const osmDistrict = CAMPUS_OSM_DISTRICT_NAMES[districtName] || districtName;
+  const levels = [{
+    level: 'division', key: `division|${division}`, label: isEn() ? division : divisionLabel,
+    queries: [`${division} Division, Bangladesh`],
+  }];
+  if (districtName) levels.push({
+    level: 'district', key: `district|${division}|${districtName}`,
+    label: (isEn() ? districtName : districtBn) || districtName,
+    queries: [`${osmDistrict} District, ${division} Division, Bangladesh`, `${osmDistrict} District, Bangladesh`,
+      `${districtName}, ${division} Division, Bangladesh`, districtBn && `${districtBn} জেলা, বাংলাদেশ`].filter(Boolean),
+  });
+  if (districtName && upazilaName) levels.push({
+    level: 'upazila', key: `upazila|${division}|${districtName}|${upazilaName}`,
+    label: (isEn() ? upazilaName : upazilaBn) || upazilaName,
+    queries: [`${upazilaName} Upazila, ${osmDistrict} District, ${division} Division, Bangladesh`,
+      `${upazilaName}, ${osmDistrict} District, Bangladesh`,
+      upazilaBn && districtBn && `${upazilaBn} উপজেলা, ${districtBn} জেলা`,
+      `${upazilaName} Upazila, Bangladesh`].filter(Boolean),
+  });
   const embed = new URLSearchParams({ q: query, z: String(zoom), output: 'embed' });
   const external = new URLSearchParams({ api: '1', query });
   requestAnimationFrame(mountInstitutionCampusMap);
@@ -21534,7 +22127,7 @@ function renderInstitutionCampusMap(district) {
         ${isEn() ? 'Open in Maps ↗' : 'ম্যাপে খুলুন ↗'}</a>
     </div>
     <div id="obCampusMapCanvas" class="obCampusMapCanvas" role="region" aria-label="${esc(label)}"
-      data-query="${esc(query)}"></div>
+      data-levels="${esc(JSON.stringify(levels))}"></div>
     <iframe id="obCampusMapFallback" class="obCampusMapCanvas" title="${esc(label)}"
       data-src="https://maps.google.com/maps?${esc(embed.toString())}"
       referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
@@ -22124,7 +22717,7 @@ function renderInstStep4Certifications() {
                 : '<span class="obCardSectionHint">প্রাথমিক সনদপত্র</span>'}
             </div>
 
-            <div class="obFormGrid2">
+            <div class="obCertFields">
               <div class="obField">
                 <label for="obCertType_${idx}">সনদপত্রের ধরন / নাম</label>
                 <select id="obCertType_${idx}" class="obSelect" onchange="updateInstCertField(${idx}, 'type', this.value, true)">
@@ -22139,8 +22732,19 @@ function renderInstStep4Certifications() {
                   placeholder="${isSchool ? 'যেমন: EIIN-108245 / DPE-2024-412 / TL-882190' : 'যেমন: UGC-2024-00412 / TL-882190'}"
                   oninput="updateInstCertField(${idx}, 'number', this.value, false)">
               </div>
+              <div class="obField obCertUploadCenter">
+              ${renderCompactOnboardingUpload({
+                buttonId: 'obCertFile_' + idx,
+                inputId: 'obCertFileInput_' + idx,
+                label: 'ফাইল আপলোড',
+                emptyIcon: 'file-plus',
+                fileName: cert.fileName,
+                error: cert.error,
+                onChange: `handleInstCertFileUpload(${idx}, this)`,
+                onClear: `clearInstCertFile(${idx})`
+              })}
+              </div>
             </div>
-
             ${isCustom ? `
               <div class="obField">
                 <label for="obCertCustomName_${idx}">সনদপত্রের নাম লিখুন</label>
@@ -22150,27 +22754,13 @@ function renderInstStep4Certifications() {
                   oninput="updateInstCertField(${idx}, 'customName', this.value, false)">
               </div>
             ` : ''}
-
-            <div class="obField obCertUploadCenter">
-              ${renderCompactOnboardingUpload({
-                buttonId: 'obCertFile_' + idx,
-                inputId: 'obCertFileInput_' + idx,
-                label: 'ফাইল আপলোড (PDF / ছবি)',
-                showLabel: false,
-                emptyIcon: 'file-plus',
-                fileName: cert.fileName,
-                error: cert.error,
-                onChange: `handleInstCertFileUpload(${idx}, this)`,
-                onClear: `clearInstCertFile(${idx})`
-              })}
-            </div>
           </div>
         `;
       }).join('')}
     </div>
 
     <div style="margin-top:14px">
-      <button type="button" class="obAddCertBlockBtn" onclick="addInstCertificationRow()">+ আরও একটি সনদপত্র যোগ করুন</button>
+      <button type="button" class="obAddCertBlockBtn" onclick="addInstCertificationRow()">+ সনদপত্র যোগ করুন</button>
     </div>
 
     <div class="obActionBar">
@@ -22488,7 +23078,7 @@ function renderInstStep6ReviewAndSubmit() {
                 : regInstIcon(instType, 32)}
             </div>
             <div class="obReviewHeroHeadActions">
-              <span class="obUnverifiedMiniPill">${regIcon('clock', 12)}<span>অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হবে</span></span>
+              <span class="obUnverifiedMiniPill">${regIcon('clock', 12)}<span>অপেক্ষমাণ</span></span>
               <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">ধরন পরিবর্তন</button>
               <button type="button" class="obSelChangeBtn" onclick="setInstitutionTab(1)">মৌলিক তথ্য পরিবর্তন</button>
             </div>
@@ -22602,10 +23192,10 @@ function renderInstStep6ReviewAndSubmit() {
             </div>
           ` : ''}
 
-          ${(Array.isArray(regDraft.instStudentClubs) && regDraft.instStudentClubs.length) ? `
+          ${(hasDraftStudentClubs() || typeof regDraft.instHasStudentClubs === 'boolean') ? `
             <div class="obReviewSubBlock" style="margin-top:12px">
-              <span class="obReviewSubLabel">স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম (${toBnDigits(regDraft.instStudentClubs.length)}টি)</span>
-              <div class="obReviewChipWrap">${regDraft.instStudentClubs.map(c => `<span class="obReviewChip">${regIcon('users', 12)}<span>${esc(c)}</span></span>`).join('')}</div>
+              <span class="obReviewSubLabel">স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম</span>
+              <span>${hasDraftStudentClubs() ? 'আছে' : 'নেই'}</span>
             </div>
           ` : ''}
         </div>
@@ -22665,7 +23255,7 @@ function renderInstStep6ReviewAndSubmit() {
       <div class="obCard" style="margin-top:16px">
         <label class="obDeclareLabel">
           <input type="checkbox" required ${regDraft.declarationAccepted ? 'checked' : ''} onchange="regDraft.declarationAccepted=this.checked;saveOnboardingDraft()">
-          <span>${isEn() ? 'I confirm that all institutional details, certificates and owner NID information provided are accurate, and that the listing will remain <b>Pending / Unverified</b> until admin approval.' : 'আমি নিশ্চিত করছি যে প্রদত্ত সকল প্রাতিষ্ঠানিক তথ্য, সনদপত্র এবং মালিকের এনআইডি তথ্য সঠিক; এবং অ্যাডমিন অনুমোদনের পূর্ব পর্যন্ত তালিকাটি <b>অপেক্ষমাণ / অযাচাইকৃত</b> থাকবে।'}</span>
+          <span>${isEn() ? 'I confirm that all institutional details, certificates and owner NID information provided are accurate, and that the listing will remain <b>Pending</b> until admin approval.' : 'আমি নিশ্চিত করছি যে প্রদত্ত সকল প্রাতিষ্ঠানিক তথ্য, সনদপত্র এবং মালিকের এনআইডি তথ্য সঠিক; এবং অ্যাডমিন অনুমোদনের পূর্ব পর্যন্ত তালিকাটি <b>অপেক্ষমাণ</b> থাকবে।'}</span>
         </label>
       </div>
 
@@ -22801,7 +23391,7 @@ const OB_VIDEO_GUIDES = {
     caption: 'প্রতিষ্ঠানের লোগো, নাম, একাডেমিক কাঠামো, সুবিধা, যোগাযোগ, সনদপত্র ও মালিকের তথ্য একসঙ্গে যাচাই করে জমা দিন।',
     tips: [
       'কোনো তথ্য পরিবর্তন করতে চাইলে সংশ্লিষ্ট কার্ডের "পরিবর্তন" বাটনে ক্লিক করে সরাসরি সেই ধাপে যেতে পারবেন।',
-      'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ / অযাচাইকৃত" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।'
+      'জমা দেওয়ার পর তালিকাটি "অপেক্ষমাণ" হিসেবে সংরক্ষিত হবে; অ্যাডমিন অনুমোদনের পর ড্যাশবোর্ড থেকে ভর্তি ও ফি পরিচালনা করতে পারবেন।'
     ]
   },
   personal_1: {
@@ -23145,10 +23735,10 @@ function openOnboardingFullPreviewModal() {
               ${[regDraft.instCampusStatus, regDraft.instHostelType, regDraft.instCampusArea, regDraft.instBusRoutes].filter(Boolean).map(v => esc(v)).join(' · ')}
             </div>
           ` : ''}
-          ${(Array.isArray(regDraft.instStudentClubs) && regDraft.instStudentClubs.length) ? `
+          ${(hasDraftStudentClubs() || typeof regDraft.instHasStudentClubs === 'boolean') ? `
             <div style="margin-top:10px">
-              <strong style="font-size:12px;color:#1e3a32;display:block;margin-bottom:5px">স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম (${toBnDigits(regDraft.instStudentClubs.length)})</strong>
-              <div class="instTags">${regDraft.instStudentClubs.map(c => `<span class="instTag obInlineRow">${regIcon('users', 12)}<span>${esc(c)}</span></span>`).join('')}</div>
+              <strong style="font-size:12px;color:#1e3a32;display:block;margin-bottom:5px">স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম</strong>
+              <span>${hasDraftStudentClubs() ? 'আছে' : 'নেই'}</span>
             </div>
           ` : ''}
           ${(Array.isArray(regDraft.instCampusPhotos) && regDraft.instCampusPhotos.length) ? `
@@ -23616,84 +24206,87 @@ function renderInstitutionSetupPage() {
     const isTeacher = u.onboardingPath === 'teacher';
 
     root.innerHTML = `
-      <div style="max-width:920px;margin:0 auto;padding:34px 20px 64px">
-        <div class="instSetupStandaloneCard instWelcomeCard">
-          <div class="welHeroBanner${createdInst ? ' welHeroBannerInstitution' : ''}">
-            <div class="welCheckOrb">${regIcon('check', 26)}</div>
-            <div class="welHeroText">
-              ${createdInst ? `<h2>${isEn() ? 'Congratulations!' : 'অভিনন্দন!'}</h2><p class="welSubmissionLead">প্রতিষ্ঠান নিবন্ধন সফলভাবে জমা হয়েছে!</p>` : ''}
-              <span class="welStatusPill obInlineRow" style="${createdInst ? 'background:#fef3c7;color:#92400e;border:1px solid #fcd34d' : ''}">
-                ${createdInst ? `${regIcon('clock', 13)}<span>অপেক্ষমাণ / অযাচাইকৃত — অ্যাডমিন অনুমোদনের অপেক্ষায়</span>` : (isTeacher ? `${regIcon('sparkles', 13)}<span>শিক্ষক প্রোফাইল প্রস্তুত</span>` : `${regIcon('sparkles', 13)}<span>ব্যক্তিগত অ্যাকাউন্ট প্রস্তুত</span>`)}
-              </span>
-              ${createdInst ? '' : `<h2>Education.bd-এ স্বাগতম, ${esc(u.name)}!</h2>`}
-              <p>${createdInst
-                ? 'আপনার প্রতিষ্ঠানটি অপেক্ষমাণ / অযাচাইকৃত হিসেবে সংরক্ষিত হয়েছে। Education.bd অ্যাডমিন জমা দেওয়া নথি পর্যালোচনা করে প্রতিষ্ঠানের অনুমোদনের সিদ্ধান্ত নেবেন।'
-                : 'আপনার Education.bd প্রোফাইল তৈরি হয়েছে। যেকোনো সময় প্রতিষ্ঠান, কোর্স ও ড্যাশবোর্ড ব্যবহার করতে পারবেন।'}</p>
-            </div>
-            <div class="welAccountChip">
-              <span class="welAccountAvatar">${u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="${esc(u.name)}">` : regIcon(isTeacher ? 'teacher' : 'user', 18)}</span>
-              <div>
-                <b>${esc(u.name)}</b>
-                <small>${esc(u.phone || u.email)}</small>
-              </div>
-            </div>
-          </div>
-
+      <div class="welPageWrap">
+        <div class="instSetupStandaloneCard instWelcomeCard${createdInst ? ' welInstMode' : ''}">
           ${createdInst ? `
-            <div class="welInstIdentity">
-              <div class="welInstLogo">
-                ${createdInst.logoUrl ? `<img src="${esc(createdInst.logoUrl)}" alt="প্রতিষ্ঠানের লোগো">` : regInstIcon(createdInst.type, 28)}
+            <div class="welSuccessHeader">
+              <div class="welSuccessIcon" aria-hidden="true">${regIcon('check', 22)}</div>
+              <div class="welSuccessCopy">
+                <h2>${isEn() ? 'Registration submitted' : 'প্রতিষ্ঠান নিবন্ধন জমা হয়েছে'}</h2>
+                <p>${isEn()
+                  ? 'Our team will review your submitted documents and notify you once approved.'
+                  : 'Education.bd টিম আপনার জমা দেওয়া তথ্য ও নথিপত্র পর্যালোচনা করে অনুমোদনের সিদ্ধান্ত জানাবে।'}</p>
               </div>
-              <div class="welInstTitleBlock">
-                <div class="welInstBadges">
-                  <span class="welTypePill">${esc(createdInst.institutionSubCategory || bnType(createdInst.type))}${createdInst.institutionCategory ? ' · ' + esc(createdInst.institutionCategory) : ''}</span>
-                  ${createdInst.genderType ? `<span class="welMetaPill">${esc(createdInst.genderType)}</span>` : ''}
-                  <span class="unverifiedBadge">${regIcon('clock', 12)}<span>${esc(bnStatus(createdInst.approvalStatus || 'Pending / Unverified'))}</span></span>
-                  ${createdInst.established ? `<span class="welMetaPill">স্থাপিত: ${toBnDigits(createdInst.established)}</span>` : ''}
+            </div>
+
+            <div class="welSummaryCard">
+              <div class="welSummaryTop">
+                <div class="welInstLogo">
+                  ${createdInst.logoUrl ? `<img src="${esc(createdInst.logoUrl)}" alt="প্রতিষ্ঠানের লোগো">` : regInstIcon(createdInst.type, 24)}
                 </div>
-                <h3>${esc(createdInst.name)}</h3>
-                <p>${createdInst.tagline ? esc(createdInst.tagline) + ' · ' : ''}${isEn() ? `Founders: <b>${founderCount}</b> · Facilities: <b>${(createdInst.facilities || []).length}</b> · Certificates: <b>${certCount}</b> · Owner NID: <b>${esc(toEnDigits(createdInst.owner?.nidNumber || '—'))}</b>` : `প্রতিষ্ঠাতা: <b>${toBnDigits(founderCount)}</b> · সুবিধা: <b>${toBnDigits((createdInst.facilities || []).length)}</b> · সনদপত্র: <b>${toBnDigits(certCount)}</b> · মালিকের এনআইডি: <b>${esc(toBnDigits(createdInst.owner?.nidNumber || '—'))}</b>`}</p>
+                <div class="welSummaryTitle">
+                  <h3>${esc(createdInst.name)}</h3>
+                  <div class="welSummarySub">
+                    <span>${esc(createdInst.institutionSubCategory || bnType(createdInst.type))}${createdInst.institutionCategory ? ' · ' + esc(createdInst.institutionCategory) : ''}</span>
+                    ${createdInst.established ? `<span>${isEn() ? 'Est.' : 'স্থাপিত'} ${isEn() ? esc(toEnDigits(createdInst.established)) : toBnDigits(createdInst.established)}</span>` : ''}
+                  </div>
+                </div>
+                <span class="welPendingBadge">${regIcon('clock', 13)}<span>${esc(bnStatus(createdInst.approvalStatus || 'Pending / Unverified'))}</span></span>
               </div>
+
+              <dl class="welSummaryMeta">
+                <div>
+                  <dt>${isEn() ? 'Submitted by' : 'আবেদনকারী'}</dt>
+                  <dd>${esc(u.name)}${u.phone || u.email ? ` <small>(${esc(u.phone || u.email)})</small>` : ''}</dd>
+                </div>
+                <div>
+                  <dt>${isEn() ? 'Documents' : 'জমা দেওয়া সনদপত্র'}</dt>
+                  <dd>${isEn() ? `${certCount} file(s)` : `${toBnDigits(certCount)}টি নথি`}</dd>
+                </div>
+              </dl>
             </div>
 
-            <div class="obHintCallout" style="margin:0 0 18px">
-              <span class="obHintIcon">${regIcon('shield-check', 16)}</span>
-              <span>${isEn() ? 'After admin approval, your listing will become <b>Verified / Approved</b> and you can manage admission schedules, detailed fees and academic operations from the Admin Dashboard.' : 'অ্যাডমিন অনুমোদনের পর আপনার তালিকাটি <b>যাচাইকৃত / অনুমোদিত</b> হবে এবং অ্যাডমিন ড্যাশবোর্ড থেকে ভর্তি সময়সূচি, বিস্তারিত ফি এবং একাডেমিক কার্যক্রম পরিচালনা করতে পারবেন।'}</span>
+            <div class="welApprovalNote">
+              <span class="welApprovalNoteIcon" aria-hidden="true">${regIcon('shield-check', 17)}</span>
+              <p>${isEn()
+                ? 'After admin approval, your listing will become <b>Verified / Approved</b> and you can manage admission schedules, detailed fees and academic operations from the Admin Dashboard.'
+                : 'অ্যাডমিন অনুমোদনের পর আপনার তালিকাটি <b>যাচাইকৃত / অনুমোদিত</b> হবে এবং অ্যাডমিন ড্যাশবোর্ড থেকে ভর্তি সময়সূচি, বিস্তারিত ফি এবং একাডেমিক কার্যক্রম পরিচালনা করতে পারবেন।'}</p>
             </div>
 
-            <div class="welNextSection">
-              <div class="welNextHead">
-                <h4>পরবর্তী পদক্ষেপ</h4>
-                <span>যাচাইকরণ অবস্থা দেখুন অথবা অ্যাডমিন পর্যালোচনা পরীক্ষা করুন</span>
-              </div>
-              <div class="welActionCards">
-                <button type="button" class="welActionCard primary" onclick="openAdminVerificationQueue()">
-                  <span class="welActionIcon">${regIcon('shield-check', 19)}</span>
-                  <div>
-                    <strong>অ্যাডমিন যাচাইকরণ তালিকা খুলুন</strong>
-                    <small>আপলোডকৃত সনদপত্র পর্যালোচনা ও অনুমোদন করুন</small>
-                  </div>
-                  <span class="welActionArrow">→</span>
+            <div class="welActionBar">
+              <div class="welActionGroup">
+                <button type="button" class="welBtn welBtnPrimary" onclick="openAdminVerificationQueue()">
+                  ${regIcon('shield-check', 15)}
+                  <span>${isEn() ? 'Review in Admin Queue' : 'অ্যাডমিন যাচাইকরণ তালিকা'}</span>
                 </button>
-                <button type="button" class="welActionCard" onclick="openPublicProfile('${createdInst.id}')">
-                  <span class="welActionIcon">${regIcon('globe', 19)}</span>
-                  <div>
-                    <strong>প্রতিষ্ঠানের প্রোফাইল দেখুন</strong>
-                    <small>আপনার তালিকা দেখুন (বর্তমানে অপেক্ষমাণ / অযাচাইকৃত)</small>
-                  </div>
-                  <span class="welActionArrow">→</span>
-                </button>
-                <button type="button" class="welActionCard" onclick="resetForNewInstitutionRegistration()">
-                  <span class="welActionIcon">${regIcon('plus-circle', 19)}</span>
-                  <div>
-                    <strong>আরেকটি প্রতিষ্ঠান নিবন্ধন করুন</strong>
-                    <small>৬টি মূল ক্যাটাগরি নির্বাচন স্ক্রিনে ফিরে যান</small>
-                  </div>
-                  <span class="welActionArrow">→</span>
+                <button type="button" class="welBtn welBtnSecondary" onclick="openPublicProfile('${createdInst.id}')">
+                  ${regIcon('globe', 15)}
+                  <span>${isEn() ? 'View Institution Profile' : 'প্রতিষ্ঠানের প্রোফাইল দেখুন'}</span>
                 </button>
               </div>
+              <button type="button" class="welBtn welBtnGhost" onclick="resetForNewInstitutionRegistration()">
+                ${regIcon('plus-circle', 15)}
+                <span>${isEn() ? 'Add another institution' : 'আরেকটি প্রতিষ্ঠান যোগ করুন'}</span>
+              </button>
             </div>
           ` : `
+            <div class="welHeroBanner">
+              <div class="welCheckOrb">${regIcon('check', 26)}</div>
+              <div class="welHeroText">
+                <span class="welStatusPill obInlineRow">
+                  ${isTeacher ? `${regIcon('sparkles', 13)}<span>শিক্ষক প্রোফাইল প্রস্তুত</span>` : `${regIcon('sparkles', 13)}<span>ব্যক্তিগত অ্যাকাউন্ট প্রস্তুত</span>`}
+                </span>
+                <h2>Education.bd-এ স্বাগতম, ${esc(u.name)}!</h2>
+                <p>আপনার Education.bd প্রোফাইল তৈরি হয়েছে। যেকোনো সময় প্রতিষ্ঠান, কোর্স ও ড্যাশবোর্ড ব্যবহার করতে পারবেন।</p>
+              </div>
+              <div class="welAccountChip">
+                <span class="welAccountAvatar">${u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="${esc(u.name)}">` : regIcon(isTeacher ? 'teacher' : 'user', 18)}</span>
+                <div>
+                  <b>${esc(u.name)}</b>
+                  <small>${esc(u.phone || u.email)}</small>
+                </div>
+              </div>
+            </div>
             <div class="welNextSection">
               <div class="welActionCards">
                 <button type="button" class="welActionCard primary" onclick="${isTeacher ? "openTeacherDashboard('Overview')" : "openStudentDashboard('Overview')"}">
@@ -24335,5 +24928,21 @@ function initMultiPageRoute() {
   _spaChangePage(bodyPage);
 }
 
-initMultiPageRoute();
-if (typeof initBanglaAutoLocalizer === 'function') initBanglaAutoLocalizer();
+async function startPrototypePage() {
+  try {
+    const saved = await accessDemoSnapshot();
+    if (saved?.institute && Array.isArray(saved.institutions)) {
+      db = saved;
+      useIndexedDemoStorage = true;
+      ensureStep2Data();
+      ensureStep3Data();
+      refresh();
+    }
+  } catch {
+    // The localStorage snapshot remains available if IndexedDB is blocked.
+  }
+  initMultiPageRoute();
+  initBanglaAutoLocalizer();
+}
+
+startPrototypePage();
