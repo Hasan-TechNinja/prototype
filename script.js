@@ -4025,7 +4025,12 @@ function rerenderDynamicViewsForLanguage() {
     if (typeof renderPortals === 'function') renderPortals();
     if (page === 'directory' && typeof renderDirectory === 'function') renderDirectory();
     if (page === 'courses' && typeof renderCourseCatalog === 'function') renderCourseCatalog();
-    if (page === 'profile' && typeof renderPublicProfile === 'function') renderPublicProfile(currentProfileId);
+    if (page === 'profile') {
+      const newsParam = typeof URLSearchParams !== 'undefined' && window.location?.search
+        ? new URLSearchParams(window.location.search).get('news') : '';
+      if (newsParam && typeof renderPublicNewsDetailPage === 'function') renderPublicNewsDetailPage(currentProfileId, newsParam);
+      else if (typeof renderPublicProfile === 'function') renderPublicProfile(currentProfileId);
+    }
     if (page === 'account' && typeof renderPersonalAccountDashboard === 'function') renderPersonalAccountDashboard();
     if (page === 'student' && typeof renderStudentDashboard === 'function') renderStudentDashboard();
     if (page === 'teacher' && typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
@@ -4127,7 +4132,7 @@ const INITIAL_INSTITUTIONS = [
     ],
     teachers: [
       { name: 'Farhana Ahmed', role: 'Senior Mathematics Teacher', dept: 'Mathematics', qualification: 'M.Sc. in Mathematics (DU), B.Ed.', exp: '11 years', bio: 'National Olympiad mentor specializing in secondary geometry and algebra.' },
-      { name: 'ashraful Alam', role: 'Head of Science', dept: 'Physics & Chemistry', qualification: 'M.Sc. in Physics (JU)', exp: '14 years', bio: 'Leads practical laboratory curriculum and annual science fair initiatives.' },
+      { name: 'Ashraful Alam', role: 'Head of Science', dept: 'Physics & Chemistry', qualification: 'M.Sc. in Physics (JU)', exp: '14 years', bio: 'Leads practical laboratory curriculum and annual science fair initiatives.' },
       { name: 'Sabrina Chowdhury', role: 'English Literature Coordinator', dept: 'English', qualification: 'M.A. in English (DU)', exp: '8 years', bio: 'Focuses on communicative English, debate coaching and writing skills.' }
     ],
     reviews: [
@@ -4234,7 +4239,7 @@ const INITIAL_INSTITUTIONS = [
     ],
     teachers: [
       { name: 'Dr. Tareq Aziz Chowdhury', role: 'Professor & Chair, Dept. of CSE', dept: 'Computer Science & Engineering', qualification: 'Ph.D. in Machine Learning (NUS)', exp: '15 years', bio: 'Leads the Bangla NLP & Smart Education Research Lab with 45+ peer-reviewed publications.' },
-      { name: 'Dr.Naila Karim', role: 'Associate Professor, School of Business', dept: 'Finance & Economics', qualification: 'Ph.D. in FinTech & Economics (Manchester)', exp: '12 years', bio: 'Advises startup founders and teaches corporate finance and econometrics.' },
+      { name: 'Dr. Naila Karim', role: 'Associate Professor, School of Business', dept: 'Finance & Economics', qualification: 'Ph.D. in FinTech & Economics (Manchester)', exp: '12 years', bio: 'Advises startup founders and teaches corporate finance and econometrics.' },
       { name: 'Engr. Rashedul Bari', role: 'Assistant Professor, Dept. of EEE', dept: 'Electrical Engineering', qualification: 'M.Sc. in Renewable Energy (BUET)', exp: '8 years', bio: 'Researches smart grid systems and embedded IoT hardware.' }
     ],
     reviews: [
@@ -5043,9 +5048,42 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
   };
   const rawBoard = (!isEn() && boardLabels[inst.board]) || display(inst.board) || '';
   const board = rawBoard.replace(/\s*\/\s*(অ্যাডমিন যাচাইয়ের অপেক্ষায়|Admin Verification)/gi, '').trim();
-  const coverSrc = inst.coverUrl || inst.bannerUrl || (inst.campusPhotos || [])[0]?.dataUrl || '';
+  const coverSrc = inst.coverUrl || inst.bannerUrl || (inst.campusPhotos || [])[0]?.dataUrl || ({
+    'INST-101': 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80',
+    'INST-102': 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80',
+    'INST-103': 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80',
+    'INST-104': 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80',
+    'INST-105': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
+    'INST-106': 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
+    'INST-107': 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+    'INST-108': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80'
+  }[inst.id] || '');
 
   if (featured) {
+    const locDisplay = [inst.contact?.upazila, inst.contact?.district || inst.location]
+      .filter(Boolean)
+      .map(v => bnLocation(v))
+      .join(', ');
+    const degSummary = (() => {
+      if (inst.type === 'University') {
+        const degs = inst.academicStructure?.faculties?.flatMap(f => (f.departments || []).flatMap(d => (d.degrees || []).map(dg => bnDegree(dg.degree)))) || [];
+        const uniqueDegs = [...new Set(degs.filter(Boolean))];
+        if (uniqueDegs.length) return uniqueDegs.slice(0, 2).join(isEn() ? ' & ' : ' ও ');
+        return isEn() ? 'Undergraduate & Postgraduate' : 'স্নাতক ও স্নাতকোত্তর';
+      }
+      if (inst.academicStructure?.kind === 'school_kg' && inst.academicStructure.classRangeFrom && inst.academicStructure.classRangeTo) {
+        return `${display(inst.academicStructure.classRangeFrom)} – ${display(inst.academicStructure.classRangeTo)}`;
+      }
+      if (topics.length) return topics.slice(0, 2).map(display).join(' · ');
+      return '';
+    })();
+    const credParts = [
+      board ? (board === 'ইউজিসি' ? 'ইউজিসি অনুমোদিত' : board) : '',
+      degSummary
+    ].filter(Boolean);
+    const isAdmissionOpen = inst.admissionStatus === 'Admissions Open';
+    const verifiedSealSvg = `<svg class="instVerifiedSeal" width="17" height="17" viewBox="0 0 24 24" aria-label="${isEn() ? 'Verified' : 'যাচাইকৃত'}"><path fill="currentColor" d="M12 2l2.39 1.72 2.94-.22 1.17 2.71 2.71 1.17-.22 2.94L22.71 12l-1.72 2.39.22 2.94-2.71 1.17-1.17 2.71-2.94-.22L12 22.71l-2.39-1.72-2.94.22-1.17-2.71-2.71-1.17.22-2.94L1.29 12l1.72-2.39-.22-2.94 2.71-1.17 1.17-2.71 2.94.22L12 2z"/><path fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2l2.3 2.3 4.8-5"/></svg>`;
+
     return `
       <div class="instCard instCardFeatured" role="link" tabindex="0"
         onclick="openPublicProfile('${inst.id}')"
@@ -5053,29 +5091,28 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
         <div class="instCardCover${coverSrc ? ' hasCover' : ''}">
           ${coverSrc ? `<img src="${esc(coverSrc)}" alt="${esc(inst.name)}" loading="lazy" onerror="this.parentElement.classList.remove('hasCover');this.remove()">` : ''}
         </div>
-        <div class="instCardContent">
-          <div class="instCardFeaturedTop">
-            <div class="instLogo${inst.logoUrl ? ' hasImage' : ''}">${inst.logoUrl ? institutionLogoHTML(inst) : (iconFor[inst.type] || '🏫')}</div>
-            <div class="instCardFeaturedMeta">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span class="eyebrow">${esc(typeLabel)}</span>
-              </div>
-              <div class="muted" style="font-size:11px;margin-top:3px">${regIcon('map-pin', 13)} ${esc(bnLocation(inst.location))}</div>
-            </div>
+        <div class="instCardLogoTile${inst.logoUrl ? ' hasImage' : ''}">
+          ${inst.logoUrl ? institutionLogoHTML(inst) : (iconFor[inst.type] || '🏫')}
+        </div>
+        <div class="instCardBody instCardFeaturedBody">
+          <div class="instCardMetaRow">
+            <span class="instCardTypeText">${esc(typeLabel)}</span>
+            <span class="instCardFeaturedLoc">${regIcon('map-pin', 13)}<span>${esc(locDisplay)}</span></span>
           </div>
-          <div class="instCardBody instCardFeaturedBody">
-            <h3>${esc(inst.name)}</h3>
-            <div class="instMeta">
-              ${Number(inst.studentsCount) ? `<span>${regIcon('graduation-cap', 14)} ${toBnDigits(Number(inst.studentsCount).toLocaleString())} শিক্ষার্থী</span>` : ''}
-              ${Number(inst.teachersCount) ? `<span>${regIcon('teacher', 14)} ${toBnDigits(inst.teachersCount)} শিক্ষক</span>` : ''}
-              ${board ? `<span>${regIcon('landmark', 14)} ${esc(board)}</span>` : ''}
-            </div>
-            ${inst.tagline ? `<p class="muted" style="line-height:1.55;margin:0 0 8px">${esc(inst.tagline)}</p>` : ''}
-            ${topics.length ? `<div class="instTopicsClamp">${topics.map(name => `<span class="instTag instTagInline">${esc(display(name))}</span>`).join(' ')}</div>` : ''}
-            <div class="instCardFeaturedFooter">
-              <button type="button" class="instDetailBtn" onclick="event.stopPropagation();openPublicProfile('${inst.id}')">${isEn() ? 'Details' : 'বিস্তারিত'} <span aria-hidden="true">→</span></button>
-            </div>
+          <div class="instCardTitleRow">
+            <h3 title="${esc(inst.name)}">${esc(inst.name)}</h3>
+            ${inst.verified ? verifiedSealSvg : ''}
           </div>
+          ${credParts.length ? `<div class="instCardCredLine">${regIcon('landmark', 14)}<span>${esc(credParts.join(' · '))}</span></div>` : ''}
+        </div>
+        <div class="instCardFeaturedFooter">
+          <span class="instCardStatusText${isAdmissionOpen ? ' isOpen' : ''}">
+            <span class="instCardStatusDot" aria-hidden="true"></span>
+            <span>${isAdmissionOpen
+              ? (isEn() ? 'Admissions Open' : 'ভর্তি চলছে')
+              : (topics.length ? `${toBnDigits(topics.length)}${isEn() ? ' programs' : 'টি প্রোগ্রাম'}` : (isEn() ? 'View profile' : 'প্রোফাইল দেখুন'))}</span>
+          </span>
+          <button type="button" class="instDetailBtn" onclick="event.stopPropagation();openPublicProfile('${inst.id}')">${isEn() ? 'Details' : 'বিস্তারিত'} <span aria-hidden="true">→</span></button>
         </div>
       </div>
     `;
@@ -5835,7 +5872,6 @@ function renderPublicProfileHeader(inst, ctx) {
       <div class="ppIdentity">
         <div class="ppLogo">${institutionLogoHTML(inst, 40)}</div>
         <div class="ppIdentityText">
-          <div class="ppBadges">${badges}</div>
           ${(() => {
             const en = inst.englishName && inst.englishName !== inst.name ? inst.englishName : '';
             const main = isEn() && en ? en : inst.name;
@@ -5844,14 +5880,22 @@ function renderPublicProfileHeader(inst, ctx) {
           <div class="ppMetaLine">
             ${loc ? `<span>${regIcon('map-pin', 14)}${esc(loc)}</span>` : ''}
             ${inst.established ? `<span>${regIcon('calendar', 14)}${ppT('স্থাপিত', 'Est.')} ${ppNum(inst.established)}</span>` : ''}
-            <span>${regIcon('star', 14)}${ctx.review.count ? `${ppNum(ctx.review.avg.toFixed(1))} (${ppNum(ctx.review.count)} ${ppT('রিভিউ', 'reviews')})` : ppT('এখনো রিভিউ নেই', 'No reviews yet')}</span>
           </div>
+          <div class="ppBadges ppBadgesBelow">${badges}</div>
         </div>
-        <div class="ppActions">
-          ${ctx.canApply ? `<button class="button" onclick="openPublicAdmissionModal('${inst.id}')">${ppT('ভর্তির আবেদন', 'Apply')}</button>` : ''}
-          ${firstPhone ? `<a class="button ghost" href="${esc(ppPhoneHref(firstPhone))}">${regIcon('phone', 15)}${ppT('কল করুন', 'Call')}</a>` : ''}
-          ${firstSite ? `<a class="button ghost" href="${esc(ppExternalHref(firstSite))}" target="_blank" rel="noopener noreferrer">${regIcon('globe', 15)}${ppT('ওয়েবসাইট', 'Website')}</a>` : ''}
-          <button class="iconbtn ppShareBtn" type="button" onclick="sharePublicProfile('${inst.id}')" aria-label="${ppT('প্রোফাইল শেয়ার করুন', 'Share profile')}" title="${ppT('শেয়ার', 'Share')}">${regIcon('share', 18)}</button>
+        <div class="ppHeroRightCol">
+          <button type="button" class="ppHeroRating" onclick="switchProfileTab('Reviews')" title="${ppT('রিভিউ দেখুন', 'View reviews')}">
+            <span class="ppHeroRatingStar" aria-hidden="true">${regIcon('star', 15)}</span>
+            ${ctx.review.count
+              ? `<strong>${ppNum(ctx.review.avg.toFixed(1))}</strong><span>(${ppNum(ctx.review.count)} ${ppT('রিভিউ', 'reviews')})</span>`
+              : `<span class="ppHeroRatingEmpty">${ppT('এখনো রিভিউ নেই', 'No reviews yet')}</span>`}
+          </button>
+          <div class="ppActions">
+            ${ctx.canApply ? `<button class="button" onclick="openPublicAdmissionModal('${inst.id}')">${ppT('ভর্তির আবেদন', 'Apply')}</button>` : ''}
+            ${firstPhone ? `<a class="button ghost" href="${esc(ppPhoneHref(firstPhone))}">${regIcon('phone', 15)}${ppT('কল করুন', 'Call')}</a>` : ''}
+            ${firstSite ? `<a class="button ghost" href="${esc(ppExternalHref(firstSite))}" target="_blank" rel="noopener noreferrer">${regIcon('globe', 15)}${ppT('ওয়েবসাইট', 'Website')}</a>` : ''}
+            <button class="iconbtn ppShareBtn" type="button" onclick="sharePublicProfile('${inst.id}')" aria-label="${ppT('প্রোফাইল শেয়ার করুন', 'Share profile')}" title="${ppT('শেয়ার', 'Share')}">${regIcon('share', 18)}</button>
+          </div>
         </div>
       </div>
       ${stats.length ? `<dl class="ppStats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
@@ -5912,11 +5956,23 @@ function renderPublicOverviewTab(inst, ctx) {
     ${campuses.length ? `<div class="ppSub"><h3>${ppT('অন্যান্য ক্যাম্পাস', 'Other campuses')}</h3><ul class="ppCampusList">${campuses.map(c => `<li>${regIcon('building', 16)}<div><b>${esc(c.name)}</b><span>${esc(c.address || '')}</span></div></li>`).join('')}</ul></div>` : ''}` : '';
 
   const photos = (inst.campusPhotos || []).filter(p => p.dataUrl);
-  const galleryBody = photos.length ? `<div class="ppGallery">${photos.map((p, i) => `
-    <button type="button" class="ppPhoto" onclick="openPublicCampusPhoto('${inst.id}', ${i})">
-      <img src="${esc(p.dataUrl)}" alt="${esc(p.caption || inst.name)}" loading="lazy">
-      ${p.caption ? `<span>${esc(p.caption)}</span>` : ''}
-    </button>`).join('')}</div>` : '';
+  const visiblePhotos = photos.slice(0, 4);
+  const extraPhotos = Math.max(0, photos.length - 4);
+  const campusVideo = inst.campusVideo && inst.campusVideo.dataUrl ? inst.campusVideo : null;
+  const galleryBody = (photos.length || campusVideo) ? `
+    ${photos.length ? `<div class="ppGallery ppGalleryRow4">${visiblePhotos.map((p, i) => {
+      const isLastWithMore = i === 3 && extraPhotos > 0;
+      return `
+        <button type="button" class="ppPhoto${isLastWithMore ? ' hasMorePhotos' : ''}" onclick="openPublicCampusPhoto('${inst.id}', ${i})">
+          <img src="${esc(p.dataUrl)}" alt="${esc(p.caption || inst.name)}" loading="lazy">
+          ${isLastWithMore ? `<span class="ppPhotoMoreBadge">${regIcon('camera', 12)}<span>+${ppNum(extraPhotos)} ${ppT('আরও', 'more')}</span></span>` : ''}
+          ${p.caption ? `<span class="ppPhotoCaption">${esc(p.caption)}</span>` : ''}
+        </button>`;
+    }).join('')}</div>` : ''}
+    ${campusVideo ? `<div class="ppCampusVideoWrap">
+      <video controls preload="metadata" src="${esc(campusVideo.dataUrl)}"></video>
+      ${campusVideo.name ? `<small>${esc(campusVideo.name)}</small>` : ''}
+    </div>` : ''}` : '';
 
   const notices = ctx.notices.slice(0, 3);
   const news = ctx.news.slice(0, 3);
@@ -5926,8 +5982,8 @@ function renderPublicOverviewTab(inst, ctx) {
         <span class="ppDate">${esc(ppShortDate(n.date))}</span><span>${esc(n.title)}</span></button></li>`).join('')}</ul>
       <button class="linkbtn" onclick="switchProfileTab('Notices')">${ppT('সব নোটিশ', 'All notices')} →</button></div>` : ''}
     ${news.length ? `<div><h3>${ppT('সংবাদ ও ইভেন্ট', 'News & events')}</h3><ul class="ppLinkList">${news.map(n => `
-      <li><button type="button" onclick="openInstitutionNewsDetailModal('${inst.id}','${n.id}')">
-        <span class="ppDate">${esc(n.fullDate || n.dayMonth || '')}</span><span>${esc(n.title)}</span></button></li>`).join('')}</ul>
+      <li><a class="ppLinkItem" href="institution-profile.html?id=${encodeURIComponent(inst.id)}&news=${encodeURIComponent(n.id)}" target="_blank" rel="noopener noreferrer">
+        <span class="ppDate">${esc(n.fullDate || n.dayMonth || '')}</span><span>${esc(n.title)}</span></a></li>`).join('')}</ul>
       <button class="linkbtn" onclick="switchProfileTab('News')">${ppT('সব সংবাদ', 'All news')} →</button></div>` : ''}
   </div>` : '';
 
@@ -5935,7 +5991,9 @@ function renderPublicOverviewTab(inst, ctx) {
     ppSection(ppT('এক নজরে', 'About'), aboutBody, { icon: 'info' }),
     ppSection(ppT('একাডেমিক কাঠামো', 'Academic structure'), academicBody, {
       icon: 'graduation-cap',
-      action: model && !model.school ? `<span class="ppHeadMeta">${ppNum(counts.groups)} ${model.groupLabel} · ${ppNum(counts.items)} ${model.itemLabel}</span>` : '',
+      action: model && !model.school
+        ? `<span class="ppHeadMeta">${model.groupLabel === model.itemLabel ? `${ppNum(counts.items)} ${model.itemLabel}` : `${ppNum(counts.groups)} ${model.groupLabel} · ${ppNum(counts.items)} ${model.itemLabel}`}</span>`
+        : '',
     }),
     ppSection(ppT('ক্যাম্পাস ও সুবিধা', 'Campus & facilities'), campusBody, { icon: 'building' }),
     ppSection(ppT('ক্যাম্পাসের ছবি', 'Campus photos'), galleryBody, { icon: 'camera' }),
@@ -5995,7 +6053,7 @@ function renderPublicProgramsTab(inst, ctx) {
     const highlights = model.highlights?.length ? `<div class="ppChips" style="margin-bottom:14px">${model.highlights.map(h => `<span class="ppChip">${regIcon('check', 13)}${esc(publicProfileText(h))}</span>`).join('')}</div>` : '';
     structure = `
       <div class="ppToolbar ppProgToolbar" data-pp-filter-bar="ppProgramList">
-        <label class="ppSearch ppProgSearch">${regIcon('search', 16)}<input type="search" placeholder="${ppT(`${model.itemLabel} বা প্রোগ্রাম খুঁজুন...`, `Search ${model.itemLabel.toLowerCase()} or program...`)}"
+        <label class="ppSearch ppProgSearch">${regIcon('search', 16)}<input type="search" placeholder="${model.itemLabel === ppT('প্রোগ্রাম', 'Program') ? ppT('প্রোগ্রাম খুঁজুন...', 'Search programs...') : ppT(`${model.itemLabel} বা প্রোগ্রাম খুঁজুন...`, `Search ${model.itemLabel.toLowerCase()} or program...`)}"
           oninput="ppApplyFilter('ppProgramList')" data-pp-search></label>
         ${model.groups.length > 1 ? `<div class="ppChipRow ppProgChips" role="group" aria-label="${model.groupLabel}">
           <button type="button" class="ppFilterChip active" data-pp-group-btn="" onclick="ppSetFilterGroup('ppProgramList', this)">${ppT('সব', 'All')} <span class="ppChipCount">${ppNum(counts.items)}</span></button>
@@ -6107,19 +6165,76 @@ function renderPublicNewsTab(inst, ctx) {
   if (!news.length) {
     return ppSection(ppT('সংবাদ ও ইভেন্ট', 'News & events'), ppEmpty('file-text', ppT('কোনো সংবাদ প্রকাশ হয়নি', 'No news yet'), ppT('ক্যাম্পাসের খবর ও ইভেন্ট এখানে দেখা যাবে।', 'Campus news and events will appear here.')), { icon: 'file-text' });
   }
-  const card = n => `<article class="ppNewsCard">
-    ${n.image ? `<div class="ppNewsImg"><img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>` : ''}
-    <div class="ppNewsBody">
-      ${renderPublicNewsMeta(n)}
-      <h3>${esc(n.title)}</h3>
-      ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
-      <button type="button" class="ppNewsReadButton" data-news-id="${esc(n.id)}"
-        aria-label="${ppT('পড়ুন', 'Read')}: ${esc(n.title)}"
-        onclick="openInstitutionNewsDetailModal('${inst.id}',this.dataset.newsId)">${ppT('বিস্তারিত পড়ুন', 'Read more')} <span aria-hidden="true">→</span></button>
-    </div>
-  </article>`;
+  const card = n => {
+    const newsUrl = `institution-profile.html?id=${encodeURIComponent(inst.id)}&news=${encodeURIComponent(n.id)}`;
+    return `<article class="ppNewsCard">
+      ${n.image ? `<div class="ppNewsImg"><img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>` : ''}
+      <div class="ppNewsBody">
+        ${renderPublicNewsMeta(n)}
+        <h3>${esc(n.title)}</h3>
+        ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
+        <a class="ppNewsReadButton" href="${newsUrl}" target="_blank" rel="noopener noreferrer"
+          aria-label="${ppT('পড়ুন', 'Read')}: ${esc(n.title)}">${ppT('বিস্তারিত পড়ুন', 'Read more')} <span aria-hidden="true">→</span></a>
+      </div>
+    </article>`;
+  };
   return ppSection(ppT('সংবাদ ও ইভেন্ট', 'News & events'), `
     <div class="ppNewsGrid">${news.map(card).join('')}</div>`, { icon: 'file-text' });
+}
+
+function renderPublicNewsDetailPage(instId, newsId) {
+  const root = $('publicProfileContainer');
+  if (!root) return;
+  const inst = instId ? by(db.institutions, instId) : db.institutions[0];
+  if (!inst) {
+    root.innerHTML = `<div class="ppCard">${ppEmpty('file-text', ppT('সংবাদটি পাওয়া যায়নি', 'Article not found'), '')}</div>`;
+    return;
+  }
+  const allNews = [...ensureInstitutionNews(inst), ...getDaffodilProfileExamples(inst, 'news')];
+  const item = allNews.find(n => n.id === newsId) || allNews[0];
+  if (!item) {
+    root.innerHTML = `<div class="ppCard">${ppEmpty('file-text', ppT('সংবাদটি পাওয়া যায়নি', 'Article not found'), '')}</div>`;
+    return;
+  }
+  const otherNews = allNews.filter(n => n.id !== item.id).slice(0, 3);
+  const profileUrl = `institution-profile.html?id=${encodeURIComponent(inst.id)}&tab=News`;
+  document.title = `${item.title} — ${inst.name} — Education.bd`;
+
+  root.innerHTML = `
+    <article class="pp ppNewsDetailPage">
+      <div class="ppNewsBreadcrumb">
+        <a href="${profileUrl}" class="ppBackLink">← ${esc(inst.name)}</a>
+        <span>/</span>
+        <span>${ppT('সংবাদ ও ইভেন্ট', 'News & events')}</span>
+      </div>
+      <div class="ppCard ppNewsDetailCard">
+        ${renderPublicNewsMeta(item)}
+        <h1 class="ppNewsDetailTitle">${esc(item.title)}</h1>
+        ${item.author || item.timeLabel ? `<div class="ppNewsDetailByline">${regIcon('user', 14)}<span>${esc([item.author, item.timeLabel].filter(Boolean).join(' · '))}</span></div>` : ''}
+        ${item.image ? `<figure class="ppNewsDetailHeroImg">
+          <img src="${esc(item.image)}" alt="${esc(item.title)}" onerror="this.parentElement.remove()">
+          ${item.sample ? `<figcaption>${ppT('প্রতীকী ছবি', 'Illustrative photo')}</figcaption>` : ''}
+        </figure>` : ''}
+        <div class="ppNewsDetailContent">${esc(item.body || item.summary || '')}</div>
+      </div>
+      ${otherNews.length ? `
+        <section class="ppCard ppNewsRelatedCard">
+          <div class="ppCardHead"><h2>${regIcon('file-text', 17)}${ppT('আরও সংবাদ ও ইভেন্ট', 'More news & events')}</h2></div>
+          <div class="ppNewsGrid">${otherNews.map(n => `
+            <article class="ppNewsCard">
+              ${n.image ? `<div class="ppNewsImg"><img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>` : ''}
+              <div class="ppNewsBody">
+                ${renderPublicNewsMeta(n)}
+                <h3>${esc(n.title)}</h3>
+                <a class="ppNewsReadButton" href="institution-profile.html?id=${encodeURIComponent(inst.id)}&news=${encodeURIComponent(n.id)}" target="_blank" rel="noopener noreferrer">${ppT('বিস্তারিত পড়ুন', 'Read more')} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>`).join('')}
+          </div>
+        </section>
+      ` : ''}
+    </article>
+  `;
+  if (typeof localizeDomToBangla === 'function') localizeDomToBangla(root);
 }
 
 function renderPublicNewsMeta(item) {
@@ -6199,29 +6314,34 @@ function renderPublicReviewsTab(inst, ctx) {
   const programs = ctx.model ? ctx.model.groups.flatMap(g => g.items.map(it => it.name)) : [];
   const form = `
     <form class="ppReviewForm" onsubmit="submitInstitutionReview(event,'${inst.id}')">
-      <div class="field"><label>${ppT('সার্বিক রেটিং', 'Overall rating')} *</label>
+      <div class="field ppReviewRatingField">
+        <label>${ppT('সার্বিক রেটিং', 'Overall rating')} *</label>
         <div class="ppStarInput" role="radiogroup" aria-label="${ppT('সার্বিক রেটিং', 'Overall rating')}">
-          ${[5, 4, 3, 2, 1].map(v => `<input type="radio" id="ppRate${v}" name="rating" value="${v}" required><label for="ppRate${v}" title="${ppNum(v)}">${regIcon('star', 22)}</label>`).join('')}
+          ${[5, 4, 3, 2, 1].map(v => `<input type="radio" id="ppRate${v}" name="rating" value="${v}" required><label for="ppRate${v}" title="${ppNum(v)}">${regIcon('star', 24)}</label>`).join('')}
         </div>
       </div>
-      <div class="ppFormRow">
-        <div class="field"><label for="ppRevName">${ppT('আপনার নাম', 'Your name')} *</label><input id="ppRevName" name="author" required maxlength="60"></div>
-        <div class="field"><label for="ppRevRole">${ppT('আপনি কে?', 'You are')} *</label>
-          <select id="ppRevRole" name="role" required>${PP_REVIEW_ROLES.map(([key, bn, en]) => `<option value="${key}">${ppT(bn, en)}</option>`).join('')}</select></div>
+      <div class="field">
+        <label for="ppRevName">${ppT('আপনার নাম', 'Your name')} *</label>
+        <input id="ppRevName" name="author" required maxlength="60" placeholder="${ppT('আপনার পূর্ণ নাম লিখুন', 'Enter your full name')}">
       </div>
-      <div class="ppFormRow">
-        <div class="field"><label for="ppRevProgram">${ctx.model?.itemLabel || ppT('প্রোগ্রাম', 'Program')}</label>
-          ${programs.length ? `<select id="ppRevProgram" name="program"><option value="">${ppT('নির্বাচন করুন (ঐচ্ছিক)', 'Select (optional)')}</option>${programs.map(p => `<option>${esc(p)}</option>`).join('')}</select>`
-            : `<input id="ppRevProgram" name="program" maxlength="80" placeholder="${ppT('ঐচ্ছিক', 'Optional')}">`}</div>
-        <div class="field"><label for="ppRevBatch">${ppT('ব্যাচ / সাল', 'Batch / year')}</label><input id="ppRevBatch" name="batch" inputmode="numeric" maxlength="12" placeholder="${ppT('যেমন: ২০২৪', 'e.g. 2024')}"></div>
+      <div class="field">
+        <label for="ppRevProgram">${ctx.model?.itemLabel || ppT('প্রোগ্রাম', 'Program')}</label>
+        ${programs.length ? `<select id="ppRevProgram" name="program"><option value="">${ppT('নির্বাচন করুন', 'Select')}</option>${programs.map(p => `<option>${esc(p)}</option>`).join('')}</select>`
+          : `<input id="ppRevProgram" name="program" maxlength="80" placeholder="${ppT('প্রোগ্রাম বা বিভাগের নাম', 'Program or department')}">`}
       </div>
-      <fieldset class="ppCriteriaInput"><legend>${ppT('বিস্তারিত মূল্যায়ন (ঐচ্ছিক)', 'Detailed ratings (optional)')}</legend>
-        ${PP_REVIEW_CRITERIA.map(([key, bn, en]) => `<label><span>${ppT(bn, en)}</span><select name="score_${key}"><option value="">—</option>${[5, 4, 3, 2, 1].map(v => `<option value="${v}">${ppNum(v)}</option>`).join('')}</select></label>`).join('')}
-      </fieldset>
-      <div class="field"><label for="ppRevComment">${ppT('আপনার অভিজ্ঞতা', 'Your experience')} *</label>
-        <textarea id="ppRevComment" name="comment" rows="4" required minlength="30" maxlength="1500" placeholder="${ppT('পাঠদান, শিক্ষক, ক্যাম্পাস, খরচ — যা আপনার কাছে গুরুত্বপূর্ণ তা লিখুন', 'Teaching, faculty, campus, cost — what mattered to you')}"></textarea></div>
-      <p class="ppFormNote">${regIcon('info', 14)}${ppT('ফোন নম্বর, ব্যক্তিগত আক্রমণ বা অপ্রাসঙ্গিক তথ্য দেবেন না। নীতিমালা ভঙ্গ করলে রিভিউ সরিয়ে দেওয়া হতে পারে।', 'Do not share phone numbers, personal attacks or unrelated content. Reviews breaking the guidelines may be removed.')}</p>
-      <button class="button" type="submit">${ppT('রিভিউ প্রকাশ করুন', 'Publish review')}</button>
+      <div class="ppCriteriaInput">
+        <div class="ppCriteriaTitle">${ppT('বিস্তারিত মূল্যায়ন', 'Detailed ratings')}</div>
+        <div class="ppCriteriaRows">
+          ${PP_REVIEW_CRITERIA.map(([key, bn, en]) => `<label><span>${ppT(bn, en)}</span><select name="score_${key}"><option value="">—</option>${[5, 4, 3, 2, 1].map(v => `<option value="${v}">${ppNum(v)}</option>`).join('')}</select></label>`).join('')}
+        </div>
+      </div>
+      <div class="field">
+        <label for="ppRevComment">${ppT('আপনার অভিজ্ঞতা', 'Your experience')} *</label>
+        <textarea id="ppRevComment" name="comment" rows="4" required minlength="30" maxlength="1500" placeholder="${ppT('পাঠদান, শিক্ষক, ক্যাম্পাস, খরচ — যা আপনার কাছে গুরুত্বপূর্ণ তা লিখুন', 'Teaching, faculty, campus, cost — what mattered to you')}"></textarea>
+      </div>
+      <div class="ppReviewSubmitRow">
+        <button class="button ppReviewPostBtn" type="submit">${ppT('পোস্ট করুন', 'Post')}</button>
+      </div>
     </form>`;
   return `<div class="ppGrid"><div class="ppMain">${ppSection(ppT('রিভিউ ও রেটিং', 'Reviews & ratings'), summary + list, { icon: 'star' })}</div>
     <aside class="ppAside">${ppSection(ppT('রিভিউ লিখুন', 'Write a review'), form, { icon: 'pencil' })}</aside></div>`;
@@ -6261,13 +6381,56 @@ function openPublicProgramGroup(groupIdx) {
   $('ppProgramList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+let _ppLightboxState = { instId: '', idx: 0 };
+
+function _ppLightboxKeyHandler(e) {
+  if (!$('ppPhotoLightbox')) {
+    document.removeEventListener('keydown', _ppLightboxKeyHandler);
+    return;
+  }
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    stepPublicCampusPhoto(1);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    stepPublicCampusPhoto(-1);
+  }
+}
+
+function stepPublicCampusPhoto(delta) {
+  const inst = by(db.institutions, _ppLightboxState.instId);
+  const photos = (inst?.campusPhotos || []).filter(p => p.dataUrl);
+  if (!photos.length) return;
+  const nextIdx = (_ppLightboxState.idx + delta + photos.length) % photos.length;
+  openPublicCampusPhoto(_ppLightboxState.instId, nextIdx);
+}
+
 function openPublicCampusPhoto(instId, idx) {
   const inst = by(db.institutions, instId);
-  const photo = inst?.campusPhotos?.[idx];
-  if (!photo) return;
-  modal(`<figure class="ppPhotoModal"><img src="${esc(photo.dataUrl)}" alt="${esc(photo.caption || inst.name)}">
-    ${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}</figure>
-    <footer><button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button></footer>`);
+  const photos = (inst?.campusPhotos || []).filter(p => p.dataUrl);
+  if (!photos.length) return;
+  const safeIdx = ((Number(idx) || 0) + photos.length) % photos.length;
+  const photo = photos[safeIdx];
+  _ppLightboxState = { instId, idx: safeIdx };
+  const hasMultiple = photos.length > 1;
+  modal(`
+    <div id="ppPhotoLightbox" class="ppPhotoLightbox">
+      <div class="ppLightboxStage">
+        ${hasMultiple ? `<button type="button" class="ppLightboxNav prev" onclick="stepPublicCampusPhoto(-1)" aria-label="${ppT('আগের ছবি', 'Previous photo')}">‹</button>` : ''}
+        <figure class="ppPhotoModal">
+          <img src="${esc(photo.dataUrl)}" alt="${esc(photo.caption || inst.name)}">
+        </figure>
+        ${hasMultiple ? `<button type="button" class="ppLightboxNav next" onclick="stepPublicCampusPhoto(1)" aria-label="${ppT('পরের ছবি', 'Next photo')}">›</button>` : ''}
+      </div>
+      <div class="ppLightboxMeta">
+        <span class="ppLightboxCap">${esc(photo.caption || inst.name)}</span>
+        <span class="ppLightboxCounter">${ppNum(safeIdx + 1)} / ${ppNum(photos.length)}</span>
+      </div>
+    </div>
+    <footer><button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button></footer>
+  `);
+  document.removeEventListener('keydown', _ppLightboxKeyHandler);
+  if (hasMultiple) document.addEventListener('keydown', _ppLightboxKeyHandler);
 }
 
 async function sharePublicProfile(instId) {
@@ -6624,32 +6787,33 @@ function openTeacherBioModal(instId, idx) {
   ].filter(([, items]) => Array.isArray(items) && items.some(Boolean));
   modal(`
     <div class="ppTeacherModal">
-      <header>
-        ${ppTeacherAvatar(t, 'lg')}
-        <div>
+      <header class="ppTeacherModalHead">
+        <div class="ppTeacherModalAvatarWrap">${ppTeacherAvatar(t, 'lg')}</div>
+        <div class="ppTeacherModalHeadInfo">
           <h2>${esc(t.name)}</h2>
-          <p>${[t.role, inst.name].filter(Boolean).map(v => esc(publicProfileText(v))).join(' · ')}</p>
+          ${t.role ? `<span class="ppTeacherModalRole">${esc(ppRaw(t.role))}</span>` : ''}
+          <p class="ppTeacherModalInst">${regIcon('landmark', 13)}<span>${esc(publicProfileText(inst.name))}</span></p>
         </div>
       </header>
       <div class="ppTeacherModalBody">
       ${t.sample ? `<p class="ppTeacherDirectoryNote">${ppT('প্রোটোটাইপের কাল্পনিক শিক্ষক প্রোফাইল।', 'Fictional teacher profile for the prototype.')}</p>` : ''}
-      ${facts.length ? `<dl class="ppFacts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(ppRaw(v))}</dd></div>`).join('')}</dl>` : ''}
-      ${t.bio && !/^Registered owner/i.test(t.bio) ? `<div class="ppSub"><h3>${ppT('পরিচিতি', 'About')}</h3><p class="ppText">${esc(ppRaw(t.bio))}</p></div>` : ''}
-      ${history.length ? `<section class="ppSub"><h3>${ppT('অভিজ্ঞতা', 'Experience')}</h3>
+      ${facts.length ? `<dl class="ppFacts ppTeacherFactsGrid">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(ppRaw(v))}</dd></div>`).join('')}</dl>` : ''}
+      ${t.bio && !/^Registered owner/i.test(t.bio) ? `<section class="ppSub ppTeacherSection"><h3>${ppT('পরিচিতি', 'About')}</h3><p class="ppText">${esc(ppRaw(t.bio))}</p></section>` : ''}
+      ${history.length ? `<section class="ppSub ppTeacherSection"><h3>${ppT('কর্মঅভিজ্ঞতা', 'Experience')}</h3>
         <ul class="ppTeacherHistory">${history.map(e => {
           const duration = e.years > 0 ? `${ppNum(e.years)} ${ppT('বছর', Number(e.years) === 1 ? 'year' : 'years')}` : ppRaw(e.period);
           const details = [e.role, e.department || e.dept].filter(Boolean).map(value => esc(ppRaw(value))).join(' · ');
           return `<li>
-            <span class="ppTeacherHistoryLogo">${e.logoUrl ? `<img src="${esc(e.logoUrl)}" alt="">` : regIcon('landmark', 21)}</span>
+            <span class="ppTeacherHistoryLogo">${e.logoUrl ? `<img src="${esc(e.logoUrl)}" alt="">` : regIcon('landmark', 19)}</span>
             <div><strong>${esc(ppRaw(e.institution || e.role))}</strong>${e.institution && details ? `<small>${details}</small>` : ''}</div>
             ${duration ? `<span class="ppTeacherHistoryDuration">${esc(duration)}</span>` : ''}
           </li>`;
         }).join('')}</ul>
       </section>` : ''}
-      ${specs.length ? `<div class="ppSub"><h3>${ppT('বিশেষজ্ঞতা', 'Specializations')}</h3><div class="ppChips">${specs.map(s => `<span class="ppChip">${esc(publicProfileText(s))}</span>`).join('')}</div></div>` : ''}
-      ${academicTopics.map(([label, items]) => `<section class="ppSub"><h3>${label}</h3><ul class="ppTeacherTopics">${items.filter(Boolean).map(item => `<li>${esc(publicProfileText(item))}</li>`).join('')}</ul></section>`).join('')}
-      ${courses.length ? `<div class="ppSub"><h3>${ppT('পরিচালিত কোর্স', 'Courses taught')}</h3><ul class="ppLinkList">${courses.map(c => `<li><button type="button" onclick="openCourseDetailModal('${c.id}')"><span class="ppDate">${esc(bnMode(c.mode))}</span><span>${esc(c.title)}</span></button></li>`).join('')}</ul></div>` : ''}
-      ${t.email ? `<p class="ppFormNote">${regIcon('mail', 14)}<a href="mailto:${esc(t.email)}">${esc(t.email)}</a></p>` : ''}
+      ${specs.length ? `<section class="ppSub ppTeacherSection"><h3>${ppT('বিশেষজ্ঞতা', 'Specializations')}</h3><div class="ppChips">${specs.map(s => `<span class="ppChip">${esc(publicProfileText(s))}</span>`).join('')}</div></section>` : ''}
+      ${academicTopics.map(([label, items]) => `<section class="ppSub ppTeacherSection"><h3>${label}</h3><ul class="ppTeacherTopics">${items.filter(Boolean).map(item => `<li>${esc(publicProfileText(item))}</li>`).join('')}</ul></section>`).join('')}
+      ${courses.length ? `<section class="ppSub ppTeacherSection"><h3>${ppT('পরিচালিত কোর্স', 'Courses taught')}</h3><ul class="ppLinkList">${courses.map(c => `<li><button type="button" onclick="openCourseDetailModal('${c.id}')"><span class="ppDate">${esc(bnMode(c.mode))}</span><span>${esc(c.title)}</span></button></li>`).join('')}</ul></section>` : ''}
+      ${t.email ? `<div class="ppTeacherContactBar">${regIcon('mail', 15)}<a href="mailto:${esc(t.email)}">${esc(t.email)}</a></div>` : ''}
       </div>
       <footer><button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button></footer>
     </div>
@@ -6759,7 +6923,7 @@ function submitInstitutionReview(e, instId) {
   inst.reviews.unshift({
     id: uid('REV'),
     author: String(d.author || '').trim(),
-    role: d.role,
+    role: d.role || 'Student',
     program: String(d.program || '').trim(),
     batch: String(d.batch || '').trim(),
     rating,
@@ -7883,6 +8047,8 @@ let regDraft = {
   instTransportAudience: '',
   instTransportRoutes: [], // [{ name, time }]
   instCampusPhotos: [], // [{ id, dataUrl, name, caption }]
+  instCampusVideo: null, // { dataUrl, name, size }
+  instHostelSelections: [],
   instStudentClubs: [],
   instCustomClubs: [],
   // Step 4: Contact Information (Phone, Email, WhatsApp, Facebook, Websites & Address)
@@ -11602,14 +11768,17 @@ async function completePersonalAccountRegistration(e) {
   let newInstObj = null;
 
   if (isInstitutionFlow) {
-    const instName = (regDraft.createInstName || '').trim();
-    if (!instName) {
+    const bnName = (regDraft.createInstName || '').trim();
+    const enName = (regDraft.instEnglishName || '').trim();
+    const requiredNameMissing = isEn() ? !enName : !bnName;
+    if (requiredNameMissing) {
       regDraft.instActiveTab = 1;
       saveOnboardingDraft();
       renderInstitutionSetupPage();
-      notify('মৌলিক তথ্য ধাপে প্রতিষ্ঠানের নাম লেখা বাধ্যতামূলক।');
+      notify(isEn() ? 'Institution name in English is required on the Basic Info step.' : 'মৌলিক তথ্য ধাপে প্রতিষ্ঠানের বাংলা নাম লেখা বাধ্যতামূলক।');
       return;
     }
+    const instName = bnName || enName;
 
     const schoolCertErr = validateSchoolCertStep();
     if (schoolCertErr) {
@@ -11722,6 +11891,7 @@ async function completePersonalAccountRegistration(e) {
       campusInfrastructure,
       ...(instType === 'University' ? { additionalCampuses } : {}),
       campusPhotos,
+      campusVideo: regDraft.instCampusVideo?.dataUrl ? { ...regDraft.instCampusVideo } : null,
       studentClubs: hasDraftStudentClubs() ? studentClubs : [],
       certifications,
       validationCertificate: primaryCert ? {
@@ -11735,8 +11905,10 @@ async function completePersonalAccountRegistration(e) {
       owner: {
         fullName: ownerName,
         designation: (regDraft.ownerDesignation || 'Founder / Owner').trim(),
-        phone: ownerPhone,
-        email: ownerEmail,
+        phone: ownerPhone || (regDraft.ownerPhones || [])[0] || '',
+        phones: [...new Set([ownerPhone, ...(regDraft.ownerPhones || [])].map(v => String(v || '').trim()).filter(Boolean))],
+        email: ownerEmail || (regDraft.ownerEmails || [])[0] || '',
+        emails: [...new Set([ownerEmail, ...(regDraft.ownerEmails || [])].map(v => String(v || '').trim()).filter(Boolean))],
         nidNumber: ownerNid,
         nidDocument: regDraft.ownerNidDocName ? {
           name: regDraft.ownerNidDocName,
@@ -17271,7 +17443,7 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
   if (!n) return;
 
   modal(`
-    <div class="certPreviewFrame" style="text-align:left;padding:22px">
+    <div class="certPreviewFrame ppNoticeLargeModal" style="text-align:left;padding:24px 26px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--green);padding-bottom:12px;margin-bottom:14px;gap:10px;flex-wrap:wrap">
         <div>
           <span class="eyebrow">${n.sample ? ppT('নমুনা নোটিশ', 'Sample notice') : ppT('প্রাতিষ্ঠানিক বিজ্ঞপ্তি', 'Institutional notice')}</span>
@@ -17285,9 +17457,9 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
       </div>
 
       <div class="noticeTitleRow">
-        <h3 style="font-size:17px;margin:0 0 10px;color:var(--ink)">${esc(n.title)}</h3>
+        <h3 style="font-size:18px;margin:0 0 12px;color:var(--ink)">${esc(n.title)}</h3>
       </div>
-      ${n.body ? `<p style="font-size:13px;line-height:1.8;color:#2c463d;white-space:pre-line">${esc(n.body)}</p>` : ''}
+      ${n.body ? `<p style="font-size:13.5px;line-height:1.85;color:#2c463d;white-space:pre-line;margin-bottom:14px">${esc(n.body)}</p>` : ''}
       ${n.pdfUrl ? `<iframe class="noticePdfPreview" src="${esc(n.pdfUrl)}" title="${esc(n.title)}"></iframe>` : ''}
       ${n.hasUploadedPdf && !n.pdfUrl ? `<iframe id="institutionNoticePdfPreview" class="noticePdfPreview" title="${esc(n.title)}" hidden></iframe>` : ''}
 
@@ -17298,8 +17470,8 @@ function openInstitutionNoticeDetailModal(instId, noticeId) {
       </div>
     </div>
     <footer>
-      <button class="button ghost" type="button" onclick="closeModal()">Close</button>
-      <button class="button" type="button" onclick="window.print()">${regIcon('printer', 16)} Print Official Circular</button>
+      <button class="button ghost" type="button" onclick="closeModal()">${ppT('বন্ধ করুন', 'Close')}</button>
+      <button class="button" type="button" onclick="window.print()">${regIcon('printer', 16)} ${ppT('প্রিন্ট করুন', 'Print Official Circular')}</button>
     </footer>
   `);
   const preview = $('institutionNoticePdfPreview');
@@ -17967,6 +18139,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instCampusStatus = '';
   regDraft.instAdditionalCampuses = [];
   regDraft.instHostelType = '';
+  regDraft.instHostelSelections = [];
   regDraft.instCampusArea = '';
   regDraft.instCampusAreaValue = '';
   regDraft.instCampusAreaUnit = '';
@@ -17978,6 +18151,7 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.instTransportAudience = '';
   regDraft.instTransportRoutes = [];
   regDraft.instCampusPhotos = [];
+  regDraft.instCampusVideo = null;
   regDraft.instStudentClubs = [];
   delete regDraft.instHasTransport;
   delete regDraft.instHasStudentClubs;
@@ -17988,6 +18162,8 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.ownerNidDocType = '';
   regDraft.ownerNidDocUploadedAt = '';
   regDraft.ownerNidDocError = '';
+  regDraft.ownerPhones = [];
+  regDraft.ownerEmails = [];
   regDraft.additionalOwners = [];
   regDraft.declarationAccepted = false;
 }
@@ -19802,6 +19978,79 @@ function removeInstTransportRoute(idx) {
   renderInstitutionSetupPage();
 }
 
+function getDraftHostelSelections() {
+  if (Array.isArray(regDraft.instHostelSelections) && regDraft.instHostelSelections.length) {
+    return regDraft.instHostelSelections;
+  }
+  const legacy = String(regDraft.instHostelType || '').trim();
+  if (!legacy) return [];
+  if (legacy === 'নেই' || /নেই|অনাবাসিক/i.test(legacy)) return ['নেই'];
+  const list = [];
+  if (/ছাত্র(?!ী)/.test(legacy) || /ছাত্র ও ছাত্রী|উভয়/i.test(legacy)) list.push('ছাত্র');
+  if (/ছাত্রী/.test(legacy) || /ছাত্র ও ছাত্রী|উভয়/i.test(legacy)) list.push('ছাত্রী');
+  return list;
+}
+
+function toggleInstHostelOption(option) {
+  let sel = [...getDraftHostelSelections()];
+  if (option === 'নেই') {
+    sel = sel.includes('নেই') ? [] : ['নেই'];
+  } else {
+    sel = sel.filter(x => x !== 'নেই');
+    const idx = sel.indexOf(option);
+    if (idx >= 0) sel.splice(idx, 1);
+    else sel.push(option);
+  }
+  regDraft.instHostelSelections = sel;
+  if (!sel.length) regDraft.instHostelType = '';
+  else if (sel.includes('নেই')) regDraft.instHostelType = 'নেই';
+  else if (sel.includes('ছাত্র') && sel.includes('ছাত্রী')) regDraft.instHostelType = 'ছাত্র ও ছাত্রী';
+  else regDraft.instHostelType = sel[0];
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function handleCampusVideoUpload(e) {
+  const file = e?.target?.files?.[0];
+  if (!file) return;
+  if (!/^video\//i.test(file.type) && !/\.(mp4|webm|mov|m4v|ogg)$/i.test(file.name)) {
+    notify(isEn() ? 'Please upload a valid video file (MP4, WebM or MOV).' : 'অনুগ্রহ করে সঠিক ভিডিও ফাইল (MP4, WebM বা MOV) আপলোড করুন।');
+    if (e.target) e.target.value = '';
+    return;
+  }
+  if (file.size > 35 * 1024 * 1024) {
+    notify(isEn() ? 'Video file must be under 35 MB.' : 'ভিডিও ফাইলের আকার ৩৫ মেগাবাইটের কম হতে হবে।');
+    if (e.target) e.target.value = '';
+    return;
+  }
+  const finish = (dataUrl) => {
+    regDraft.instCampusVideo = {
+      dataUrl,
+      name: file.name,
+      size: typeof formatRegFileSize === 'function' ? formatRegFileSize(file.size) : ''
+    };
+    saveOnboardingDraft();
+    renderInstitutionSetupPage();
+    notify(isEn() ? 'Campus video uploaded.' : 'ক্যাম্পাস ভিডিও যুক্ত হয়েছে।');
+  };
+  if (file.size <= 12 * 1024 * 1024) {
+    const reader = new FileReader();
+    reader.onload = ev => finish(String(ev.target?.result || ''));
+    reader.readAsDataURL(file);
+  } else {
+    finish(URL.createObjectURL(file));
+  }
+}
+
+function removeCampusVideo() {
+  if (regDraft.instCampusVideo?.dataUrl?.startsWith('blob:')) {
+    try { URL.revokeObjectURL(regDraft.instCampusVideo.dataUrl); } catch { }
+  }
+  regDraft.instCampusVideo = null;
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
 function handleCampusPhotosUpload(e) {
   const files = Array.from(e?.target?.files || []);
   if (!files.length) return;
@@ -20017,11 +20266,52 @@ function removeAdditionalInstitutionOwner(index) {
   $('obAddInstitutionOwner')?.focus();
 }
 
+function addOwnerContactItem(kind, index = -1) {
+  const owner = getInstitutionOwnerDraft(index);
+  if (!owner) return;
+  const suffix = index < 0 ? '' : '_' + index;
+  const isPhone = kind === 'phone';
+  const inputId = (isPhone ? 'obOwnerPhoneInput' : 'obOwnerEmailInput') + suffix;
+  const inp = $(inputId);
+  const raw = String(inp?.value || '').trim();
+  const val = isPhone ? toEnDigits(raw) : raw;
+  if (!val) {
+    notify(isPhone
+      ? (isEn() ? 'Enter a phone number first.' : 'প্রথমে মোবাইল নম্বর লিখুন।')
+      : (isEn() ? 'Enter an email address first.' : 'প্রথমে ইমেইল ঠিকানা লিখুন।'));
+    inp?.focus();
+    return;
+  }
+  if (!isPhone && !/^[^\s@]+@[^\s@]+$/.test(val)) {
+    notify(isEn() ? 'Enter a valid email address.' : 'সঠিক ইমেইল ঠিকানা দিন।');
+    inp?.focus();
+    return;
+  }
+  const listKey = isPhone ? 'ownerPhones' : 'ownerEmails';
+  const singleKey = isPhone ? 'ownerPhone' : 'ownerEmail';
+  if (!Array.isArray(owner[listKey])) owner[listKey] = [];
+  if (!owner[listKey].includes(val)) owner[listKey].push(val);
+  owner[singleKey] = '';
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  setTimeout(() => $(inputId)?.focus(), 0);
+}
+
+function removeOwnerContactItem(kind, itemIdx, index = -1) {
+  const owner = getInstitutionOwnerDraft(index);
+  if (!owner) return;
+  const listKey = kind === 'phone' ? 'ownerPhones' : 'ownerEmails';
+  if (!Array.isArray(owner[listKey])) return;
+  owner[listKey].splice(itemIdx, 1);
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
 function validateInstitutionOwnerEmails() {
   const owners = [regDraft, ...getAdditionalInstitutionOwners()];
   const invalidIndex = owners.findIndex(owner => {
-    const email = (owner.ownerEmail || '').trim();
-    return email && !/^[^\s@]+@[^\s@]+$/.test(email);
+    const allEmails = [owner.ownerEmail, ...(owner.ownerEmails || [])].map(v => String(v || '').trim()).filter(Boolean);
+    return allEmails.some(email => !/^[^\s@]+@[^\s@]+$/.test(email));
   });
   if (invalidIndex === -1) return true;
 
@@ -20033,16 +20323,21 @@ function validateInstitutionOwnerEmails() {
 }
 
 function hasInstitutionOwnerDetails(owner) {
-  return ['ownerFullName', 'ownerDesignation', 'ownerPhone', 'ownerEmail', 'ownerNidNumber', 'ownerNidDocName']
+  const hasBasic = ['ownerFullName', 'ownerDesignation', 'ownerPhone', 'ownerEmail', 'ownerNidNumber', 'ownerNidDocName']
     .some(field => (owner[field] || '').trim());
+  return hasBasic || Boolean((owner.ownerPhones || []).length) || Boolean((owner.ownerEmails || []).length);
 }
 
 function serializeAdditionalInstitutionOwner(owner) {
+  const phones = [...new Set([owner.ownerPhone, ...(owner.ownerPhones || [])].map(v => String(v || '').trim()).filter(Boolean))];
+  const emails = [...new Set([owner.ownerEmail, ...(owner.ownerEmails || [])].map(v => String(v || '').trim()).filter(Boolean))];
   return {
     fullName: (owner.ownerFullName || '').trim(),
     designation: (owner.ownerDesignation || '').trim(),
-    phone: (owner.ownerPhone || '').trim(),
-    email: (owner.ownerEmail || '').trim(),
+    phone: phones[0] || '',
+    phones,
+    email: emails[0] || '',
+    emails,
     nidNumber: (owner.ownerNidNumber || '').trim(),
     nidDocument: owner.ownerNidDocName ? {
       name: owner.ownerNidDocName,
@@ -20122,7 +20417,9 @@ function getInstitutionStepCompletionMap() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const step0Done = Boolean((regDraft.instSubCategoryId || regDraft.onboardingSelectedSubId || '').trim());
   const step0Badge = institutionTypeChoiceLabel((regDraft.instSubCategoryLabel || '').trim());
-  const step1Done = Boolean((regDraft.createInstName || '').trim());
+  const step1Done = isEn()
+    ? Boolean((regDraft.instEnglishName || '').trim())
+    : Boolean((regDraft.createInstName || '').trim());
 
   let step2Done = false;
   let step2Badge = '';
@@ -20243,7 +20540,10 @@ function updateOnboardingLiveSidebarDom() {
   const instType = normalizeOnboardingBlockType(regDraft.instType);
   const cfg = getOnboardingConfig(instType);
   const instTypeBn = cfg.labelBn || bnType(instType);
-  const displayName = (regDraft.createInstName || '').trim() || `নতুন ${instTypeBn}`;
+  const enteredName = isEn()
+    ? ((regDraft.instEnglishName || '').trim() || (regDraft.createInstName || '').trim())
+    : ((regDraft.createInstName || '').trim() || (regDraft.instEnglishName || '').trim());
+  const displayName = enteredName || `নতুন ${instTypeBn}`;
 
   const nameEl = $('obSideInstName');
   if (nameEl) nameEl.textContent = displayName;
@@ -20254,51 +20554,102 @@ function updateOnboardingLiveSidebarDom() {
   if (progLabel) progLabel.textContent = `${toBnDigits(totalSteps)}টির মধ্যে ${toBnDigits(statusMap.completedCount)}টি ধাপ পূরণ হয়েছে`;
   if (progFill) progFill.style.width = `${Math.round((statusMap.completedCount / totalSteps) * 100)}%`;
 
-  // Sync Right-Rail Live Preview Card in real time
+  // Sync Right-Rail Live Preview Card in real time (blank by default, populates step by step)
   if (regDraft.onboardingPath === 'institution') {
+    const prevBanner = $('obLivePrevBanner');
+    const prevAvatar = $('obLivePrevAvatar');
     const prevName = $('obLivePrevName');
     const prevTag = $('obLivePrevTagline');
     const prevType = $('obLivePrevType');
-    const prevSummary = $('obLivePrevSummary');
     const prevLoc = $('obLivePrevLoc');
     const prevPhone = $('obLivePrevPhone');
     const prevEmail = $('obLivePrevEmail');
-    const prevCerts = $('obLivePrevCerts');
-
-    if (prevName) prevName.textContent = (regDraft.createInstName || '').trim() || `আপনার ${instTypeBn}-এর নাম`;
-    if (prevTag) {
-      const tag = (regDraft.instShortTitle || '').trim();
-      prevTag.textContent = tag || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
-    }
-    if (prevType) prevType.textContent = [institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn), onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · ');
-    if (prevSummary) prevSummary.textContent = getOnboardingLiveSummaryText();
-    if (prevLoc) {
-      const addrParts = [regDraft.address, regDraft.upazila, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
-      prevLoc.textContent = addrParts.length ? addrParts.join(', ') : 'বাংলাদেশ';
-    }
-    if (prevPhone) {
-      const ph = (regDraft.instContactPhone || regDraft.ownerPhone || regDraft.phone || '').trim();
-      prevPhone.textContent = ph ? toBnDigits(ph) : 'ফোন নম্বর এখনো যুক্ত হয়নি';
-    }
-    if (prevEmail) {
-      const em = (regDraft.instContactEmail || regDraft.ownerEmail || '').trim();
-      prevEmail.textContent = em || 'ইমেইল এখনো যুক্ত হয়নি';
-    }
     const prevWeb = $('obLivePrevWeb');
+    const prevCerts = $('obLivePrevCerts');
+    const prevEmpty = $('obLivePrevEmpty');
+
+    if (prevBanner) {
+      if (regDraft.instBannerUrl) {
+        prevBanner.style.backgroundImage = `url('${regDraft.instBannerUrl}')`;
+        prevBanner.style.backgroundSize = 'cover';
+        prevBanner.style.backgroundPosition = 'center';
+        prevBanner.classList.add('hasCover');
+      } else {
+        prevBanner.style.backgroundImage = '';
+        prevBanner.classList.remove('hasCover');
+      }
+    }
+    if (prevAvatar) {
+      prevAvatar.innerHTML = regDraft.instLogoUrl
+        ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">`
+        : '';
+      prevAvatar.classList.toggle('hasLogo', Boolean(regDraft.instLogoUrl));
+    }
+
+    if (prevName) {
+      prevName.textContent = enteredName;
+      prevName.style.display = enteredName ? '' : 'none';
+    }
+    const tag = (regDraft.instShortTitle || '').trim() || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : '');
+    if (prevTag) {
+      prevTag.textContent = tag;
+      prevTag.style.display = tag ? '' : 'none';
+    }
+    const typeParts = [
+      regDraft.instSubCategoryId ? institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || '') : '',
+      regDraft.instGovernanceType ? onboardingGovernanceLabel(regDraft.instGovernanceType) : '',
+      regDraft.instGenderType || ''
+    ].filter(Boolean);
+    const typeStr = typeParts.join(' · ');
+    if (prevType) {
+      prevType.textContent = typeStr;
+      prevType.style.display = typeStr ? '' : 'none';
+    }
+
+    const addrParts = [regDraft.address, regDraft.upazila, regDraft.district].map(x => String(x || '').trim()).filter(Boolean);
+    if (addrParts.length && regDraft.division) addrParts.push(getBnDivisionLabel(regDraft.division));
+    const locStr = addrParts.join(', ');
+    if (prevLoc) {
+      prevLoc.textContent = locStr;
+      if (prevLoc.parentElement) prevLoc.parentElement.style.display = locStr ? '' : 'none';
+    }
+
+    const ph = (regDraft.instContactPhone || regDraft.ownerPhone || (regDraft.ownerPhones || [])[0] || '').trim();
+    if (prevPhone) {
+      prevPhone.textContent = ph ? toBnDigits(ph) : '';
+      if (prevPhone.parentElement) prevPhone.parentElement.style.display = ph ? '' : 'none';
+    }
+
+    const em = (regDraft.instContactEmail || regDraft.ownerEmail || (regDraft.ownerEmails || [])[0] || '').trim();
+    if (prevEmail) {
+      prevEmail.textContent = em;
+      if (prevEmail.parentElement) prevEmail.parentElement.style.display = em ? '' : 'none';
+    }
+
+    const sites = getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean);
+    const socialParts = [];
+    if (sites.length) socialParts.push(sites.length > 1 ? `${sites[0]} (+${toBnDigits(sites.length - 1)})` : sites[0]);
+    if ((regDraft.instWhatsapp || '').trim()) socialParts.push(`WhatsApp: ${toBnDigits(regDraft.instWhatsapp.trim())}`);
+    if ((regDraft.instFacebook || '').trim()) socialParts.push('Facebook ✓');
     if (prevWeb) {
-      const sites = getNormalizedInstWebsites().map(w => w.trim()).filter(Boolean);
-      const socialParts = [];
-      if (sites.length) socialParts.push(sites.length > 1 ? `${sites[0]} (+${toBnDigits(sites.length - 1)})` : sites[0]);
-      if ((regDraft.instWhatsapp || '').trim()) socialParts.push(`WhatsApp: ${toBnDigits(regDraft.instWhatsapp.trim())}`);
-      if ((regDraft.instFacebook || '').trim()) socialParts.push('Facebook ✓');
       prevWeb.textContent = socialParts.join(' · ');
       if (prevWeb.parentElement) prevWeb.parentElement.style.display = socialParts.length ? '' : 'none';
     }
+
+    const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
+    const hasNid = Boolean((regDraft.ownerNidNumber || '').trim());
+    const certParts = [];
+    if (filledCerts) certParts.push(`সনদপত্র: ${toBnDigits(filledCerts)}টি`);
+    if (hasNid) certParts.push('এনআইডি: যুক্ত হয়েছে ✓');
     if (prevCerts) {
-      const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
-      const hasNid = Boolean((regDraft.ownerNidNumber || '').trim());
-      prevCerts.textContent = `সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'ঐচ্ছিক'}`;
+      prevCerts.textContent = certParts.join(' · ');
+      if (prevCerts.parentElement) prevCerts.parentElement.style.display = certParts.length ? '' : 'none';
     }
+
+    const hasAnyPreviewData = Boolean(
+      regDraft.instBannerUrl || regDraft.instLogoUrl || enteredName || tag || typeStr || locStr || ph || em || socialParts.length || certParts.length
+    );
+    if (prevEmpty) prevEmpty.style.display = hasAnyPreviewData ? 'none' : '';
   } else {
     const prevName = $('obLivePrevName');
     const prevTag = $('obLivePrevTagline');
@@ -20750,16 +21101,16 @@ function renderInstStep1BasicInfo() {
 
         <div class="obFormGrid2">
           <div class="obField obBasicNameField">
-            <label for="obInstNameInput">${isEn() ? 'Institution name in Bangla' : 'প্রতিষ্ঠানের বাংলা নাম'} <span class="obReq">*</span></label>
-            <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
+            <label for="obInstNameInput">${isEn() ? 'Institution name in Bangla' : 'প্রতিষ্ঠানের বাংলা নাম'}${!isEn() ? ' <span class="obReq">*</span>' : ''}</label>
+            <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" ${!isEn() ? 'required' : ''}
               value="${esc(regDraft.createInstName || '')}"
               oninput="syncInstBasicField('createInstName', this.value)">
           </div>
           <div class="obField obBasicNameField">
             <label for="obInstEnglishNameInput">${schoolNames
               ? (isEn() ? 'School name in English (as documented)' : 'নথি অনুযায়ী স্কুলের ইংরেজি নাম')
-              : (isEn() ? 'Institution name in English' : 'প্রতিষ্ঠানের ইংরেজি নাম')}</label>
-            <input id="obInstEnglishNameInput" class="obInput obBasicNameInput" type="text" lang="en"
+              : (isEn() ? 'Institution name in English' : 'প্রতিষ্ঠানের ইংরেজি নাম')}${isEn() ? ' <span class="obReq">*</span>' : ''}</label>
+            <input id="obInstEnglishNameInput" class="obInput obBasicNameInput" type="text" lang="en" ${isEn() ? 'required' : ''}
               value="${esc(regDraft.instEnglishName || '')}"
               oninput="syncInstBasicField('instEnglishName', this.value)">
           </div>
@@ -20798,18 +21149,27 @@ function renderInstStep1BasicInfo() {
             </span>
           </div>
           <div class="obCampusGenderOptions" role="radiogroup" aria-labelledby="obInstGenderLabel">
-            ${ONBOARDING_GENDER_TYPES.map(gOpt => `<label><input type="radio" name="instGenderType" value="${esc(gOpt)}"
-              ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'checked' : ''}
-              onchange="syncInstBasicField('instGenderType', this.value)"> ${esc(gOpt.replace(/\s*\([^)]*\)$/, ''))}</label>`).join('')}
+            ${ONBOARDING_GENDER_TYPES.map(gOpt => {
+              const cleanBn = gOpt.replace(/\s*\([^)]*\)$/, '');
+              const enMap = {
+                'সহশিক্ষা': 'Co-Education',
+                'শুধু বালক': 'Boys Only',
+                'শুধু বালিকা / মহিলা': 'Girls / Women Only'
+              };
+              const displayLbl = isEn() ? (enMap[cleanBn] || localizeTextToEnglish(cleanBn)) : cleanBn;
+              return `<label><input type="radio" name="instGenderType" value="${esc(gOpt)}"
+                ${(regDraft.instGenderType || ONBOARDING_GENDER_TYPES[0]) === gOpt ? 'checked' : ''}
+                onchange="syncInstBasicField('instGenderType', this.value)"> ${esc(displayLbl)}</label>`;
+            }).join('')}
           </div>
         </div>
       </div>
     </div>
 
     <div class="obActionBar">
-      <button type="button" class="obBtnBack" onclick="switchOnboardingPath()">← মূল ক্যাটাগরি</button>
+      <button type="button" class="obBtnBack" onclick="switchOnboardingPath()">← ${isEn() ? 'Main Category' : 'মূল ক্যাটাগরি'}</button>
       <div class="obActionRight">
-        <button type="button" class="obBtnNext" onclick="if(!regDraft.instSubCategoryId){notify('প্রথমে প্রতিষ্ঠানের ধরন নির্বাচন করুন।');$('obStep0SpecificSelect')?.focus();return;}if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের নাম লিখুন।');$('obInstNameInput')?.focus();return;}setInstitutionTab(2)">পরবর্তী: একাডেমিক কাঠামো →</button>
+        <button type="button" class="obBtnNext" onclick="if(!regDraft.instSubCategoryId){notify(isEn()?'Please select the institution type first.':'প্রথমে প্রতিষ্ঠানের ধরন নির্বাচন করুন।');$('obStep0SpecificSelect')?.focus();return;}if(isEn()){if(!(regDraft.instEnglishName||'').trim()){notify('Please enter the institution name in English.');$('obInstEnglishNameInput')?.focus();return;}}else{if(!(regDraft.createInstName||'').trim()){notify('প্রথমে প্রতিষ্ঠানের বাংলা নাম লিখুন।');$('obInstNameInput')?.focus();return;}}setInstitutionTab(2)">পরবর্তী: একাডেমিক কাঠামো →</button>
       </div>
     </div>
   `;
@@ -20995,7 +21355,7 @@ function renderUniversityAcademicStep() {
                             </div>
                             <div class="obDeptHeadActions">
                               <button type="button" class="obDeptToggleBtn" onclick="event.stopPropagation();toggleUniDeptCardCollapse('${safeKey}')">
-                                <span>${localizeTextForCurrentLang(isExpanded ? 'গুটিয়ে রাখুন' : 'খুলুন')}</span>
+                                <span>${localizeTextForCurrentLang(isExpanded ? 'বন্ধ করুন' : 'খুলুন')}</span>
                                 <span class="obDeptToggleCaret">${isExpanded ? '▴' : '▾'}</span>
                               </button>
                               <button type="button" class="obRowRemoveBtn sm" onclick="event.stopPropagation();toggleUniDepartment('${safeFac}', '${safeDept}')" title="বিভাগ সরান">×</button>
@@ -21487,7 +21847,7 @@ function renderGroupSubgroupAcademicStep() {
                     ${isPoly ? `<button id="obPolyGroupToggle_${grpIdx}" type="button" class="obSelChangeBtn"
                       data-group="${esc(grpName)}" onclick="togglePolyTechnologyGroup(this)"
                       aria-expanded="${!collapsed}" aria-controls="obPolyGroupBody_${grpIdx}">
-                      ${collapsed ? 'খুলুন' : 'গুটিয়ে রাখুন'}
+                      ${collapsed ? 'খুলুন' : 'বন্ধ করুন'}
                     </button>` : ''}
                     <button type="button" class="obTextDangerBtn" onclick="toggleGroupSubgroupMain('${kind}', '${safeGrp}')">গ্রুপ সরান</button>
                   </div>
@@ -22073,7 +22433,7 @@ function toggleCampusInfrastructure(button) {
   campusInfrastructureCollapsed = !campusInfrastructureCollapsed;
   details.hidden = campusInfrastructureCollapsed;
   button.setAttribute('aria-expanded', String(!campusInfrastructureCollapsed));
-  button.textContent = localizeTextForCurrentLang(campusInfrastructureCollapsed ? 'খুলুন' : 'গুটিয়ে রাখুন');
+  button.textContent = localizeTextForCurrentLang(campusInfrastructureCollapsed ? 'খুলুন' : 'বন্ধ করুন');
 }
 
 function renderInstCampusInfrastructureCard() {
@@ -22089,7 +22449,7 @@ function renderInstCampusInfrastructureCard() {
         <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('landmark', 16)}</span> ক্যাম্পাসের অবকাঠামো ও আবাসিক তথ্য</span>
         <button type="button" class="obSelChangeBtn" aria-controls="obCampusInfrastructureDetails"
           aria-expanded="${!campusInfrastructureCollapsed}" onclick="toggleCampusInfrastructure(this)">
-          ${campusInfrastructureCollapsed ? 'খুলুন' : 'গুটিয়ে রাখুন'}
+          ${campusInfrastructureCollapsed ? 'খুলুন' : 'বন্ধ করুন'}
         </button>
       </div>
 
@@ -22104,11 +22464,27 @@ function renderInstCampusInfrastructureCard() {
           </div>
 
           <div class="obField">
-            <label for="obHostelTypeSelect">হোস্টেল / আবাসিক সুবিধা</label>
-            <select id="obHostelTypeSelect" class="obSelect" onchange="syncInstBasicField('instHostelType', this.value);renderInstitutionSetupPage()">
-              <option value="">নির্বাচন করুন</option>
-              ${ONBOARDING_HOSTEL_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.instHostelType === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
+            <label>${isEn() ? 'Hostel / Residential Facility' : 'হোস্টেল / আবাসিক সুবিধা'}</label>
+            ${(() => {
+              const hostelSel = getDraftHostelSelections();
+              const opts = [
+                ['ছাত্র', 'Boys'],
+                ['ছাত্রী', 'Girls'],
+                ['নেই', 'None']
+              ];
+              return `<div class="obHostelCheckGroup" role="group" aria-label="${isEn() ? 'Hostel / Residential Facility' : 'হোস্টেল / আবাসিক সুবিধা'}">
+                ${opts.map(([bn, en]) => {
+                  const isChecked = hostelSel.includes(bn);
+                  return `
+                    <label class="obHostelCheckCard ${isChecked ? 'is-checked' : ''}${bn === 'নেই' ? ' is-none' : ''}">
+                      <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleInstHostelOption('${bn}')">
+                      <span class="obHostelCheckBox" aria-hidden="true">${isChecked ? regIcon('check', 12) : ''}</span>
+                      <span class="obHostelCheckLabel">${isEn() ? en : bn}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>`;
+            })()}
           </div>
         </div>
 
@@ -22135,8 +22511,6 @@ function renderInstCampusInfrastructureCard() {
             </div>
 
           </div>
-
-          <div id="obCampusAreaHint" class="obAreaConversionPill" style="display:${areaHint ? 'inline-flex' : 'none'}">${esc(areaHint)}</div>
         </div>
 
         <div class="obInfraSubBox">
@@ -22201,6 +22575,31 @@ function renderInstCampusPhotoGalleryCard() {
           <input type="file" accept="image/*" multiple onchange="handleCampusPhotosUpload(event)" style="display:none">
         </label>
       `}
+
+      <div class="obCampusVideoSection">
+        <div class="obCampusVideoHead">
+          <span class="obCampusVideoTitle">${regIcon('video', 15, 'obAccentIcon')}<span>${isEn() ? 'Campus Video' : 'ক্যাম্পাস ভিডিও'}</span></span>
+          <span class="obCardSectionHint">${regDraft.instCampusVideo?.dataUrl ? (isEn() ? '1 / 1 video' : '১ / ১টি ভিডিও') : (isEn() ? 'Max 1 video' : 'সর্বোচ্চ ১টি ভিডিও')}</span>
+        </div>
+        ${regDraft.instCampusVideo?.dataUrl ? `
+          <div class="obCampusVideoPreview">
+            <video controls preload="metadata" src="${esc(regDraft.instCampusVideo.dataUrl)}"></video>
+            <div class="obCampusVideoBar">
+              <span>${esc(regDraft.instCampusVideo.name || (isEn() ? 'Campus video' : 'ক্যাম্পাস ভিডিও'))}${regDraft.instCampusVideo.size ? ` (${esc(regDraft.instCampusVideo.size)})` : ''}</span>
+              <button type="button" class="obTextDangerBtn" onclick="removeCampusVideo()">${isEn() ? 'Remove' : 'মুছুন'}</button>
+            </div>
+          </div>
+        ` : `
+          <label class="obCampusVideoDropzone">
+            <span class="obCampusVideoDropIcon">${regIcon('video', 20)}</span>
+            <div>
+              <strong>${isEn() ? 'Click to upload campus video' : 'ক্যাম্পাস ভিডিও আপলোড করতে ক্লিক করুন'}</strong>
+              <small>${isEn() ? 'MP4, WebM or MOV · Max 1 video (up to 35 MB)' : 'MP4, WebM বা MOV · সর্বোচ্চ ১টি ভিডিও (৩৫ মেগাবাইট পর্যন্ত)'}</small>
+            </div>
+            <input type="file" accept="video/mp4,video/webm,video/quicktime,video/*" onchange="handleCampusVideoUpload(event)" style="display:none">
+          </label>
+        `}
+      </div>
     </div>
   `;
 }
@@ -22688,7 +23087,7 @@ function toggleInstitutionContactLinks(button) {
 }
 
 function institutionContactLinksToggleLabel(hidden) {
-  return localizeTextForCurrentLang(hidden ? 'খুলুন' : 'গুটিয়ে রাখুন');
+  return localizeTextForCurrentLang(hidden ? 'খুলুন' : 'বন্ধ করুন');
 }
 
 // Regional calling-code assignments from Google's libphonenumber metadata.
@@ -23118,9 +23517,9 @@ function renderInstStep4Contact() {
           </select>
         </div>
         <div class="obField">
-          <label for="obInstContactUpazila">উপজেলা</label>
+          <label for="obInstContactUpazila">${isEn() ? 'Upazila / Thana' : 'উপজেলা / থানা'}</label>
           <select id="obInstContactUpazila" class="obSelect" onchange="changeInstitutionContactLocation(this)" ${selectedDistrict || regDraft.upazila ? '' : 'disabled'}>
-            ${renderInstitutionLocationOptions(selectedDistrict?.[2] || [], regDraft.upazila || '', isEn() ? 'Select an upazila' : 'উপজেলা নির্বাচন করুন')}
+            ${renderInstitutionLocationOptions(selectedDistrict?.[2] || [], regDraft.upazila || '', isEn() ? 'Select an upazila / thana' : 'উপজেলা / থানা নির্বাচন করুন')}
           </select>
         </div>
         <div class="obField">
@@ -23413,23 +23812,6 @@ function renderInstitutionOwnerCard(owner, index = -1) {
 
         <div class="obFormGrid2">
           <div class="obField">
-            <label for="obOwnerPhoneInput${suffix}">যোগাযোগের মোবাইল নম্বর</label>
-            <input id="obOwnerPhoneInput${suffix}" class="obInput" type="tel" autocomplete="tel" dir="ltr"
-              value="${esc(owner.ownerPhone || '')}"
-              placeholder="01711223344"
-              oninput="syncOwnerField('ownerPhone', toEnDigits(this.value), ${index})">
-          </div>
-          <div class="obField">
-            <label for="obOwnerEmailInput${suffix}">ইমেইল ঠিকানা</label>
-            <input id="obOwnerEmailInput${suffix}" class="obInput" type="email"
-              value="${esc(owner.ownerEmail || '')}"
-              placeholder="owner@institution.edu.bd"
-              oninput="syncOwnerField('ownerEmail', this.value, ${index})">
-          </div>
-        </div>
-
-        <div class="obFormGrid2">
-          <div class="obField">
             <label for="obOwnerNidInput${suffix}">জাতীয় পরিচয়পত্র (NID) নম্বর</label>
             <input id="obOwnerNidInput${suffix}" class="obInput" type="text"
               value="${esc(owner.ownerNidNumber || '')}"
@@ -23448,6 +23830,52 @@ function renderInstitutionOwnerCard(owner, index = -1) {
               replaceLabel: 'এনআইডি ফাইল বদলান',
               clearLabel: 'এনআইডি ফাইল মুছুন'
             })}
+          </div>
+        </div>
+
+        <div class="obFormGrid2 obOwnerMultiContactGrid">
+          <div class="obField">
+            <label for="obOwnerPhoneInput${suffix}">যোগাযোগের মোবাইল নম্বর</label>
+            <div class="obOwnerInputAddRow">
+              <input id="obOwnerPhoneInput${suffix}" class="obInput" type="tel" autocomplete="tel" dir="ltr"
+                value="${esc(owner.ownerPhone || '')}"
+                placeholder="01711223344"
+                oninput="syncOwnerField('ownerPhone', toEnDigits(this.value), ${index})"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addOwnerContactItem('phone', ${index});}">
+              <button type="button" class="obAddNewBtn sm" onclick="addOwnerContactItem('phone', ${index})">+ যোগ</button>
+            </div>
+            ${Array.isArray(owner.ownerPhones) && owner.ownerPhones.length ? `
+              <ul class="obOwnerMultiList">
+                ${owner.ownerPhones.map((ph, pIdx) => `
+                  <li>
+                    <span dir="ltr">${regIcon('phone', 13)} ${esc(isEn() ? toEnDigits(ph) : toBnDigits(ph))}</span>
+                    <button type="button" class="obOwnerMultiRemove" onclick="removeOwnerContactItem('phone', ${pIdx}, ${index})" aria-label="সরান" title="সরান">×</button>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
+          </div>
+
+          <div class="obField">
+            <label for="obOwnerEmailInput${suffix}">ইমেইল ঠিকানা</label>
+            <div class="obOwnerInputAddRow">
+              <input id="obOwnerEmailInput${suffix}" class="obInput" type="email"
+                value="${esc(owner.ownerEmail || '')}"
+                placeholder="owner@institution.edu.bd"
+                oninput="syncOwnerField('ownerEmail', this.value, ${index})"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addOwnerContactItem('email', ${index});}">
+              <button type="button" class="obAddNewBtn sm" onclick="addOwnerContactItem('email', ${index})">+ যোগ</button>
+            </div>
+            ${Array.isArray(owner.ownerEmails) && owner.ownerEmails.length ? `
+              <ul class="obOwnerMultiList">
+                ${owner.ownerEmails.map((em, eIdx) => `
+                  <li>
+                    <span>${regIcon('mail', 13)} ${esc(em)}</span>
+                    <button type="button" class="obOwnerMultiRemove" onclick="removeOwnerContactItem('email', ${eIdx}, ${index})" aria-label="সরান" title="সরান">×</button>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
           </div>
         </div>
       </div>
@@ -23720,7 +24148,7 @@ function renderInstStep6ReviewAndSubmit() {
           }).join('')}
           <div class="obReviewRow"><span>বিভাগ</span><b>${esc(divLabel || '—')}</b></div>
           <div class="obReviewRow"><span>জেলা / শহর</span><b>${esc((regDraft.district || '').trim() || '—')}</b></div>
-          <div class="obReviewRow"><span>${isEn() ? 'Upazila' : 'উপজেলা'}</span><b>${esc((regDraft.upazila || '').trim() || '—')}</b></div>
+          <div class="obReviewRow"><span>${isEn() ? 'Upazila / Thana' : 'উপজেলা / থানা'}</span><b>${esc((regDraft.upazila || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>ক্যাম্পাসের পূর্ণ ঠিকানা</span><b>${esc((regDraft.address || '').trim() || '—')}</b></div>
         </div>
 
@@ -23766,6 +24194,13 @@ function renderInstStep6ReviewAndSubmit() {
                   </div>
                 `).join('')}
               </div>
+            </div>
+          ` : ''}
+
+          ${regDraft.instCampusVideo?.dataUrl ? `
+            <div class="obReviewSubBlock" style="margin-top:12px">
+              <span class="obReviewSubLabel">${isEn() ? 'Campus Video' : 'ক্যাম্পাস ভিডিও'}</span>
+              <div class="obReviewRow"><span>${regIcon('video', 13)} ${esc(regDraft.instCampusVideo.name || (isEn() ? 'Uploaded video' : 'আপলোডকৃত ভিডিও'))}</span><b>${esc(regDraft.instCampusVideo.size || '✓')}</b></div>
             </div>
           ` : ''}
 
@@ -23820,10 +24255,16 @@ function renderInstStep6ReviewAndSubmit() {
           </div>
           <div class="obReviewRow"><span>পূর্ণ নাম</span><b>${esc((regDraft.ownerFullName || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>পদবি / ভূমিকা</span><b>${esc((regDraft.ownerDesignation || '').trim() || '—')}</b></div>
-          <div class="obReviewRow"><span>মোবাইল নম্বর</span><b>${esc(regDraft.ownerPhone ? toBnDigits(regDraft.ownerPhone) : '—')}</b></div>
-          <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${esc((regDraft.ownerEmail || '').trim() || '—')}</b></div>
           <div class="obReviewRow"><span>জাতীয় পরিচয়পত্র (NID)</span><b>${esc(regDraft.ownerNidNumber ? toBnDigits(regDraft.ownerNidNumber) : '—')}</b></div>
           <div class="obReviewRow"><span>এনআইডি ডকুমেন্ট</span><b>${regDraft.ownerNidDocName ? `${esc(regDraft.ownerNidDocName)}${regDraft.ownerNidDocSize ? ` (${esc(regDraft.ownerNidDocSize)})` : ''}` : 'সংযুক্ত করা হয়নি'}</b></div>
+          ${(() => {
+            const allOwnerPhones = [...new Set([regDraft.ownerPhone, ...(regDraft.ownerPhones || [])].map(v => String(v || '').trim()).filter(Boolean))];
+            const allOwnerEmails = [...new Set([regDraft.ownerEmail, ...(regDraft.ownerEmails || [])].map(v => String(v || '').trim()).filter(Boolean))];
+            return `
+              <div class="obReviewRow"><span>মোবাইল নম্বর</span><b>${allOwnerPhones.length ? esc(allOwnerPhones.map(p => isEn() ? toEnDigits(p) : toBnDigits(p)).join(', ')) : '—'}</b></div>
+              <div class="obReviewRow"><span>ইমেইল ঠিকানা</span><b>${allOwnerEmails.length ? esc(allOwnerEmails.join(', ')) : '—'}</b></div>
+            `;
+          })()}
           ${renderAdditionalInstitutionOwnerReview(getAdditionalInstitutionOwners().filter(hasInstitutionOwnerDetails).map(serializeAdditionalInstitutionOwner))}
         </div>
       </div>
@@ -23838,7 +24279,6 @@ function renderInstStep6ReviewAndSubmit() {
 
       <div class="obActionBar">
         <button type="button" class="obBtnBack" onclick="setInstitutionTab(6)">← মালিকের তথ্য</button>
-        <span class="obAutoSaveText">সকল তথ্য যাচাইয়ের জন্য প্রস্তুত</span>
         <div class="obActionRight">
           <button type="submit" class="obBtnNext">যাচাইয়ের জন্য চূড়ান্ত জমা দিন ✓</button>
         </div>
@@ -24312,6 +24752,13 @@ function openOnboardingFullPreviewModal() {
               ${[regDraft.instCampusStatus, regDraft.instHostelType, regDraft.instCampusArea, regDraft.instBusRoutes].filter(Boolean).map(v => esc(v)).join(' · ')}
             </div>
           ` : ''}
+          ${regDraft.instCampusVideo?.dataUrl ? `
+            <div class="obReviewSubBlock" style="margin-top:12px">
+              <span class="obReviewSubLabel">${isEn() ? 'Campus Video' : 'ক্যাম্পাস ভিডিও'}</span>
+              <div class="obReviewRow"><span>${regIcon('video', 13)} ${esc(regDraft.instCampusVideo.name || (isEn() ? 'Uploaded video' : 'আপলোডকৃত ভিডিও'))}</span><b>${esc(regDraft.instCampusVideo.size || '✓')}</b></div>
+            </div>
+          ` : ''}
+
           ${(hasDraftStudentClubs() || typeof regDraft.instHasStudentClubs === 'boolean') ? `
             <div style="margin-top:10px">
               <strong style="font-size:12px;color:#1e3a32;display:block;margin-bottom:5px">স্টুডেন্ট ক্লাব ও সহশিক্ষা কার্যক্রম</strong>
@@ -24349,21 +24796,34 @@ function openOnboardingFullPreviewModal() {
 
 function renderLivePreviewCardHTML() {
   if (regDraft.onboardingPath === 'institution') {
-    const instType = normalizeOnboardingBlockType(regDraft.instType);
-    const cfg = getOnboardingConfig(instType);
-    const instTypeBn = cfg.labelBn || bnType(instType);
-    const name = (regDraft.createInstName || '').trim() || `আপনার ${instTypeBn}-এর নাম`;
-    const tagline = (regDraft.instShortTitle || '').trim() || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : 'সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন');
-    const addrParts = [regDraft.address, regDraft.upazila, regDraft.district, getBnDivisionLabel(regDraft.division)].map(x => String(x || '').trim()).filter(Boolean);
-    const phoneDisplay = (regDraft.instContactPhone || regDraft.ownerPhone || regDraft.phone || '').trim();
-    const emailDisplay = (regDraft.instContactEmail || regDraft.ownerEmail || '').trim();
+    const enteredName = isEn()
+      ? ((regDraft.instEnglishName || '').trim() || (regDraft.createInstName || '').trim())
+      : ((regDraft.createInstName || '').trim() || (regDraft.instEnglishName || '').trim());
+    const tagline = (regDraft.instShortTitle || '').trim() || (regDraft.instEstYear ? `স্থাপিত: ${toBnDigits(regDraft.instEstYear)}` : '');
+    const typeParts = [
+      regDraft.instSubCategoryId ? institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || '') : '',
+      regDraft.instGovernanceType ? onboardingGovernanceLabel(regDraft.instGovernanceType) : '',
+      regDraft.instGenderType || ''
+    ].filter(Boolean);
+    const typeStr = typeParts.join(' · ');
+    const addrParts = [regDraft.address, regDraft.upazila, regDraft.district].map(x => String(x || '').trim()).filter(Boolean);
+    if (addrParts.length && regDraft.division) addrParts.push(getBnDivisionLabel(regDraft.division));
+    const locStr = addrParts.join(', ');
+    const phoneDisplay = (regDraft.instContactPhone || regDraft.ownerPhone || (regDraft.ownerPhones || [])[0] || '').trim();
+    const emailDisplay = (regDraft.instContactEmail || regDraft.ownerEmail || (regDraft.ownerEmails || [])[0] || '').trim();
     const filledCerts = (regDraft.instCertifications || []).filter(c => (c.number || '').trim() || c.fileName).length;
     const hasNid = Boolean((regDraft.ownerNidNumber || '').trim());
+    const certParts = [];
+    if (filledCerts) certParts.push(`সনদপত্র: ${toBnDigits(filledCerts)}টি`);
+    if (hasNid) certParts.push('এনআইডি: যুক্ত হয়েছে ✓');
     const liveSites = getNormalizedInstWebsites().map(w => String(w || '').trim()).filter(Boolean);
     const liveSocialParts = [];
     if (liveSites.length) liveSocialParts.push(liveSites.length > 1 ? `${liveSites[0]} (+${toBnDigits(liveSites.length - 1)})` : liveSites[0]);
     if ((regDraft.instWhatsapp || '').trim()) liveSocialParts.push(`WhatsApp: ${toBnDigits(regDraft.instWhatsapp.trim())}`);
     if ((regDraft.instFacebook || '').trim()) liveSocialParts.push('Facebook ✓');
+    const hasAnyData = Boolean(
+      regDraft.instBannerUrl || regDraft.instLogoUrl || enteredName || tagline || typeStr || locStr || phoneDisplay || emailDisplay || liveSocialParts.length || certParts.length
+    );
 
     return `
       <div class="obPreviewBox">
@@ -24373,26 +24833,29 @@ function renderLivePreviewCardHTML() {
         </div>
 
         <div class="obPreviewInner">
-          <div class="obPreviewBanner theme-emerald" ${regDraft.instBannerUrl ? `style="background-image:url('${esc(regDraft.instBannerUrl)}');background-size:cover;background-position:center"` : ''}></div>
+          <div id="obLivePrevBanner" class="obPreviewBanner obPreviewBannerBlank${regDraft.instBannerUrl ? ' hasCover' : ''}" ${regDraft.instBannerUrl ? `style="background-image:url('${esc(regDraft.instBannerUrl)}');background-size:cover;background-position:center"` : ''}></div>
           <div class="obPreviewBody">
             <div class="obPreviewAvatarRow">
-              <div class="obPreviewAvatar">
-                ${regDraft.instLogoUrl ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">` : regInstIcon(instType, 22)}
+              <div id="obLivePrevAvatar" class="obPreviewAvatar obPreviewAvatarBlank${regDraft.instLogoUrl ? ' hasLogo' : ''}">
+                ${regDraft.instLogoUrl ? `<img src="${esc(regDraft.instLogoUrl)}" alt="প্রতিষ্ঠানের লোগো">` : ''}
               </div>
               <span class="obPreviewStatusPill">${regIcon('clock', 12)}<span>অনুমোদনের অপেক্ষায়</span></span>
             </div>
 
-            <div id="obLivePrevName" class="obPreviewName">${esc(name)}</div>
-            <div id="obLivePrevTagline" class="obPreviewSub">${esc(tagline)}</div>
-            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px">${esc([institutionTypeChoiceLabel(regDraft.instSubCategoryLabel || instTypeBn), onboardingGovernanceLabel(regDraft.instGovernanceType), regDraft.instGenderType].filter(Boolean).join(' · '))}</div>
-            <div id="obLivePrevSummary" class="obPreviewSummaryTag">${esc(getOnboardingLiveSummaryText())}</div>
+            <div id="obLivePrevName" class="obPreviewName" style="${enteredName ? '' : 'display:none'}">${esc(enteredName)}</div>
+            <div id="obLivePrevTagline" class="obPreviewSub" style="${tagline ? '' : 'display:none'}">${esc(tagline)}</div>
+            <div id="obLivePrevType" class="obPreviewSub" style="color:#1b4338;font-weight:700;margin-top:4px;${typeStr ? '' : 'display:none'}">${esc(typeStr)}</div>
+
+            <div id="obLivePrevEmpty" class="obPreviewBlankNote" style="${hasAnyData ? 'display:none' : ''}">
+              ${isEn() ? 'Add institution details step by step to see a live preview here.' : 'ধাপে ধাপে তথ্য যোগ করলে এখানে প্রিভিউ দেখাবে।'}
+            </div>
 
             <div class="obPreviewMetaList">
-              <div class="obMetaRow">${regIcon('map-pin', 13, 'obMetaIcon')}<span id="obLivePrevLoc">${esc(addrParts.length ? addrParts.join(', ') : 'বাংলাদেশ')}</span></div>
-              <div class="obMetaRow">${regIcon('phone', 13, 'obMetaIcon')}<span id="obLivePrevPhone">${esc(phoneDisplay ? toBnDigits(phoneDisplay) : 'ফোন নম্বর এখনো যুক্ত হয়নি')}</span></div>
-              <div class="obMetaRow">${regIcon('mail', 13, 'obMetaIcon')}<span id="obLivePrevEmail">${esc(emailDisplay || 'ইমেইল এখনো যুক্ত হয়নি')}</span></div>
+              <div class="obMetaRow" style="${locStr ? '' : 'display:none'}">${regIcon('map-pin', 13, 'obMetaIcon')}<span id="obLivePrevLoc">${esc(locStr)}</span></div>
+              <div class="obMetaRow" style="${phoneDisplay ? '' : 'display:none'}">${regIcon('phone', 13, 'obMetaIcon')}<span id="obLivePrevPhone">${esc(phoneDisplay ? toBnDigits(phoneDisplay) : '')}</span></div>
+              <div class="obMetaRow" style="${emailDisplay ? '' : 'display:none'}">${regIcon('mail', 13, 'obMetaIcon')}<span id="obLivePrevEmail">${esc(emailDisplay)}</span></div>
               <div class="obMetaRow" style="${liveSocialParts.length ? '' : 'display:none'}">${regIcon('globe', 13, 'obMetaIcon')}<span id="obLivePrevWeb">${esc(liveSocialParts.join(' · '))}</span></div>
-              <div class="obMetaRow">${regIcon('award', 13, 'obMetaIcon')}<span id="obLivePrevCerts">সনদপত্র: ${toBnDigits(filledCerts)}টি · এনআইডি: ${hasNid ? 'যুক্ত হয়েছে ✓' : 'ঐচ্ছিক'}</span></div>
+              <div class="obMetaRow" style="${certParts.length ? '' : 'display:none'}">${regIcon('award', 13, 'obMetaIcon')}<span id="obLivePrevCerts">${esc(certParts.join(' · '))}</span></div>
             </div>
           </div>
         </div>
@@ -25499,6 +25962,12 @@ function initMultiPageRoute() {
     if (saved.dirType && $('dirTypeFilter')) $('dirTypeFilter').value = saved.dirType;
     if (saved.dirLocation && $('dirLocationFilter')) $('dirLocationFilter').value = saved.dirLocation;
     _spaChangePage('directory');
+    return;
+  }
+
+  if (bodyPage === 'profile' && params && params.get('news')) {
+    _spaChangePage('profile');
+    renderPublicNewsDetailPage(currentProfileId, params.get('news'));
     return;
   }
 
