@@ -2735,6 +2735,121 @@ body.admin-mode .auth-only {
   border-color: #93ceb3;
 }
 
+.instCardFeatured {
+  cursor: pointer;
+}
+
+.instCardFeatured:hover .instCardBody h3 {
+  color: var(--green);
+}
+
+.instCardFeatured:focus-visible {
+  outline: 2px solid #0b6e52;
+  outline-offset: 2px;
+}
+
+.instCardCover {
+  position: relative;
+  height: 112px;
+  background: linear-gradient(125deg, #dff5ea 0%, #c8ecd9 100%);
+  overflow: hidden;
+  border-bottom: 1px solid #deefe6;
+}
+
+.instCardCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+
+.instCardFeatured:hover .instCardCover img {
+  transform: scale(1.03);
+}
+
+.instCardCoverRating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+}
+
+.instCardFeaturedTop {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 18px;
+  margin-top: -24px;
+  position: relative;
+  z-index: 1;
+}
+
+.instCardFeaturedTop .instLogo {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(6, 77, 66, 0.14);
+}
+
+.instCardFeaturedMeta {
+  min-width: 0;
+  padding-top: 28px;
+}
+
+.instCardFeaturedBody {
+  padding: 12px 18px 16px;
+}
+
+.instTopicsClamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 2.05;
+  margin-top: 6px;
+}
+
+.instTagInline {
+  display: inline;
+  padding: 3px 8px;
+  margin-right: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.instCardFeaturedFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.instDetailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid #cce3d8;
+  background: #f3faf6;
+  color: #0b5d47;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.instCardFeatured:hover .instDetailBtn,
+.instDetailBtn:hover {
+  background: #0b5d47;
+  border-color: #0b5d47;
+  color: #ffffff;
+}
+
 .instCardBanner {
   padding: 18px 18px 14px;
   background: linear-gradient(125deg, #edfaf3 0%, #dcf5e8 100%);
@@ -19308,69 +19423,289 @@ body.hide-left-sidebar .top .hamb { display: none !important; }
 
 .obCampusQuickFields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-  gap: 8px;
-  margin-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .obCampusQuickFields > .obInfraSubBox {
   min-width: 0;
   margin-top: 0;
-  padding: 10px;
-}
-
-.obCampusQuickFields .obCampusAvailability {
-  align-items: flex-start;
+  padding: 13px 14px;
+  display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .obCampusAvailability {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 10px 16px;
-  cursor: pointer;
+  gap: 12px;
+  height: 100%;
 }
 
-.obCampusAvailabilityTitle,
-.obCampusAvailabilityChoice {
-  display: inline-flex;
+.obCampusAvailabilityHead {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 650;
+  gap: 9px;
 }
 
-.obCampusAvailabilityTitle { color: #18352d; }
-
-.obCampusAvailabilityChoice {
-  min-width: 74px;
-  min-height: 36px;
-  padding: 4px 10px;
-  border: 1px solid #b8cbd5;
-  border-radius: 8px;
-  background: #fff;
-  color: #375571;
+.obCampusAvailIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  background: #edf5f1;
+  color: #145e49;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
-.obCampusAvailabilityChoice input {
-  margin: 0;
-  width: 16px;
-  height: 16px;
-  accent-color: #375571;
+.obCampusAvailability.is-yes .obCampusAvailIcon {
+  background: #dcf3e7;
+  color: #0b5d47;
 }
 
-.obCampusAvailabilityChoice:has(input:checked) {
-  background: var(--ob-selected-bg);
-  border-color: var(--ob-selected-line);
+.obCampusAvailabilityTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #153027;
+  line-height: 1.35;
 }
 
-.obCampusAvailabilityChoice input:checked ~ .obCampusAvailabilityNo,
-.obCampusAvailabilityChoice input:not(:checked) ~ .obCampusAvailabilityYes { display: none; }
+.obCampusAvailSegment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eff4f2;
+  border: 1px solid #dde8e3;
+}
+
+.obCampusAvailBtn {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5a7268;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.obCampusAvailBtn:hover:not(.active) {
+  color: #153027;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.obCampusAvailBtn.active.is-no {
+  background: #ffffff;
+  color: #3a5249;
+  box-shadow: 0 1px 3px rgba(10, 46, 36, 0.08);
+}
+
+.obCampusAvailBtn.active.is-yes {
+  background: #0b5d47;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 93, 71, 0.22);
+}
 
 .obRegistrationDetailPanel :is(.obContactChannel, .obContactLinkPicker > summary,
   .obSocialInputWrap, .obInput, select.obSelect, .obMultiDropTrigger, .obCampusGenderOptions label) {
   background-color: #fff;
+}
+
+.obCertWhiteCard,
+.obCertCard {
+  background: #ffffff !important;
+}
+
+/* Coaching Academic Structure — Compact Dropdowns, Circular Icons & Bangladesh EdTech Polish */
+.obCoachingStep .obCardSectionIcon {
+  border-radius: 50%;
+  background: #e6f6ee;
+  color: #0a6b4f;
+}
+
+.obCoachingCardCompact {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e1ece6;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 46, 36, 0.03);
+}
+
+.obCoachingCardCompact + .obCoachingCardCompact {
+  margin-top: 14px;
+}
+
+.obCoachingCardCompact .obCardSectionHead {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef5f1;
+}
+
+.obCoachingMediumStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e3eee8;
+}
+
+.obCoachingMediumLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #426156;
+  white-space: nowrap;
+}
+
+.obCoachingPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.obCoachingEmpty {
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+
+.obCoachingGroupPanel {
+  border: 1px solid #e1ece6;
+  border-radius: 13px;
+  background: #fafdfb;
+  padding: 14px 15px;
+}
+
+.obCoachingProgCard {
+  padding: 13px 15px;
+  border: 1px solid #dfebe5;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(10, 46, 36, 0.025);
+}
+
+.obCoachingProgTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.obCoachingProgTitleRow h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #102622;
+}
+
+.obCoachingModeRow {
+  margin-top: 8px;
+  gap: 7px;
+}
+
+.obCoachingModePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 7px;
+  border: 1px solid #d5e4dc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #365249;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.obCoachingModePill:hover {
+  border-color: #9ac9b4;
+  background: #f5fbf8;
+}
+
+.obCoachingModePill.active {
+  border-color: #0b6e52;
+  background: #eaf7f1;
+  color: #094f3c;
+  box-shadow: 0 1px 2px rgba(11, 110, 82, 0.08);
+}
+
+.obCoachingModePill .obDropdownSelectMark {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border-color: #9cb5aa;
+}
+
+.obCoachingModePill.active .obDropdownSelectMark {
+  border-color: #0b6e52;
+  background: #0b6e52;
+  color: #ffffff;
+}
+
+.obCoachingMetaGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed #e6f0eb;
+}
+
+.obCoachingMetaGrid4 .obField {
+  margin-bottom: 0;
+}
+
+.obCoachingMetaGrid4 .obField label {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #4f6b61;
+  margin-bottom: 4px;
+}
+
+.obCoachingDualDropGrid {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.obCoachingDualDropGrid .obField > label,
+.obCoachingOpsGrid .obField > label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #35544a;
+  margin-bottom: 5px;
+}
+
+.obCoachingOpsGrid {
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e3eee8;
+}
+
+@media (max-width: 900px) {
+  .obCoachingMetaGrid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .obCoachingCardCompact {
+    padding: 15px 14px;
+  }
+  .obCoachingMetaGrid4 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .obInstitutionContactPanel > .obCard,

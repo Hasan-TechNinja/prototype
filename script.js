@@ -5037,11 +5037,50 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
   const status = bnStatus(inst.verified ? 'Verified' :
     (featured ? 'Unverified' : inst.approvalStatus || inst.verificationStatus || 'Unverified'));
   const boardLabels = {
-    'Pending UGC / Admin Verification': 'ইউজিসি / অ্যাডমিন যাচাইয়ের অপেক্ষায়',
-    'Pending BTEB / Admin Verification': 'কারিগরি শিক্ষা বোর্ড / অ্যাডমিন যাচাইয়ের অপেক্ষায়',
-    'Pending Board / Admin Verification': 'শিক্ষা বোর্ড / অ্যাডমিন যাচাইয়ের অপেক্ষায়',
+    'Pending UGC / Admin Verification': 'ইউজিসি',
+    'Pending BTEB / Admin Verification': 'কারিগরি শিক্ষা বোর্ড',
+    'Pending Board / Admin Verification': 'শিক্ষা বোর্ড',
   };
-  const board = (!isEn() && boardLabels[inst.board]) || display(inst.board) || (isEn() ? 'Awaiting verification' : 'যাচাইয়ের অপেক্ষায়');
+  const rawBoard = (!isEn() && boardLabels[inst.board]) || display(inst.board) || '';
+  const board = rawBoard.replace(/\s*\/\s*(অ্যাডমিন যাচাইয়ের অপেক্ষায়|Admin Verification)/gi, '').trim();
+  const coverSrc = inst.coverUrl || inst.bannerUrl || (inst.campusPhotos || [])[0]?.dataUrl || '';
+
+  if (featured) {
+    return `
+      <div class="instCard instCardFeatured" role="link" tabindex="0"
+        onclick="openPublicProfile('${inst.id}')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPublicProfile('${inst.id}');}">
+        <div class="instCardCover${coverSrc ? ' hasCover' : ''}">
+          ${coverSrc ? `<img src="${esc(coverSrc)}" alt="${esc(inst.name)}" loading="lazy" onerror="this.parentElement.classList.remove('hasCover');this.remove()">` : ''}
+        </div>
+        <div class="instCardContent">
+          <div class="instCardFeaturedTop">
+            <div class="instLogo${inst.logoUrl ? ' hasImage' : ''}">${inst.logoUrl ? institutionLogoHTML(inst) : (iconFor[inst.type] || '🏫')}</div>
+            <div class="instCardFeaturedMeta">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="eyebrow">${esc(typeLabel)}</span>
+              </div>
+              <div class="muted" style="font-size:11px;margin-top:3px">${regIcon('map-pin', 13)} ${esc(bnLocation(inst.location))}</div>
+            </div>
+          </div>
+          <div class="instCardBody instCardFeaturedBody">
+            <h3>${esc(inst.name)}</h3>
+            <div class="instMeta">
+              ${Number(inst.studentsCount) ? `<span>${regIcon('graduation-cap', 14)} ${toBnDigits(Number(inst.studentsCount).toLocaleString())} শিক্ষার্থী</span>` : ''}
+              ${Number(inst.teachersCount) ? `<span>${regIcon('teacher', 14)} ${toBnDigits(inst.teachersCount)} শিক্ষক</span>` : ''}
+              ${board ? `<span>${regIcon('landmark', 14)} ${esc(board)}</span>` : ''}
+            </div>
+            ${inst.tagline ? `<p class="muted" style="line-height:1.55;margin:0 0 8px">${esc(inst.tagline)}</p>` : ''}
+            ${topics.length ? `<div class="instTopicsClamp">${topics.map(name => `<span class="instTag instTagInline">${esc(display(name))}</span>`).join(' ')}</div>` : ''}
+            <div class="instCardFeaturedFooter">
+              <button type="button" class="instDetailBtn" onclick="event.stopPropagation();openPublicProfile('${inst.id}')">${isEn() ? 'Details' : 'বিস্তারিত'} <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="instCard">
       <div class="instCardContent">
@@ -5065,7 +5104,7 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
           <div class="instMeta">
             ${Number(inst.studentsCount) ? `<span>${regIcon('graduation-cap', 14)} ${toBnDigits(Number(inst.studentsCount).toLocaleString())} শিক্ষার্থী</span>` : ''}
             ${Number(inst.teachersCount) ? `<span>${regIcon('teacher', 14)} ${toBnDigits(inst.teachersCount)} শিক্ষক</span>` : ''}
-            <span>${regIcon('landmark', 14)} ${esc(board)}</span>
+            ${board ? `<span>${regIcon('landmark', 14)} ${esc(board)}</span>` : ''}
           </div>
           <p class="muted" style="line-height:1.55;margin:0 0 8px">${esc(inst.tagline)}</p>
           <div class="instTags">
@@ -5075,16 +5114,11 @@ function renderInstitutionCardHTML(inst, { featured = false } = {}) {
         </div>
       </div>
       <div class="instCardFooter">
-        ${featured ? `
-          <button class="table-button" onclick="openPublicAdmissionModal('${inst.id}')">আবেদন</button>
-          <button class="button sm" onclick="openPublicProfile('${inst.id}')">${isEn() ? 'Profile' : 'প্রোফাইল'}</button>
-        ` : `
-          <span class="pill">${esc(bnStatus(inst.admissionStatus || 'Admissions Open'))}</span>
-          <div class="btnrow">
-          <button class="table-button" onclick="openPublicAdmissionModal('${inst.id}')">আবেদন</button>
-          <button class="button sm" onclick="openPublicProfile('${inst.id}')">${isEn() ? 'Profile' : 'প্রোফাইল'}</button>
-          </div>
-        `}
+        <span class="pill">${esc(bnStatus(inst.admissionStatus || 'Admissions Open'))}</span>
+        <div class="btnrow">
+        <button class="table-button" onclick="openPublicAdmissionModal('${inst.id}')">আবেদন</button>
+        <button class="button sm" onclick="openPublicProfile('${inst.id}')">${isEn() ? 'Profile' : 'প্রোফাইল'}</button>
+        </div>
       </div>
     </div>
   `;
@@ -5560,14 +5594,22 @@ function getPublicAcademicModel(inst) {
     };
   }
   if (s.kind === 'coaching' && Array.isArray(s.groups) && s.groups.length) {
+    const extraHighlights = [
+      ...(s.mediums || []).map(m => `${ppT('মাধ্যম', 'Medium')}: ${m}`),
+      ...(s.facultyTypes || []),
+      s.examSystem ? `${ppT('মূল্যায়ন', 'Evaluation')}: ${s.examSystem}` : '',
+      s.batchIntake ? `${ppT('ভর্তি', 'Intake')}: ${s.batchIntake}` : '',
+      s.feeType ? `${ppT('ফি পদ্ধতি', 'Fee')}: ${s.feeType}` : '',
+      ...(s.highlights || [])
+    ].filter(Boolean);
     return {
       groupLabel: ppT('কোচিং ধারা', 'Track'), itemLabel: ppT('প্রোগ্রাম', 'Program'), programLabel: ppT('ব্যাচ ও প্রোগ্রাম', 'Programs'),
-      highlights: s.highlights || [],
+      highlights: extraHighlights,
       groups: s.groups.map(grp => ({
         name: publicProfileText(grp.name),
         items: (grp.items || []).map(it => ({
           name: publicProfileText(it.name),
-          meta: [(it.modes || []).map(bnMode).join(', '), it.duration].filter(Boolean).join(' · '),
+          meta: [(it.modes || []).map(bnMode).join(', '), it.duration, it.weeklyClasses, it.shift, it.batchSize ? `${ppT('ব্যাচ', 'Batch')}: ${it.batchSize}` : ''].filter(Boolean).join(' · '),
           programs: [],
         })),
       })),
@@ -7803,6 +7845,12 @@ let regDraft = {
   coachingCustomGroups: [],
   coachingCustomPrograms: {},
   coachingProgramConfigs: {},
+  coachingMediums: ['বাংলা মাধ্যম'],
+  coachingFacultyTypes: [],
+  coachingCustomFacultyTypes: [],
+  coachingExamSystem: '',
+  coachingBatchIntake: '',
+  coachingFeeType: '',
   coachingHighlights: ['সাপ্তাহিক ওএমআর (OMR) মডেল টেস্ট', 'প্রিন্টেড লেকচার শিট ও প্রশ্নব্যাংক'],
   coachingCustomHighlights: [],
   trainingSelectedGroups: [],
@@ -10032,10 +10080,73 @@ const ONBOARDING_OTHERS_BLOCKS = [...ONBOARDING_SUB_CATEGORIES.Technical, ...ONB
 const ONBOARDING_COACHING_HIGHLIGHTS = [
   'সাপ্তাহিক ওএমআর (OMR) মডেল টেস্ট',
   'প্রিন্টেড লেকচার শিট ও প্রশ্নব্যাংক',
+  'অনলাইন এক্সাম ও মেধাক্রম (লিডারবোর্ড)',
   'এসএমএস-এ উপস্থিতি ও ফলাফল আপডেট',
-  'রেকর্ডেড ব্যাকআপ ক্লাস',
-  '১-টু-১ ডাউট সলভিং সাপোর্ট',
-  'অভিভাবক প্রোগ্রেস রিপোর্ট'
+  'রেকর্ডেড ব্যাকআপ ক্লাস ও অনলাইন পোর্টাল',
+  '১-টু-১ ডাউট সলভিং / কেয়ার ক্লাস',
+  'অভিভাবক প্রোগ্রেস রিপোর্ট ও প্যারেন্ট মিটিং',
+  'ছাত্র-ছাত্রীদের আলাদা ব্যাচ / বসার ব্যবস্থা',
+  'মেধাবৃত্তি ও ফি ছাড় সুবিধা',
+  'বিনামূল্যে ডেমো / ট্রায়াল ক্লাস',
+  'দুর্বল শিক্ষার্থীদের স্পেশাল কেয়ার ক্লাস',
+  'নিজস্ব মোবাইল অ্যাপ / এলএমএস (LMS)'
+];
+
+const ONBOARDING_COACHING_MEDIUMS = [
+  'বাংলা মাধ্যম',
+  'ইংলিশ ভার্সন',
+  'ইংলিশ মিডিয়াম',
+  'আরবি / মাদ্রাসা ধারা'
+];
+
+const ONBOARDING_COACHING_FACULTY_TYPES = [
+  'বুয়েট / ঢাকা বিশ্ববিদ্যালয় শিক্ষার্থী ও গ্র্যাজুয়েট',
+  'মেডিকেল (DMC / সরকারি মেডিকেল) মেন্টর',
+  'বিসিএস ক্যাডার ও অভিজ্ঞ প্রশিক্ষক',
+  'বিশ্ববিদ্যালয় ও কলেজের অভিজ্ঞ শিক্ষক',
+  'বিষয়ভিত্তিক পূর্ণকালীন শিক্ষক',
+  'আন্তর্জাতিক সার্টিফায়েড ট্রেইনার (IELTS / ভাষা)'
+];
+
+const ONBOARDING_COACHING_WEEKLY_CLASSES = [
+  'সপ্তাহে ৩ দিন',
+  'সপ্তাহে ৪ দিন',
+  'সপ্তাহে ৫ দিন',
+  'সপ্তাহে ৬ দিন',
+  'শুক্র–শনি (উইকেন্ড)',
+  'দৈনিক ক্লাস'
+];
+
+const ONBOARDING_COACHING_SHIFTS = [
+  'সকাল',
+  'দুপুর',
+  'বিকাল',
+  'সন্ধ্যা',
+  'সকাল ও বিকাল',
+  'শুক্র–শনি (উইকেন্ড)',
+  'একাধিক শিফট'
+];
+
+const ONBOARDING_COACHING_EXAM_SYSTEMS = [
+  'দৈনিক কুইজ ও সাপ্তাহিক পরীক্ষা',
+  'সাপ্তাহিক ওএমআর (OMR) মডেল টেস্ট',
+  'অধ্যায়ভিত্তিক ও মাসিক পরীক্ষা',
+  'মডেল টেস্ট ও সল্ভ ক্লাস',
+  'প্রজেক্ট ও অ্যাসাইনমেন্টভিত্তিক'
+];
+
+const ONBOARDING_COACHING_INTAKE_OPTIONS = [
+  'সারা বছর ভর্তি চলে',
+  'জানুয়ারি – ফেব্রুয়ারি (নতুন সেশন)',
+  'এসএসসি / এইচএসসি পরীক্ষার পরপরই',
+  'নির্দিষ্ট ব্যাচ সময়সূচি অনুযায়ী'
+];
+
+const ONBOARDING_COACHING_FEE_TYPES = [
+  'মাসিক বেতন',
+  'কোর্সভিত্তিক (এককালীন / কিস্তি)',
+  'মাসিক ও কোর্সভিত্তিক উভয়ই',
+  'বিষয়ভিত্তিক ফি'
 ];
 
 const ONBOARDING_FLOW_CONFIG = {
@@ -10151,10 +10262,14 @@ const ONBOARDING_FLOW_CONFIG = {
     step2TabTitle: 'প্রোগ্রাম ও ব্যাচ',
     step2TabSub: 'কোর্স, ব্যাচ ও ক্লাস মাধ্যম',
     groupCatalog: {
-      'একাডেমিক কোচিং (৬ষ্ঠ–১২শ)': ['এসএসসি বিজ্ঞান ব্যাচ', 'এসএসসি ব্যবসায় শিক্ষা ও মানবিক', 'এইচএসসি বিজ্ঞান (পদার্থ, রসায়ন, গণিত, জীববিজ্ঞান)', 'এইচএসসি আইসিটি ও ইংরেজি', 'বোর্ড মডেল টেস্ট ও সল্ভ ক্লাস'],
-      'বিশ্ববিদ্যালয় ও মেডিকেল ভর্তি': ['ইঞ্জিনিয়ারিং ভর্তি (BUET / CKRUET)', 'মেডিকেল ও ডেন্টাল ভর্তি প্রস্তুতি', 'ঢাকা বিশ্ববিদ্যালয় (ক, খ, গ ইউনিট)', 'গুচ্ছ (GST) ও কৃষি বিশ্ববিদ্যালয় ভর্তি', 'আইবিএ (IBA) ও প্রাইভেট ইউনিভার্সিটি'],
-      'বিসিএস ও চাকরি প্রস্তুতি': ['বিসিএস প্রিলিমিনারি ও লিখিত', 'ব্যাংক জব প্রিপারেশন', 'প্রাথমিক শিক্ষক ও এনটিআরসিএ নিয়োগ', 'ভাইভা ও মডেল টেস্ট ব্যাচ'],
-      'আইইএলটিএস, ভাষা ও স্কিল': ['আইইএলটিএস (IELTS Academic / GT)', 'স্পোকেন ইংলিশ ও ফোনেটিক্স', 'ইংলিশ গ্রামার ও রাইটিং কেয়ার', 'কম্পিউটার অফিস ও বেসিক আইসিটি']
+      'একাডেমিক কোচিং (৫ম–১২শ)': ['৫ম–৮ম শ্রেণি ফাউন্ডেশন ব্যাচ', 'এসএসসি বিজ্ঞান ব্যাচ', 'এসএসসি ব্যবসায় শিক্ষা ও মানবিক', 'কলেজ ভর্তি প্রস্তুতি (নটর ডেম / হলি ক্রস / সেন্ট জোসেফ)', 'এইচএসসি বিজ্ঞান (পদার্থ, রসায়ন, গণিত, জীববিজ্ঞান)', 'এইচএসসি ব্যবসায় শিক্ষা ও মানবিক', 'এইচএসসি আইসিটি ও ইংরেজি', 'বোর্ড মডেল টেস্ট ও সল্ভ ক্লাস'],
+      'বিশ্ববিদ্যালয় ও মেডিকেল ভর্তি': ['ইঞ্জিনিয়ারিং ভর্তি (BUET / CKRUET)', 'আর্কিটেকচার ভর্তি ও ফ্রি-হ্যান্ড ড্রয়িং', 'মেডিকেল, ডেন্টাল ও এএফএমসি (AFMC) ভর্তি', 'ঢাকা বিশ্ববিদ্যালয় (ক, খ, গ ইউনিট)', 'জাবি (JU), রাবি (RU) ও চবি (CU) ভর্তি', 'গুচ্ছ (GST) ও কৃষি বিশ্ববিদ্যালয় ভর্তি', 'আইবিএ (IBA) ও প্রাইভেট ইউনিভার্সিটি', 'নার্সিং ও আইএইচটি / ম্যাটস ভর্তি'],
+      'বিসিএস, চাকরি ও ডিফেন্স প্রস্তুতি': ['বিসিএস প্রিলিমিনারি ও লিখিত', 'ব্যাংক জব প্রিপারেশন', 'বাংলাদেশ জুডিশিয়াল সার্ভিস (BJS)', 'আইএসএসবি (ISSB) ও সশস্ত্র বাহিনী প্রস্তুতি', 'প্রাথমিক শিক্ষক ও এনটিআরসিএ নিয়োগ', 'নন-ক্যাডার, পুলিশ ও মন্ত্রণালয় নিয়োগ', 'ভাইভা ও মডেল টেস্ট ব্যাচ'],
+      'ক্যাডেট কলেজ, স্কুল ভর্তি ও অলিম্পিয়াড': ['ক্যাডেট কলেজ ভর্তি (আবাসিক / অনাবাসিক)', 'সরকারি ও স্বনামধন্য স্কুল ভর্তি প্রস্তুতি', 'প্রাথমিক ও জুনিয়র বৃত্তি পরীক্ষা', 'গণিত, পদার্থ, জীববিজ্ঞান ও আইটি অলিম্পিয়াড'],
+      'পলিটেকনিক ও ডুয়েট (DUET) ভর্তি': ['ডুয়েট (DUET) ভর্তি প্রস্তুতি', 'পলিটেকনিক সেমিস্টার একাডেমিক কেয়ার', 'উপ-সহকারী প্রকৌশলী (SAE) জব প্রিপারেশন'],
+      'আইইএলটিএস, ভাষা ও বিদেশে উচ্চশিক্ষা': ['আইইএলটিএস (IELTS Academic / GT)', 'PTE / TOEFL / Duolingo প্রস্তুতি', 'SAT / GRE / GMAT প্রস্তুতি', 'স্পোকেন ইংলিশ ও ফোনেটিক্স', 'ইংলিশ গ্রামার ও রাইটিং কেয়ার', 'জাপানিজ (JLPT) / কোরিয়ান (EPS-TOPIK) / জার্মান'],
+      'ইংলিশ মিডিয়াম ও আন্তর্জাতিক কারিকুলাম': ['ও-লেভেল / IGCSE (CAIE / Edexcel)', 'এ-লেভেল (A-Level — CAIE / Edexcel)', 'আইবি (IB) ডিপ্লোমা ও GED প্রস্তুতি'],
+      'মাদ্রাসা একাডেমিক ও ভর্তি প্রস্তুতি': ['দাখিল একাডেমিক ও বোর্ড মডেল টেস্ট', 'আলিম একাডেমিক (সাধারণ ও বিজ্ঞান)', 'বিশ্ববিদ্যালয় ও ইসলামী আরবি বিশ্ববিদ্যালয় ভর্তি']
     }
   },
   Madrasah: {
@@ -10361,7 +10476,9 @@ function isSchoolEiinRequired(subId) {
 }
 
 function getCertTypesForInstType(instType) {
-  return isSchoolOnboardingType(instType) ? ONBOARDING_SCHOOL_CERT_TYPES : ONBOARDING_CERT_TYPES;
+  const base = (isSchoolOnboardingType(instType) ? ONBOARDING_SCHOOL_CERT_TYPES : ONBOARDING_CERT_TYPES).filter(t => t !== 'Custom');
+  const custom = Array.isArray(regDraft?.instCustomCertTypes) ? regDraft.instCustomCertTypes : [];
+  return [...new Set([...base, ...custom])];
 }
 
 function getDefaultSchoolBoardForSubCategory(subId, instType) {
@@ -11385,7 +11502,10 @@ function buildSubmittedAcademicStructure(instType) {
         .map(x => ({
           name: x.program,
           modes: Array.isArray(x.modes) && x.modes.length ? [...x.modes] : ['Offline'],
-          duration: String(x.duration || '').trim()
+          duration: String(x.duration || '').trim(),
+          weeklyClasses: String(x.weeklyClasses || '').trim(),
+          shift: String(x.shift || '').trim(),
+          batchSize: String(x.batchSize || '').trim()
         }));
       return { name: grpName, items };
     });
@@ -11394,7 +11514,12 @@ function buildSubmittedAcademicStructure(instType) {
       kind: 'coaching',
       groups,
       groupNames: groups.map(g => g.name),
+      mediums: Array.isArray(regDraft.coachingMediums) ? [...regDraft.coachingMediums] : [],
+      facultyTypes: Array.isArray(regDraft.coachingFacultyTypes) ? [...regDraft.coachingFacultyTypes] : [],
       highlights: Array.isArray(regDraft.coachingHighlights) ? [...regDraft.coachingHighlights] : [],
+      examSystem: String(regDraft.coachingExamSystem || '').trim(),
+      batchIntake: String(regDraft.coachingBatchIntake || '').trim(),
+      feeType: String(regDraft.coachingFeeType || '').trim(),
       levels
     };
   }
@@ -17818,6 +17943,12 @@ function resetInstitutionDraftFields(nextType = 'University') {
   regDraft.coachingCustomGroups = [];
   regDraft.coachingCustomPrograms = {};
   regDraft.coachingProgramConfigs = {};
+  regDraft.coachingMediums = ['বাংলা মাধ্যম'];
+  regDraft.coachingFacultyTypes = [];
+  regDraft.coachingCustomFacultyTypes = [];
+  regDraft.coachingExamSystem = '';
+  regDraft.coachingBatchIntake = '';
+  regDraft.coachingFeeType = '';
   regDraft.coachingHighlights = ['সাপ্তাহিক ওএমআর (OMR) মডেল টেস্ট', 'প্রিন্টেড লেকচার শিট ও প্রশ্নব্যাংক'];
   regDraft.coachingCustomHighlights = [];
   regDraft.trainingSelectedGroups = [];
@@ -18743,6 +18874,16 @@ function toggleObUniDropdown(kind, key = '') {
     obUniDropdownState.degSubOpen = next ? { [key]: true } : {};
   } else if (kind === 'groupMain') {
     obUniDropdownState.groupMainOpen = !obUniDropdownState.groupMainOpen;
+  } else if (kind === 'madrasahGroup') {
+    obUniDropdownState.madrasahGroupOpen = !obUniDropdownState.madrasahGroupOpen;
+  } else if (kind === 'madrasahCurriculum') {
+    obUniDropdownState.madrasahCurriculumOpen = !obUniDropdownState.madrasahCurriculumOpen;
+  } else if (kind === 'coachingGroup') {
+    obUniDropdownState.coachingGroupOpen = !obUniDropdownState.coachingGroupOpen;
+  } else if (kind === 'coachingServices') {
+    obUniDropdownState.coachingServicesOpen = !obUniDropdownState.coachingServicesOpen;
+  } else if (kind === 'coachingFaculty') {
+    obUniDropdownState.coachingFacultyOpen = !obUniDropdownState.coachingFacultyOpen;
   } else if (kind === 'facilities') {
     obUniDropdownState.facilitiesOpen = !obUniDropdownState.facilitiesOpen;
   } else if (kind === 'clubs') {
@@ -19032,6 +19173,19 @@ function toggleSchoolListOption(draftKey, val) {
   renderInstitutionSetupPage();
 }
 
+function addCustomSchoolGroup() {
+  const inp = $('obCustomSchoolGroupInput');
+  const val = (inp?.value || '').trim();
+  if (!val) return;
+  if (!Array.isArray(regDraft.schoolCustomGroups)) regDraft.schoolCustomGroups = [];
+  if (!Array.isArray(regDraft.schoolGroups)) regDraft.schoolGroups = [];
+  if (!regDraft.schoolCustomGroups.includes(val)) regDraft.schoolCustomGroups.push(val);
+  if (!regDraft.schoolGroups.includes(val)) regDraft.schoolGroups.push(val);
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify(`"${val}" বিভাগ হিসেবে যোগ করা হয়েছে।`);
+}
+
 function addCustomSchoolCurriculum() {
   const inp = $('obCustomCurriculumInput');
   const val = (inp?.value || '').trim();
@@ -19136,7 +19290,10 @@ function toggleCoachingProgram(groupName, programName) {
       group: groupName,
       program: programName,
       modes: ['Offline'],
-      duration: ''
+      duration: '',
+      weeklyClasses: '',
+      shift: '',
+      batchSize: ''
     };
   }
   saveOnboardingDraft();
@@ -19157,7 +19314,7 @@ function addCustomCoachingProgram(grpIdx) {
   if (!getCoachingProgramsForGroup(groupName).includes(val)) regDraft.coachingCustomPrograms[groupName].push(val);
   const key = makeDeptKey(groupName, val);
   if (!regDraft.coachingProgramConfigs[key]) {
-    regDraft.coachingProgramConfigs[key] = { group: groupName, program: val, modes: ['Offline'], duration: '' };
+    regDraft.coachingProgramConfigs[key] = { group: groupName, program: val, modes: ['Offline'], duration: '', weeklyClasses: '', shift: '', batchSize: '' };
   }
   saveOnboardingDraft();
   renderInstitutionSetupPage();
@@ -19185,6 +19342,13 @@ function updateCoachingProgramDuration(key, val) {
   saveOnboardingDraft();
 }
 
+function updateCoachingProgramField(key, field, val) {
+  const cfg = regDraft.coachingProgramConfigs?.[key];
+  if (!cfg) return;
+  cfg[field] = String(val || '').slice(0, 40);
+  saveOnboardingDraft();
+}
+
 function toggleCoachingHighlight(label) {
   if (!Array.isArray(regDraft.coachingHighlights)) regDraft.coachingHighlights = [];
   const idx = regDraft.coachingHighlights.indexOf(label);
@@ -19205,6 +19369,40 @@ function addCustomCoachingHighlight() {
   saveOnboardingDraft();
   renderInstitutionSetupPage();
   notify(`"${val}" বিশেষ সেবা হিসেবে যুক্ত হয়েছে।`);
+}
+
+function toggleCoachingMedium(medium) {
+  if (!Array.isArray(regDraft.coachingMediums)) regDraft.coachingMediums = [];
+  const idx = regDraft.coachingMediums.indexOf(medium);
+  if (idx >= 0) {
+    if (regDraft.coachingMediums.length > 1) regDraft.coachingMediums.splice(idx, 1);
+  } else {
+    regDraft.coachingMediums.push(medium);
+  }
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function toggleCoachingFacultyType(label) {
+  if (!Array.isArray(regDraft.coachingFacultyTypes)) regDraft.coachingFacultyTypes = [];
+  const idx = regDraft.coachingFacultyTypes.indexOf(label);
+  if (idx >= 0) regDraft.coachingFacultyTypes.splice(idx, 1);
+  else regDraft.coachingFacultyTypes.push(label);
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+}
+
+function addCustomCoachingFacultyType() {
+  const inp = $('obCustomCoachingFacultyInput');
+  const val = (inp?.value || '').trim();
+  if (!val) return;
+  if (!Array.isArray(regDraft.coachingCustomFacultyTypes)) regDraft.coachingCustomFacultyTypes = [];
+  if (!Array.isArray(regDraft.coachingFacultyTypes)) regDraft.coachingFacultyTypes = [];
+  if (!regDraft.coachingCustomFacultyTypes.includes(val)) regDraft.coachingCustomFacultyTypes.push(val);
+  if (!regDraft.coachingFacultyTypes.includes(val)) regDraft.coachingFacultyTypes.push(val);
+  saveOnboardingDraft();
+  renderInstitutionSetupPage();
+  notify(`"${val}" শিক্ষক/মেন্টর প্যানেলে যুক্ত হয়েছে।`);
 }
 
 function getMainGroupsForType(kind) {
@@ -19709,6 +19907,32 @@ function removeInstCertificationRow(idx) {
   else regDraft.instCertifications.splice(idx, 1);
   saveOnboardingDraft();
   renderInstitutionSetupPage();
+}
+
+let openCertTypeDropdownIdx = -1;
+
+function toggleCertTypeDropdown(idx) {
+  openCertTypeDropdownIdx = openCertTypeDropdownIdx === idx ? -1 : idx;
+  renderInstitutionSetupPage();
+}
+
+function selectInstCertType(idx, value) {
+  openCertTypeDropdownIdx = -1;
+  updateInstCertField(idx, 'type', value, true);
+}
+
+function addCustomCertTypeOption(idx) {
+  const inp = $('obCustomCertTypeInput_' + idx);
+  const val = (inp?.value || '').trim();
+  if (!val) {
+    notify('প্রথমে নতুন সনদপত্রের নাম লিখুন।');
+    return;
+  }
+  if (!Array.isArray(regDraft.instCustomCertTypes)) regDraft.instCustomCertTypes = [];
+  if (!regDraft.instCustomCertTypes.includes(val)) regDraft.instCustomCertTypes.push(val);
+  openCertTypeDropdownIdx = -1;
+  updateInstCertField(idx, 'type', val, true);
+  notify(`"${val}" সনদপত্রের ধরন হিসেবে যুক্ত হয়েছে।`);
 }
 
 function updateInstCertField(idx, field, value, shouldRerender = false) {
@@ -20529,7 +20753,6 @@ function renderInstStep1BasicInfo() {
             <label for="obInstNameInput">${isEn() ? 'Institution name in Bangla' : 'প্রতিষ্ঠানের বাংলা নাম'} <span class="obReq">*</span></label>
             <input id="obInstNameInput" class="obInput obBasicNameInput" type="text" required
               value="${esc(regDraft.createInstName || '')}"
-              placeholder="${esc(cfg.namePlaceholder)}"
               oninput="syncInstBasicField('createInstName', this.value)">
           </div>
           <div class="obField obBasicNameField">
@@ -20547,7 +20770,6 @@ function renderInstStep1BasicInfo() {
             <label for="obInstShortTitleInput">সংক্ষিপ্ত শিরোনাম / ট্যাগলাইন</label>
             <input id="obInstShortTitleInput" class="obInput" type="text"
               value="${esc(regDraft.instShortTitle || '')}"
-              placeholder="${esc(cfg.shortTitlePlaceholder)}"
               oninput="syncInstBasicField('instShortTitle', this.value)">
           </div>
           <div class="obField">
@@ -20562,7 +20784,6 @@ function renderInstStep1BasicInfo() {
         <div class="obField">
           <label for="obInstDescInput">প্রতিষ্ঠান সম্পর্কে বিবরণ</label>
           <textarea id="obInstDescInput" class="obInput obTextarea" rows="3"
-            placeholder="আপনার প্রতিষ্ঠানের ইতিহাস, শিক্ষার মান, লক্ষ্য ও বিশেষত্ব সম্পর্কে সংক্ষেপে লিখুন..."
             oninput="syncInstBasicField('instDescription', this.value)">${esc(regDraft.instDescription || '')}</textarea>
         </div>
 
@@ -20945,7 +21166,12 @@ function renderSchoolKindergartenAcademicStep() {
   const secondaryGroupLabel = instType === 'Madrasah'
     ? 'দাখিল / আলিম বিভাগ'
     : (includesHsc ? 'মাধ্যমিক ও উচ্চ মাধ্যমিক বিভাগ (৯ম–১২শ শ্রেণি)' : 'মাধ্যমিক বিভাগ (৯ম–১০ম শ্রেণি)');
+  const allSecondaryGroups = [...new Set([...(cfg.secondaryGroups || []), ...(regDraft.schoolCustomGroups || [])])];
   const allCurriculums = [...new Set([...(cfg.curriculums || []), ...(regDraft.schoolCustomCurriculums || [])])];
+  const madGroupOpen = Boolean(obUniDropdownState.madrasahGroupOpen);
+  const madCurrOpen = Boolean(obUniDropdownState.madrasahCurriculumOpen);
+  const selectedSchoolGroups = Array.isArray(regDraft.schoolGroups) ? regDraft.schoolGroups : [];
+  const selectedSchoolCurriculums = Array.isArray(regDraft.schoolCurriculums) ? regDraft.schoolCurriculums : [];
 
   return `
     <div class="obStepHeader">
@@ -20977,13 +21203,55 @@ function renderSchoolKindergartenAcademicStep() {
       ${includesSecondary ? `
         <div class="obField" style="margin-top:16px">
           <label>${esc(secondaryGroupLabel)}${showSchoolAcademicNotes ? ' <span class="obOpt">ঐচ্ছিক</span>' : ''}</label>
-          <div class="obPopularRow" style="margin-top:6px">
-            ${(cfg.secondaryGroups || []).map(grp => {
-              const on = (regDraft.schoolGroups || []).includes(grp);
-              const safe = esc(grp).replace(/'/g, "\\'");
-              return `<button type="button" class="obPopChip ${on ? 'active' : ''}" onclick="toggleSchoolListOption('schoolGroups','${safe}')"><span>${on ? '✓' : '+'}</span><span>${esc(grp)}</span></button>`;
-            }).join('')}
-          </div>
+          ${isMadrasah ? `
+            <div class="obMultiDropdown ${madGroupOpen ? 'open' : ''}" style="margin-top:6px">
+              <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('madrasahGroup')" aria-expanded="${madGroupOpen ? 'true' : 'false'}">
+                <span class="obMultiDropTriggerContent">
+                  ${selectedSchoolGroups.length
+                    ? selectedSchoolGroups.map(grp => {
+                        const safe = esc(grp).replace(/'/g, "\\'");
+                        return `<span class="obDropChip">${esc(grp)}<span class="obDropChipX" onclick="event.stopPropagation();toggleSchoolListOption('schoolGroups','${safe}')" title="সরান">×</span></span>`;
+                      }).join('')
+                    : `<span class="obMultiDropPlaceholder">দাখিল / আলিম বিভাগ নির্বাচন করুন...</span>`}
+                </span>
+                <span class="obMultiDropCaret">${madGroupOpen ? '▴' : '▾'}</span>
+              </button>
+              ${madGroupOpen ? `
+                <div class="obMultiDropMenu">
+                  <div class="obMultiDropSearch">
+                    <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                    <input type="text" placeholder="বিভাগ খুঁজুন..." oninput="filterObDropdownList(this, 'obMadrasahGroupDropList')">
+                  </div>
+                  <div id="obMadrasahGroupDropList" class="obMultiDropList">
+                    ${allSecondaryGroups.map(grp => {
+                      const isOn = selectedSchoolGroups.includes(grp);
+                      const safe = esc(grp).replace(/'/g, "\\'");
+                      return `
+                        <button type="button" data-ob-opt="${esc(grp)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleSchoolListOption('schoolGroups','${safe}')">
+                          <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                          <span class="obMultiDropOptLabel">${esc(grp)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="obMultiDropAddFooter">
+                    <input id="obCustomSchoolGroupInput" class="obInput" type="text"
+                      placeholder="নতুন দাখিল / আলিম বিভাগ যোগ করুন..."
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSchoolGroup();}">
+                    <button type="button" class="obAddNewBtn sm" onclick="addCustomSchoolGroup()">+ নতুন যোগ</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="obPopularRow" style="margin-top:6px">
+              ${allSecondaryGroups.map(grp => {
+                const on = selectedSchoolGroups.includes(grp);
+                const safe = esc(grp).replace(/'/g, "\\'");
+                return `<button type="button" class="obPopChip ${on ? 'active' : ''}" onclick="toggleSchoolListOption('schoolGroups','${safe}')"><span>${on ? '✓' : '+'}</span><span>${esc(grp)}</span></button>`;
+              }).join('')}
+            </div>
+          `}
         </div>
       ` : ''}
     </div>
@@ -21014,18 +21282,60 @@ function renderSchoolKindergartenAcademicStep() {
 
       <div class="obField" style="margin-top:10px">
         <label>শিক্ষাক্রম / শিক্ষার মাধ্যম</label>
-        <div class="obPopularRow" style="margin-top:6px">
-          ${allCurriculums.map(cur => {
-            const on = (regDraft.schoolCurriculums || []).includes(cur);
-            const safe = esc(cur).replace(/'/g, "\\'");
-            return `<button type="button" class="obPopChip ${on ? 'active' : ''}" onclick="toggleSchoolListOption('schoolCurriculums','${safe}')"><span>${on ? '✓' : '+'}</span><span>${esc(cur)}</span></button>`;
-          }).join('')}
-        </div>
-        <div class="obAddNewRow compact">
-          <input id="obCustomCurriculumInput" class="obInput" type="text" placeholder="নতুন শিক্ষাক্রম বা মাধ্যম যোগ করুন..."
-            onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSchoolCurriculum();}">
-          <button type="button" class="obAddNewBtn sm" onclick="addCustomSchoolCurriculum()">+ নতুন যোগ</button>
-        </div>
+        ${isMadrasah ? `
+          <div class="obMultiDropdown ${madCurrOpen ? 'open' : ''}" style="margin-top:6px">
+            <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('madrasahCurriculum')" aria-expanded="${madCurrOpen ? 'true' : 'false'}">
+              <span class="obMultiDropTriggerContent">
+                ${selectedSchoolCurriculums.length
+                  ? selectedSchoolCurriculums.map(cur => {
+                      const safe = esc(cur).replace(/'/g, "\\'");
+                      return `<span class="obDropChip">${esc(cur)}<span class="obDropChipX" onclick="event.stopPropagation();toggleSchoolListOption('schoolCurriculums','${safe}')" title="সরান">×</span></span>`;
+                    }).join('')
+                  : `<span class="obMultiDropPlaceholder">শিক্ষাক্রম / শিক্ষার মাধ্যম নির্বাচন করুন...</span>`}
+              </span>
+              <span class="obMultiDropCaret">${madCurrOpen ? '▴' : '▾'}</span>
+            </button>
+            ${madCurrOpen ? `
+              <div class="obMultiDropMenu">
+                <div class="obMultiDropSearch">
+                  <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                  <input type="text" placeholder="শিক্ষাক্রম বা মাধ্যম খুঁজুন..." oninput="filterObDropdownList(this, 'obMadrasahCurriculumDropList')">
+                </div>
+                <div id="obMadrasahCurriculumDropList" class="obMultiDropList">
+                  ${allCurriculums.map(cur => {
+                    const isOn = selectedSchoolCurriculums.includes(cur);
+                    const safe = esc(cur).replace(/'/g, "\\'");
+                    return `
+                      <button type="button" data-ob-opt="${esc(cur)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleSchoolListOption('schoolCurriculums','${safe}')">
+                        <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                        <span class="obMultiDropOptLabel">${esc(cur)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="obMultiDropAddFooter">
+                  <input id="obCustomCurriculumInput" class="obInput" type="text"
+                    placeholder="নতুন শিক্ষাক্রম বা মাধ্যম যোগ করুন..."
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSchoolCurriculum();}">
+                  <button type="button" class="obAddNewBtn sm" onclick="addCustomSchoolCurriculum()">+ নতুন যোগ</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        ` : `
+          <div class="obPopularRow" style="margin-top:6px">
+            ${allCurriculums.map(cur => {
+              const on = selectedSchoolCurriculums.includes(cur);
+              const safe = esc(cur).replace(/'/g, "\\'");
+              return `<button type="button" class="obPopChip ${on ? 'active' : ''}" onclick="toggleSchoolListOption('schoolCurriculums','${safe}')"><span>${on ? '✓' : '+'}</span><span>${esc(cur)}</span></button>`;
+            }).join('')}
+          </div>
+          <div class="obAddNewRow compact">
+            <input id="obCustomCurriculumInput" class="obInput" type="text" placeholder="নতুন শিক্ষাক্রম বা মাধ্যম যোগ করুন..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomSchoolCurriculum();}">
+            <button type="button" class="obAddNewBtn sm" onclick="addCustomSchoolCurriculum()">+ নতুন যোগ</button>
+          </div>
+        `}
       </div>
 
       ${showSchoolAcademicNotes ? `<div class="obHintCallout">
@@ -21302,12 +21612,28 @@ function renderGroupSubgroupAcademicStep() {
   `;
 }
 
+let openCoachingProgramGroup = '';
+
+function toggleCoachingProgramDropdown(trigger) {
+  const group = trigger.dataset.group;
+  openCoachingProgramGroup = openCoachingProgramGroup === group ? '' : group;
+  renderInstitutionSetupPage();
+  $(trigger.id)?.focus();
+}
+
 function renderCoachingAcademicStep() {
   const allGroups = getCoachingGroupList();
   const selectedGroups = Array.isArray(regDraft.coachingSelectedGroups) ? regDraft.coachingSelectedGroups : [];
   const progConfigs = regDraft.coachingProgramConfigs || {};
   const totalSelectedProgs = Object.keys(progConfigs).length;
   const allHighlights = [...new Set([...ONBOARDING_COACHING_HIGHLIGHTS, ...(regDraft.coachingCustomHighlights || [])])];
+  const selectedHighlights = Array.isArray(regDraft.coachingHighlights) ? regDraft.coachingHighlights : [];
+  const allFacultyTypes = [...new Set([...ONBOARDING_COACHING_FACULTY_TYPES, ...(regDraft.coachingCustomFacultyTypes || [])])];
+  const selectedFacultyTypes = Array.isArray(regDraft.coachingFacultyTypes) ? regDraft.coachingFacultyTypes : [];
+  const selectedMediums = Array.isArray(regDraft.coachingMediums) && regDraft.coachingMediums.length ? regDraft.coachingMediums : ['বাংলা মাধ্যম'];
+  const grpDropOpen = Boolean(obUniDropdownState.coachingGroupOpen);
+  const svcDropOpen = Boolean(obUniDropdownState.coachingServicesOpen);
+  const facDropOpen = Boolean(obUniDropdownState.coachingFacultyOpen);
   const deliveryModes = [
     ['Offline', 'অফলাইন (ক্যাম্পাস)'],
     ['Online', 'অনলাইন (লাইভ)'],
@@ -21315,151 +21641,345 @@ function renderCoachingAcademicStep() {
   ];
 
   return `
-    <div class="obStepHeader">
-      <h1 class="obStepHeading">প্রোগ্রাম ও ব্যাচ কাঠামো</h1>
-      <p class="obStepSubtitle">আপনার কোচিং সেন্টারে কোন কোন ক্যাটাগরির ব্যাচ চালানো হয়, ক্লাস মাধ্যম এবং বিশেষ সেবাসমূহ নির্ধারণ করুন।</p>
-    </div>
-
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('target', 16)}</span> ১. কোচিং ক্যাটাগরি নির্বাচন করুন (মূল গ্রুপ)</span>
-        <span class="obCardSectionHint">${toBnDigits(selectedGroups.length)}টি নির্বাচিত</span>
+    <div class="obCoachingStep">
+      <div class="obStepHeader">
+        <h1 class="obStepHeading">প্রোগ্রাম ও ব্যাচ কাঠামো</h1>
+        <p class="obStepSubtitle">আপনার কোচিং সেন্টারের ক্যাটাগরি, শিক্ষার মাধ্যম, ব্যাচ কনফিগারেশন, মেন্টর প্যানেল ও মূল্যায়ন পদ্ধতি নির্ধারণ করুন।</p>
       </div>
 
-      <div class="obMultiGrid">
-        ${allGroups.map(grp => {
-          const isOn = selectedGroups.includes(grp);
-          const safeGrp = esc(grp).replace(/'/g, "\\'");
-          return `
-            <button type="button" class="obCheckCard ${isOn ? 'selected' : ''}" onclick="toggleCoachingGroup('${safeGrp}')">
-              <span class="obCheckBox">${isOn ? '✓' : ''}</span>
-              <span class="obCheckLabel">${esc(grp)}</span>
-            </button>
-          `;
-        }).join('')}
-      </div>
-
-      <div class="obAddNewRow">
-        <input id="obCustomCoachingGroupInput" class="obInput" type="text"
-          placeholder="তালিকায় নেই? নতুন কোচিং ক্যাটাগরি যোগ করুন (যেমন: ক্যাডেট কলেজ ভর্তি, অলিম্পিয়াড)..."
-          onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingGroup();}">
-        <button type="button" class="obAddNewBtn" onclick="addCustomCoachingGroup()">+ নতুন ক্যাটাগরি যোগ</button>
-      </div>
-    </div>
-
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('book-open', 16)}</span> ২. ব্যাচ / প্রোগ্রাম ও ক্লাস মাধ্যম কনফিগারেশন</span>
-        <span class="obCardSectionHint">${toBnDigits(totalSelectedProgs)}টি প্রোগ্রাম নির্বাচিত</span>
-      </div>
-
-      ${!selectedGroups.length ? `
-        <div class="obEmptyNotice">
-          <b>উপরে কমপক্ষে একটি কোচিং ক্যাটাগরি নির্বাচন করুন</b>
-          <p>যেকোনো ক্যাটাগরি নির্বাচন করলে তার অধীনস্থ ব্যাচ ও প্রোগ্রামগুলো এখানে লোড হবে এবং প্রতিটি ব্যাচের জন্য অফলাইন/অনলাইন/হাইব্রিড মাধ্যম সেট করতে পারবেন।</p>
+      <div class="obCard obCoachingCardCompact">
+        <div class="obCardSectionHead">
+          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('target', 16)}</span> ১. কোচিং ক্যাটাগরি ও শিক্ষার মাধ্যম</span>
+          <span class="obCardSectionHint">${toBnDigits(selectedGroups.length)}টি ক্যাটাগরি নির্বাচিত</span>
         </div>
-      ` : `
-        <div class="obFacultyPanels">
-          ${selectedGroups.map((grpName, grpIdx) => {
-            const availProgs = getCoachingProgramsForGroup(grpName);
-            const selectedInGrp = availProgs.filter(p => Boolean(progConfigs[makeDeptKey(grpName, p)]));
-            const safeGrp = esc(grpName).replace(/'/g, "\\'");
-            return `
-              <div class="obFacultyPanel">
-                <div class="obFacultyPanelHead">
-                  <div>
-                    <strong>${esc(grpName)}</strong>
-                    <small>${toBnDigits(availProgs.length)}টির মধ্যে ${toBnDigits(selectedInGrp.length)}টি প্রোগ্রাম নির্বাচিত</small>
+
+        <div class="obMultiDropdown ${grpDropOpen ? 'open' : ''}">
+          <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('coachingGroup')" aria-expanded="${grpDropOpen ? 'true' : 'false'}">
+            <span class="obMultiDropTriggerContent">
+              ${selectedGroups.length
+                ? selectedGroups.map(g => {
+                    const safeG = esc(g).replace(/'/g, "\\'");
+                    return `<span class="obDropChip">${esc(g)}<span class="obDropChipX" onclick="event.stopPropagation();toggleCoachingGroup('${safeG}')" title="সরান">×</span></span>`;
+                  }).join('')
+                : `<span class="obMultiDropPlaceholder">কোচিং ক্যাটাগরি নির্বাচন করুন (একাডেমিক, ভর্তি, বিসিএস, ক্যাডেট, ডুয়েট, IELTS)...</span>`}
+            </span>
+            <span class="obMultiDropCaret">${grpDropOpen ? '▴' : '▾'}</span>
+          </button>
+
+          ${grpDropOpen ? `
+            <div class="obMultiDropMenu">
+              <div class="obMultiDropSearch">
+                <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                <input type="text" placeholder="ক্যাটাগরি খুঁজুন..." oninput="filterObDropdownList(this, 'obCoachingGroupDropList')">
+              </div>
+              <div id="obCoachingGroupDropList" class="obMultiDropList">
+                ${allGroups.map(grp => {
+                  const isOn = selectedGroups.includes(grp);
+                  const safeGrp = esc(grp).replace(/'/g, "\\'");
+                  const progCount = getCoachingProgramsForGroup(grp).length;
+                  return `
+                    <button type="button" data-ob-opt="${esc(grp)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleCoachingGroup('${safeGrp}')">
+                      <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                      <span class="obMultiDropOptLabel">${esc(grp)}</span>
+                      <span class="obMultiDropOptMeta">${toBnDigits(progCount)}টি ব্যাচ</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="obMultiDropAddFooter">
+                <input id="obCustomCoachingGroupInput" class="obInput" type="text"
+                  placeholder="নতুন কোচিং ক্যাটাগরি যোগ করুন..."
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingGroup();}">
+                <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingGroup()">+ নতুন ক্যাটাগরি</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="obCoachingMediumStrip">
+          <span class="obCoachingMediumLabel">শিক্ষার মাধ্যম:</span>
+          <div class="obCoachingPillRow">
+            ${ONBOARDING_COACHING_MEDIUMS.map(med => {
+              const isOn = selectedMediums.includes(med);
+              const safeMed = esc(med).replace(/'/g, "\\'");
+              return `
+                <button type="button" class="obCoachingModePill ${isOn ? 'active' : ''}" aria-pressed="${isOn}"
+                  onclick="toggleCoachingMedium('${safeMed}')">
+                  <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 11) : ''}</span>
+                  <span>${esc(med)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="obCard obCoachingCardCompact">
+        <div class="obCardSectionHead">
+          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('book-open', 16)}</span> ২. ব্যাচ, প্রোগ্রাম ও ক্লাস মাধ্যম কনফিগারেশন</span>
+          <span class="obCardSectionHint">${toBnDigits(totalSelectedProgs)}টি ব্যাচ নির্বাচিত</span>
+        </div>
+
+        ${!selectedGroups.length ? `
+          <div class="obEmptyNotice obCoachingEmpty">
+            <b>উপরে কমপক্ষে একটি কোচিং ক্যাটাগরি নির্বাচন করুন</b>
+            <p>ক্যাটাগরি নির্বাচন করলে এখানে ড্রপডাউন থেকে ব্যাচ বেছে নিয়ে ক্লাস মাধ্যম, সাপ্তাহিক ক্লাস, শিফট ও ব্যাচ সাইজ সেট করতে পারবেন।</p>
+          </div>
+        ` : `
+          <div class="obFacultyPanelsStack">
+            ${selectedGroups.map((grpName, grpIdx) => {
+              const availProgs = getCoachingProgramsForGroup(grpName);
+              const selectedInGrp = availProgs.filter(p => Boolean(progConfigs[makeDeptKey(grpName, p)]));
+              const safeGrp = esc(grpName).replace(/'/g, "\\'");
+              const progMenuOpen = openCoachingProgramGroup === grpName;
+              return `
+                <div class="obFacultyPanel obCoachingGroupPanel">
+                  <div class="obFacultyPanelHead">
+                    <div>
+                      <strong>${esc(grpName)}</strong>
+                      <small>${toBnDigits(availProgs.length)}টির মধ্যে ${toBnDigits(selectedInGrp.length)}টি প্রোগ্রাম নির্বাচিত</small>
+                    </div>
+                    <button type="button" class="obTextDangerBtn" onclick="toggleCoachingGroup('${safeGrp}')">ক্যাটাগরি সরান</button>
                   </div>
-                  <button type="button" class="obTextDangerBtn" onclick="toggleCoachingGroup('${safeGrp}')">ক্যাটাগরি সরান</button>
-                </div>
 
-                <div class="obDeptChipGrid">
-                  ${availProgs.map(prog => {
-                    const isOn = Boolean(progConfigs[makeDeptKey(grpName, prog)]);
-                    const safeProg = esc(prog).replace(/'/g, "\\'");
-                    return `
-                      <button type="button" class="obPopChip ${isOn ? 'active' : ''}" onclick="toggleCoachingProgram('${safeGrp}', '${safeProg}')">
-                        <span>${isOn ? '✓' : '+'}</span>
-                        <span>${esc(prog)}</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
+                  <div class="obMultiDropdown compact ${progMenuOpen ? 'open' : ''}">
+                    <button id="obCoachingProgTrigger_${grpIdx}" type="button" class="obMultiDropTrigger"
+                      data-group="${esc(grpName)}" onclick="toggleCoachingProgramDropdown(this)"
+                      aria-expanded="${progMenuOpen}">
+                      <span class="obMultiDropTriggerContent">
+                        ${selectedInGrp.length
+                          ? selectedInGrp.map(prog => {
+                              const safeProg = esc(prog).replace(/'/g, "\\'");
+                              return `<span class="obDropChip">${esc(prog)}<span class="obDropChipX" onclick="event.stopPropagation();toggleCoachingProgram('${safeGrp}','${safeProg}')" title="সরান">×</span></span>`;
+                            }).join('')
+                          : `<span class="obMultiDropPlaceholder">ব্যাচ বা প্রোগ্রাম নির্বাচন করুন...</span>`}
+                      </span>
+                      <span class="obMultiDropCaret" aria-hidden="true">${progMenuOpen ? '▴' : '▾'}</span>
+                    </button>
 
-                <div class="obAddNewRow compact">
-                  <input id="obCustomCoachingProgInput_${grpIdx}" class="obInput" type="text"
-                    placeholder="${esc(grpName)}-এর অধীনে নতুন ব্যাচ / প্রোগ্রাম যোগ করুন..."
-                    onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingProgram(${grpIdx});}">
-                  <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingProgram(${grpIdx})">+ নতুন ব্যাচ যোগ</button>
-                </div>
-
-                ${selectedInGrp.length ? `
-                  <div class="obDeptConfigStack">
-                    ${selectedInGrp.map(prog => {
-                      const pKey = makeDeptKey(grpName, prog);
-                      const safeKey = esc(pKey).replace(/'/g, "\\'");
-                      const safeProg = esc(prog).replace(/'/g, "\\'");
-                      const meta = progConfigs[pKey];
-                      const activeModes = Array.isArray(meta.modes) ? meta.modes : ['Offline'];
-                      return `
-                        <div class="obDeptConfigCard">
-                          <div class="obDeptConfigHead">
-                            <div>
-                              <span class="obDeptTag">${esc(grpName)}</span>
-                              <h4>${esc(prog)}</h4>
-                            </div>
-                            <button type="button" class="obRowRemoveBtn sm" onclick="toggleCoachingProgram('${safeGrp}', '${safeProg}')" title="সরান">×</button>
-                          </div>
-
-                          <div class="obDegreeCheckRow">
-                            <span class="obDegreeRowLabel">ক্লাস মাধ্যম:</span>
-                            ${deliveryModes.map(([mKey, mLbl]) => {
-                              const checked = activeModes.includes(mKey);
-                              return `
-                                <label class="obDegreeCheckPill ${checked ? 'active' : ''}">
-                                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCoachingProgramMode('${safeKey}', '${mKey}')">
-                                  <span>${esc(mLbl)}</span>
-                                </label>
-                              `;
-                            }).join('')}
-                          </div>
-
-                          <div class="obCoachingDurationRow">
-                            <span class="obDegreeSysName">ব্যাচ মেয়াদ</span>
-                            <input class="obInput" type="text"
-                              value="${esc(meta.duration || '')}"
-                              placeholder="যেমন: ৬ মাস / ১৬ সপ্তাহ / সম্পূর্ণ সেশন (ঐচ্ছিক)"
-                              oninput="updateCoachingProgramDuration('${safeKey}', this.value)">
-                          </div>
+                    ${progMenuOpen ? `
+                      <div class="obMultiDropMenu">
+                        <div class="obMultiDropSearch">
+                          <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                          <input type="text" placeholder="ব্যাচ বা প্রোগ্রাম খুঁজুন..." oninput="filterObDropdownList(this, 'obCoachingProgList_${grpIdx}')">
                         </div>
+                        <div id="obCoachingProgList_${grpIdx}" class="obMultiDropList">
+                          ${availProgs.map((prog, progIdx) => {
+                            const isOn = Boolean(progConfigs[makeDeptKey(grpName, prog)]);
+                            const safeProg = esc(prog).replace(/'/g, "\\'");
+                            return `
+                              <button id="obCoachingProgOpt_${grpIdx}_${progIdx}" type="button" data-ob-opt="${esc(prog)}"
+                                class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}"
+                                onclick="toggleCoachingProgram('${safeGrp}', '${safeProg}'); $(this.id)?.focus()">
+                                <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                                <span class="obMultiDropOptLabel">${esc(prog)}</span>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        <div class="obMultiDropAddFooter">
+                          <input id="obCustomCoachingProgInput_${grpIdx}" class="obInput" type="text"
+                            placeholder="${esc(grpName)}-এর অধীনে নতুন ব্যাচ যোগ করুন..."
+                            onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingProgram(${grpIdx});}">
+                          <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingProgram(${grpIdx})">+ নতুন ব্যাচ</button>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  ${selectedInGrp.length ? `
+                    <div class="obDeptConfigStack">
+                      ${selectedInGrp.map(prog => {
+                        const pKey = makeDeptKey(grpName, prog);
+                        const safeKey = esc(pKey).replace(/'/g, "\\'");
+                        const safeProg = esc(prog).replace(/'/g, "\\'");
+                        const meta = progConfigs[pKey];
+                        const activeModes = Array.isArray(meta.modes) ? meta.modes : ['Offline'];
+                        return `
+                          <div class="obDeptConfigCard compact obCoachingProgCard">
+                            <div class="obDeptConfigHead">
+                              <div class="obCoachingProgTitleRow">
+                                <span class="obDeptTag">${esc(grpName)}</span>
+                                <h4>${esc(prog)}</h4>
+                              </div>
+                              <button type="button" class="obRowRemoveBtn sm" onclick="toggleCoachingProgram('${safeGrp}', '${safeProg}')" title="সরান">×</button>
+                            </div>
+
+                            <div class="obDegreeCheckRow obCoachingModeRow">
+                              <span class="obDegreeRowLabel">ক্লাস মাধ্যম:</span>
+                              ${deliveryModes.map(([mKey, mLbl]) => {
+                                const checked = activeModes.includes(mKey);
+                                return `
+                                  <button type="button" class="obCoachingModePill ${checked ? 'active' : ''}" aria-pressed="${checked}"
+                                    onclick="toggleCoachingProgramMode('${safeKey}', '${mKey}')">
+                                    <span class="obDropdownSelectMark" aria-hidden="true">${checked ? regIcon('check', 11) : ''}</span>
+                                    <span>${esc(mLbl)}</span>
+                                  </button>
+                                `;
+                              }).join('')}
+                            </div>
+
+                            <div class="obCoachingMetaGrid4">
+                              <div class="obField">
+                                <label>ব্যাচ মেয়াদ</label>
+                                <input class="obInput" type="text"
+                                  value="${esc(meta.duration || '')}"
+                                  placeholder="যেমন: ৬ মাস / সম্পূর্ণ সেশন"
+                                  oninput="updateCoachingProgramDuration('${safeKey}', this.value)">
+                              </div>
+                              <div class="obField">
+                                <label>সাপ্তাহিক ক্লাস</label>
+                                <select class="obSelect" onchange="updateCoachingProgramField('${safeKey}', 'weeklyClasses', this.value)">
+                                  <option value="">নির্বাচন করুন</option>
+                                  ${ONBOARDING_COACHING_WEEKLY_CLASSES.map(wk => `<option value="${esc(wk)}" ${meta.weeklyClasses === wk ? 'selected' : ''}>${esc(wk)}</option>`).join('')}
+                                </select>
+                              </div>
+                              <div class="obField">
+                                <label>ব্যাচ শিফট</label>
+                                <select class="obSelect" onchange="updateCoachingProgramField('${safeKey}', 'shift', this.value)">
+                                  <option value="">নির্বাচন করুন</option>
+                                  ${ONBOARDING_COACHING_SHIFTS.map(sh => `<option value="${esc(sh)}" ${meta.shift === sh ? 'selected' : ''}>${esc(sh)}</option>`).join('')}
+                                </select>
+                              </div>
+                              <div class="obField">
+                                <label>ব্যাচ সাইজ (সর্বোচ্চ আসন)</label>
+                                <input class="obInput" type="text"
+                                  value="${esc(meta.batchSize || '')}"
+                                  placeholder="যেমন: ৩০–৪০ জন"
+                                  oninput="updateCoachingProgramField('${safeKey}', 'batchSize', this.value)">
+                              </div>
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="obCard obCoachingCardCompact">
+        <div class="obCardSectionHead">
+          <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('sparkles', 16)}</span> ৩. মেন্টর প্যানেল, মূল্যায়ন ও বিশেষ সেবাসমূহ</span>
+          <span class="obCardSectionHint">${toBnDigits(selectedHighlights.length)}টি সেবা · ${toBnDigits(selectedFacultyTypes.length)}টি মেন্টর ধরন</span>
+        </div>
+
+        <div class="obFormGrid2 obCoachingDualDropGrid">
+          <div class="obField" style="margin-bottom:0">
+            <label>কোচিং বিশেষ সেবাসমূহ</label>
+            <div class="obMultiDropdown compact ${svcDropOpen ? 'open' : ''}">
+              <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('coachingServices')" aria-expanded="${svcDropOpen ? 'true' : 'false'}">
+                <span class="obMultiDropTriggerContent">
+                  ${selectedHighlights.length
+                    ? selectedHighlights.map(hl => {
+                        const safe = esc(hl).replace(/'/g, "\\'");
+                        return `<span class="obDropChip">${esc(hl)}<span class="obDropChipX" onclick="event.stopPropagation();toggleCoachingHighlight('${safe}')" title="সরান">×</span></span>`;
+                      }).join('')
+                    : `<span class="obMultiDropPlaceholder">বিশেষ সেবাসমূহ নির্বাচন করুন...</span>`}
+                </span>
+                <span class="obMultiDropCaret">${svcDropOpen ? '▴' : '▾'}</span>
+              </button>
+
+              ${svcDropOpen ? `
+                <div class="obMultiDropMenu">
+                  <div class="obMultiDropSearch">
+                    <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                    <input type="text" placeholder="বিশেষ সেবা খুঁজুন..." oninput="filterObDropdownList(this, 'obCoachingSvcDropList')">
+                  </div>
+                  <div id="obCoachingSvcDropList" class="obMultiDropList">
+                    ${allHighlights.map(hl => {
+                      const isOn = selectedHighlights.includes(hl);
+                      const safe = esc(hl).replace(/'/g, "\\'");
+                      return `
+                        <button type="button" data-ob-opt="${esc(hl)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleCoachingHighlight('${safe}')">
+                          <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                          <span class="obMultiDropOptLabel">${esc(hl)}</span>
+                        </button>
                       `;
                     }).join('')}
                   </div>
-                ` : `<p class="obSubPrompt">ক্লাস মাধ্যম ও ব্যাচের মেয়াদ নির্ধারণ করতে উপরে এক বা একাধিক প্রোগ্রাম নির্বাচন করুন।</p>`}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `}
-    </div>
+                  <div class="obMultiDropAddFooter">
+                    <input id="obCustomCoachingHighlightInput" class="obInput" type="text"
+                      placeholder="নতুন বিশেষ সেবা যোগ করুন..."
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingHighlight();}">
+                    <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingHighlight()">+ যোগ</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
 
-    <div class="obCard">
-      <div class="obCardSectionHead">
-        <span class="obCardSectionTitle"><span class="obCardSectionIcon">${regIcon('sparkles', 16)}</span> ৩. কোচিং বিশেষ সেবাসমূহ</span>
-        <span class="obCardSectionHint">${toBnDigits((regDraft.coachingHighlights || []).length)}টি নির্বাচিত</span>
-      </div>
-      <div class="obPopularRow">
-        ${allHighlights.map(hl => {
-          const on = (regDraft.coachingHighlights || []).includes(hl);
-          const safe = esc(hl).replace(/'/g, "\\'");
-          return `<button type="button" class="obPopChip ${on ? 'active' : ''}" onclick="toggleCoachingHighlight('${safe}')"><span>${on ? '✓' : '+'}</span><span>${esc(hl)}</span></button>`;
-        }).join('')}
-      </div>
-      <div class="obAddNewRow compact">
-        <input id="obCustomCoachingHighlightInput" class="obInput" type="text" placeholder="অন্য কোনো বিশেষ কোচিং সেবা যোগ করুন (যেমন: হোস্টেল কেয়ার, সাপ্তাহিক প্যারেন্ট মিটিং)..."
-          onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingHighlight();}">
-        <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingHighlight()">+ নতুন যোগ</button>
+          <div class="obField" style="margin-bottom:0">
+            <label>শিক্ষক ও মেন্টর প্যানেল</label>
+            <div class="obMultiDropdown compact ${facDropOpen ? 'open' : ''}">
+              <button type="button" class="obMultiDropTrigger" onclick="toggleObUniDropdown('coachingFaculty')" aria-expanded="${facDropOpen ? 'true' : 'false'}">
+                <span class="obMultiDropTriggerContent">
+                  ${selectedFacultyTypes.length
+                    ? selectedFacultyTypes.map(ft => {
+                        const safe = esc(ft).replace(/'/g, "\\'");
+                        return `<span class="obDropChip">${esc(ft)}<span class="obDropChipX" onclick="event.stopPropagation();toggleCoachingFacultyType('${safe}')" title="সরান">×</span></span>`;
+                      }).join('')
+                    : `<span class="obMultiDropPlaceholder">মেন্টর ও শিক্ষকের ধরন নির্বাচন করুন...</span>`}
+                </span>
+                <span class="obMultiDropCaret">${facDropOpen ? '▴' : '▾'}</span>
+              </button>
+
+              ${facDropOpen ? `
+                <div class="obMultiDropMenu">
+                  <div class="obMultiDropSearch">
+                    <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                    <input type="text" placeholder="মেন্টর ধরন খুঁজুন..." oninput="filterObDropdownList(this, 'obCoachingFacDropList')">
+                  </div>
+                  <div id="obCoachingFacDropList" class="obMultiDropList">
+                    ${allFacultyTypes.map(ft => {
+                      const isOn = selectedFacultyTypes.includes(ft);
+                      const safe = esc(ft).replace(/'/g, "\\'");
+                      return `
+                        <button type="button" data-ob-opt="${esc(ft)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="toggleCoachingFacultyType('${safe}')">
+                          <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                          <span class="obMultiDropOptLabel">${esc(ft)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="obMultiDropAddFooter">
+                    <input id="obCustomCoachingFacultyInput" class="obInput" type="text"
+                      placeholder="নতুন শিক্ষক/মেন্টর ধরন যোগ করুন..."
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCoachingFacultyType();}">
+                    <button type="button" class="obAddNewBtn sm" onclick="addCustomCoachingFacultyType()">+ যোগ</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="obFormGrid3 obCoachingOpsGrid">
+          <div class="obField" style="margin-bottom:0">
+            <label for="obCoachingExamSystemSelect">পরীক্ষা ও মূল্যায়ন পদ্ধতি</label>
+            <select id="obCoachingExamSystemSelect" class="obSelect" onchange="syncInstBasicField('coachingExamSystem', this.value)">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_COACHING_EXAM_SYSTEMS.map(opt => `<option value="${esc(opt)}" ${regDraft.coachingExamSystem === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="obField" style="margin-bottom:0">
+            <label for="obCoachingBatchIntakeSelect">ভর্তি ও নতুন ব্যাচ শুরু</label>
+            <select id="obCoachingBatchIntakeSelect" class="obSelect" onchange="syncInstBasicField('coachingBatchIntake', this.value)">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_COACHING_INTAKE_OPTIONS.map(opt => `<option value="${esc(opt)}" ${regDraft.coachingBatchIntake === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="obField" style="margin-bottom:0">
+            <label for="obCoachingFeeTypeSelect">ফি পরিশোধ পদ্ধতি</label>
+            <select id="obCoachingFeeTypeSelect" class="obSelect" onchange="syncInstBasicField('coachingFeeType', this.value)">
+              <option value="">নির্বাচন করুন</option>
+              ${ONBOARDING_COACHING_FEE_TYPES.map(opt => `<option value="${esc(opt)}" ${regDraft.coachingFeeType === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -21694,13 +22214,18 @@ function hasDraftStudentClubs() {
 }
 
 function renderCampusAvailability(field, icon, label, checked) {
-  return `<label class="obCampusAvailability">
-    <span class="obCampusAvailabilityTitle">${regIcon(icon, 18)} ${label}</span>
-    <span class="obCampusAvailabilityChoice">
-      <input type="checkbox" ${checked ? 'checked' : ''} onchange="syncInstBasicField('${field}', this.checked)">
-      <span class="obCampusAvailabilityYes">আছে</span><span class="obCampusAvailabilityNo">নেই</span>
-    </span>
-  </label>`;
+  return `<div class="obCampusAvailability ${checked ? 'is-yes' : 'is-no'}" role="group" aria-label="${esc(label)}">
+    <div class="obCampusAvailabilityHead">
+      <span class="obCampusAvailIcon" aria-hidden="true">${regIcon(icon, 16)}</span>
+      <span class="obCampusAvailabilityTitle">${label}</span>
+    </div>
+    <div class="obCampusAvailSegment">
+      <button type="button" class="obCampusAvailBtn ${!checked ? 'active is-no' : ''}" aria-pressed="${!checked}"
+        onclick="syncInstBasicField('${field}', false);renderInstitutionSetupPage()">নেই</button>
+      <button type="button" class="obCampusAvailBtn ${checked ? 'active is-yes' : ''}" aria-pressed="${checked}"
+        onclick="syncInstBasicField('${field}', true);renderInstitutionSetupPage()">আছে</button>
+    </div>
+  </div>`;
 }
 
 function renderInstStep3Facilities() {
@@ -22660,7 +23185,7 @@ function renderInstStep4Certifications() {
     </div>
 
     ${isSchool ? `
-      <div class="obCard" style="margin-bottom:14px">
+      <div class="obCard obCertWhiteCard" style="margin-bottom:14px">
         <div class="obCardSectionHead" style="margin-bottom:14px">
           <span class="obCardSectionTitle">
             <span class="obCardSectionIcon">${regIcon('landmark', 16)}</span>
@@ -22720,10 +23245,50 @@ function renderInstStep4Certifications() {
             <div class="obCertFields">
               <div class="obField">
                 <label for="obCertType_${idx}">সনদপত্রের ধরন / নাম</label>
-                <select id="obCertType_${idx}" class="obSelect" onchange="updateInstCertField(${idx}, 'type', this.value, true)">
-                  ${isSchool ? `<option value="" ${!cert.type ? 'selected' : ''}>নির্বাচন করুন</option>` : ''}
-                  ${certOptions.map(t => `<option value="${esc(t)}" ${cert.type === t ? 'selected' : ''}>${esc(t === 'Custom' ? 'অন্যান্য সনদপত্র (নিজে নাম লিখুন)' : t)}</option>`).join('')}
-                </select>
+                ${(() => {
+                  const isOpen = openCertTypeDropdownIdx === idx;
+                  const currentLabel = cert.type === 'Custom'
+                    ? (cert.customName || 'অন্যান্য সনদপত্র')
+                    : (cert.type || '');
+                  return `
+                    <div class="obMultiDropdown compact ${isOpen ? 'open' : ''}">
+                      <button id="obCertType_${idx}" type="button" class="obMultiDropTrigger" onclick="toggleCertTypeDropdown(${idx})" aria-expanded="${isOpen ? 'true' : 'false'}">
+                        <span class="obMultiDropTriggerContent">
+                          ${currentLabel
+                            ? `<span class="obMultiDropOptLabel">${esc(currentLabel)}</span>`
+                            : `<span class="obMultiDropPlaceholder">নির্বাচন করুন...</span>`}
+                        </span>
+                        <span class="obMultiDropCaret">${isOpen ? '▴' : '▾'}</span>
+                      </button>
+                      ${isOpen ? `
+                        <div class="obMultiDropMenu">
+                          <div class="obMultiDropSearch">
+                            <span class="obSearchIconWrap">${regIcon('search', 14)}</span>
+                            <input type="text" placeholder="সনদপত্রের ধরন খুঁজুন..." oninput="filterObDropdownList(this, 'obCertTypeDropList_${idx}')">
+                          </div>
+                          <div id="obCertTypeDropList_${idx}" class="obMultiDropList">
+                            ${certOptions.map(t => {
+                              const isOn = cert.type === t;
+                              const safeT = esc(t).replace(/'/g, "\\'");
+                              return `
+                                <button type="button" data-ob-opt="${esc(t)}" class="obMultiDropOption ${isOn ? 'selected' : ''}" aria-pressed="${isOn}" onclick="selectInstCertType(${idx}, '${safeT}')">
+                                  <span class="obDropdownSelectMark" aria-hidden="true">${isOn ? regIcon('check', 12) : ''}</span>
+                                  <span class="obMultiDropOptLabel">${esc(t)}</span>
+                                </button>
+                              `;
+                            }).join('')}
+                          </div>
+                          <div class="obMultiDropAddFooter">
+                            <input id="obCustomCertTypeInput_${idx}" class="obInput" type="text"
+                              placeholder="নতুন সনদপত্রের নাম লিখুন..."
+                              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCertTypeOption(${idx});}">
+                            <button type="button" class="obAddNewBtn sm" onclick="addCustomCertTypeOption(${idx})">+ নতুন যোগ</button>
+                          </div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                })()}
               </div>
               <div class="obField">
                 <label for="obCertNumber_${idx}">সনদপত্র নম্বর</label>
@@ -23017,12 +23582,24 @@ function renderInstStep6ReviewAndSubmit() {
               <div class="obReviewAcadItem">
                 <strong>${esc(g)}</strong>
                 <div class="obReviewAcadSub">
-                  ${items.length ? items.map(x => `<span class="obReviewChip">${esc(x.program)} (${(x.modes || ['Offline']).map(m => bnMode(m)).join('/')}${x.duration ? ' · ' + esc(x.duration) : ''})</span>`).join('') : '<span class="muted">ব্যাচ নির্বাচন করা হয়নি</span>'}
+                  ${items.length ? items.map(x => `<span class="obReviewChip">${esc(x.program)} (${[(x.modes || ['Offline']).map(m => bnMode(m)).join('/'), x.duration, x.weeklyClasses, x.shift, x.batchSize].filter(Boolean).map(v => esc(v)).join(' · ')})</span>`).join('') : '<span class="muted">ব্যাচ নির্বাচন করা হয়নি</span>'}
                 </div>
               </div>
             `;
           }).join('')}
         </div>
+        ${(regDraft.coachingMediums?.length || regDraft.coachingFacultyTypes?.length || regDraft.coachingExamSystem || regDraft.coachingBatchIntake || regDraft.coachingFeeType) ? `
+          <div class="obReviewSubBlock">
+            <span class="obReviewSubLabel">শিক্ষার মাধ্যম, মেন্টর ও মূল্যায়ন তথ্য</span>
+            <div class="obReviewChipWrap">
+              ${(regDraft.coachingMediums || []).map(m => `<span class="obReviewChip">${regIcon('book-open', 12)}<span>${esc(m)}</span></span>`).join('')}
+              ${(regDraft.coachingFacultyTypes || []).map(f => `<span class="obReviewChip">${regIcon('teacher', 12)}<span>${esc(f)}</span></span>`).join('')}
+              ${regDraft.coachingExamSystem ? `<span class="obReviewChip">${regIcon('clipboard-list', 12)}<span>${esc(regDraft.coachingExamSystem)}</span></span>` : ''}
+              ${regDraft.coachingBatchIntake ? `<span class="obReviewChip">${regIcon('calendar', 12)}<span>${esc(regDraft.coachingBatchIntake)}</span></span>` : ''}
+              ${regDraft.coachingFeeType ? `<span class="obReviewChip">${regIcon('check', 12)}<span>${esc(regDraft.coachingFeeType)}</span></span>` : ''}
+            </div>
+          </div>
+        ` : ''}
         ${highlights.length ? `
           <div class="obReviewSubBlock">
             <span class="obReviewSubLabel">বিশেষ কোচিং বৈশিষ্ট্য</span>
