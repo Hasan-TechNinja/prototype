@@ -7939,14 +7939,12 @@ function renderPublicCurriculumBrowser(inst, model) {
       const hiddenCount = Math.max(0, info.total - INITIAL_COURSE_LIMIT);
       const groupsHtml = info.groups.map(g => {
         let groupVisibleCount = 0;
-        const itemsHtml = g.courses.map((c, ci) => {
+        const itemsHtml = g.courses.map(c => {
           const isExtra = runningIdx >= INITIAL_COURSE_LIMIT;
           if (!isExtra) groupVisibleCount++;
           runningIdx++;
-          const numStr = ppNum(String(ci + 1).padStart(2, '0'));
           const courseSearch = `${c.code || ''} ${c.title}`.toLowerCase();
           return `<li data-course-item data-course-text="${esc(courseSearch)}"${isExtra ? ' data-extra-course="1" hidden' : ''}>
-            <span class="ppCurCourseNum" aria-hidden="true">${numStr}</span>
             <div class="ppCurCourseInfo">${c.code ? `<code>${esc(c.code)}</code>` : ''}<span>${esc(c.title)}</span></div>
             ${c.credits !== '' && c.credits != null ? `<span class="ppCurCredit">${ppFmtCredit(c.credits)} ${ppT('ক্রেডিট', 'cr.')}</span>` : ''}
           </li>`;
@@ -8071,7 +8069,7 @@ function renderPublicCurriculumBrowser(inst, model) {
                 <div class="ppCurFacHeadLeft">
                   <span class="ppCurFacHeadIcon" data-tone="${vis.tone}" aria-hidden="true">${regIcon(vis.icon, 20)}</span>
                   <div class="ppCurFacTitleWrap">
-                    <span class="ppCurFacKicker">${esc(model.groupLabel)}${!isSingleFac ? ` ${ppNum(gi + 1)} / ${ppNum(model.groups.length)}` : ''}</span>
+                    <span class="ppCurFacKicker">${esc(model.groupLabel)}</span>
                     <h3>${esc(g.name)}</h3>
                   </div>
                 </div>

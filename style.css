@@ -22013,17 +22013,26 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
 @media (max-width: 720px) { .ppDeptCard { padding: 14px 14px 4px; } .ppDeptSubs { grid-template-columns: 1fr; } .ppDeptTitle { flex-basis: calc(100% - 50px); } .ppDeptCount { order: 3; margin-left: 48px; white-space: normal; } }
 
 /* ===== Curriculum browser: Faculty → Department → Level → Courses ===== */
+.ppCard:has(> .ppCur) {
+  --cur-ink: #172437;
+  --cur-muted: #4c5a6d;
+  --cur-line: #dbe2ea;
+  --cur-line-strong: #aab8ca;
+  --cur-surface: #f7f8fa;
+  --cur-soft: #edf0f4;
+  --cur-accent: #244f92;
+  --cur-selected: #eef4ff;
+  border-color: var(--cur-line);
+  color: var(--cur-ink);
+}
+.ppCard:has(> .ppCur) > .ppCardHead h2,
+.ppCard:has(> .ppCur) > .ppCardHead h2 svg { color: var(--cur-ink); }
 .ppCurHeadSummary {
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #f2f8f5;
-  border: 1px solid #d9eae1;
   font-size: 12px;
   font-weight: 700;
-  color: #215242;
-  white-space: nowrap;
+  color: var(--cur-muted);
 }
 .ppCur { display: flex; flex-direction: column; gap: 16px; }
 .ppCur button:hover { transform: none; }
@@ -22036,16 +22045,16 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 10px;
   padding: 0 14px;
   height: 44px;
-  border: 1px solid #d9e6df;
+  border: 1px solid var(--cur-line);
   border-radius: 12px;
-  background: #fbfdfc;
-  color: #5f756c;
+  background: var(--cur-surface);
+  color: var(--cur-muted);
   transition: border-color .16s, box-shadow .16s, background .16s;
 }
 .ppCurSearch:focus-within {
   background: #fff;
-  border-color: #0b6e52;
-  box-shadow: 0 0 0 3px rgba(11, 110, 82, .11);
+  border-color: var(--cur-accent);
+  box-shadow: 0 0 0 3px #2455a41f;
 }
 .ppCurSearch input {
   flex: 1;
@@ -22054,18 +22063,18 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   background: transparent;
   font: inherit;
   font-size: 13.5px;
-  color: #10251e;
+  color: var(--cur-ink);
   min-width: 0;
 }
-.ppCurSearch input::placeholder { color: #82968d; }
+.ppCurSearch input::placeholder { color: var(--cur-muted); }
 .ppCurSearchClear {
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
   border-radius: 999px;
   border: 0;
-  background: #e6efe9;
-  color: #355449;
+  background: var(--cur-soft);
+  color: var(--cur-muted);
   font-size: 16px;
   line-height: 1;
   display: grid;
@@ -22073,7 +22082,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   cursor: pointer;
 }
 .ppCurSearchClear[hidden] { display: none; }
-.ppCurSearchClear:hover { background: #d5e6dc; color: #10251e; }
+.ppCurSearchClear:hover { background: var(--cur-soft); color: var(--cur-ink); }
 
 .ppCurSearchStatus {
   display: flex;
@@ -22082,17 +22091,17 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 12px;
   padding: 8px 13px;
   border-radius: 10px;
-  background: #eef8f3;
-  border: 1px solid #cde5d8;
+  background: var(--cur-surface);
+  border: 1px solid var(--cur-line);
   font-size: 12.5px;
   font-weight: 600;
-  color: #154d3c;
+  color: var(--cur-accent);
 }
 .ppCurSearchStatus[hidden] { display: none; }
 .ppCurSearchStatus button {
-  border: 1px solid #b5d8c6;
+  border: 1px solid var(--cur-line);
   background: #fff;
-  color: #0b6e52;
+  color: var(--cur-accent);
   border-radius: 999px;
   padding: 4px 11px;
   font-size: 11.5px;
@@ -22100,7 +22109,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   cursor: pointer;
   white-space: nowrap;
 }
-.ppCurSearchStatus button:hover { background: #f3fbf7; }
+.ppCurSearchStatus button:hover { background: var(--cur-surface); }
 
 /* Main 2-column layout (collapses cleanly for 1-faculty universities) */
 .ppCurLayout {
@@ -22121,9 +22130,9 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   max-height: calc(100vh - 156px);
   overflow-y: auto;
   padding: 12px;
-  border: 1px solid #e2ece6;
+  border: 1px solid var(--cur-line);
   border-radius: 14px;
-  background: #f7faf8;
+  background: var(--cur-surface);
   transition: opacity .18s;
 }
 .ppCur.is-searching .ppCurNav { opacity: .62; }
@@ -22137,15 +22146,15 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   font-weight: 800;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #637970;
-  border-bottom: 1px solid #e4eee8;
+  color: var(--cur-muted);
+  border-bottom: 1px solid var(--cur-line);
 }
 .ppCurNavTitle span {
   font-size: 11px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #e6f2ec;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
 }
 .ppCurNavList { display: flex; flex-direction: column; gap: 5px; }
 .ppCurNavItem {
@@ -22164,11 +22173,9 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   color: inherit;
   transition: background .15s, border-color .15s, box-shadow .15s;
 }
-.ppCurNavItem:hover { background: #edf5f0; border-color: #dceae2; }
+.ppCurNavItem:hover { background: var(--cur-surface); border-color: var(--cur-line); }
 .ppCurNavItem.active {
-  background: #fff;
-  border-color: #b4d8c6;
-  box-shadow: 0 3px 10px rgba(11, 93, 71, .08);
+  background: var(--cur-selected);
 }
 .ppCurNavItem.active::before {
   content: '';
@@ -22178,7 +22185,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   bottom: 9px;
   width: 3.5px;
   border-radius: 0 3px 3px 0;
-  background: #0b6e52;
+  background: var(--cur-accent);
 }
 .ppCurNavIcon {
   flex: 0 0 auto;
@@ -22187,14 +22194,19 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: #e3f6ec;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
   margin-top: 1px;
 }
 .ppCurNavText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ppCurNavText b { font-size: 13px; font-weight: 800; color: #163329; line-height: 1.35; }
-.ppCurNavItem.active .ppCurNavText b { color: #095841; }
-.ppCurNavText small { font-size: 11.5px; font-weight: 600; color: #647b72; }
+.ppCur :is(.ppCurNavIcon, .ppCurFacHeadIcon, .ppCurDeptIcon)[data-tone] {
+  background: var(--cur-soft);
+  color: var(--cur-muted);
+  border-color: transparent;
+}
+.ppCurNavText b { font-size: 13px; font-weight: 800; color: var(--cur-ink); line-height: 1.35; }
+.ppCurNavItem.active .ppCurNavText b { color: var(--cur-accent); }
+.ppCurNavText small { font-size: 11.5px; font-weight: 600; color: var(--cur-muted); }
 
 /* Right faculty workspace */
 .ppCurMain { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
@@ -22210,8 +22222,8 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   flex-wrap: wrap;
   padding: 16px 18px;
   border-radius: 14px;
-  border: 1px solid #d5e7de;
-  background: linear-gradient(135deg, #f3faf6 0%, #ffffff 62%, #eef7f2 100%);
+  border: 1px solid var(--cur-line);
+  background: #fff;
   position: relative;
 }
 .ppCurFacHeadLeft {
@@ -22228,9 +22240,9 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: #e3f6ec;
-  color: #0b6e52;
-  border: 1px solid rgba(11, 110, 82, .10);
+  background: var(--cur-soft);
+  color: var(--cur-accent);
+  border: 1px solid var(--cur-soft);
 }
 .ppCurFacTitleWrap { min-width: 0; flex: 1; }
 .ppCurFacKicker {
@@ -22239,7 +22251,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   font-weight: 800;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #0b6e52;
+  color: var(--cur-accent);
   margin-bottom: 3px;
 }
 .ppCurFacHead h3 {
@@ -22247,7 +22259,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   font-size: 18px;
   font-weight: 800;
   line-height: 1.32;
-  color: #10251e;
+  color: var(--cur-ink);
 }
 .ppCurFacHeadRight {
   display: flex;
@@ -22260,41 +22272,38 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid #dceae2;
+  padding: 4px 8px;
 }
-.ppCurFacStats b { font-size: 16px; font-weight: 800; line-height: 1; color: #0b5d47; }
-.ppCurFacStats small { font-size: 11.5px; font-weight: 600; color: #597067; }
+.ppCurFacStats b { font-size: 14px; font-weight: 800; line-height: 1; color: var(--cur-ink); }
+.ppCurFacStats small { font-size: 11.5px; font-weight: 600; color: var(--cur-muted); }
 .ppCurExpandAllBtn {
   padding: 7px 12px;
   border-radius: 10px;
-  border: 1px solid #cfe3d8;
+  border: 1px solid var(--cur-line);
   background: #fff;
-  color: #1b4d3e;
+  color: var(--cur-accent);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: background .15s, border-color .15s;
 }
-.ppCurExpandAllBtn:hover { background: #edf7f2; border-color: #9ecdb7; }
+.ppCurExpandAllBtn:hover { background: var(--cur-surface); border-color: var(--cur-line-strong); }
 
 /* Department accordion cards */
 .ppCurDeptList { display: flex; flex-direction: column; gap: 12px; }
 .ppCurDept {
-  border: 1px solid #e1ebe6;
+  container-type: inline-size;
+  border: 1px solid var(--cur-line);
   border-radius: 14px;
   background: #fff;
   overflow: hidden;
   transition: box-shadow .18s, border-color .18s;
 }
 .ppCurDept[hidden] { display: none; }
-.ppCurDept:hover { border-color: #c2ddd0; }
+.ppCurDept:hover { border-color: var(--cur-line-strong); }
 .ppCurDept.open {
-  border-color: #a8d4bf;
-  box-shadow: 0 8px 22px rgba(11, 93, 71, .07);
+  border-color: var(--cur-line);
 }
 .ppCurDeptHead {
   display: flex;
@@ -22310,10 +22319,10 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   color: inherit;
   transition: background .15s;
 }
-.ppCurDeptHead:hover { background: #f8fbf9; }
+.ppCurDeptHead:hover { background: var(--cur-surface); }
 .ppCurDept.open .ppCurDeptHead {
-  background: #f6fbf8;
-  border-bottom: 1px solid #e3eee8;
+  background: var(--cur-surface);
+  border-bottom: 1px solid var(--cur-line);
 }
 .ppCurDeptIcon {
   flex: 0 0 auto;
@@ -22322,26 +22331,17 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: #e3f6ec;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
 }
 .ppCurDeptTitle { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.ppCurDeptTitle b { font-size: 15px; font-weight: 800; color: #10251e; line-height: 1.35; }
-.ppCurDeptMeta { display: flex; flex-wrap: wrap; gap: 6px; }
+.ppCurDeptTitle b { font-size: 15px; font-weight: 800; color: var(--cur-ink); line-height: 1.35; }
+.ppCurDeptMeta { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .ppCurDeptMeta i {
   font-style: normal;
   font-size: 11.5px;
   font-weight: 700;
-  color: #466459;
-  background: #f3f8f5;
-  border: 1px solid #dfeae4;
-  border-radius: 999px;
-  padding: 2px 9px;
-}
-.ppCurDeptMeta i.is-course {
-  color: #0b6e52;
-  background: #e7f6ee;
-  border-color: #c7e6d6;
+  color: var(--cur-muted);
 }
 .ppCurChevWrap {
   flex: 0 0 auto;
@@ -22350,11 +22350,11 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: #f2f7f4;
-  color: #526b61;
+  background: var(--cur-surface);
+  color: var(--cur-muted);
   transition: background .16s, color .16s;
 }
-.ppCurDept.open .ppCurChevWrap { background: #e1f3ea; color: #0b6e52; }
+.ppCurDept.open .ppCurChevWrap { background: var(--cur-soft); color: var(--cur-accent); }
 .ppCurChev { transition: transform .2s ease; flex: 0 0 auto; }
 .ppCurDept.open .ppCurChev { transform: rotate(180deg); }
 
@@ -22365,10 +22365,9 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
 .ppCurLevelTabs {
   display: inline-flex;
   gap: 4px;
-  padding: 4px;
-  border-radius: 11px;
-  background: #edf4f0;
-  border: 1px solid #e0ece5;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--cur-soft);
   margin-bottom: 16px;
   flex-wrap: wrap;
 }
@@ -22384,25 +22383,37 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   font: inherit;
   font-size: 12.5px;
   font-weight: 700;
-  color: #4a675d;
+  color: var(--cur-muted);
   transition: background .15s, color .15s, box-shadow .15s;
 }
-.ppCurLevelTabs button:hover { color: #14352b; }
+.ppCurLevelTabs button:hover { color: var(--cur-ink); }
 .ppCurLevelTabs button span {
   font-size: 11px;
   font-weight: 800;
   padding: 1px 7px;
   border-radius: 999px;
-  background: rgba(11, 110, 82, .10);
+  background: var(--cur-soft);
   color: inherit;
 }
 .ppCurLevelTabs button.active {
   background: #fff;
-  color: #0b6e52;
-  box-shadow: 0 2px 6px rgba(11, 93, 71, .10);
+  color: var(--cur-accent);
+  box-shadow: 0 2px 6px rgba(23, 33, 50, .10);
 }
 .ppCurPanel[hidden] { display: none; }
 .ppCurPanel { display: flex; flex-direction: column; gap: 16px; }
+@container (min-width: 740px) {
+  .ppCurDeptBody:not([hidden]):has(> .ppCurLevelTabs) {
+    display: grid;
+    grid-template-columns: minmax(0, 255px) minmax(0, 1fr);
+    gap: 18px 24px;
+    align-items: start;
+  }
+  .ppCurLevelTabs { grid-column: 1; justify-self: start; margin: 0; }
+  .ppCurDeptBody:has(> .ppCurLevelTabs) > .ppCurPanel:not([hidden]) { display: contents; }
+  .ppCurDeptBody:has(> .ppCurLevelTabs) .ppCurSectionBlock { grid-column: 2; grid-row: 1; min-width: 0; }
+  .ppCurDeptBody :is(.ppCurCourseBox, .ppCurCourseEmpty) { grid-column: 1 / -1; }
+}
 
 /* Section sub-headings inside department panel */
 .ppCurSubHead { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
@@ -22412,18 +22423,18 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 7px;
   display: grid;
   place-items: center;
-  background: #e6f5ed;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
   flex: 0 0 auto;
 }
-.ppCurSubHead h5 { margin: 0; font-size: 12.5px; font-weight: 800; color: #1e3d33; letter-spacing: .01em; }
+.ppCurSubHead h5 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--cur-ink); letter-spacing: .01em; }
 .ppCurSubBadge {
   font-size: 11px;
   font-weight: 800;
   padding: 1px 8px;
   border-radius: 999px;
-  background: #e6f5ed;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
 }
 
 /* Degree Program cards (clean, zero border-left corner artifacts) */
@@ -22432,7 +22443,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 10px;
 }
 .ppCurProgs.is-single { grid-template-columns: minmax(0, 1fr); }
@@ -22440,17 +22451,17 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding: 13px 15px;
-  border: 1px solid #d9eae1;
+  padding: 9px 12px;
+  border: 1px solid var(--cur-line);
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fcfa 100%);
+  background: #fff;
   transition: border-color .16s, box-shadow .16s;
 }
 .ppCurProgCard:hover {
-  border-color: #aed6c2;
-  box-shadow: 0 4px 12px rgba(11, 93, 71, .06);
+  border-color: var(--cur-line-strong);
+  box-shadow: 0 4px 12px rgba(23, 33, 50, .06);
 }
-.ppCurProgCardTop { display: flex; align-items: flex-start; gap: 9px; }
+.ppCurProgCardTop { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .ppCurProgDot {
   flex: 0 0 auto;
   width: 26px;
@@ -22458,36 +22469,36 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: #e6f6ee;
-  color: #0b6e52;
+  background: var(--cur-soft);
+  color: var(--cur-accent);
   margin-top: 1px;
 }
-.ppCurProgName { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: #122e25; line-height: 1.4; }
-.ppCurProgPills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; flex: 0 0 auto; }
+.ppCurProgName { flex: 1 1 150px; min-width: 0; font-size: 13.5px; font-weight: 750; color: var(--cur-ink); line-height: 1.4; overflow-wrap: anywhere; }
+.ppCurProgPills { display: flex; flex-wrap: wrap; gap: 5px; max-width: 100%; }
 .ppCurProgPill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: #f1f7f4;
-  border: 1px solid #deebe4;
+  background: var(--cur-surface);
+  border: 1px solid var(--cur-line);
   font-size: 11.5px;
   font-weight: 700;
-  color: #3f5e53;
+  color: var(--cur-muted);
 }
 .ppCurProgPill.is-credit {
-  background: #eef6ff;
-  border-color: #d7e6fb;
-  color: #1e4d8c;
+  background: var(--cur-soft);
+  border-color: var(--cur-line);
+  color: var(--cur-accent);
 }
 
 /* Courses & curriculum box with category filters and progressive disclosure */
 .ppCurCourseBox {
-  border: 1px solid #e3eee8;
-  border-radius: 12px;
-  background: #f9fcfa;
-  padding: 14px 15px;
+  border-top: 1px solid var(--cur-line);
+  background: #fff;
+  padding: 16px 0 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -22522,30 +22533,30 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid #d9e7e0;
+  border: 1px solid var(--cur-line);
   background: #fff;
-  color: #456358;
+  color: var(--cur-muted);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background .15s, border-color .15s, color .15s;
 }
-.ppCurFilterPill:hover { border-color: #a6d1bc; background: #f2faf6; }
+.ppCurFilterPill:hover { border-color: var(--cur-line-strong); background: var(--cur-surface); }
 .ppCurFilterPill span {
   font-size: 10.5px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #edf5f0;
-  color: #3f5e53;
+  background: var(--cur-surface);
+  color: var(--cur-muted);
 }
 .ppCurFilterPill.active {
-  background: #0b6e52;
-  border-color: #0b6e52;
-  color: #fff;
+  background: var(--cur-selected);
+  border-color: var(--cur-accent);
+  color: var(--cur-accent);
 }
 .ppCurFilterPill.active span {
-  background: rgba(255, 255, 255, .2);
-  color: #fff;
+  background: transparent;
+  color: inherit;
 }
 
 .ppCurCourseGroups { display: flex; flex-direction: column; gap: 14px; }
@@ -22557,16 +22568,9 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   margin-bottom: 8px;
   font-size: 12px;
   font-weight: 800;
-  color: #204237;
+  color: var(--cur-ink);
 }
-.ppCurGroupLabel::before {
-  content: '';
-  width: 3.5px;
-  height: 13px;
-  border-radius: 2px;
-  background: #12906b;
-}
-.ppCurGroupLabel span { font-size: 11px; font-weight: 700; color: #677f75; }
+.ppCurGroupLabel span { font-size: 11px; font-weight: 700; color: var(--cur-muted); }
 
 .ppCurCourses {
   list-style: none;
@@ -22574,32 +22578,18 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 10px;
+  gap: 0 16px;
 }
 .ppCurCourses li {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 9px 11px;
-  border: 1px solid #e4eee8;
-  border-radius: 10px;
+  padding: 9px 2px;
+  border-top: 1px solid var(--cur-line);
   background: #fff;
   transition: border-color .15s, background .15s;
 }
 .ppCurCourses li[hidden] { display: none; }
-.ppCurCourses li:hover { border-color: #b7dac8; background: #fcfffd; }
-.ppCurCourseNum {
-  flex: 0 0 auto;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #7c968b;
-  background: #f2f7f4;
-  border-radius: 6px;
-  min-width: 24px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-}
 .ppCurCourseInfo {
   flex: 1;
   min-width: 0;
@@ -22609,14 +22599,15 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 4px 7px;
   font-size: 12.8px;
   font-weight: 600;
-  color: #1c3a30;
+  color: var(--cur-ink);
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .ppCurCourseInfo code {
   font-size: 10.5px;
   font-weight: 800;
-  color: #0b6e52;
-  background: #e4f5ec;
+  color: var(--cur-accent);
+  background: var(--cur-soft);
   padding: 1px 6px;
   border-radius: 5px;
   white-space: nowrap;
@@ -22625,11 +22616,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   flex: 0 0 auto;
   font-size: 11px;
   font-weight: 700;
-  color: #466459;
-  background: #f3f8f5;
-  border: 1px solid #e0ebe5;
-  border-radius: 999px;
-  padding: 2px 8px;
+  color: var(--cur-muted);
   white-space: nowrap;
 }
 
@@ -22641,15 +22628,15 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 6px;
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid #c9e2d5;
+  border: 1px solid var(--cur-line);
   background: #fff;
-  color: #0b6e52;
+  color: var(--cur-accent);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   transition: background .15s, border-color .15s;
 }
-.ppCurMoreBtn:hover { background: #edf8f3; border-color: #9ecdb7; }
+.ppCurMoreBtn:hover { background: var(--cur-surface); border-color: var(--cur-line-strong); }
 .ppCurMoreBtn.is-open .ppCurChev { transform: rotate(180deg); }
 
 .ppCurCourseEmpty {
@@ -22658,10 +22645,10 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   gap: 8px;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px dashed #d5e4dc;
-  background: #fbfdfc;
+  border: 1px dashed var(--cur-line);
+  background: var(--cur-surface);
   font-size: 12.5px;
-  color: #637970;
+  color: var(--cur-muted);
 }
 
 @media (max-width: 1080px) {
@@ -22684,7 +22671,7 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
   .ppCurDeptBody { padding: 14px; }
   .ppCurProgs { grid-template-columns: minmax(0, 1fr); }
   .ppCurProgPills { margin-left: 0; }
-  .ppCurCourseBox { padding: 12px; }
+  .ppCurCourseBox { padding-top: 12px; }
 }
 
 /* Onboarding: course / subject list editor (per department + degree) */
