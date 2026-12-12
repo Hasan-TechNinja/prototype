@@ -24718,7 +24718,7 @@ function renderInstitutionTypeFields() {
           </select>
         </div>` : ''}
         <div class="obField">
-          <label for="obStep0SpecificSelect">${esc(specificSelectLabel)} <span class="obOpt">${isEn() ? '(Optional)' : '(ঐচ্ছিক)'}</span></label>
+          <label for="obStep0SpecificSelect">${esc(specificSelectLabel)}</label>
           <select id="obStep0SpecificSelect" class="obSelect" ${groups.length && !activeGroup ? 'disabled' : ''} onchange="if(this.value) pickOnboardingSubGroupOption(this.value)">
             <option value="">${isEn() ? 'Select academic type...' : 'একাডেমিক ধরন নির্বাচন করুন...'}</option>
             ${grpSubs.map(sub => {
@@ -28225,9 +28225,6 @@ function renderInstStep0MainCategory() {
   return `
     <div class="obStepHeader obMainCatStepHead">
       <h1 class="obStepHeading">${isEn() ? 'Select Your Institution Main Category' : 'আপনার প্রতিষ্ঠানের মূল ক্যাটাগরি নির্বাচন করুন'}</h1>
-      <p class="obStepSubtitle">${isEn()
-        ? 'Choose your institution category below to continue directly to Basic Information.'
-        : 'নিচের যেকোনো একটি মূল ক্যাটাগরিতে ক্লিক করুন — সরাসরি প্রতিষ্ঠানের পরিচিতি ও মৌলিক তথ্য ধাপে নিয়ে যাবে।'}</p>
     </div>
 
     <div class="obBlockGrid obMainCatGrid6 obMainCatStepGrid" role="list" aria-label="প্রতিষ্ঠানের মূল ক্যাটাগরিসমূহ">
