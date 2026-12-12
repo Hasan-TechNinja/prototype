@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>বিশ্ববিদ্যালয়সমূহ — Education.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Manrope:wght@200..800&family=Noto+Sans+Bengali:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="category-list" data-category="University">
+  <div class="shell">
+    <div class="main">
+      <header class="top">
+        <div class="topInner">
+          <div class="navLeftGroup">
+            <button class="iconbtn hamb" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন">☰</button>
+            <a class="brand" href="index.html" style="cursor:pointer;text-decoration:none">
+              <i>✦</i>Education<span>.bd</span>
+            </a>
+            <nav class="topnav" id="topNavLinks" aria-label="প্রধান নেভিগেশন"></nav>
+          </div>
+
+          <div class="navRightGroup">
+            <div class="searchbar">
+              <span class="searchIcon">⌕</span>
+              <input id="globalSearch" oninput="searchFeatures(this.value)"
+                placeholder="প্রতিষ্ঠান, কোর্স বা মডিউল খুঁজুন...">
+              <kbd class="searchKbd">/</kbd>
+              <div class="searchResult hidden" id="searchResults"></div>
+            </div>
+            <button type="button" class="navLangToggleBtn" id="navLangToggleBtn" onclick="toggleSiteLanguage()"
+              aria-label="ভাষা পরিবর্তন করুন (বাংলা / English)" title="Switch to English" data-no-translate="1">
+              <span class="navLangGlobe" aria-hidden="true">🌐</span>
+              <span class="navLangPill active" data-lang-pill="bn">বাং</span>
+              <span class="navLangPill" data-lang-pill="en">EN</span>
+            </button>
+            <span class="navActionDivider"></span>
+            <div class="topright" id="topRightActions">
+              <button class="button ghost sm navCreateInstBtn" onclick="openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
+              <button class="button sm navLoginBtn" onclick="openAuth('login')">লগইন →</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobPublicNav hidden" id="mobPublicNav">
+        <div class="mobPublicActions" id="mobPublicActions">
+          <button class="button sm" onclick="closeMobileMenu();openAuth('login')">লগইন</button>
+          <button class="button ghost sm" onclick="closeMobileMenu();openCreateInstitutionFlow()">+ নতুন প্রতিষ্ঠান</button>
+        </div>
+      </div>
+
+      <!-- ==================== CATEGORY INSTITUTION LIST PAGE ==================== -->
+      <div id="categoryListPage" class="publicSubPage catListPage">
+        <div class="container">
+          <div class="subPageHeader catPageHeader">
+            <div class="catPageHeaderMain">
+              <div class="admin-crumb">
+                <a href="index.html">হোম</a> /
+                <a href="index.html#institutions">প্রতিষ্ঠানের ক্যাটাগরি</a> /
+                <span id="catPageCrumbCurrent">বিশ্ববিদ্যালয়সমূহ</span>
+              </div>
+              <div class="catPageTitleRow">
+                <span class="catPageIconBadge" aria-hidden="true">🏛️</span>
+                <h1 id="catPageTitle">বিশ্ববিদ্যালয়সমূহ</h1>
+                <span id="catPageCountPill" class="catPageCountPill">মোট ৬টি প্রতিষ্ঠান</span>
+              </div>
+              <p id="catPageSubtitle">ইউজিসি অনুমোদিত সরকারি ও বেসরকারি বিশ্ববিদ্যালয়সমূহ — নাম ও অবস্থান অনুযায়ী খুঁজুন।</p>
+            </div>
+            <div class="btnrow catPageActions">
+              <a class="button ghost sm" href="index.html#institutions" style="text-decoration:none">← সব ক্যাটাগরি</a>
+              <button type="button" id="catPageCtaBtn" class="button sm" onclick="beginInstitute('University')">+ আপনার বিশ্ববিদ্যালয় নিবন্ধন করুন</button>
+            </div>
+          </div>
+
+          <div class="catListFilterBar" role="search" aria-label="নাম ও অবস্থান অনুযায়ী খুঁজুন">
+            <div class="catSearchInputWrap">
+              <span class="catFilterIcon" aria-hidden="true">⌕</span>
+              <input id="catNameSearch" type="text" placeholder="প্রতিষ্ঠানের নাম দিয়ে খুঁজুন..."
+                oninput="updateCategoryListFilters(false)" autocomplete="off">
+              <button type="button" id="catSearchClearBtn" class="catSearchClearBtn hidden"
+                onclick="clearCategoryNameSearch()" aria-label="সার্চ মুছুন">×</button>
+            </div>
+
+            <div class="catLocationFilters">
+              <div class="catSelectWrap">
+                <span class="catSelectPin" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <select id="catDivisionFilter" onchange="updateCategoryListFilters(true)" aria-label="বিভাগ অনুযায়ী ফিল্টার">
+                  <option value="All">সকল বিভাগ</option>
+                </select>
+              </div>
+
+              <div class="catSelectWrap">
+                <select id="catAreaFilter" onchange="updateCategoryListFilters(false)" aria-label="এলাকা বা জেলা অনুযায়ী ফিল্টার">
+                  <option value="All">সকল এলাকা / জেলা</option>
+                </select>
+              </div>
+
+              <button type="button" id="catResetBtn" class="button ghost sm catResetBtn" onclick="resetCategoryListFilters()" disabled>রিসেট</button>
+            </div>
+          </div>
+
+          <div class="dirMetaRow catListMetaRow" id="catListMeta"></div>
+          <div class="instGrid catListGrid" id="categoryInstGrid"></div>
+        </div>
+      </div>
+
+      <footer class="footer" id="publicFooter">
+        <div class="container">
+          <div class="footinner">
+            <div>
+              <div class="brand" onclick="showPage('home')" style="cursor:pointer"><i>✦</i>Education<span>.bd</span></div>
+              <p>বাংলাদেশের স্কুল, কলেজ, মাদ্রাসা, পলিটেকনিক, বিশ্ববিদ্যালয়, প্রশিক্ষণ কেন্দ্র, শিক্ষার্থী, শিক্ষক ও অভিভাবকদের সমন্বিত শিক্ষা প্ল্যাটফর্ম।</p>
+            </div>
+            <div>
+              <h4>অন্বেষণ করুন</h4>
+              <a href="institutions.html" onclick="event.preventDefault();showPage('directory')">প্রতিষ্ঠান ডিরেক্টরি</a>
+              <a href="courses.html" onclick="event.preventDefault();showPage('courses')">কোর্সসমূহ</a>
+              <a href="index.html#institutions">প্রতিষ্ঠানের ক্যাটাগরি</a>
+            </div>
+            <div>
+              <h4>ব্যক্তিগত ব্যবহারকারীদের জন্য</h4>
+              <a href="register.html" onclick="event.preventDefault();openAuth('register')">ব্যক্তিগত অ্যাকাউন্ট তৈরি</a>
+              <a href="login.html" onclick="event.preventDefault();openAuth('login')">লগইন করুন</a>
+              <a href="student-dashboard.html" onclick="event.preventDefault();openStudentDashboard('Overview')">শিক্ষার্থী ড্যাশবোর্ড</a>
+              <a href="teacher-dashboard.html" onclick="event.preventDefault();openTeacherDashboard('Overview')">শিক্ষক ড্যাশবোর্ড</a>
+            </div>
+            <div>
+              <h4>প্রতিষ্ঠানের জন্য</h4>
+              <a href="institution-setup.html" onclick="event.preventDefault();openCreateInstitutionFlow()">প্রতিষ্ঠান নিবন্ধন</a>
+              <a href="admin-dashboard.html" onclick="event.preventDefault();showPage('demo')">ইন্টারেক্টিভ ইআরপি ডেমো</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">© ২০২৬ Education.bd · বাংলাদেশের সমন্বিত শিক্ষা প্ল্যাটফর্ম · ইন্টারেক্টিভ প্রোটোটাইপ</div>
+      </footer>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="bangladesh-locations.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

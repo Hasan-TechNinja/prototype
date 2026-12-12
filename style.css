@@ -12765,6 +12765,12 @@ body.ob-page-body .bdLeftSidebarBackdrop {
 
 .obReq {
   color: #dc2626;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  margin-left: 2px;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .obOpt {
@@ -22703,3 +22709,1915 @@ details[open] > summary > .ppAccChev { transform: rotate(180deg); }
 .obCourseList { grid-template-columns: minmax(0, 1fr); }
 .obCourseName { min-width: 120px; overflow-wrap: anywhere; }
 .obCourseList li { flex-wrap: nowrap; }
+
+
+/* ==================== FLAT UNIVERSITY ACADEMIC BUILDER & SLIDE-OVER DRAWER ==================== */
+body.ob-drawer-open { overflow: hidden; }
+
+.obUniStepHeadingRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.obUniStepHeadingRow .obStepHeading { margin-bottom: 0; }
+.obUniOptionalBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4f6b61;
+  background: #eff5f2;
+  border: 1px solid #d6e5dd;
+  line-height: 1.3;
+}
+
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="tech"] { background: #e8f1ff; color: #1d4ed8; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="engineering"] { background: #eaf0f8; color: #334155; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="science"] { background: #e3f7f2; color: #0f766e; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="business"] { background: #fef3c7; color: #b45309; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="islamic"] { background: #e3f6ec; color: #0b6e52; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="creative"] { background: #f3e8ff; color: #7e22ce; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="arts"] { background: #ffedd5; color: #c2410c; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="school"] { background: #dcfce7; color: #15803d; }
+:is(.obUniFacTabIcon, .obUniDeptRowIcon, .obUniDrawerIcon)[data-tone="coaching"] { background: #e0e7ff; color: #4338ca; }
+
+.obUniFlatWorkspace button:hover,
+.obUniDrawer button:hover { transform: none; }
+
+/* Horizontal Faculty Tab Strip (Zero stacked Faculty cards!) */
+.obUniFacTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e4eee8;
+}
+.obUniFacTab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #dfe9e3;
+  background: #f8fbf9;
+  color: #3a574d;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.obUniFacTab:hover { background: #eef6f1; border-color: #c3ddd0; color: #14352b; }
+.obUniFacTab.active {
+  background: #0b6e52;
+  border-color: #0b6e52;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(11, 110, 82, .18);
+}
+.obUniFacTabIcon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: #e3f6ec;
+  color: #0b6e52;
+  flex: 0 0 auto;
+}
+.obUniFacTab.active .obUniFacTabIcon { background: rgba(255, 255, 255, .2); color: #fff; }
+.obUniFacTabLabel { white-space: nowrap; }
+.obUniFacTabCount {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(11, 110, 82, .10);
+  color: #0b6e52;
+}
+.obUniFacTab.active .obUniFacTabCount { background: rgba(255, 255, 255, .22); color: #fff; }
+
+/* Inline Department Picker Bar */
+.obUniDeptPickerBar { margin-bottom: 14px; }
+.obUniDeptPickerTrigger {
+  background: #f9fcfa !important;
+  border-style: dashed !important;
+  border-color: #b7d6c7 !important;
+}
+.obUniDeptPickerTrigger:hover {
+  background: #f0f8f4 !important;
+  border-color: #0b6e52 !important;
+}
+.obUniPickerLead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0b6e52;
+  font-size: 13px;
+  font-weight: 700;
+}
+.obUniPickerCount {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5b736a;
+  background: #eaf3ee;
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+/* Flat Hairline Department Table (Zero nested cards!) */
+.obUniDeptTable {
+  border-top: 1px solid #e6efe9;
+  border-bottom: 1px solid #e6efe9;
+  display: flex;
+  flex-direction: column;
+}
+.obUniDeptRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background .14s;
+}
+.obUniDeptRow + .obUniDeptRow {
+  border-top: 1px solid #eef4f0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.obUniDeptRow:hover { background: #f6fbf8; }
+.obUniDeptRowIcon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #e3f6ec;
+  color: #0b6e52;
+}
+.obUniDeptRowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.obUniDeptRowTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.obUniDeptRowTitle strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #112922;
+  line-height: 1.35;
+}
+.obUniDeptFacTag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #556f65;
+  background: #f1f6f3;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.obUniDeptRowSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.obUniTrackPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f2f8f5;
+  border: 1px solid #dfece5;
+  font-size: 11.5px;
+  color: #294c40;
+  max-width: 100%;
+}
+.obUniTrackPill b { font-weight: 800; color: #0b6e52; }
+.obUniTrackPill span { color: #36574c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+.obUniTrackPill em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #5d776d; }
+.obUniTrackPill.is-empty { background: #fff8e6; border-color: #f2dfa4; color: #8c5c00; font-weight: 700; }
+.obUniTrackPill.is-more { background: #f3f5f6; border-color: #e1e6e8; color: #526369; font-weight: 700; }
+.obUniTrackPill.is-course {
+  background: #eef5ff;
+  border-color: #d6e4fb;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.obUniTrackPill.is-course:hover { background: #e1edff; border-color: #b7d2f9; }
+
+/* Inline 1-Click Degree Quick-Pills on Each Flat Department Row */
+.obUniDegQuickPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.obUniDegQuickPill.is-on {
+  background: #eaf7f1;
+  border: 1px solid #b8dfcd;
+  color: #0b5d47;
+}
+.obUniDegQuickPill.is-on:hover {
+  background: #dbf1e7;
+  border-color: #0b6e52;
+}
+.obUniDegQuickPill.is-on b {
+  font-weight: 700;
+  color: #09523e;
+}
+.obUniDegQuickPill.is-on em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: #487365;
+  padding-left: 4px;
+  border-left: 1px solid #bfe0d0;
+}
+.obUniDegQuickMark {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #0b6e52;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.obUniDegQuickPill.is-off {
+  background: #fff;
+  border: 1px dashed #c8dcd1;
+  color: #547066;
+  font-weight: 600;
+}
+.obUniDegQuickPill.is-off:hover {
+  background: #f2faf6;
+  border-style: solid;
+  border-color: #7cc4a3;
+  color: #0b5d47;
+}
+.obUniDegQuickPlus {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0b6e52;
+}
+
+.obUniDeptRowActions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.obUniConfigBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid #c9e1d5;
+  background: #fff;
+  color: #0b6e52;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.obUniDeptRow:hover .obUniConfigBtn,
+.obUniConfigBtn:hover {
+  background: #e8f6ef;
+  border-color: #8cc9ad;
+}
+.obUniTableHint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 2px 0;
+  font-size: 12px;
+  color: #60786f;
+  line-height: 1.5;
+}
+.obUniTableHint svg { flex: 0 0 auto; color: #0b6e52; }
+.obUniDeptEmpty {
+  padding: 20px 16px;
+  text-align: center;
+  border-radius: 12px;
+  background: #f9fcfa;
+  border: 1px dashed #d4e4dc;
+}
+.obUniDeptEmpty p { margin: 0; font-size: 12.5px; color: #5a7269; line-height: 1.6; }
+
+/* Slide-Over Configuration Drawer Portal (Single Overlay Layer) */
+.obUniDrawerPortal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.obUniDrawerPortal.is-open {
+  pointer-events: auto;
+  opacity: 1;
+}
+.obUniDrawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 31, 25, .42);
+  backdrop-filter: blur(2px);
+}
+@keyframes obUniDrawerSlideIn {
+  from { transform: translateX(28px); opacity: .7; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.obUniDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(580px, 100vw);
+  background: #fff;
+  box-shadow: -12px 0 38px rgba(10, 32, 24, .18);
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+.obUniDrawerPortal.is-entering .obUniDrawer {
+  animation: obUniDrawerSlideIn .2s cubic-bezier(.16, 1, .3, 1);
+}
+.obUniDrawerHead {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid #e4eee8;
+  background: #fbfdfc;
+}
+.obUniDrawerHeadMain { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.obUniDrawerIcon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e3f6ec;
+  color: #0b6e52;
+}
+.obUniDrawerTitles { min-width: 0; }
+.obUniDrawerCrumb {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0b6e52;
+  margin-bottom: 2px;
+}
+.obUniDrawerHead h2 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #10251e;
+  line-height: 1.3;
+}
+.obUniDrawerClose {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #dce8e1;
+  background: #fff;
+  color: #466157;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.obUniDrawerClose:hover { background: #f2f7f4; color: #10251e; }
+
+/* Degree Level Tabs inside Drawer */
+.obUniDrawerTabs {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 22px;
+  background: #f5faf7;
+  border-bottom: 1px solid #e4eee8;
+}
+.obUniDrawerTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #4a665c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s, color .15s;
+}
+.obUniDrawerTab:hover { background: #eaf3ee; }
+.obUniDrawerTab.active {
+  background: #fff;
+  border-color: #b7d7c8;
+  color: #0b5d47;
+  box-shadow: 0 2px 8px rgba(11, 93, 71, .08);
+}
+.obUniDrawerTabDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5d4cc;
+  flex: 0 0 auto;
+}
+.obUniDrawerTab.is-enabled .obUniDrawerTabDot { background: #10b981; }
+.obUniDrawerTabMeta {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e7f0eb;
+  color: #5b736a;
+}
+.obUniDrawerTab.is-enabled .obUniDrawerTabMeta { background: #dcf5e8; color: #0b6e52; }
+
+/* Scrollable Flat Drawer Body */
+.obUniDrawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.obUniDrawerSwitchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid #e3ece7;
+  background: #f9fcfa;
+}
+.obUniDrawerSwitchBar.is-on {
+  border-color: #c2e2d2;
+  background: #f2faf6;
+}
+.obUniDrawerSwitchBar strong { display: block; font-size: 14px; font-weight: 800; color: #122e25; }
+.obUniDrawerSwitchBar small { display: block; margin-top: 2px; font-size: 12px; color: #5b736a; }
+
+.obUniToggleSwitch {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid #cddbd3;
+  background: #e9f0ec;
+  color: #4f695f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .16s, border-color .16s, color .16s;
+}
+.obUniToggleSwitch.on {
+  background: #0b6e52;
+  border-color: #0b6e52;
+  color: #fff;
+}
+.obUniToggleKnob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+.obUniDrawerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.obUniDrawerSection + .obUniDrawerSection {
+  padding-top: 18px;
+  border-top: 1px solid #eaf1ed;
+}
+.obUniDrawerSecHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.obUniDrawerSecHead h3 { margin: 0; font-size: 13px; font-weight: 800; color: #18392f; }
+.obUniDrawerSecHead span { font-size: 11.5px; font-weight: 600; color: #677f75; }
+
+/* 1-Click Quick-Pick Preset Chips */
+.obUniPresetChips { display: flex; flex-wrap: wrap; gap: 7px; }
+.obUniPresetChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7e5de;
+  background: #fff;
+  color: #355449;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.obUniPresetChip:hover { background: #f2faf6; border-color: #9ecdb7; }
+.obUniPresetChip.active {
+  background: #e5f6ed;
+  border-color: #7cc4a3;
+  color: #08563f;
+  font-weight: 700;
+}
+.obUniPresetMark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #eef5f1;
+  color: #0b6e52;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.obUniPresetChip.active .obUniPresetMark { background: #0b6e52; color: #fff; }
+
+/* Flat Inline-Editable Program / Track Table */
+.obUniSubTable { display: flex; flex-direction: column; gap: 8px; }
+.obUniSubHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 104px 32px;
+  gap: 8px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #6b8279;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.obUniSubRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 104px 32px;
+  gap: 8px;
+  align-items: center;
+}
+.obUniSubNameInput { width: 100%; font-size: 13px !important; font-weight: 600; }
+.obUniSubNumCell { position: relative; display: flex; align-items: center; }
+.obUniSubNumInput { width: 100%; padding-right: 38px !important; font-size: 13px !important; }
+.obUniSubUnit {
+  position: absolute;
+  right: 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #71887e;
+  pointer-events: none;
+}
+.obUniSubDelBtn { justify-self: center; }
+
+.obUniDrawerEmptyHint {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8fbf9;
+  border: 1px dashed #d5e4dc;
+  font-size: 12.5px;
+  color: #5e776e;
+}
+
+.obUniCustomAddBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.obUniCustomAddBar .obInput { flex: 1; min-width: 0; }
+
+.obUniDrawerDisabledBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border-radius: 14px;
+  border: 1px dashed #d0e2d9;
+  background: #f9fcfa;
+}
+.obUniDrawerDisabledIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #e6f5ed;
+  color: #0b6e52;
+}
+.obUniDrawerDisabledBox b { font-size: 14.5px; color: #14352b; }
+.obUniDrawerDisabledBox p { margin: 0 0 6px; font-size: 12.5px; color: #5e776e; max-width: 360px; line-height: 1.55; }
+
+.obUniDrawerCourseSec .obCourseBox { margin-top: 0; }
+
+/* Sticky Drawer Footer with Prev / Next Department Stepper */
+.obUniDrawerFoot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid #e4eee8;
+  background: #fbfdfc;
+}
+.obUniDrawerNavBtns { display: flex; align-items: center; gap: 8px; }
+.obUniStepBtn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid #d5e4dc;
+  background: #fff;
+  color: #26493d;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.obUniStepBtn:hover { background: #eff7f3; border-color: #a6d1bc; }
+.obUniStepCounter { font-size: 12px; font-weight: 700; color: #617970; }
+.obUniDrawerDoneBtn { padding: 9px 18px !important; font-size: 13px !important; }
+
+@media (max-width: 720px) {
+  .obUniDeptRow { flex-wrap: wrap; align-items: flex-start; padding: 12px 6px; }
+  .obUniDeptRowActions { width: 100%; justify-content: flex-end; padding-left: 48px; }
+  .obUniDrawer { width: 100vw; }
+  .obUniDrawerHead, .obUniDrawerTabs, .obUniDrawerBody, .obUniDrawerFoot { padding-left: 15px; padding-right: 15px; }
+  .obUniSubHeader { display: none; }
+  .obUniSubRow { grid-template-columns: 1fr 1fr 32px; }
+  .obUniSubNameCell { grid-column: 1 / -1; }
+  .obUniCustomAddBar { flex-direction: column; align-items: stretch; }
+}
+
+/* ==================== MULTI-CAMPUS ONBOARDING STEP (STEP 2: CAMPUSES) ==================== */
+
+.obCampusStepPanel > .obCard,
+.obCampusStepPanel .obCampusCard {
+  background: #ffffff;
+  border: 1px solid #d5e7dd;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.obCampusStepPanel .obCampusCard.isMainCampus {
+  border-color: #9fcdb6;
+  box-shadow: 0 2px 10px rgba(11, 93, 71, 0.06);
+}
+
+.obCampusTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f5faf7;
+  border: 1px solid #d9eae1;
+}
+
+.obCampusTopLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.obCampusCountBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #e5f5ec;
+  color: #0b5d47;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.obCampusJumpPills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.obCampusJumpPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 190px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid #d5e4dc;
+  background: #ffffff;
+  color: #2c4a3f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.obCampusJumpPill span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.obCampusJumpPill:hover {
+  border-color: #95c6af;
+  background: #eff8f3;
+}
+
+.obCampusJumpPill.active {
+  border-color: #0b6e52;
+  background: #eaf7f1;
+  color: #094f3c;
+  font-weight: 700;
+}
+
+.obCampusJumpNum {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #e8f3ed;
+  color: #0b5d47;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.obCampusJumpPill.active .obCampusJumpNum {
+  background: #0b5d47;
+  color: #ffffff;
+}
+
+.obAddCampusTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #0b5d47;
+  background: #0b5d47;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.obAddCampusTopBtn:hover {
+  background: #084a38;
+  box-shadow: 0 3px 10px rgba(11, 93, 71, 0.22);
+}
+
+.obCampusStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.obCampusCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fbfdfc;
+  border-bottom: 1px solid #e7f1ec;
+}
+
+.obCampusCard.isCollapsed .obCampusCardHead {
+  border-bottom: 0;
+  background: #ffffff;
+}
+
+.obCampusCardHeadToggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.obCampusIndexBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: #e5f5ec;
+  color: #0b5d47;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.obCampusCard.isMainCampus .obCampusIndexBadge {
+  background: #0b5d47;
+  color: #ffffff;
+}
+
+.obCampusHeadInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obCampusTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.obCampusCardTitle {
+  font-size: 15px;
+  font-weight: 800;
+  color: #102a24;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.obCampusMainPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #dcf3e7;
+  color: #085a43;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.obCampusTypePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #edf3f0;
+  color: #3f5c52;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.obCampusCardSub {
+  font-size: 12px;
+  color: #5b746b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.obCampusCardHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.obCampusActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d5e4dc;
+  background: #ffffff;
+  color: #25483c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.obCampusActionBtn:hover {
+  border-color: #9ccab4;
+  background: #f0f9f4;
+  color: #0b5d47;
+}
+
+.obCampusChev {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.obCampusRemoveBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #f0d5d5;
+  background: #fff7f7;
+  color: #b42318;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.obCampusRemoveBtn:hover {
+  background: #fee4e2;
+  border-color: #e4a3a0;
+}
+
+.obCampusCardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.obCampusSection {
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: #f7fbf9;
+  border: 1px solid #dfece5;
+}
+
+.obCampusSection .obFormGrid2,
+.obCampusSection .obFormGrid3 {
+  margin-bottom: 14px;
+}
+
+.obCampusSection .obFormGrid2:last-child,
+.obCampusSection .obFormGrid3:last-child {
+  margin-bottom: 0;
+}
+
+.obCampusSection .obFormGrid2 > .obField,
+.obCampusSection .obFormGrid3 > .obField {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.obCampusSection select.obSelect {
+  line-height: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obCampusSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.obCampusSectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #14352b;
+}
+
+.obCampusLocationSection .obCardSectionHead {
+  margin-bottom: 14px;
+}
+
+.obCampusLocationSection .obCampusMap {
+  background: #ffffff;
+}
+
+.obCampusContactChannels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.obCampusContactChannels > .obContactChannel {
+  background: #ffffff;
+}
+
+.obAddCampusFootWrap {
+  margin-top: 18px;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.obAddCampusBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 11px;
+  border: 1.5px dashed #76b89a;
+  background: #f2fbf6;
+  color: #0b5d47;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.obAddCampusBtn:hover {
+  background: #e3f5eb;
+  border-color: #0b5d47;
+  border-style: solid;
+  box-shadow: 0 4px 12px rgba(11, 93, 71, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Graphical Office Hours Selector (Campus Page) */
+.obOfficeHoursCard {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #d9e8e0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.obOfficeHoursTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obOfficeHoursTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #163b32;
+}
+
+.obOfficeHoursTopRight {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.obOfficeHoursSummaryPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e6f5ee;
+  border: 1px solid #bfe3d2;
+  color: #085a43;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.obOfficePresetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.obOfficePresetPill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d5e4dc;
+  background: #f7fbf9;
+  color: #35544a;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.obOfficePresetPill:hover {
+  border-color: #7ebca0;
+  background: #edf8f2;
+  color: #0b5d47;
+}
+
+.obOfficePresetPill.active {
+  background: #0b5d47;
+  border-color: #0b5d47;
+  color: #ffffff;
+}
+
+.obOfficeDaysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.obOfficeDayChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border-radius: 9px;
+  border: 1px solid #dce8e2;
+  background: #f8fbf9;
+  color: #6b847b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.obOfficeDayChip:hover {
+  border-color: #93c8b0;
+  color: #164438;
+}
+
+.obOfficeDayDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #cbd8d2;
+  flex-shrink: 0;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.obOfficeDayChip.is-open {
+  background: #e6f6ee;
+  border-color: #0e7c5f;
+  color: #07533e;
+  box-shadow: inset 0 0 0 1px rgba(14, 124, 95, 0.1);
+}
+
+.obOfficeDayChip.is-open .obOfficeDayDot {
+  background: #0e9f6e;
+  box-shadow: 0 0 0 3px rgba(14, 159, 110, 0.22);
+}
+
+.obOfficeTimeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+}
+
+.obOfficeTimeBox {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.obOfficeTimeBox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #35544a;
+  margin-bottom: 5px;
+}
+
+.obOfficeTimeBox label svg {
+  color: #0e7c5f;
+}
+
+.obTimeInput {
+  height: 38px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.obOfficeTimeArrow {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0e7c5f;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.obOfficeTimelineWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.obOfficeTimelineTrack {
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eef5f1 0%, #e4f2ea 50%, #eef5f1 100%);
+  border: 1px solid #d5e6dd;
+  overflow: hidden;
+}
+
+.obOfficeTimelineBar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b6e52 0%, #10946e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0 8px;
+  box-shadow: 0 2px 6px rgba(11, 110, 82, 0.24);
+  transition: left 0.2s ease, width 0.2s ease;
+}
+
+.obOfficeTimelineTicks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #678177;
+}
+
+/* Per-Campus Infrastructure Collapsible & Publish Check */
+.obCampusInfraBlock {
+  margin-top: 12px;
+  border-radius: 11px;
+  border: 1px solid #dceae2;
+  background: #ffffff;
+}
+
+.obCampusInfraHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f5fbf8;
+  border-radius: 10px;
+}
+
+.obCampusInfraTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #163b32;
+}
+
+.obCampusInfraBody {
+  padding: 12px;
+  border-top: 1px solid #e3efe9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.obCampusPublishCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #48645a;
+  cursor: pointer;
+}
+
+.obCampusPublishCheck input {
+  accent-color: #0b5d47;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.obUniDeptRow.obUniDeptRowStatic {
+  cursor: default;
+}
+
+.ppCsCampusFacs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.ppCsCampusFacPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf8f2;
+  border: 1px solid #d1e9dc;
+  color: #0d5a44;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Review & Full Preview Multi-Campus Grid */
+.obReviewCampusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+}
+
+.obReviewCampusGrid.isCompact {
+  grid-template-columns: 1fr;
+}
+
+.obReviewCampusItem {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #f8fcfa;
+  border: 1px solid #dfece5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.obReviewCampusHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.obReviewCampusTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.obReviewCampusTitleRow strong {
+  font-size: 13.5px;
+  color: #102a24;
+}
+
+.obReviewCampusNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  background: #0b5d47;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.obReviewCampusMapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0b5d47;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.obReviewCampusMapLink:hover {
+  text-decoration: underline;
+}
+
+.obReviewCampusMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.obReviewCampusMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: #355248;
+  line-height: 1.45;
+}
+
+.obReviewCampusMetaRow svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #0b6e52;
+}
+
+.obReviewCampusDesc {
+  margin: 0;
+  font-size: 12px;
+  color: #4f6a60;
+  line-height: 1.5;
+  padding-top: 6px;
+  border-top: 1px dashed #e1ede7;
+}
+
+/* Public Institution Profile Multi-Campus Cards */
+.ppCsCampusList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ppCsCampusCard {
+  align-items: flex-start !important;
+  gap: 12px;
+  padding: 12px 14px !important;
+  border: 1px solid #e2ede7;
+  border-radius: 12px;
+  background: #fbfdfc;
+}
+
+.ppCsCampusMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ppCsCampusTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ppCsCampusBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef4f1;
+  color: #3e5b51;
+}
+
+.ppCsCampusBadge.isMain {
+  background: #dcf3e7;
+  color: #085a43;
+}
+
+.ppCsCampusMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #4b655c;
+  line-height: 1.45;
+}
+
+.ppCsCampusNote {
+  font-size: 12px;
+  color: #5b746b;
+  margin-top: 2px;
+}
+
+.ppCsCampusThumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ppCsCampusThumbs img {
+  width: 64px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #dce8e2;
+}
+
+@media (max-width: 720px) {
+  .obCampusTopBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .obAddCampusTopBtn {
+    justify-content: center;
+  }
+  .obCampusCardHead {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .obCampusCardHeadActions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px dashed #e5f0ea;
+  }
+  .obCampusCardBody {
+    padding: 12px;
+  }
+  .obCampusSection {
+    padding: 12px;
+  }
+  .obAddCampusBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .obOfficeDaysGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .obOfficeTimeGrid {
+    grid-template-columns: 1fr;
+  }
+  .obOfficeTimeArrow {
+    display: none;
+  }
+}
+
+/* ==================== DEDICATED CATEGORY INSTITUTION LIST PAGES ==================== */
+.catListPage {
+  background: linear-gradient(180deg, #f5fbf9 0%, #f8fbfb 42%, #ffffff 100%);
+  min-height: calc(100vh - 180px);
+  padding-bottom: 56px;
+}
+
+.catPageHeader {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.catPageHeaderMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.catPageTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 4px 0 4px;
+}
+
+.catPageTitleRow h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f2822;
+  line-height: 1.25;
+}
+
+.catPageIconBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, #e7f8ef 0%, #cfefe0 100%);
+  border: 1px solid #bce4d1;
+  box-shadow: 0 4px 12px rgba(11, 110, 82, 0.08);
+  flex-shrink: 0;
+}
+
+.catPageCountPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #e9f7f2;
+  border: 1px solid #c3e6da;
+  color: #0b6b53;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.catPageActions {
+  flex-shrink: 0;
+}
+
+.catListFilterBar {
+  background: #ffffff;
+  border: 1px solid #e1ede8;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 22px rgba(10, 55, 43, 0.045);
+}
+
+.catSearchInputWrap {
+  flex: 1.5 1 260px;
+  min-width: 220px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 14px;
+  border-radius: 11px;
+  background: #f6faf8;
+  border: 1px solid #dce9e3;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.catSearchInputWrap:focus-within {
+  background: #ffffff;
+  border-color: #0e7c5f;
+  box-shadow: 0 0 0 3px rgba(14, 124, 95, 0.11);
+}
+
+.catFilterIcon {
+  color: #6b857c;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.catSearchInputWrap input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  color: #0f2822;
+}
+
+.catSearchInputWrap input::placeholder {
+  color: #7c958c;
+}
+
+.catSearchClearBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: #e3efe9;
+  color: #2b4c42;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.catSearchClearBtn:hover {
+  background: #0b6e52;
+  color: #ffffff;
+}
+
+.catLocationFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.catSelectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 180px;
+}
+
+.catSelectPin {
+  position: absolute;
+  left: 11px;
+  color: #0e7c66;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.catSelectWrap select {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #dce9e3;
+  border-radius: 11px;
+  padding: 0 12px;
+  background: #ffffff;
+  color: #13322a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.catSelectWrap:has(.catSelectPin) select {
+  padding-left: 32px;
+}
+
+.catSelectWrap select:focus {
+  outline: none;
+  border-color: #0e7c5f;
+  box-shadow: 0 0 0 3px rgba(14, 124, 95, 0.11);
+}
+
+.catResetBtn {
+  height: 42px;
+  padding: 0 14px !important;
+  white-space: nowrap;
+}
+
+.catResetBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.catListMetaRow {
+  margin: 16px 0 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.catListMetaCount {
+  font-size: 13px;
+  color: #536e65;
+}
+
+.catListMetaCount b {
+  color: #0f2822;
+}
+
+.catActiveFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.catActiveFilterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eaf7f3;
+  border: 1px solid #c3e5db;
+  color: #0c5d4c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.catActiveFilterChip button {
+  border: 0;
+  background: transparent;
+  color: #0c5d4c;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.catActiveFilterChip button:hover {
+  color: #dc2626;
+}
+
+.catListGrid {
+  gap: 20px;
+}
+
+.catInstCard .instCardLogoTile .instLogoImg {
+  object-fit: cover;
+}
+
+.catEmptyPanel {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #e1ede8;
+  border-radius: 18px;
+  padding: 46px 24px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.catEmptyIcon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #edf8f3;
+  color: #0b6e52;
+  border: 1px solid #cfe9dc;
+}
+
+.catEmptyPanel h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #0f2822;
+}
+
+.catEmptyPanel p {
+  margin: 0 auto;
+  max-width: 440px;
+  font-size: 13px;
+  color: #5c766d;
+}
+
+@media (max-width: 1040px) {
+  .catListGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .catPageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .catLocationFilters {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .catSelectWrap {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+  .catListGrid {
+    grid-template-columns: 1fr;
+  }
+}
